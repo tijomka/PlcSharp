@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ideas and wishes / Ideen und Wünsche
+    url: https://github.com/tijomka/PlcSharp/discussions/categories/ideas
+    about: Suggest a feature and vote for others. / Funktionen vorschlagen und für andere abstimmen.
+  - name: Questions / Fragen
+    url: https://github.com/tijomka/PlcSharp/discussions/categories/q-a
+    about: Questions about using PLC#. / Fragen zur Bedienung von PLC#.
+  - name: License and purchase / Lizenz und Kauf
+    url: mailto:plc.sharp.dev@gmail.com
+    about: Not public – license, purchase and invoice questions. / Nicht öffentlich – Fragen zu Lizenz, Kauf und Rechnung.

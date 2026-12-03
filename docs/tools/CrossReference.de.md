@@ -1,0 +1,31 @@
+<!-- Erzeugt von tools/Update-PublicDocs.ps1 aus docs/tools - hier nicht bearbeiten. -->
+
+# Querverweise
+
+[← Zurück zu PLC#](../../README.de.md) · [English](CrossReference.md)
+
+Zeigt, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – wie die Querverweisliste in TwinCAT, aber ohne XAE. Ein Klick im Baustein-Editor genügt.
+
+## So geht's (Companion)
+
+1. **Variable wählen:** Im Baustein-Editor auf eine Variable klicken. Mit `Umschalt+F12` oder *Querverweise anzeigen* im Kontextmenü öffnet sich das Fenster unten unter dem Editor.
+2. **Lesen:** Die Fundstellen stehen nach Abschnitt gruppiert (Baustein, Methoden, Aktionen). Jede Zeile zeigt die Zugriffsart, die Zeilennummer und die Codezeile mit dem hervorgehobenen Namen.
+3. **Filtern:** *Alle*, *Lesen*, *Schreiben* oder *Aufrufe*.
+4. **Springen:** Ein Klick (oder `Enter`) auf eine Fundstelle öffnet sie im Baustein-Editor.
+
+## Zugriffsarten
+
+- **Deklaration** – die Zeile im Deklarationsteil.
+- **Schreiben** – Zuweisung `x := …`, Ausgang eines Aufrufs `fb(Q => x)`, `S=`/`R=` und Zugriffe wie `x.bBusy := TRUE`.
+- **Aufruf** – `fbTimer(…)`, Methoden und Aktionen.
+- **Lesen** – alles andere.
+
+## Regeln
+
+- Lokale Variablen einer Methode werden nur in dieser Methode gesucht. Eine gleichnamige lokale Variable verdeckt die Variable des Bausteins.
+- Globale Variablen, Bausteine und Typen werden im ganzen Projekt gesucht (im Hintergrund, die Leiste oben läuft dabei). `GVL.x` zählt, `andererBaustein.x` nicht.
+- Kommentare und Strings zählen nicht. Parameternamen in Aufrufen (`fb(IN := …)`) gehören zum aufgerufenen Baustein und werden nicht mitgezählt.
+- Ein Klick auf `fbTimer.Q` zeigt die Verweise auf `fbTimer`.
+- Ungespeicherte Änderungen im geöffneten Baustein werden berücksichtigt; andere Dateien zählen mit ihrem gespeicherten Stand.
+
+> Edition: Pro (mit dem Baustein-Editor) · Umgebung: Beckhoff TwinCAT

@@ -1,0 +1,44 @@
+<!-- Erzeugt von tools/Update-PublicDocs.ps1 aus docs/tools - hier nicht bearbeiten. -->
+
+# Baustein-Editor
+
+[← Zurück zu PLC#](../../README.de.md) · [English](PouEditor.md)
+
+Öffnet einen Baustein direkt in der Companion – ohne TwinCAT XAE oder Visual Studio. Ideal zum schnellen Lesen und Ändern auf dem Inbetriebnahme-Laptop.
+
+## So geht's
+
+1. **Öffnen:** Im *Projektmappen-Explorer* doppelt auf einen Baustein (POU, DUT, GVL) klicken oder *Im Editor öffnen* im Kontextmenü wählen. Auch `.st`- und `.scl`-Dateien gehen.
+2. **Abschnitt wählen:** Methoden, Aktionen und Properties stehen in der Auswahl oben rechts und im Projektbaum unter dem Baustein (Doppelklick öffnet direkt den Abschnitt). Oben steht die Deklaration, unten die Implementierung – wie in TwinCAT. Aktionen zeigen oben die Variablen ihres Bausteins; Änderungen dort gelten für den Baustein.
+3. **Bearbeiten:** Farbige Syntax, Zeilennummern, `Strg+Z`/`Strg+Y`, `Strg+F` (Suchen), `Strg+H` (Suchen und Ersetzen, mit „Alle Abschnitte“ im ganzen Baustein), `Alt`+Ziehen für Rechteck-Auswahl.
+4. **Teilen:** Mit den Knöpfen *oben/unten* oder *nebeneinander* zeigt jeder Teil eine zweite Ansicht desselben Codes – zwei Stellen gleichzeitig sehen und bearbeiten.
+5. **Formatieren:** Knopf oder `Strg+Umschalt+K` formatiert den Teil mit dem Fokus (Einstellungen des ST/SCL-Formatters).
+6. **Speichern:** `Strg+S`. Bei TwinCAT-Dateien wird nur der Code ersetzt, das übrige XML bleibt unverändert.
+
+## Variablen: Tooltip, Vervollständigung, Querverweise
+
+- **Tooltip:** Maus kurz auf einer Variable ruhen lassen. Die Karte zeigt Typ, Bereich (z. B. `VAR_INPUT`), Zusätze wie `CONSTANT`, Adresse, Initialwert, Kommentar und wo sie deklariert ist – auch für globale Variablen, geerbte Variablen (`EXTENDS`) und Standardbausteine wie `TON`.
+- **Vervollständigung:** `Strg+Leertaste` oder einfach lostippen; nach `.` erscheinen die Elemente (z. B. `fbTimer.` → `IN`, `PT`, `Q`, `ET`, `GVL_Main.` → globale Variablen). Im Deklarationsteil hinter `:` stehen die Datentypen. `Tab`/`Enter` übernimmt, `Esc` schließt.
+- **Querverweise:** Ein Klick auf eine Variable aktualisiert das Fenster *Querverweise*; `Umschalt+F12` oder *Querverweise anzeigen* im Kontextmenü öffnet es.
+
+## Online-Werte
+
+- **Online** im Kopf verbindet mit der Steuerung (ADS, nur lesend) und zeigt die aktuellen Werte der sichtbaren Variablen als kleine Badges oben rechts am Namen – `TRUE` grün, `FALSE` grau, Zahlen kompakt (`123k`, `12.5`). Der Code bleibt genau an seiner Stelle: kein eingefügter Text, keine höheren Zeilen.
+- Maus auf einem Badge oder Namen ruhen lassen zeigt vollen Wert, Typ und Symbolpfad.
+- **Ziel:** aus dem TwinCAT-Projekt (`.tsproj`: AMS Net ID und Port des PLC-Projekts); im Online-Band änderbar, z. B. `5.1.2.3.1.1:851` oder `local:851`.
+- **Instanz:** Programme und GVLs brauchen nichts. Bei einem Funktionsbaustein die Instanz wählen (z. B. `MAIN.fbStation`) – der Editor listet die Instanzen, die er im Projekt findet.
+- Gezeigt werden Variablen des Bausteins, globale Variablen und Programmvariablen mit vollem Pfad. Nicht gezeigt: lokale Variablen von Methoden und Funktionen, `VAR_TEMP`, Konstanten, `VAR_IN_OUT`, Zeiger, Strukturen und ganze Arrays.
+
+## In Visual Studio und der XAE Shell
+
+- Derselbe Editor steht als Dokumentfenster bereit: *PLC# → Im PLC#-Editor öffnen* (auch im Kontextmenü des TwinCAT-ST-Editors) öffnet den markierten bzw. aktiven Baustein.
+- Als Standard: Rechtsklick auf die Datei, *Öffnen mit…*, **PLC# POU Editor** wählen und *Als Standard festlegen*. Bis dahin bleibt der TwinCAT-Editor Standard.
+- Gespeichert wird über Visual Studio (`Strg+S`, *Alle speichern*, Nachfrage beim Schließen). TwinCAT bemerkt die geänderte Datei und fragt nach dem Neuladen – bestätigen, sonst behält TwinCAT seinen Stand.
+- Ein Baustein kann nur in einem Editor zugleich offen sein; Visual Studio bietet an, den anderen zu schließen.
+
+## Gut zu wissen
+
+- Ändert ein anderes Programm (z. B. TwinCAT XAE) die Datei, lädt der Editor sie ohne eigene Änderungen automatisch neu, sonst erscheint ein Hinweis mit *Neu laden*.
+- Beim Schließen mit ungespeicherten Änderungen fragt der Editor nach.
+
+> Edition: Pro · Umgebung: Beckhoff TwinCAT (Dateizugriff). Siemens-Bausteine öffnen weiterhin über den TIA Portal Explorer (Openness).

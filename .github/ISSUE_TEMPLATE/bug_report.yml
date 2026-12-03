@@ -1,0 +1,70 @@
+name: Bug report / Fehler melden
+description: Something in PLC# does not work as expected. / Etwas in PLC# funktioniert nicht wie erwartet.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not post confidential project data, customer code or license keys. Answers in English or German are welcome.
+        Bitte keine vertraulichen Projektdaten, Kundencode oder Lizenzschlüssel posten. Antworten auf Englisch oder Deutsch sind willkommen.
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - RegionExplorer
+        - Case-Of Refresh
+        - CodeSnippets
+        - LineId Cleaner
+        - QuickSearch
+        - TIA Portal Explorer
+        - TIA Text Transform
+        - SCL Check
+        - PLC# Companion
+        - License / Lizenz
+        - Other / Sonstiges
+    validations:
+      required: true
+  - type: input
+    id: plcsharp-version
+    attributes:
+      label: PLC# version / PLC#-Version
+    validations:
+      required: true
+  - type: input
+    id: ide-version
+    attributes:
+      label: IDE (Visual Studio / XAE / Companion)
+  - type: input
+    id: os
+    attributes:
+      label: Windows version / Windows-Version
+  - type: input
+    id: edition
+    attributes:
+      label: Edition (Basic / Pro / Ultimate / Trial)
+  - type: input
+    id: twincat-version
+    attributes:
+      label: TwinCAT or TIA Portal version / TwinCAT- oder TIA-Portal-Version
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Schritte zum Nachstellen
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / Erwartetes Verhalten
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior / Tatsächliches Verhalten
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or log / Fehlermeldung oder Protokoll
+      render: text

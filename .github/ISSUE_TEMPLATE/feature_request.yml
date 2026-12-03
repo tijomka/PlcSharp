@@ -1,0 +1,45 @@
+name: Feature (accepted) / Funktion (angenommen)
+description: A concrete, accepted feature with a spec. Ideas go to Discussions → Ideas. / Konkrete, angenommene Funktion mit Spec. Ideen bitte unter Discussions → Ideas.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - RegionExplorer
+        - Case-Of Refresh
+        - CodeSnippets
+        - LineId Cleaner
+        - QuickSearch
+        - TIA Portal Explorer
+        - TIA Text Transform
+        - SCL Check
+        - PLC# Companion
+        - New tool / Neues Tool
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Schmerzpunkt
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / Vorschlag
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Plattform
+      options:
+        - TwinCAT
+        - TIA Portal
+        - Both / Beide
+  - type: input
+    id: edition
+    attributes:
+      label: Edition

@@ -1,0 +1,44 @@
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search existing ideas first and vote with 👍. / Bitte zuerst vorhandene Ideen durchsuchen und mit 👍 abstimmen.
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - RegionExplorer
+        - Case-Of Refresh
+        - CodeSnippets
+        - LineId Cleaner
+        - QuickSearch
+        - TIA Portal Explorer
+        - TIA Text Transform
+        - SCL Check
+        - PLC# Companion
+        - New tool / Neues Tool
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Schmerzpunkt
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / Vorschlag
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Plattform
+      options:
+        - TwinCAT
+        - TIA Portal
+        - Both / Beide
+  - type: input
+    id: plcsharp-version
+    attributes:
+      label: PLC# version / PLC#-Version

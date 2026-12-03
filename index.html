@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLC# – Tools for TwinCAT 3 and TIA Portal</title>
+<meta name="description" content="PLC# is a software toolset for PLC programmers: step chain tools, ST/SCL formatter, snippets, diagnostics and commissioning helpers for Beckhoff TwinCAT 3 and Siemens TIA Portal. Annual license from 39 EUR, 7 days free trial.">
+<meta property="og:title" content="PLC# – Tools for TwinCAT 3 and TIA Portal">
+<meta property="og:description" content="Software tools for PLC programmers inside Visual Studio, the TwinCAT XAE Shell and a standalone Companion.">
+<meta property="og:image" content="assets/social-preview.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">PLC#</a>
+    <a class="nav" href="#tools">Tools</a>
+    <a class="nav" href="#install">Install</a>
+    <a class="nav" href="#pricing">Pricing</a>
+    <a class="nav" href="#help">Help</a>
+    <a class="nav" href="de.html" hreflang="de">Deutsch</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <img class="banner" src="assets/banner.png" alt="PLC# – software tools for PLC programming" width="1280" height="400">
+    <h1>Software tools for PLC programmers – TwinCAT 3 and TIA Portal</h1>
+    <p class="lead">PLC# brings the comfort of a modern IDE to PLC programming: find any line in seconds, keep step chains readable, format ST and SCL, reuse snippets and get a machine ready for commissioning – inside Visual Studio, the TwinCAT XAE Shell or the standalone Companion.</p>
+    <a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest">Download setup (Windows)</a>
+    <a class="btn ghost" href="https://marketplace.visualstudio.com/items?itemName=tijomka.PlcSharp">Visual Studio Marketplace</a>
+    <a class="btn ghost" href="#pricing">Pricing</a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>What PLC# is</h2>
+    <p class="sub">A commercial software product for industrial automation engineers, sold as an annual subscription per edition (Basic, Pro, Ultimate). Delivered as a Windows installer and as a Visual Studio extension; licensed with a license key that is sent by e-mail after the purchase.</p>
+    <div class="grid">
+      <div class="card"><h3>One toolset, two worlds</h3><p>The same tools for Beckhoff TwinCAT 3 and Siemens TIA Portal. Only use one of them? Hide the other.</p></div>
+      <div class="card"><h3>Where you already work</h3><p>Visual Studio 2022/2026, the TwinCAT XAE Shell and a standalone Companion. One license covers all of them.</p></div>
+      <div class="card"><h3>Your project stays yours</h3><p>Everything runs locally on your PC. Your code never leaves your machine; only the license and update checks go online. PLC# never writes to a PLC without asking first.</p></div>
+      <div class="card"><h3>Ready in one click</h3><p>One setup for every environment, updates in one step, 7 days free to try.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tools" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Tools</h2>
+    <p class="sub">Every tool has its own page with a short guide.</p>
+<!-- tools:start -->
+<div class="group"><h3>One toolset to rule them all – TwinCAT 3 and TIA Portal, in the IDE you already use.</h3>
+<div class="group"><h3>Programming</h3>
+<div class="scroll"><table><thead><tr><th>Tool</th><th>What it does</th><th>Controllers</th><th>Edition</th><th>Runs in</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/ProjectExplorer.md">Solution Explorer</a></td><td>Central project selection of the Companion for Beckhoff and Siemens.</td><td>Beckhoff &#183; Siemens</td><td>all (free); opening POUs from Pro</td><td>Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/PouEditor.md">POU Editor</a></td><td>Opens a POU directly in the Companion – without TwinCAT XAE or Visual Studio.</td><td>Beckhoff &#183; Siemens</td><td>Pro</td><td>Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/DeclarationEditor.md">Declarations</a></td><td>Shows the variables of the open POU, method, GVL or DUT as a table with sections.</td><td>Beckhoff</td><td>Pro</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/CrossReference.md">Cross references</a></td><td>Shows where a variable is declared, read, written or called – like the cross reference list in TwinCAT, but without XAE.</td><td>Beckhoff</td><td>Pro (with the POU editor)</td><td>Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/CodeCompare.md">Code Compare</a></td><td>Compares two TwinCAT projects POU by POU – e.g. the state on site against the office or two series machines.</td><td>Beckhoff</td><td>Pro</td><td>Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/CaseOfRefresh.md">Case-Of Refresh</a></td><td>Renumbers the steps of a CASE step chain and updates all jumps (<code>Step := 30;</code>).</td><td>Beckhoff &#183; Siemens</td><td>Basic (hotkey directly in TIA Portal: Pro)</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/StFormatter.md">ST/SCL Formatter</a></td><td>Formats ST code (TwinCAT) and SCL code (TIA Portal) consistently.</td><td>Beckhoff &#183; Siemens</td><td>Pro</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/CodeSnippets.md">CodeSnippets</a></td><td>Your own library of reusable ST/SCL code blocks, sorted into coloured folders.</td><td>Beckhoff &#183; Siemens</td><td>Pro</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/RegionExplorer.md">RegionExplorer</a></td><td>Shows the outline of the open PLC POU as a tree: regions, step chains and custom rules.</td><td>Beckhoff &#183; Siemens</td><td>Basic (step chains and rules: Pro)</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/QuickSearch.md">QuickSearch</a></td><td>Full-text search across all POUs, DUTs, GVLs, methods, actions and properties of a TwinCAT project.</td><td>Beckhoff</td><td>Pro</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/LineIdCleaner.md">LineId Cleaner</a></td><td>TwinCAT writes <code>LineIds</code> blocks into the PLC files when compiling and during online changes.</td><td>Beckhoff</td><td>Pro</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/TiaExplorer.md">TIA Portal Explorer</a></td><td>Connects to a running TIA Portal via TIA Openness and shows blocks, PLC data types and tags.</td><td>Siemens</td><td>Ultimate</td><td>VS / XAE</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/TextTransform.md">TIA Text Transform</a></td><td>Hotkeys directly in the TIA Portal SCL editor – no Openness needed.</td><td>Siemens</td><td>Basic</td><td>Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/SclLinter.md">SCL Check</a></td><td>Checks SCL sources locally for structure errors before they are imported into TIA Portal – without TIA, in milliseconds.</td><td>Siemens</td><td>Ultimate</td><td>VS / XAE, Companion</td></tr>
+</tbody></table></div></div>
+<div class="group"><h3>Commissioning</h3>
+<div class="scroll"><table><thead><tr><th>Tool</th><th>What it does</th><th>Controllers</th><th>Edition</th><th>Runs in</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/CommissioningReport.md">Commissioning Report</a></td><td>Machine file for commissioning and acceptance (FAT/SAT): machine data, checklists from templates and notes in one place.</td><td>Beckhoff &#183; Siemens</td><td>Ultimate</td><td>Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/IoResolver.md">IO Resolver</a></td><td>Shows for every variable with an AT address which terminal and channel it is connected to.</td><td>Beckhoff</td><td>Pro</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/MachineBackup.md">Machine Backup</a></td><td>Backs up the state of a TwinCAT controller with one click.</td><td>Beckhoff</td><td>Ultimate</td><td>Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/PersistentSnapshot.md">Persistent Snapshot</a></td><td>Reads all persistent variables of a TwinCAT PLC with their current values, saves them as a CSV file and compares such a file with the PLC before values are written back.</td><td>Beckhoff</td><td>Ultimate</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/TiaHardware.md">TIA Hardware</a></td><td>Shows all devices and modules of the connected TIA project as a compact table.</td><td>Siemens</td><td>Ultimate</td><td>VS / XAE, Companion</td></tr>
+</tbody></table></div></div>
+<div class="group"><h3>Diagnostics</h3>
+<div class="scroll"><table><thead><tr><th>Tool</th><th>What it does</th><th>Controllers</th><th>Edition</th><th>Runs in</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/StepChainViewer.md">StepChain Diagnostics</a></td><td>Checks and shows the step chains (<code>CASE … OF</code> with step numbers) of a POU as a tree.</td><td>Beckhoff &#183; Siemens</td><td>Pro</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/RouteDoctor.md">ADS Route Doctor</a></td><td>Finds out why an ADS connection to a TwinCAT controller fails – step by step, with a fix in plain words.</td><td>Beckhoff</td><td>Basic</td><td>Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/TargetInspector.md">Target Inspector</a></td><td>Reads a TwinCAT target system via ADS – without the engineering project.</td><td>Beckhoff</td><td>Pro</td><td>Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/EtherCatDiagnostics.md">EtherCAT Diagnostics</a></td><td>Shows the EtherCAT line of the TwinCAT project as a graphic.</td><td>Beckhoff</td><td>Ultimate</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/docs/tools/MiniScope.md">MiniScope</a></td><td>A small window that always stays on top: drag a few variables into it and watch their curves live, without a scope project and without giving up space in your layout.</td><td>Beckhoff &#183; Siemens</td><td>Ultimate</td><td>VS / XAE, Companion</td></tr>
+<tr><td><a href="https://github.com/tijomka/PlcSharp/blob/main/https://marketplace.visualstudio.com/items?itemName=tijomka.PlcSharp">Visual Studio Marketplace</a></td><td>Visual Studio 2022/2026</td><td>*Extensions → Manage Extensions*, search for &quot;PLC#&quot;. Updates through Visual Studio.</td></tr>
+</tbody></table></div></div>
+<!-- tools:end -->
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Installation</h2>
+    <p class="sub">Windows 10/11 (64-bit), .NET Framework 4.7.2 or later. Visual Studio 2022 or 2026 and/or TwinCAT 3 XAE Shell (64-bit); TIA Portal V20 with Openness for the TIA tools.</p>
+    <div class="grid">
+      <div class="card"><h3>1 · Download</h3><p>Get <code>PlcSharp-Setup-X.Y.Z.exe</code> from the <a href="https://github.com/tijomka/PlcSharp/releases/latest">latest release</a>. It contains everything and also works offline.</p></div>
+      <div class="card"><h3>2 · Choose</h3><p>Pick where PLC# goes (Visual Studio, TwinCAT XAE Shell, Companion) and which controllers you use.</p></div>
+      <div class="card"><h3>3 · Try or activate</h3><p>The trial runs 7 days with daily limits per tool. With a license key from your purchase e-mail all limits are lifted.</p></div>
+    </div>
+    <p class="note">Alternatives: <a href="https://marketplace.visualstudio.com/items?itemName=tijomka.PlcSharp">Visual Studio Marketplace</a>, the <code>.vsix</code> file, the XAE Shell package or the portable Companion – all attached to every release. The setup is not code-signed yet; if Windows SmartScreen hesitates, choose <em>More info</em> → <em>Run anyway</em>.</p>
+  </div>
+</section>
+
+<section id="pricing" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Editions and prices</h2>
+    <p class="sub">Annual subscription per user, all prices net (excl. VAT). Cancel at any time in the customer portal.</p>
+    <div class="plans">
+      <div class="plan"><h3>Basic</h3><div class="price">39 € <small>/ year</small></div><ul><li>Up to 2 devices</li><li>Basic tools</li><li>Updates included</li></ul></div>
+      <div class="plan featured"><h3>Pro</h3><div class="price">79 € <small>/ year</small></div><ul><li>Up to 3 devices</li><li>Everything in Basic, plus the Pro tools</li><li>Updates included</li></ul></div>
+      <div class="plan"><h3>Ultimate</h3><div class="price">99 € <small>/ year</small></div><ul><li>Up to 4 devices</li><li>Everything in Pro, plus the Ultimate tools</li><li>Updates included</li></ul></div>
+    </div>
+<!-- buy:start -->
+<p class="note">Purchasing through Dodo Payments opens with the launch. Questions in the meantime: <a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a>.</p>
+<!-- buy:end -->
+    <p class="note">The edition of each tool is listed in the tool table above. Payment, invoice and VAT are handled by <a href="https://dodopayments.com">Dodo Payments</a> as merchant of record. The license key arrives by e-mail right after the payment. See the <a href="eula.en.html">license agreement</a> for the terms of use.</p>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap">
+    <h2>Help and contact</h2>
+    <div class="grid">
+      <div class="card"><h3>Questions and ideas</h3><p><a href="https://github.com/tijomka/PlcSharp/discussions">GitHub Discussions</a></p></div>
+      <div class="card"><h3>Bugs</h3><p><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">GitHub Issues</a></p></div>
+      <div class="card"><h3>License and purchase</h3><p><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></p></div>
+      <div class="card"><h3>Changelog</h3><p><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">What is new in each version</a></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><a href="impressum.html">Legal notice</a> · <a href="privacy.en.html">Privacy policy</a> · <a href="eula.en.html">License agreement (EULA)</a> · <a href="de.html">Deutsch</a></p>
+    <p>PLC# is a product of Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany.</p>
+    <p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p>
+  </div>
+</footer>
+</body>
+</html>
