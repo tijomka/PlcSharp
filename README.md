@@ -106,7 +106,7 @@ All files are attached to every release. The setup contains everything and also 
 | | Basic | Pro | Ultimate |
 |---|:---:|:---:|:---:|
 | Price per year (net) | **39 €** | **79 €** | **99 €** |
-| Devices | 2 | 3 | 4 |
+| Devices | 2 | 2 | 2 |
 | Tools | Basic tools | Everything in Basic, plus the Pro tools | Everything in Pro, plus the Ultimate tools |
 
 The edition of each tool is listed in the table above. Try PLC# free for 7 days – during the trial, each tool can be used a limited number of times per day. Subscriptions can be cancelled at any time in the customer portal. Payment, invoice and VAT are handled by [Dodo Payments](https://dodopayments.com) as merchant of record.

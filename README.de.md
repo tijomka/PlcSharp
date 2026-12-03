@@ -106,7 +106,7 @@ Alle Dateien hängen an jedem Release. Das Setup enthält alles und funktioniert
 | | Basic | Pro | Ultimate |
 |---|:---:|:---:|:---:|
 | Preis pro Jahr (netto) | **39 €** | **79 €** | **99 €** |
-| Geräte | 2 | 3 | 4 |
+| Geräte | 2 | 2 | 2 |
 | Tools | Basic-Tools | Alles aus Basic, dazu die Pro-Tools | Alles aus Pro, dazu die Ultimate-Tools |
 
 Die Edition jedes Tools steht in der Tabelle oben. PLC# 7 Tage kostenlos testen – in der Testversion ist jedes Tool pro Tag begrenzt nutzbar. Abos lassen sich jederzeit im Kundenportal kündigen. Zahlung, Rechnung und Umsatzsteuer übernimmt [Dodo Payments](https://dodopayments.com) als Händler (Merchant of Record).
