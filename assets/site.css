@@ -51,3 +51,26 @@ footer a { color: var(--muted); }
 .legal h2 { font-size: 20px; margin-top: 28px; }
 code { background: var(--bg2); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
 @media (max-width: 560px) { .hero h1 { font-size: 24px; } }
+/* Leitsatz, Kernnutzen und Tool-Karten (2026-12-04) */
+.hero p.tagline { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 22px; }
+.pills span { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; font-weight: 600; }
+.chips { display: flex; gap: 6px; margin: -8px 0 8px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: 13.5px; padding: 4px 12px; border-radius: 999px; border: 0; background: var(--card); color: var(--fg); cursor: pointer; }
+.chip:hover { background: var(--border); }
+.chip.active { background: var(--accent); color: var(--accent-fg); }
+.tools-group h3 { margin: 22px 0 10px; font-size: 18px; }
+.tools { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.tool { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.tool[hidden], .tools-group[hidden] { display: none; }
+.tool-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tool-head a { font-weight: 700; text-decoration: none; color: var(--fg); }
+.tool-head a:hover { color: var(--accent); }
+.tool p { margin: 0; color: var(--muted); font-size: 14.5px; flex: 1; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font-size: 12px; padding: 1px 8px; border-radius: 4px; background: var(--bg2); color: var(--muted); }
+.edition { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 4px; white-space: nowrap; }
+.ed-free, .ed-frei { background: rgba(31,122,61,.14); color: var(--ok); }
+.ed-basic { background: rgba(86,116,143,.14); color: var(--accent); }
+.ed-pro { background: rgba(86,116,143,.28); color: var(--accent); }
+.ed-ultimate { background: var(--accent); color: var(--accent-fg); }

@@ -3,6 +3,7 @@
 # ST/SCL Formatter
 
 [← Back to PLC#](../../README.md) · [Deutsch](StFormatter.de.md)
+<!-- summary: Formats ST and SCL consistently with one hotkey – indentation, spacing, keyword case, aligned declarations. -->
 
 Formats ST code (TwinCAT) and SCL code (TIA Portal) consistently: indentation by block structure, spaces around `:=` and operators, keywords in one case, aligned declarations and assignments. Only whitespace and the case of keywords are changed – comments, strings and names stay as they are, so the code itself does not change.
 
@@ -16,7 +17,7 @@ Settings: *Tools → Options → PLC# → ST/SCL Formatter* (indentation, keywor
 
 ## How to (TIA Portal)
 
-- Select code in the SCL editor and press `Ctrl+Alt+Shift+F` (the Companion must be running, see *TIA Text Transform*). Indentation uses 4 spaces, like TIA itself.
+- Select code in the SCL editor and press `Ctrl+Alt+Shift+F` (the Companion must be running, see *QuickCommand*). Indentation uses 4 spaces, like TIA itself.
 
 ## How to (Companion)
 

@@ -3,6 +3,7 @@
 # Target Inspector
 
 [← Back to PLC#](../../README.md) · [Deutsch](TargetInspector.de.md)
+<!-- summary: Read TwinCAT version, state, boot project and library versions of a controller – without the engineering project. -->
 
 Reads a TwinCAT target system via ADS – without the engineering project: device, TwinCAT version, state, activated boot project and the library versions of every PLC. Optionally it compares the libraries with a TwinCAT project and creates a report.
 

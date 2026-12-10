@@ -3,6 +3,7 @@
 # CodeSnippets
 
 [← Back to PLC#](../../README.md) · [Deutsch](CodeSnippets.de.md)
+<!-- summary: Your own library of reusable ST/SCL blocks – insert by drag and drop, copy or hotkey. -->
 
 Your own library of reusable ST/SCL code blocks, sorted into coloured folders. A double-click copies a snippet to the clipboard.
 
@@ -23,7 +24,13 @@ Your own library of reusable ST/SCL code blocks, sorted into coloured folders. A
 - **Visual Studio text editor:** type `#` – the list of all snippets appears, more characters (e.g. `#st`) filter it, `Enter`/`Tab` replaces `#st` with the code (following lines get the line's indentation), `Esc` closes it. In TIA SCL files (`.scl`) and other code files use `##st`, because `#` is already taken there.
 - **In any editor in VS/XAE, including the TwinCAT ST editor:** `Ctrl+Alt+Shift+#` (*Insert Snippet by Key*; `Ctrl+Alt+Shift+/` on a US keyboard; also in the editor's context menu) opens a small picker at the cursor. Typing filters by key and name, `↑/↓` selects, `Enter` inserts, `Esc` closes. In the TwinCAT editor the snippet is pasted through the clipboard; its content is kept. `Ctrl+#` stays *Toggle Line Comment*.
 - **TwinCAT ST editor with `#`:** with the option for TwinCAT/TIA editors turned on under *Tools → Options → PLC# → Editor*, typing `#` (after a short pause) opens the same picker; the chosen snippet replaces the `#`, `Esc` keeps it. Literals like `T#5S` or `16#FF` do not trigger it.
-- **TIA Portal:** with the Companion running, `Ctrl+#` in the SCL editor opens the same picker and inserts the snippet. The hotkey is only active while TIA Portal is in the foreground and can be changed in the *TIA Text Transform* tool.
+- **TIA Portal:** with the Companion running, `Ctrl+#` in the SCL editor opens the same picker and inserts the snippet. The hotkey is only active while TIA Portal is in the foreground and can be changed in the *QuickCommand* tool.
+
+## LAD, FBD and DB from TIA (Pro)
+
+- **Store:** drag selected LAD/FBD elements, whole networks or rows of a DB or interface table from TIA Portal into the Companion's snippet window – or copy them in TIA with `Ctrl+C` and press `Ctrl+V` in the window. Then give it a name, key, folder and description. Quicker: select them in TIA and press `Ctrl+Alt+Shift+C` (tool *QuickCommand*). The tree shows a *LAD/FBD*, *Network* or *DB* label; its tooltip lists the stored TIA formats.
+- **Insert:** drag the snippet from the window straight into the TIA editor. Or double-click / `Ctrl+C` and press `Ctrl+V` in TIA.
+- Tags, instance DBs and data types used must exist in the target project. The key picker (`#`, `Ctrl+#`) only lists text snippets.
 
 ## Keys in the window
 

@@ -3,6 +3,7 @@
 # Declarations
 
 [← Back to PLC#](../../README.md) · [Deutsch](DeclarationEditor.de.md)
+<!-- summary: Edit the variables of a POU, GVL or DUT as a clear table instead of scrolling through text. -->
 
 Shows the variables of the open POU, method, GVL or DUT as a table with sections – inputs, outputs, in-outs, static, persistent, temporary, constants or global and structure members. Changes go straight back into the declaration; comments, pragmas and formatting of all other lines stay untouched.
 
@@ -16,6 +17,8 @@ Shows the variables of the open POU, method, GVL or DUT as a table with sections
 6. **OPC UA:** The checkbox sets `{attribute 'OPC.UA.DA' := '1'}` above the variable, unchecking removes it.
 7. **Drag into code:** Dragging a variable by its grip into an editor inserts the name – for a GVL with `qualified_only` as `GVL.Variable`.
 8. **Online (Companion):** *Online* shows the actual value and a column for prepared values. For function blocks and structures enter the instance (e.g. `MAIN.fbAxis`). *Write once* writes all prepared values exactly once into the PLC – only after a confirmation listing the values.
+9. **Add row:** Type a line into *Add variable …* at the bottom of the table, e.g. `Lamp AT %Q0.1 : BOOL // indicator`, and press Enter. Inputs (`%I…`) are marked gold at the left, outputs (`%Q…`) salmon. The button in the type cell appears on hover and suggests types.
+10. **TIA Portal (Companion):** Double-click a PLC data type, a global DB or a PLC tag table in the project tree to open it here. Tag tables appear as `VAR_GLOBAL` (tags with address) and `VAR_GLOBAL CONSTANT` (user constants). The yellow lightning button saves to TIA Portal – for tag tables only after a confirmation listing the changes. *Online table* shows the actual values.
 
 ## Good to know
 

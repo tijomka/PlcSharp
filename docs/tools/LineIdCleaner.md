@@ -3,6 +3,7 @@
 # LineId Cleaner
 
 [← Back to PLC#](../../README.md) · [Deutsch](LineIdCleaner.de.md)
+<!-- summary: Removes the LineIds blocks TwinCAT writes on every build, so Git diffs show only real changes. -->
 
 TwinCAT writes `LineIds` blocks into the PLC files when compiling and during online changes. They change constantly and bloat diffs and merge conflicts. The LineId Cleaner removes them without changing anything else in the files.
 

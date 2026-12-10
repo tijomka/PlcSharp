@@ -3,6 +3,7 @@
 # RegionExplorer
 
 [← Zurück zu PLC#](../../README.de.md) · [English](RegionExplorer.md)
+<!-- summary: Gliederung des offenen Bausteins mit Regionen und Schrittketten – ein Klick springt zur Zeile. -->
 
 Zeigt die Gliederung des geöffneten SPS-Bausteins als Baum: Regionen, Schrittketten und eigene Regeln. Ein Klick springt an die Stelle im ST-Editor. In der Companion zeigt der RegionExplorer die Gliederung einer Datei samt Code-Vorschau.
 

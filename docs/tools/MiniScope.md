@@ -3,6 +3,7 @@
 # MiniScope
 
 [← Back to PLC#](../../README.md) · [Deutsch](MiniScope.de.md)
+<!-- summary: Drag a few variables into a small always-on-top window and watch them live – no scope project needed. -->
 
 A small window that always stays on top: drag a few variables into it and watch their curves live, without a scope project and without giving up space in your layout. Every call of the command opens another MiniScope.
 
@@ -10,6 +11,7 @@ A small window that always stays on top: drag a few variables into it and watch 
 
 1. **Open:** In Visual Studio/XAE via *Extensions* → *PLC#* → *MiniScope*, in the Companion via *TwinCAT* → *MiniScope*. Hotkey: **Ctrl+Alt+Shift+M** (global in the Companion, even when another program is in the foreground; changeable or switched off in the hotkey list of *Text Transform*, in Visual Studio under Tools → Options → Keyboard). Every call opens a new window (offset by a few pixels). The target is the TwinCAT project of the active file (Visual Studio) or the first ADS connection (Companion), otherwise the local PLC on port 851.
 2. **Add variables:** Drag them into the window - from the declaration table, from a row of the IO Resolver, or select a name in an editor and drag the text. For a plain name the symbol table of the PLC is searched; if several symbols match, you choose one from a short list. Up to 20 variables; BOOL, numbers, TIME/LTIME (shown in ms) and enumerations (as number) work.
+   **Show in MiniScope:** right-click a variable – in the editor context menu of Visual Studio/XAE (select the variable), in the Declaration Editor, in the POU Editor, in Cross References and in the Companion's TIA data block table. The variable goes into the MiniScope used last, otherwise a new one opens; if several symbols match, the block you are working in wins. TIA Portal itself has no such menu item.
 3. **Read the chart:** The right edge is *now*, the window spans 10 s by default (*Time window* field in the footer, 1 to 300 s; no scrolling or zooming). Analog values share one automatically scaled axis (min/max at the top left), BOOL values appear as narrow lanes at the bottom. Hovering shows a vertical line with the values.
 4. **Pause:** The button at the top right freezes display and recording: no new values are added, the time axis stands still and the table values do not change. *Play* resumes recording with an empty history (no line is drawn across the paused time).
 5. **Table:** The arrow at the bottom left (with the number of variables) opens the table with name, value and type; the comment is the tooltip of the row. A click on the colour dot hides or shows the curve, *Delete* or the context menu removes the variable.

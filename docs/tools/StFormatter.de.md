@@ -3,6 +3,7 @@
 # ST/SCL-Formatter
 
 [← Zurück zu PLC#](../../README.de.md) · [English](StFormatter.md)
+<!-- summary: Formatiert ST und SCL einheitlich per Tastenkürzel – Einrückung, Abstände, Schreibweise, ausgerichtete Deklarationen. -->
 
 Formatiert ST-Code (TwinCAT) und SCL-Code (TIA Portal) einheitlich: Einrückung nach Blockstruktur, Leerzeichen um `:=` und Operatoren, Schlüsselwörter in einheitlicher Schreibweise und ausgerichtete Deklarationen und Zuweisungen. Geändert werden nur Leerraum und die Schreibweise von Schlüsselwörtern – Kommentare, Strings und Namen bleiben unverändert, der Code bleibt also gleich.
 
@@ -16,7 +17,7 @@ Einstellungen: *Extras → Optionen → PLC# → ST/SCL Formatter* (Einrückung,
 
 ## So geht's (TIA Portal)
 
-- Im SCL-Editor Code markieren und `Strg+Alt+Umschalt+F` drücken (die Companion muss laufen, siehe *TIA Text Transform*). Eingerückt wird mit 4 Leerzeichen, wie TIA selbst.
+- Im SCL-Editor Code markieren und `Strg+Alt+Umschalt+F` drücken (die Companion muss laufen, siehe *QuickCommand*). Eingerückt wird mit 4 Leerzeichen, wie TIA selbst.
 
 ## So geht's (Companion)
 

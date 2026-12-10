@@ -3,6 +3,7 @@
 # Cross references
 
 [← Back to PLC#](../../README.md) · [Deutsch](CrossReference.de.md)
+<!-- summary: See where a variable is declared, read, written or called – without opening XAE. -->
 
 Shows where a variable is declared, read, written or called – like the cross reference list in TwinCAT, but without XAE. One click in the POU editor is enough.
 

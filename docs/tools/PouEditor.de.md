@@ -3,6 +3,7 @@
 # Baustein-Editor
 
 [← Zurück zu PLC#](../../README.de.md) · [English](PouEditor.md)
+<!-- summary: Bausteine auf dem IBN-Laptop lesen und ändern, ohne TwinCAT XAE oder Visual Studio zu starten. -->
 
 Öffnet einen Baustein direkt in der Companion – ohne TwinCAT XAE oder Visual Studio. Ideal zum schnellen Lesen und Ändern auf dem Inbetriebnahme-Laptop.
 

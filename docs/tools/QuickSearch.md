@@ -3,6 +3,7 @@
 # QuickSearch
 
 [← Back to PLC#](../../README.md) · [Deutsch](QuickSearch.de.md)
+<!-- summary: Find any text in a TwinCAT project while you type and jump straight to the line. -->
 
 Full-text search across all POUs, DUTs, GVLs, methods, actions and properties of a TwinCAT project. Results appear while you type; a double-click jumps to the line in the ST editor.
 

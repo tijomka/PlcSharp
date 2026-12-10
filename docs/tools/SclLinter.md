@@ -3,6 +3,7 @@
 # SCL Check
 
 [← Back to PLC#](../../README.md) · [Deutsch](SclLinter.de.md)
+<!-- summary: Checks SCL sources for structure errors in milliseconds – before they reach TIA Portal. -->
 
 Checks SCL sources locally for structure errors before they are imported into TIA Portal – without TIA, in milliseconds.
 

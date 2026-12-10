@@ -3,6 +3,7 @@
 # TIA Portal Explorer
 
 [← Zurück zu PLC#](../../README.de.md) · [English](TiaExplorer.md)
+<!-- summary: Bausteine, Datentypen und Variablen eines laufenden TIA Portals durchsuchen und SCL im schnellen Editor bearbeiten. -->
 
 Verbindet sich über TIA Openness mit einem laufenden TIA Portal und zeigt Bausteine, PLC-Datentypen und Variablen. SCL-Bausteine lassen sich im schnellen Editor bearbeiten und zurück nach TIA übertragen – inklusive Übersetzen.
 
@@ -20,6 +21,7 @@ Verbindet sich über TIA Openness mit einem laufenden TIA Portal und zeigt Baust
 4. **Bearbeiten:** In Visual Studio mit Hervorhebung, IntelliSense (`#` lokale Variablen, `"` globale Symbole, `.` Mitglieder) und Fehlerprüfung beim Tippen.
 5. **Speichern = Übertragen:** `Strg+S` prüft den Code, importiert ihn in TIA und übersetzt ihn. Meldungen erscheinen in der Fehlerliste und im Ausgabebereich *PLC# TIA Portal*. In der Companion: *Nach TIA importieren*.
 6. **Neuer Baustein:** *Neuer Baustein* wählt Typ (FB, FC, DB, UDT) und Namen, legt eine Vorlage an und öffnet sie. Beim ersten Speichern entsteht der Baustein in TIA.
+7. **Online-Modus:** Der Online-Schalter vergleicht alle Bausteine offline mit der PLC (TIA-Verbindung wie in TIA eingestellt): grüner Punkt = gleich, Kreis blau-orange = unterschiedlich, blau-orange ungefüllt = online nicht vorhanden. Ordner zeigen, ob darin etwas abweicht. Der Pfeil daneben vergleicht erneut. Der Schalter steht auch im Projektbaum der Companion.
 
 ## Ohne TIA-Oberfläche: Projektdatei öffnen
 

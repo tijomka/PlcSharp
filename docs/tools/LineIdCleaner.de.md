@@ -3,6 +3,7 @@
 # LineId Cleaner
 
 [← Zurück zu PLC#](../../README.de.md) · [English](LineIdCleaner.md)
+<!-- summary: Entfernt die LineIds-Blöcke, die TwinCAT bei jedem Übersetzen schreibt – Git-Diffs zeigen nur echte Änderungen. -->
 
 TwinCAT schreibt beim Übersetzen und Online-Ändern `LineIds`-Blöcke in die SPS-Dateien. Sie ändern sich ständig und blähen Diffs und Merge-Konflikte auf. Der LineId Cleaner entfernt sie, ohne sonst etwas an den Dateien zu ändern.
 

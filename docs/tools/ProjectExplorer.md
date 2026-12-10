@@ -3,6 +3,7 @@
 # Solution Explorer
 
 [← Back to PLC#](../../README.md) · [Deutsch](ProjectExplorer.de.md)
+<!-- summary: Pick a TwinCAT or TIA project once – every tool works with it, no more folder dialogs. -->
 
 Central project selection of the Companion for Beckhoff and Siemens. The tools use the selected project directly – QuickSearch, LineId Cleaner, Target Inspector and TIA Explorer no longer ask for a folder. Remembered projects get you back in with one click the next day.
 
@@ -10,13 +11,14 @@ Central project selection of the Companion for Beckhoff and Siemens. The tools u
 
 1. **Choose a project:** *Open project…* (`.sln`, `.tsproj`, `.plcproj`, TIA `.ap20` …) or *Folder…*. Alternatively click *Use* under *Running TIA instances*.
 2. **Project tree:** TwinCAT projects appear like in XAE: solution → TwinCAT project → PLC project → folders, POUs, DUTs, GVLs, tasks; below a POU its methods, actions and properties. *Filter…* finds objects quickly; a double-click shows the file in Explorer.
-3. **Recent:** One click opens the project again. The pin keeps it at the top; *Remove from list* only removes it from the list – nothing is deleted in the project.
+3. **Project menu:** open, folder, *Recent* (right-click: pin or remove from the list – nothing is deleted in the project), add project, save solution, reload and close. Solutions with several projects need Pro.
 4. **Tools:** Open tools follow a project change immediately. The status bar shows the current project.
 
 ## Notes
 
 - The explorer only reads and never changes project files.
 - For TIA projects the TIA Explorer shows the content (Openness); the matching TIA instance and version are chosen there automatically.
+- TIA Portal opens write-protected projects only with its user interface: open the project in TIA first, then *Connect*.
 - Up to 15 projects are remembered, pinned ones in addition.
 
-> Edition: all (free); opening POUs from Pro · Environment: Beckhoff TwinCAT and Siemens TIA Portal
+> Edition: all (free, one project); solutions with several projects and opening POUs from Pro · Environment: Beckhoff TwinCAT and Siemens TIA Portal

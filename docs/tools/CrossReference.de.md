@@ -3,6 +3,7 @@
 # Querverweise
 
 [← Zurück zu PLC#](../../README.de.md) · [English](CrossReference.md)
+<!-- summary: Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – ohne XAE. -->
 
 Zeigt, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – wie die Querverweisliste in TwinCAT, aber ohne XAE. Ein Klick im Baustein-Editor genügt.
 

@@ -3,76 +3,88 @@
 
 <img src="assets/banner.png" alt="PLC# – C#-Komfort für die SPS-Programmierung" width="100%">
 
-### Ein Werkzeugkasten, sie alle zu knechten – TwinCAT 3 und TIA Portal, in der IDE, die du schon nutzt.
+## One toolset to rule them all
+
+**Programmieren, Inbetriebnahme und Diagnose für Beckhoff TwinCAT 3 und Siemens TIA Portal – in der IDE, die du schon nutzt.**
 
 [![Neuestes Release](https://img.shields.io/github/v/release/tijomka/PlcSharp?label=release&color=56748F)](https://github.com/tijomka/PlcSharp/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/tijomka/PlcSharp/total?color=56748F)](https://github.com/tijomka/PlcSharp/releases)
 [![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/tijomka.PlcSharp?label=VS%20Marketplace&color=56748F)](https://marketplace.visualstudio.com/items?itemName=tijomka.PlcSharp)
 [![Lizenz: EULA](https://img.shields.io/badge/Lizenz-EULA-788C9F)](EULA.md)
 
+`Offline nach Aktivierung` · `Keine KI, keine Token` · `Nativ und schnell` · `TwinCAT 3 + TIA Portal`
+
 [English](README.md) · **Deutsch**
 
 </div>
 
-PLC# bringt den Komfort einer modernen C#-Entwicklungsumgebung in die SPS-Programmierung. Jede Zeile in Sekunden finden, Schrittketten übersichtlich halten, ST und SCL formatieren, eigene Snippets wiederverwenden und ein Projekt für die Inbetriebnahme vorbereiten – in **Visual Studio 2022/2026**, der **TwinCAT XAE Shell** oder der eigenständigen **PLC# Companion**.
-
-Entstanden bei einem SPS-Programmierer, der genug davon hatte, durch `CASE nStep OF` mit 140 Schritten zu scrollen, und fand, dass `Strg+F` etwas Unterstützung verdient.
+PLC# nimmt der SPS-Arbeit die Routine ab. Schrittkette per Tastenkürzel neu nummerieren, jede Zeile eines Projekts in Sekunden finden, ST und SCL formatieren, IO-Verknüpfungen vor der Inbetriebnahme prüfen und eine laufende Maschine diagnostizieren – in **Visual Studio 2022/2026**, der **TwinCAT XAE Shell** oder der eigenständigen **PLC# Companion**. Entwickelt von einem SPS-Programmierer für den Alltag an echten Maschinen.
 
 ## Warum PLC#
 
 | | |
 |---|---|
-| 🧩 **Ein Werkzeugkasten, zwei Welten** | Dieselben Tools für Beckhoff TwinCAT 3 und Siemens TIA Portal. Du nutzt nur einen Hersteller? Blende den anderen aus – er nimmt es nicht persönlich. |
-| 🖥️ **Dort, wo du schon arbeitest** | Visual Studio 2022 und 2026, TwinCAT XAE Shell und eine eigenständige Companion mit andockbaren Fenstern. Eine Lizenz für alles. |
-| 🔒 **Dein Projekt bleibt deins** | Alles läuft lokal. Dein Code verlässt den Rechner nicht; nur Lizenz- und Update-Prüfung gehen ins Netz. PLC# schreibt nie ohne Rückfrage auf eine SPS. |
-| ⚡ **Mit einem Klick bereit** | Ein Setup für alle Umgebungen, Updates in einem Schritt, 7 Tage kostenlos testen. |
+| ⏱️ **Stunden sparen, nicht Minuten** | Was von Hand einen Nachmittag dauert – Schrittketten umnummerieren, IO-Verknüpfungen suchen, Maschinenstände vergleichen, Inbetriebnahme dokumentieren – erledigt PLC# in Sekunden. Weniger Zeit an der Tastatur, schneller fertig auf der Baustelle. |
+| 🩺 **Diagnose ohne schwere Suite** | EtherCAT-Strang, ADS-Routen, Zielsysteme und Live-Signale direkt von der Steuerung prüfen – ohne eine träge, überladene Engineering-Software zu starten und ohne deren Scope-Lizenzen. |
+| ⚡ **Auf Tempo gebaut** | Native Windows-Tools, die lokal laufen. Suchen, Analysieren und Formatieren dauern Millisekunden bis Sekunden, auch in großen Projekten. Keine Ladebildschirme, kein Warten auf eine Cloud. |
+| 📴 **Läuft offline** | Einmal aktivieren, danach ohne Internet arbeiten – im Anlagennetz, auf dem IBN-Laptop, hinter der Firewall. Mit Verbindung wird die Lizenz im Hintergrund abgeglichen (spätestens alle 30 Tage). |
+| 🧠 **Keine KI, keine Token** | PLC# macht genau das, was du klickst: nachvollziehbare, immer gleiche Ergebnisse. Kein KI-Dienst, keine Token-Kosten, keine Prompts – und dein Code wird nirgendwohin geschickt. |
+| 🔒 **Dein Projekt bleibt deins** | Alles läuft auf deinem Rechner. Nur Lizenz- und Update-Prüfung gehen ins Netz. PLC# schreibt nie ohne Rückfrage auf eine SPS. |
+| 🧩 **Ein Werkzeugkasten, zwei Welten** | Dieselben Tools für Beckhoff TwinCAT 3 und Siemens TIA Portal, in Visual Studio, der XAE Shell und der Companion. Eine Lizenz für alles; den nicht genutzten Hersteller blendest du aus. |
 
 ## Tools
+
+Drei Gruppen, je ein Satz pro Tool – jeder Name führt zu einer kurzen Anleitung.
 
 <!-- tools:start -->
 <!-- Erzeugt von tools/Update-PublicDocs.ps1 aus docs/tools - hier nicht bearbeiten. -->
 
 ### Programmieren
 
-| Tool | Was es macht | Steuerungen | Edition | Läuft in |
-|---|---|---|---|---|
-| [Projektmappen-Explorer](docs/tools/ProjectExplorer.de.md) | Zentrale Projektauswahl der Companion für Beckhoff und Siemens. | Beckhoff · Siemens | alle (frei); Bausteine öffnen ab Pro | Companion |
-| [Baustein-Editor](docs/tools/PouEditor.de.md) | Öffnet einen Baustein direkt in der Companion – ohne TwinCAT XAE oder Visual Studio. | Beckhoff · Siemens | Pro | Companion |
-| [Deklarationen](docs/tools/DeclarationEditor.de.md) | Zeigt die Variablen des geöffneten Bausteins (POU, Methode, GVL oder DUT) als Tabelle mit Bereichen. | Beckhoff | Pro | VS / XAE, Companion |
-| [Querverweise](docs/tools/CrossReference.de.md) | Zeigt, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – wie die Querverweisliste in TwinCAT, aber ohne XAE. | Beckhoff | Pro (mit dem Baustein-Editor) | Companion |
-| [Code-Vergleich](docs/tools/CodeCompare.de.md) | Vergleicht zwei TwinCAT-Projekte Baustein für Baustein – z. B. Stand auf der Baustelle gegen Stand im Büro oder zwei Serienmaschinen. | Beckhoff | Pro | Companion |
-| [Case-Of Refresh](docs/tools/CaseOfRefresh.de.md) | Nummeriert die Schritte einer CASE-Schrittkette neu und passt alle Sprünge (`Schritt := 30;`) mit an. | Beckhoff · Siemens | Basic (Hotkey direkt im TIA-Portal: Pro) | VS / XAE, Companion |
-| [ST/SCL-Formatter](docs/tools/StFormatter.de.md) | Formatiert ST-Code (TwinCAT) und SCL-Code (TIA Portal) einheitlich. | Beckhoff · Siemens | Pro | VS / XAE, Companion |
-| [CodeSnippets](docs/tools/CodeSnippets.de.md) | Eigene Bibliothek wiederverwendbarer ST/SCL-Codeblöcke, sortiert in farbigen Ordnern. | Beckhoff · Siemens | Pro | VS / XAE, Companion |
-| [RegionExplorer](docs/tools/RegionExplorer.de.md) | Zeigt die Gliederung des geöffneten SPS-Bausteins als Baum: Regionen, Schrittketten und eigene Regeln. | Beckhoff · Siemens | Basic (Schrittketten und Regeln: Pro) | VS / XAE, Companion |
-| [QuickSearch](docs/tools/QuickSearch.de.md) | Volltextsuche über alle Bausteine eines TwinCAT-Projekts – POUs, DUTs, GVLs, Methoden, Aktionen und Properties. | Beckhoff | Pro | VS / XAE, Companion |
-| [LineId Cleaner](docs/tools/LineIdCleaner.de.md) | TwinCAT schreibt beim Übersetzen und Online-Ändern `LineIds`-Blöcke in die SPS-Dateien. | Beckhoff | Pro | VS / XAE, Companion |
-| [TIA Portal Explorer](docs/tools/TiaExplorer.de.md) | Verbindet sich über TIA Openness mit einem laufenden TIA Portal und zeigt Bausteine, PLC-Datentypen und Variablen. | Siemens | Ultimate | VS / XAE |
-| [TIA Text Transform](docs/tools/TextTransform.de.md) | Tastenkürzel direkt im SCL-Editor von TIA Portal – ohne Openness. | Siemens | Basic | Companion |
-| [SCL-Prüfung](docs/tools/SclLinter.de.md) | Prüft SCL-Quellen lokal auf Strukturfehler, bevor sie in TIA Portal importiert werden – ohne TIA und in Millisekunden. | Siemens | Ultimate | VS / XAE, Companion |
+| Tool | Was es macht | TwinCAT | TIA | VS / XAE | Companion | Edition |
+|---|---|:---:|:---:|:---:|:---:|:---:|
+| [**Projektmappen-Explorer**](docs/tools/ProjectExplorer.de.md) | Projekt einmal wählen – alle Tools arbeiten damit, ohne erneute Ordnerauswahl. | ✔ | ✔ |  | ✔ | Frei* |
+| [**Case-Of Refresh**](docs/tools/CaseOfRefresh.de.md) | CASE-Schrittkette per Tastenkürzel neu nummerieren – alle Sprünge ziehen automatisch mit. | ✔ | ✔ | ✔ | ✔ | Basic* |
+| [**RegionExplorer**](docs/tools/RegionExplorer.de.md) | Gliederung des offenen Bausteins mit Regionen und Schrittketten – ein Klick springt zur Zeile. | ✔ | ✔ | ✔ | ✔ | Basic* |
+| [**QuickCommand**](docs/tools/TextTransform.de.md) | Tastenkürzel im SCL-Editor des TIA Portals: Schrittketten nummerieren, Snippets ablegen – ohne Openness. |  | ✔ |  | ✔ | Basic |
+| [**Baustein-Editor**](docs/tools/PouEditor.de.md) | Bausteine auf dem IBN-Laptop lesen und ändern, ohne TwinCAT XAE oder Visual Studio zu starten. | ✔ | ✔ |  | ✔ | Pro |
+| [**Deklarationen**](docs/tools/DeclarationEditor.de.md) | Variablen von Baustein, GVL oder DUT als übersichtliche Tabelle bearbeiten statt im Text zu scrollen. | ✔ |  | ✔ | ✔ | Pro |
+| [**Querverweise**](docs/tools/CrossReference.de.md) | Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – ohne XAE. | ✔ |  |  | ✔ | Pro* |
+| [**Code-Vergleich**](docs/tools/CodeCompare.de.md) | Zwei TwinCAT-Projekte Baustein für Baustein vergleichen, z. B. Stand an der Maschine gegen Büro. | ✔ |  |  | ✔ | Pro |
+| [**ST/SCL-Formatter**](docs/tools/StFormatter.de.md) | Formatiert ST und SCL einheitlich per Tastenkürzel – Einrückung, Abstände, Schreibweise, ausgerichtete Deklarationen. | ✔ | ✔ | ✔ | ✔ | Pro |
+| [**Doku erstellen**](docs/tools/BlockDoc.de.md) | Lesbare Doku von Bausteinen aus dem Code erzeugen: Schnittstellentabellen, Regionen, Schrittketten und Aufrufe, als Markdown oder HTML. | ✔ | ✔ |  | ✔ | Pro |
+| [**CodeSnippets**](docs/tools/CodeSnippets.de.md) | Eigene Bibliothek wiederverwendbarer ST/SCL-Bausteine – einfügen per Drag & Drop, Kopieren oder Tastenkürzel. | ✔ | ✔ | ✔ | ✔ | Pro |
+| [**QuickSearch**](docs/tools/QuickSearch.de.md) | Jeden Text in einem TwinCAT-Projekt schon beim Tippen finden und direkt zur Zeile springen. | ✔ |  | ✔ | ✔ | Pro |
+| [**LineId Cleaner**](docs/tools/LineIdCleaner.de.md) | Entfernt die LineIds-Blöcke, die TwinCAT bei jedem Übersetzen schreibt – Git-Diffs zeigen nur echte Änderungen. | ✔ |  | ✔ | ✔ | Pro |
+| [**TIA Portal Explorer**](docs/tools/TiaExplorer.de.md) | Bausteine, Datentypen und Variablen eines laufenden TIA Portals durchsuchen und SCL im schnellen Editor bearbeiten. |  | ✔ | ✔ |  | Ultimate |
+| [**SCL-Prüfung**](docs/tools/SclLinter.de.md) | Prüft SCL-Quellen in Millisekunden auf Strukturfehler – bevor sie ins TIA Portal gehen. |  | ✔ | ✔ | ✔ | Ultimate |
 
 ### Inbetriebnahme
 
-| Tool | Was es macht | Steuerungen | Edition | Läuft in |
-|---|---|---|---|---|
-| [IBN-Protokoll](docs/tools/CommissioningReport.de.md) | Maschinenakte für Inbetriebnahme und Abnahme (FAT/SAT): Kopfdaten der Maschine, Checklisten aus Vorlagen und Notizen an einer Stelle. | Beckhoff · Siemens | Ultimate | Companion |
-| [IO-Resolver](docs/tools/IoResolver.de.md) | Zeigt zu jeder Variable mit AT-Adresse, an welcher Klemme und welchem Kanal sie hängt. | Beckhoff | Pro | VS / XAE, Companion |
-| [Machine Backup](docs/tools/MachineBackup.de.md) | Sichert den Stand einer TwinCAT-Steuerung mit einem Klick. | Beckhoff | Ultimate | Companion |
-| [Persistent-Snapshot](docs/tools/PersistentSnapshot.de.md) | Liest alle persistenten Variablen einer TwinCAT-Steuerung mit ihren Aktualwerten, speichert sie als CSV-Datei und vergleicht eine solche Datei mit der Steuerung, bevor Werte zurückgeschrieben werden. | Beckhoff | Ultimate | VS / XAE, Companion |
-| [TIA Hardware](docs/tools/TiaHardware.de.md) | Zeigt alle Geräte und Baugruppen des verbundenen TIA-Projekts als kompakte Tabelle. | Siemens | Ultimate | VS / XAE, Companion |
+| Tool | Was es macht | TwinCAT | TIA | VS / XAE | Companion | Edition |
+|---|---|:---:|:---:|:---:|:---:|:---:|
+| [**TIA Hardware**](docs/tools/TiaHardware.de.md) | Alle Geräte und Module eines TIA-Projekts als Tabelle und Topologie, dazu ein PROFINET-Scan gegen das Projekt. |  | ✔ | ✔ | ✔ | Frei* |
+| [**WatchTable**](docs/tools/WatchTable.de.md) | Beobachtungstabelle mit Aktualwert, Min/Max, Ordnern, Kommentaren und vorbereiteten Werten – für TwinCAT und TIA. | ✔ | ✔ | ✔ | ✔ | Basic |
+| [**IO-Resolver**](docs/tools/IoResolver.de.md) | Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable hängt – auch über Byte-Arrays – und findet doppelte und fehlende Verknüpfungen. | ✔ |  | ✔ | ✔ | Pro |
+| [**IBN-Protokoll**](docs/tools/CommissioningReport.de.md) | Maschinendaten, Checklisten und Notizen für FAT/SAT in einer Datei – und der PDF-Bericht für den Kunden mit einem Klick. | ✔ | ✔ |  | ✔ | Ultimate |
+| [**Machine Backup**](docs/tools/MachineBackup.de.md) | Bootordner einer TwinCAT-Steuerung mit einem Klick samt Prüfsummen sichern und bei Bedarf zurückspielen. | ✔ |  |  | ✔ | Ultimate |
+| [**QuickSnapshot**](docs/tools/QuickSnapshot.de.md) | Persistente Werte oder gewählte Datenbausteine einer SPS als CSV sichern und vor dem Zurückschreiben vergleichen. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 
 ### Diagnose
 
-| Tool | Was es macht | Steuerungen | Edition | Läuft in |
-|---|---|---|---|---|
-| [StepChain-Diagnose](docs/tools/StepChainViewer.de.md) | Prüft und zeigt die Schrittketten (`CASE … OF` mit Schrittnummern) eines Bausteins als Baum. | Beckhoff · Siemens | Pro | VS / XAE, Companion |
-| [ADS Route Doctor](docs/tools/RouteDoctor.de.md) | Findet heraus, warum eine ADS-Verbindung zu einer TwinCAT-Steuerung nicht klappt – Schritt für Schritt, mit Lösungsvorschlag in Klartext. | Beckhoff | Basic | Companion |
-| [Target Inspector](docs/tools/TargetInspector.de.md) | Liest ein TwinCAT-Zielsystem per ADS aus. | Beckhoff | Pro | Companion |
-| [EtherCAT-Diagnose](docs/tools/EtherCatDiagnostics.de.md) | Zeigt den EtherCAT-Strang des TwinCAT-Projekts als Grafik. | Beckhoff | Ultimate | VS / XAE, Companion |
-| [MiniScope](docs/tools/MiniScope.de.md) | Ein kleines Fenster, das immer im Vordergrund bleibt. | Beckhoff · Siemens | Ultimate | VS / XAE, Companion |
+| Tool | Was es macht | TwinCAT | TIA | VS / XAE | Companion | Edition |
+|---|---|:---:|:---:|:---:|:---:|:---:|
+| [**ADS Route Doctor**](docs/tools/RouteDoctor.de.md) | Findet heraus, warum eine ADS-Verbindung scheitert, und nennt die Lösung in klaren Worten. | ✔ |  |  | ✔ | Basic |
+| [**StepChain-Diagnose**](docs/tools/StepChainViewer.de.md) | Zeigt jede Schrittkette als Baum mit Sprüngen und Bedingungen, meldet tote Schritte und zeigt online den aktiven Schritt. | ✔ | ✔ | ✔ | ✔ | Pro |
+| [**Target Inspector**](docs/tools/TargetInspector.de.md) | TwinCAT-Version, Zustand, Bootprojekt und Bibliotheksstände einer Steuerung lesen – ohne Engineering-Projekt. | ✔ |  |  | ✔ | Pro |
+| [**EtherCAT-Diagnose**](docs/tools/EtherCatDiagnostics.de.md) | Zeichnet den EtherCAT-Strang mit Live-Zustand und CRC-Fehlern je Port – das defekte Kabel ist in Sekunden gefunden. | ✔ |  | ✔ | ✔ | Ultimate |
+| [**MiniScope**](docs/tools/MiniScope.de.md) | Ein paar Variablen in ein kleines Fenster ziehen und live verfolgen – ohne Scope-Projekt. | ✔ | ✔ | ✔ | ✔ | Ultimate |
+| [**QuickScope**](docs/tools/QuickScope.de.md) | SPS-Signale über ADS oder OPC UA mit Trigger und Cursorn aufzeichnen und auswerten – ohne XAE, TIA Portal oder Scope-Lizenz. | ✔ | ✔ |  | ✔ | Ultimate |
+
+<sub>* Weitere Funktionen in einer höheren Edition – siehe Tool-Seite. VS / XAE: Visual Studio 2022/2026 und TwinCAT XAE Shell.</sub>
 <!-- tools:end -->
 
-Dir fehlt ein Tool? Ideen und Pläne sammeln wir in [Discussions → Ideas](https://github.com/tijomka/PlcSharp/discussions/categories/ideas). Die besten beginnen meist mit „Warum kann TwinCAT nicht einfach …“.
+Dir fehlt ein Tool? Ideen und Pläne sammeln wir in [Discussions → Ideas](https://github.com/tijomka/PlcSharp/discussions/categories/ideas).
 
 ## Installation
 
@@ -113,7 +125,7 @@ Die Edition jedes Tools steht in der Tabelle oben. PLC# 7 Tage kostenlos testen 
 
 <div align="center">
 
-[![PLC# kaufen](https://img.shields.io/badge/Kaufen-PLC%23%20Lizenz-56748F?style=for-the-badge)](https://tijomka.github.io/PlcSharp/#pricing)
+[![PLC# kaufen](https://img.shields.io/badge/Kaufen-PLC%23%20Lizenz-56748F?style=for-the-badge)](https://tijomka.github.io/PlcSharp/de.html#pricing)
 
 </div>
 
@@ -126,4 +138,4 @@ Die Edition jedes Tools steht in der Tabelle oben. PLC# 7 Tage kostenlos testen 
 
 ---
 
-<sub>TwinCAT ist eine Marke der Beckhoff Automation GmbH & Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabhängiges Produkt und steht in keiner Verbindung zu Beckhoff oder Siemens. Bei der Entwicklung kam keine SPS zu Schaden – bitte jede Änderung testen, bevor sie an eine echte Maschine geht.</sub>
+<sub>TwinCAT ist eine Marke der Beckhoff Automation GmbH & Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabhängiges Produkt und steht in keiner Verbindung zu Beckhoff oder Siemens. Bitte jede Änderung testen, bevor sie an eine echte Maschine geht.</sub>

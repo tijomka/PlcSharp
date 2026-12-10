@@ -3,6 +3,7 @@
 # Deklarationen
 
 [← Zurück zu PLC#](../../README.de.md) · [English](DeclarationEditor.md)
+<!-- summary: Variablen von Baustein, GVL oder DUT als übersichtliche Tabelle bearbeiten statt im Text zu scrollen. -->
 
 Zeigt die Variablen des geöffneten Bausteins (POU, Methode, GVL oder DUT) als Tabelle mit Bereichen – Eingänge, Ausgänge, Ein-/Ausgänge, Statisch, Persistent, Temporär, Konstanten bzw. Global oder Strukturelemente. Änderungen gehen sofort in den Deklarationsteil zurück; Kommentare, Pragmas und Formatierung der anderen Zeilen bleiben unverändert.
 
@@ -16,6 +17,8 @@ Zeigt die Variablen des geöffneten Bausteins (POU, Methode, GVL oder DUT) als T
 6. **OPC UA:** Das Häkchen setzt `{attribute 'OPC.UA.DA' := '1'}` über die Variable, Abwählen entfernt es.
 7. **In den Code ziehen:** Variable am Griff in einen Editor ziehen fügt den Namen ein – bei einer GVL mit `qualified_only` als `GVL.Variable`.
 8. **Online (Companion):** *Online* zeigt Aktualwert und eine Spalte für vorbereitete Werte. Bei Funktionsbausteinen und Strukturen die Instanz eingeben (z. B. `MAIN.fbAxis`). *Einmal schreiben* schreibt alle vorbereiteten Werte genau einmal in die Steuerung – erst nach einer Rückfrage mit der Liste der Werte.
+9. **Eingabezeile:** Unten in der Tabelle *Variable hinzufügen …* eine Zeile eintippen, z. B. `Lampe AT %Q0.1 : BOOL // Kontrolllampe`, und Enter drücken. Eingänge (`%I…`) sind links gold markiert, Ausgänge (`%Q…`) lachsrot. Der Knopf in der Typ-Zelle erscheint beim Überfahren und schlägt Typen vor.
+10. **TIA Portal (Companion):** Doppelklick auf einen PLC-Datentyp, einen globalen DB oder eine PLC-Variablentabelle im Projektbaum öffnet sie hier. Variablentabellen erscheinen als `VAR_GLOBAL` (Variablen mit Adresse) und `VAR_GLOBAL CONSTANT` (Anwenderkonstanten). Der gelbe Blitz speichert in TIA Portal – bei Variablentabellen erst nach einer Rückfrage mit der Liste der Änderungen. *Online-Tabelle* zeigt die Aktualwerte.
 
 ## Gut zu wissen
 

@@ -3,6 +3,7 @@
 # StepChain Diagnostics
 
 [← Back to PLC#](../../README.md) · [Deutsch](StepChainViewer.de.md)
+<!-- summary: Shows every step chain as a tree with jumps and conditions, flags dead steps and follows the active step online. -->
 
 Checks and shows the step chains (`CASE … OF` with step numbers) of a POU as a tree: every step with its jumps and the conditions under which they happen. Even in large POUs you quickly see how the chain flows.
 
@@ -26,6 +27,20 @@ Checks and shows the step chains (`CASE … OF` with step numbers) of a POU as a
 - **Change a number:** Click the step number (or press `F2`), type the new number, `Enter`. Jumps to the step are updated. A number that is already used is allowed; the step is then reported as duplicate. `Esc` cancels.
 - After every change, **Undo** appears at the bottom right. In Visual Studio the change goes into the editor, in the Companion directly into the file (for TcPOU only the affected ST part).
 
+## Paste code (no connection)
+
+- The **`</>`** button shows a code field below the list. Paste ST/SCL code there, e.g. an SCL block copied from TIA Portal – the step chains appear at once, without an Openness connection or an open project.
+- Clicking a step or transition marks the line in the code field; moving and renumbering change the code in the field. Clicking `</>` again hides the field and shows the active block again.
+- Recognised formats: fixed numbers (often in steps of 10), relative jumps such as `nStep := nStep + 10;` (the target is calculated) – renumbering adapts the distance and a separate variable for the next step (`nNext := 20;` … `nStep := nNext;`).
+
+## Online: active step and time per step
+
+1. Switch on **Online** (network icon) in the toolbar. PLC# only reads, it never writes.
+2. **Connection:** In Visual Studio the target of the TwinCAT project is used (ADS). In the Companion the saved PLC connections are offered (ADS or OPC UA).
+3. **Instance:** For Beckhoff, PLC# finds the instances of the POU in the symbol table, e.g. `MAIN` for a program or `MAIN.fbStation1` for a function block. If none is found, type the instance as text, e.g. `station_1` (`step` becomes `station_1.step`). For Siemens, type the instance DB, e.g. `station_1_DB` (`#step` becomes `"station_1_DB".step`), and press `Enter`. Global variables such as `"DB_Global".step` need no instance; the path read is shown in the tooltip of the chain row.
+4. The **active step** is highlighted in pastel green, also in nested chains. The chain row shows the current step number and how long it has been active (`▶ 20 · 3.2 s`).
+5. Each step shows the running or the last measured **time in step**. The tooltip shows the last, shortest, average and longest time and the number of runs. The step that was already active when going online counts from the next change on. The circular arrow button resets the times.
+
 ## Jump colours
 
 - Green ↓ **forward**, blue ↑ **back** (loop), grey **stays in step**, red **target missing**, yellow **relative or computed**.
@@ -43,4 +58,4 @@ Checks and shows the step chains (`CASE … OF` with step numbers) of a POU as a
 - Nested CASE appears as a child of its step (*Nested CASE* can be switched off, the choice is remembered) and never changes the outer chain.
 - Conditions are shortened; the full text is in the tooltip. For `ELSE` the negated condition is shown, e.g. `NOT (bA)`.
 
-> Edition: Pro · Environment: Beckhoff TwinCAT (ST) and Siemens TIA Portal (SCL, Companion). An online mode with the current step is planned.
+> Edition: Pro · Environment: Beckhoff TwinCAT (ST) and Siemens TIA Portal (SCL, Companion). Online over ADS (Beckhoff) and OPC UA (Siemens, Companion).

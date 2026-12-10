@@ -3,6 +3,7 @@
 # Case-Of Refresh
 
 [← Zurück zu PLC#](../../README.de.md) · [English](CaseOfRefresh.md)
+<!-- summary: CASE-Schrittkette per Tastenkürzel neu nummerieren – alle Sprünge ziehen automatisch mit. -->
 
 Nummeriert die Schritte einer CASE-Schrittkette neu und passt alle Sprünge (`Schritt := 30;`) mit an. Praktisch, wenn ein Schritt eingefügt wurde und die Nummern wieder gleichmäßig sein sollen.
 
@@ -17,7 +18,7 @@ Nummeriert die Schritte einer CASE-Schrittkette neu und passt alle Sprünge (`Sc
 
 - Im Baustein-Editor der Companion: Schritte markieren, Rechtsklick → *Case-Of Refresh* oder `Strg+Alt+Umschalt+R`. Die Markierung wird in einem Schritt ersetzt (`Strg+Z`), die Schrittweite kommt aus dem Case-Of-Refresh-Tool.
 - Im Tool *Case-Of Refresh* der Companion den Code einfügen und das Ergebnis kopieren.
-- Im TIA-SCL-Editor direkt (ab **Pro**, Funktion „Direkte Hotkeys im TIA-Portal“): Schritte markieren und `Strg+Alt+Umschalt+R` drücken (siehe *TIA Text Transform*). In Basic den Code stattdessen im Tool *Case-Of Refresh* der Companion einfügen; der Hotkey zeigt nur einen Hinweis.
+- Im TIA-SCL-Editor direkt (ab **Pro**, Funktion „Direkte Hotkeys im TIA-Portal“): Schritte markieren und `Strg+Alt+Umschalt+R` drücken (siehe *QuickCommand*). In Basic den Code stattdessen im Tool *Case-Of Refresh* der Companion einfügen; der Hotkey zeigt nur einen Hinweis.
 
 ## Regeln
 

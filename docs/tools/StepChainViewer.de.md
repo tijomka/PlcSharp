@@ -3,6 +3,7 @@
 # StepChain-Diagnose
 
 [← Zurück zu PLC#](../../README.de.md) · [English](StepChainViewer.md)
+<!-- summary: Zeigt jede Schrittkette als Baum mit Sprüngen und Bedingungen, meldet tote Schritte und zeigt online den aktiven Schritt. -->
 
 Prüft und zeigt die Schrittketten (`CASE … OF` mit Schrittnummern) eines Bausteins als Baum: jeden Schritt mit seinen Sprüngen und den Bedingungen, unter denen gesprungen wird. So sieht man auch in großen Bausteinen schnell, wie die Kette abläuft.
 
@@ -26,6 +27,20 @@ Prüft und zeigt die Schrittketten (`CASE … OF` mit Schrittnummern) eines Baus
 - **Nummer ändern:** Auf die Schrittnummer klicken (oder `F2`), neue Nummer eintippen, `Enter`. Sprünge auf den Schritt werden mitgezogen. Eine schon vergebene Nummer ist erlaubt, der Schritt wird dann als doppelt gemeldet. `Esc` bricht ab.
 - Nach jeder Änderung gibt es unten rechts **Rückgängig**. In Visual Studio landet die Änderung im Editor, in der Companion direkt in der Datei (bei TcPOU nur der betroffene ST-Teil).
 
+## Code einfügen (ohne Verbindung)
+
+- Der Knopf **`</>`** blendet unter der Liste ein Code-Feld ein. Dort ST/SCL-Code einfügen, z. B. einen SCL-Baustein aus TIA Portal kopiert – die Schrittketten erscheinen sofort, ganz ohne Openness-Verbindung oder offenes Projekt.
+- Klick auf Schritt oder Übergang markiert die Zeile im Code-Feld; Verschieben und Neunummerieren ändern den Code im Feld. Erneuter Klick auf `</>` blendet das Feld aus und zeigt wieder den aktiven Baustein.
+- Erkannte Formate: feste Nummern (gern mit Schrittweite 10), relative Sprünge wie `nStep := nStep + 10;` (Ziel wird ausgerechnet) – beim Neunummerieren wird der Abstand angepasst und eine eigene Variable für den nächsten Schritt (`nNext := 20;` … `nStep := nNext;`).
+
+## Online: aktiver Schritt und Zeit je Schritt
+
+1. Den Knopf **Online** (Netzwerk-Symbol) in der Werkzeugzeile einschalten. Es wird nur gelesen, nie geschrieben.
+2. **Verbindung:** In Visual Studio gilt das Ziel des TwinCAT-Projekts (ADS). In der Companion werden die gespeicherten Steuerungsverbindungen angeboten (ADS oder OPC UA).
+3. **Instanz:** Bei Beckhoff sucht PLC# die Instanzen des Bausteins in der Symboltabelle, z. B. `MAIN` bei einem Programm oder `MAIN.fbStation1` bei einem Funktionsbaustein. Wird nichts gefunden, die Instanz als Text eintippen, z. B. `station_1` (aus `step` wird `station_1.step`). Bei Siemens den Instanz-DB eintippen, z. B. `station_1_DB` (aus `#step` wird `"station_1_DB".step`), und mit `Enter` übernehmen. Globale Variablen wie `"DB_Global".step` brauchen keine Instanz; der gelesene Pfad steht im Tooltip der Kettenzeile.
+4. Der **aktive Schritt** wird pastellgrün hinterlegt, auch in untergeordneten Ketten. In der Kettenzeile stehen die aktuelle Schrittnummer und wie lange sie schon aktiv ist (`▶ 20 · 3,2 s`).
+5. Jeder Schritt zeigt die laufende bzw. die zuletzt gemessene **Verweildauer**. Der Tooltip zeigt die letzte, kürzeste, mittlere und längste Dauer und die Anzahl der Durchläufe. Der Schritt, der beim Einschalten schon aktiv war, zählt erst ab dem nächsten Wechsel. Der Knopf mit dem Kreispfeil setzt die Zeiten zurück.
+
 ## Farben der Sprünge
 
 - Grün ↓ **vorwärts**, blau ↑ **zurück** (Schleife), grau **bleibt im Schritt**, rot **Ziel fehlt**, gelb **relativ oder berechnet**.
@@ -43,4 +58,4 @@ Prüft und zeigt die Schrittketten (`CASE … OF` mit Schrittnummern) eines Baus
 - Verschachtelte CASE erscheinen als Unterknoten ihres Schritts (*Untergeordnete CASE* abwählbar, die Wahl bleibt gespeichert) und verändern die äußere Kette nie.
 - Bedingungen werden gekürzt; der volle Text steht im Tooltip. Bei `ELSE` steht die verneinte Bedingung, z. B. `NOT (bA)`.
 
-> Edition: Pro · Umgebung: Beckhoff TwinCAT (ST) und Siemens TIA Portal (SCL, Companion). Ein Online-Modus mit aktuellem Schritt ist geplant.
+> Edition: Pro · Umgebung: Beckhoff TwinCAT (ST) und Siemens TIA Portal (SCL, Companion). Online über ADS (Beckhoff) und OPC UA (Siemens, Companion).

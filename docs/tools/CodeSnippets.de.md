@@ -3,6 +3,7 @@
 # CodeSnippets
 
 [← Zurück zu PLC#](../../README.de.md) · [English](CodeSnippets.md)
+<!-- summary: Eigene Bibliothek wiederverwendbarer ST/SCL-Bausteine – einfügen per Drag & Drop, Kopieren oder Tastenkürzel. -->
 
 Eigene Bibliothek wiederverwendbarer ST/SCL-Codeblöcke, sortiert in farbigen Ordnern. Ein Doppelklick kopiert ein Snippet in die Zwischenablage.
 
@@ -23,7 +24,13 @@ Eigene Bibliothek wiederverwendbarer ST/SCL-Codeblöcke, sortiert in farbigen Or
 - **Visual-Studio-Texteditor:** `#` tippen – die Liste aller Snippets erscheint, weitere Zeichen (z. B. `#st`) filtern, `Enter`/`Tab` ersetzt `#st` durch den Code (Folgezeilen mit der Einrückung der Zeile), `Esc` schließt. In TIA-SCL-Dateien (`.scl`) und anderen Code-Dateien heißt es `##st`, weil `#` dort schon belegt ist.
 - **In jedem Editor in VS/XAE, auch im TwinCAT-ST-Editor:** `Strg+Alt+Umschalt+#` (*Snippet per Key einfügen*, auch im Kontextmenü des Editors) öffnet eine kleine Auswahl am Cursor. Tippen filtert nach Kürzel und Name, `↑/↓` wählt, `Enter` fügt ein, `Esc` schließt. Im TwinCAT-Editor wird über die Zwischenablage eingefügt; ihr Inhalt bleibt erhalten. `Strg+#` bleibt *Zeilenkommentar umschalten*.
 - **TwinCAT-ST-Editor mit `#`:** Ist unter *Extras → Optionen → PLC# → Editor* die Option für TwinCAT/TIA-Editoren eingeschaltet, öffnet ein getipptes `#` (nach einer kurzen Pause) dieselbe Auswahl; der gewählte Snippet ersetzt das `#`, `Esc` lässt es stehen. Literale wie `T#5S` oder `16#FF` lösen nichts aus.
-- **TIA Portal:** Mit laufender Companion öffnet `Strg+#` im SCL-Editor dieselbe Auswahl und fügt den Snippet ein. Das Kürzel gilt nur, solange TIA Portal im Vordergrund ist, und ist im Tool *TIA Text Transform* änderbar.
+- **TIA Portal:** Mit laufender Companion öffnet `Strg+#` im SCL-Editor dieselbe Auswahl und fügt den Snippet ein. Das Kürzel gilt nur, solange TIA Portal im Vordergrund ist, und ist im Tool *QuickCommand* änderbar.
+
+## FUP, KOP und DB aus TIA (Pro)
+
+- **Ablegen:** Markierte FUP/KOP-Elemente, ganze Netzwerke oder Zeilen einer DB- bzw. Schnittstellentabelle aus dem TIA Portal in das Snippet-Fenster der Companion ziehen – oder in TIA mit `Strg+C` kopieren und im Fenster `Strg+V` drücken. Danach Name, Kürzel, Ordner und Beschreibung vergeben. Noch schneller: in TIA markieren und `Strg+Alt+Umschalt+C` drücken (Tool *QuickCommand*). Im Baum steht ein Etikett *FUP/KOP*, *Netzwerk* bzw. *DB*; der Tooltip des Etiketts zeigt die gespeicherten TIA-Formate.
+- **Einfügen:** Das Snippet aus dem Fenster direkt in den TIA-Editor ziehen. Alternativ Doppelklick bzw. `Strg+C` und in TIA `Strg+V`.
+- Verwendete Variablen, Instanz-DBs und Datentypen müssen im Zielprojekt vorhanden sein. In der Auswahl per Kürzel (`#`, `Strg+#`) erscheinen nur Text-Snippets.
 
 ## Tastenkürzel im Fenster
 

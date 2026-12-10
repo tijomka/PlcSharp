@@ -3,6 +3,7 @@
 # SCL-Prüfung
 
 [← Zurück zu PLC#](../../README.de.md) · [English](SclLinter.md)
+<!-- summary: Prüft SCL-Quellen in Millisekunden auf Strukturfehler – bevor sie ins TIA Portal gehen. -->
 
 Prüft SCL-Quellen lokal auf Strukturfehler, bevor sie in TIA Portal importiert werden – ohne TIA und in Millisekunden.
 

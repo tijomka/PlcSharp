@@ -3,6 +3,7 @@
 # MiniScope
 
 [← Zurück zu PLC#](../../README.de.md) · [English](MiniScope.md)
+<!-- summary: Ein paar Variablen in ein kleines Fenster ziehen und live verfolgen – ohne Scope-Projekt. -->
 
 Ein kleines Fenster, das immer im Vordergrund bleibt: Variablen hineinziehen und den Verlauf live sehen, ohne Scope-Projekt und ohne Platz im Layout zu verlieren. Jeder Aufruf des Befehls öffnet ein weiteres MiniScope.
 
@@ -10,6 +11,7 @@ Ein kleines Fenster, das immer im Vordergrund bleibt: Variablen hineinziehen und
 
 1. **Öffnen:** In Visual Studio/XAE unter *Erweiterungen* → *PLC#* → *MiniScope*, in der Companion unter *TwinCAT* → *MiniScope*. Tastenkürzel: **Strg+Alt+Umschalt+M** (in der Companion global, auch wenn ein anderes Programm im Vordergrund ist; änderbar bzw. abschaltbar in der Hotkey-Liste von *Text Transform*, in Visual Studio unter Extras → Optionen → Tastatur). Jeder Aufruf öffnet ein neues Fenster (um einige Pixel versetzt). Das Ziel ist das TwinCAT-Projekt der aktiven Datei (Visual Studio) bzw. die erste ADS-Verbindung (Companion), sonst die lokale PLC auf Port 851.
 2. **Variablen hinzufügen:** Per Drag & Drop hineinziehen - aus der Deklarationstabelle, aus einer Zeile des IO-Resolvers oder einen markierten Namen aus einem Editor. Bei einem einfachen Namen wird die Symboltabelle der Steuerung durchsucht; passen mehrere Symbole, wählt man eines aus einer kurzen Liste. Bis zu 20 Variablen; BOOL, Zahlen, TIME/LTIME (in ms) und Enumerationen (als Zahl) sind möglich.
+   **In MiniScope anzeigen:** Rechtsklick auf eine Variable – im Editor-Kontextmenü von Visual Studio/XAE (Variable markieren), im Deklarationseditor, im Baustein-Editor, in den Querverweisen und in der TIA-Datenbaustein-Tabelle der Companion. Die Variable kommt in das zuletzt benutzte MiniScope, sonst öffnet sich ein neues; passen mehrere Symbole, gewinnt der Baustein, in dem man gerade arbeitet. Im TIA Portal selbst gibt es den Menüpunkt nicht.
 3. **Kurve lesen:** Der rechte Rand ist *jetzt*, das Fenster zeigt standardmäßig 10 s (Feld *Zeitfenster* in der Fußzeile, 1 bis 300 s; kein Scrollen oder Zoomen). Analogwerte teilen sich eine automatisch skalierte Achse (Min/Max links oben), BOOL-Werte erscheinen als schmale Spuren am unteren Rand. Mit der Maus über der Kurve erscheint eine senkrechte Linie mit den Werten.
 4. **Pause:** Der Knopf oben rechts friert Anzeige und Aufzeichnung ein: es kommen keine neuen Werte hinzu, die Zeitachse bleibt stehen und die Tabellenwerte ändern sich nicht. *Play* nimmt wieder auf und beginnt mit leerem Verlauf (es wird keine Linie über die Pausenzeit gezogen).
 5. **Tabelle:** Der Pfeil unten links (mit der Anzahl) klappt die Tabelle mit Name, Wert und Typ auf; der Kommentar steht als Tooltip an der Zeile. Ein Klick auf den Farbpunkt blendet die Kurve aus bzw. ein, *Entf* oder das Kontextmenü entfernt die Variable.

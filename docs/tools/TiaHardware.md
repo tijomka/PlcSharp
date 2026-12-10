@@ -3,8 +3,9 @@
 # TIA Hardware
 
 [← Back to PLC#](../../README.md) · [Deutsch](TiaHardware.de.md)
+<!-- summary: All devices and modules of a TIA project as table and topology, plus a PROFINET scan against the project. -->
 
-Shows all devices and modules of the connected TIA project as a compact table: PROFINET name, IP address, article number, firmware, subnet mask, subnet, IO system, device number, slot and comment. The view only reads and never changes the project.
+Shows all devices and modules of the connected TIA project as a compact table: PROFINET name, IP address, inputs, outputs, article number, firmware, subnet mask, subnet, IO system, device number, slot and comment. Devices with an installed GSDML show their symbol. Only what you explicitly apply is written to the project (start addresses, scanned devices).
 
 ## Requirements
 
@@ -14,17 +15,25 @@ Shows all devices and modules of the connected TIA project as a compact table: P
 
 1. **Open:** In the Companion under *TIA* → *TIA Hardware*.
 2. **Load:** As soon as a connection exists, the hardware is read once automatically. *Load* reads it again, e.g. after changes in TIA.
-3. **Filter:** The search box filters by device, name, IP address, PROFINET name, article number, subnet, IO system and comment. *Network only* shows only rows with an IP address.
+3. **Filter:** The search box filters by device, name, IP address, PROFINET name, article number, subnet, IO system and comment. *Network only* shows only rows with an IP address. Click a column header to sort (ascending, descending, off); the funnel in the header filters just that column.
 4. **Check:** A yellow warning icon marks IP addresses and PROFINET names used by more than one device.
-5. **Topology:** The graphic shows each subnet as a bus: IO controllers and stations on top, IO devices below by device number. Click a card to select its row and vice versa. The layout button places the graphic left of or above the table, `Ctrl`+wheel zooms.
+5. **Topology:** The graphic shows each subnet as a bus: IO controllers and stations on top, IO devices below by device number. Click a card to select its row and vice versa. *Side view* places the graphic left of or above the table, `Ctrl`+wheel zooms.
 6. **Online:** *Online* pings all IP addresses every 3 seconds: green reachable, red not reachable, yellow duplicate IP. States are only shown while *Online* is on. The PC must be in the plant network and ICMP must not be blocked.
 7. **Share:** *CSV* exports the filtered rows (opens directly in Excel), `Ctrl+C` or the context menu copies the selected rows.
+8. **Details:** Right of the table (below it in side view) you see everything about the selected row, including the PROFINET name as converted by TIA. Drag the splitter to resize.
+9. **Context menu:** Right-click a row or card: flash the LED on/off (the device must have been found in the PROFINET scan), expand/collapse modules, copy name or IP, open the web server in the browser.
+10. **Edit addresses:** Double-click *Inputs* or *Outputs* (or press `F2`) and enter only the start byte; the end follows from the length. The hint below shows whether the range is free, who uses it and the next free byte. `Enter` stages the change (warning colour), `Esc` cancels. *Apply* pulses while changes are staged and writes them all to TIA; the arrow next to it discards them.
+11. **Expand/collapse:** The two arrow buttons expand or collapse all devices.
+12. **PROFINET scan:** The scan finds the devices in the network and then reads their plugged modules (slot, article number, state against the project); devices can be expanded. *no GSD* marks third-party devices whose device description is not installed in TIA.
+13. **Create in TIA** (Pro): In the *PROFINET scan*, select devices that are missing in the project and click *Add to TIA*; a preview shows what will be created. Scanning, comparing, flashing and assigning name/IP are free.
 
 ## Notes
 
 - Devices, modules with an article number and network interfaces down to the fourth level are shown; racks, ports and internal items are left out.
 - In large projects the first read takes a few seconds (Openness).
+- Addresses can only be edited for modules with exactly one range per direction. Occupancy is checked per IO system; TIA checks again when applying.
+- Modules in the scan need an IP address on the device (PROFINET RPC). Input and output addresses there come from the project.
 
 ---
 
-> Edition: Ultimate · Environment: Siemens TIA Portal
+> Edition: all (free, also without a license; creating scanned devices in TIA and applying addresses: Pro) · Environment: Siemens TIA Portal

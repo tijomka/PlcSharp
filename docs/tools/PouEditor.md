@@ -3,6 +3,7 @@
 # POU Editor
 
 [← Back to PLC#](../../README.md) · [Deutsch](PouEditor.de.md)
+<!-- summary: Read and change a POU on the commissioning laptop without starting TwinCAT XAE or Visual Studio. -->
 
 Opens a POU directly in the Companion – without TwinCAT XAE or Visual Studio. Ideal for quick reading and changes on the commissioning laptop.
 

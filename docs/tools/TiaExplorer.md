@@ -3,6 +3,7 @@
 # TIA Portal Explorer
 
 [← Back to PLC#](../../README.md) · [Deutsch](TiaExplorer.de.md)
+<!-- summary: Browse blocks, data types and tags of a running TIA Portal and edit SCL in a fast editor. -->
 
 Connects to a running TIA Portal via TIA Openness and shows blocks, PLC data types and tags. SCL blocks can be edited in the fast editor and transferred back to TIA – including compilation.
 
@@ -20,6 +21,7 @@ Connects to a running TIA Portal via TIA Openness and shows blocks, PLC data typ
 4. **Edit:** In Visual Studio with highlighting, IntelliSense (`#` local variables, `"` global symbols, `.` members) and checks while typing.
 5. **Save = transfer:** `Ctrl+S` checks the code, imports it into TIA and compiles it. Messages appear in the Error List and in the output pane *PLC# TIA Portal*. In the Companion: *Import into TIA*.
 6. **New block:** *New block* asks for the type (FB, FC, DB, UDT) and name, creates a template and opens it. The block is created in TIA on the first save.
+7. **Online mode:** The online switch compares all blocks offline with the PLC (using the connection set in TIA): green dot = identical, blue-orange circle = different, blue-orange outline = missing online. Folders show whether anything inside differs. The arrow next to it compares again. The switch is also in the Companion project tree.
 
 ## Without the TIA user interface: open a project file
 

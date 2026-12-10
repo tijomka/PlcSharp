@@ -3,6 +3,7 @@
 # Case-Of Refresh
 
 [← Back to PLC#](../../README.md) · [Deutsch](CaseOfRefresh.de.md)
+<!-- summary: Renumber a CASE step chain with one hotkey – every jump follows automatically. -->
 
 Renumbers the steps of a CASE step chain and updates all jumps (`Step := 30;`). Handy after inserting a step when the numbers should be even again.
 
@@ -17,7 +18,7 @@ Renumbers the steps of a CASE step chain and updates all jumps (`Step := 30;`). 
 
 - In the Companion POU editor: select the steps, right-click → *Case-Of Refresh* or press `Ctrl+Alt+Shift+R`. The selection is replaced in one step (`Ctrl+Z`); the increment comes from the Case-Of Refresh tool.
 - In the Companion *Case-Of Refresh* tool paste the code and copy the result.
-- Directly in the TIA SCL editor (from **Pro**, feature "Direct Hotkeys in TIA Portal"): select the steps and press `Ctrl+Alt+Shift+R` (see *TIA Text Transform*). In Basic, paste the code into the *Case-Of Refresh* tool of the Companion instead; the hotkey only shows a hint.
+- Directly in the TIA SCL editor (from **Pro**, feature "Direct Hotkeys in TIA Portal"): select the steps and press `Ctrl+Alt+Shift+R` (see *QuickCommand*). In Basic, paste the code into the *Case-Of Refresh* tool of the Companion instead; the hotkey only shows a hint.
 
 ## Rules
 

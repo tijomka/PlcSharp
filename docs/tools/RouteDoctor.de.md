@@ -3,6 +3,7 @@
 # ADS Route Doctor
 
 [← Zurück zu PLC#](../../README.de.md) · [English](RouteDoctor.md)
+<!-- summary: Findet heraus, warum eine ADS-Verbindung scheitert, und nennt die Lösung in klaren Worten. -->
 
 Findet heraus, warum eine ADS-Verbindung zu einer TwinCAT-Steuerung nicht klappt – Schritt für Schritt, mit Lösungsvorschlag in Klartext. Der Route Doctor liest nur und ändert nichts am System.
 
