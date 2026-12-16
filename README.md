@@ -125,7 +125,7 @@ The edition of each tool is listed in the table above. Try PLC# free for 7 days 
 
 <div align="center">
 
-[![Buy PLC#](https://img.shields.io/badge/Buy-PLC%23%20License-56748F?style=for-the-badge)](https://tijomka.github.io/PlcSharp/#pricing)
+[![Buy PLC#](https://img.shields.io/badge/Buy-PLC%23%20License-56748F?style=for-the-badge)](https://plcsharp.dev/#pricing)
 
 </div>
 

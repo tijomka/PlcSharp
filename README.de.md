@@ -125,7 +125,7 @@ Die Edition jedes Tools steht in der Tabelle oben. PLC# 7 Tage kostenlos testen 
 
 <div align="center">
 
-[![PLC# kaufen](https://img.shields.io/badge/Kaufen-PLC%23%20Lizenz-56748F?style=for-the-badge)](https://tijomka.github.io/PlcSharp/de.html#pricing)
+[![PLC# kaufen](https://img.shields.io/badge/Kaufen-PLC%23%20Lizenz-56748F?style=for-the-badge)](https://plcsharp.dev/de.html#pricing)
 
 </div>
 
