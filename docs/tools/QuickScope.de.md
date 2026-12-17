@@ -3,9 +3,9 @@
 # QuickScope
 
 [← Zurück zu PLC#](../../README.de.md) · [English](QuickScope.md)
-<!-- summary: SPS-Signale über ADS oder OPC UA mit Trigger und Cursorn aufzeichnen und auswerten – ohne XAE, TIA Portal oder Scope-Lizenz. -->
+<!-- summary: SPS-Signale über ADS oder OPC UA mit Trigger und Cursorn aufzeichnen und auswerten – direkt an der Steuerung. -->
 
-SPS-Variablen aufzeichnen und auswerten, ohne TwinCAT XAE oder TIA Portal und ohne deren Scope-Lizenzen: Beckhoff über ADS, Siemens S7-1200/1500 über OPC UA.
+SPS-Variablen direkt an der Steuerung aufzeichnen und auswerten, ohne das Engineering-Projekt zu öffnen: Beckhoff über ADS, Siemens S7-1200/1500 über OPC UA.
 
 ## So geht's
 

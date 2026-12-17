@@ -1,10 +1,10 @@
 # Privacy policy for PLC#
 
-As of 15 December 2026. The [German version](PRIVACY.md) prevails in case of differences.
+As of 17 December 2026. The [German version](PRIVACY.md) prevails in case of differences.
 
 ## 1. Controller
 
-**Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany**
+The controller is the provider of PLC#; name and address are given in the **legal notice at https://plcsharp.dev/impressum.html**.
 E-mail: plc.sharp.dev@gmail.com
 
 We have not appointed a data protection officer; we are not required to.

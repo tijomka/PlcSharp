@@ -1,7 +1,7 @@
 <!-- eula-version: 1.0 -->
 # Endbenutzer-Lizenzvertrag (EULA) für PLC#
 
-Version 1.0 · Stand 25.11.2026
+Version 1.0 · Stand 17.12.2026
 
 Bitte lies diesen Vertrag vollständig. Mit der Bestätigung im Programm erklärst du dich mit allen Bedingungen einverstanden. Wenn du nicht einverstanden bist, darfst du PLC# nicht verwenden.
 
@@ -9,7 +9,7 @@ Bitte lies diesen Vertrag vollständig. Mit der Bestätigung im Programm erklär
 
 1.1 Dieser Vertrag regelt die Nutzung der Software „PLC#“ (PlcSharp) zwischen dem Lizenzgeber und dir als Nutzer („Lizenznehmer“).
 
-Lizenzgeber: **Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Deutschland**
+Lizenzgeber: **der Anbieter von PLC#, wie im Impressum unter https://plcsharp.dev/impressum.html angegeben (Name und Anschrift)**
 Kontakt: plc.sharp.dev@gmail.com
 
 1.2 „Software“ umfasst alle Varianten und Bestandteile von PLC#, insbesondere die Erweiterung für Visual Studio und die TwinCAT XAE Shell, die Desktop-Anwendung „PLC# Companion“, die Hilfsprogramme für TIA Portal Openness, künftige Varianten (z. B. für Mobilgeräte), Updates, mitgelieferte Vorlagen, Checklisten und Dokumentation.

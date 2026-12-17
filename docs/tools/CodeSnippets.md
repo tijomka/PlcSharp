@@ -4,6 +4,8 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](CodeSnippets.de.md)
 <!-- summary: Your own library of reusable ST/SCL blocks – insert by drag and drop, copy or hotkey. -->
+<!-- edition: Basic | Text snippets in VS/XAE and the Companion: folders, keys, search, insert by key in VS/XAE -->
+<!-- edition: Pro | Hotkeys directly in TIA Portal, LAD/FBD and DB snippets from TIA -->
 
 Your own library of reusable ST/SCL code blocks, sorted into coloured folders. A double-click copies a snippet to the clipboard.
 
@@ -24,7 +26,7 @@ Your own library of reusable ST/SCL code blocks, sorted into coloured folders. A
 - **Visual Studio text editor:** type `#` – the list of all snippets appears, more characters (e.g. `#st`) filter it, `Enter`/`Tab` replaces `#st` with the code (following lines get the line's indentation), `Esc` closes it. In TIA SCL files (`.scl`) and other code files use `##st`, because `#` is already taken there.
 - **In any editor in VS/XAE, including the TwinCAT ST editor:** `Ctrl+Alt+Shift+#` (*Insert Snippet by Key*; `Ctrl+Alt+Shift+/` on a US keyboard; also in the editor's context menu) opens a small picker at the cursor. Typing filters by key and name, `↑/↓` selects, `Enter` inserts, `Esc` closes. In the TwinCAT editor the snippet is pasted through the clipboard; its content is kept. `Ctrl+#` stays *Toggle Line Comment*.
 - **TwinCAT ST editor with `#`:** with the option for TwinCAT/TIA editors turned on under *Tools → Options → PLC# → Editor*, typing `#` (after a short pause) opens the same picker; the chosen snippet replaces the `#`, `Esc` keeps it. Literals like `T#5S` or `16#FF` do not trigger it.
-- **TIA Portal:** with the Companion running, `Ctrl+#` in the SCL editor opens the same picker and inserts the snippet. The hotkey is only active while TIA Portal is in the foreground and can be changed in the *QuickCommand* tool.
+- **TIA Portal (Pro):** with the Companion running, `Ctrl+#` in the SCL editor opens the same picker and inserts the snippet. The hotkey is only active while TIA Portal is in the foreground and can be changed in the *QuickCommand* tool. Without Pro, copy a snippet in the Companion window and paste it in TIA with `Ctrl+V`.
 
 ## LAD, FBD and DB from TIA (Pro)
 
@@ -48,4 +50,4 @@ Your own library of reusable ST/SCL code blocks, sorted into coloured folders. A
 - Snippets are stored in `%AppData%\PlcSharp\Snippets.xml`. Use *Export*/*Import* to share them.
 - Snippets from VsPkmTools are offered for import on first start.
 
-> Edition: Pro · Environment: Beckhoff TwinCAT and Siemens TIA Portal
+> Edition: Basic (hotkeys directly in TIA Portal and LAD/FBD/DB snippets: Pro) · Environment: Beckhoff TwinCAT and Siemens TIA Portal

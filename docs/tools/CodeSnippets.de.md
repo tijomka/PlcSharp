@@ -4,6 +4,8 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](CodeSnippets.md)
 <!-- summary: Eigene Bibliothek wiederverwendbarer ST/SCL-Bausteine – einfügen per Drag & Drop, Kopieren oder Tastenkürzel. -->
+<!-- edition: Basic | Text-Snippets in VS/XAE und Companion: Ordner, Kürzel, Suche, Einfügen per Kürzel in VS/XAE -->
+<!-- edition: Pro | Tastenkürzel direkt im TIA Portal, FUP/KOP- und DB-Snippets aus TIA -->
 
 Eigene Bibliothek wiederverwendbarer ST/SCL-Codeblöcke, sortiert in farbigen Ordnern. Ein Doppelklick kopiert ein Snippet in die Zwischenablage.
 
@@ -24,7 +26,7 @@ Eigene Bibliothek wiederverwendbarer ST/SCL-Codeblöcke, sortiert in farbigen Or
 - **Visual-Studio-Texteditor:** `#` tippen – die Liste aller Snippets erscheint, weitere Zeichen (z. B. `#st`) filtern, `Enter`/`Tab` ersetzt `#st` durch den Code (Folgezeilen mit der Einrückung der Zeile), `Esc` schließt. In TIA-SCL-Dateien (`.scl`) und anderen Code-Dateien heißt es `##st`, weil `#` dort schon belegt ist.
 - **In jedem Editor in VS/XAE, auch im TwinCAT-ST-Editor:** `Strg+Alt+Umschalt+#` (*Snippet per Key einfügen*, auch im Kontextmenü des Editors) öffnet eine kleine Auswahl am Cursor. Tippen filtert nach Kürzel und Name, `↑/↓` wählt, `Enter` fügt ein, `Esc` schließt. Im TwinCAT-Editor wird über die Zwischenablage eingefügt; ihr Inhalt bleibt erhalten. `Strg+#` bleibt *Zeilenkommentar umschalten*.
 - **TwinCAT-ST-Editor mit `#`:** Ist unter *Extras → Optionen → PLC# → Editor* die Option für TwinCAT/TIA-Editoren eingeschaltet, öffnet ein getipptes `#` (nach einer kurzen Pause) dieselbe Auswahl; der gewählte Snippet ersetzt das `#`, `Esc` lässt es stehen. Literale wie `T#5S` oder `16#FF` lösen nichts aus.
-- **TIA Portal:** Mit laufender Companion öffnet `Strg+#` im SCL-Editor dieselbe Auswahl und fügt den Snippet ein. Das Kürzel gilt nur, solange TIA Portal im Vordergrund ist, und ist im Tool *QuickCommand* änderbar.
+- **TIA Portal (Pro):** Mit laufender Companion öffnet `Strg+#` im SCL-Editor dieselbe Auswahl und fügt den Snippet ein. Das Kürzel gilt nur, solange TIA Portal im Vordergrund ist, und ist im Tool *QuickCommand* änderbar. Ohne Pro das Snippet im Fenster der Companion kopieren und in TIA mit `Strg+V` einfügen.
 
 ## FUP, KOP und DB aus TIA (Pro)
 
@@ -48,4 +50,4 @@ Eigene Bibliothek wiederverwendbarer ST/SCL-Codeblöcke, sortiert in farbigen Or
 - Gespeichert wird in `%AppData%\PlcSharp\Snippets.xml`. Über *Exportieren*/*Importieren* lassen sich Snippets weitergeben.
 - Snippets aus VsPkmTools werden beim ersten Start zur Übernahme angeboten.
 
-> Edition: Pro · Umgebung: Beckhoff TwinCAT und Siemens TIA Portal
+> Edition: Basic (Tastenkürzel direkt im TIA Portal sowie FUP/KOP- und DB-Snippets: Pro) · Umgebung: Beckhoff TwinCAT und Siemens TIA Portal

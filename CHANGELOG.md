@@ -5,6 +5,12 @@ The section of a version becomes the text of its GitHub release.
 
 ## [Unreleased]
 
+### Changed
+- **Product page**: shows the real tool views with sample data instead of animated mock-ups (click to enlarge), new texts on how PLC# fits into engineering, commissioning, diagnostics and maintenance, the official logo, and new prices: Basic 59 EUR, Pro 99 EUR, Ultimate 129 EUR per year.
+
+### Fixed
+- **RegionExplorer**: the tree showed icon names such as *Icon.ListTree* as text instead of the icons.
+
 ## [1.1.0] - 2026-12-17
 
 ### Changed

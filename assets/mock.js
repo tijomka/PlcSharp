@@ -1,5 +1,6 @@
 /* Animierte Nachbauten der PLC#-Tools fuer die Produktseite (docs/specs/GitHubLanding.md 3.5).
-   Reine Illustration mit erfundenen Beispieldaten im dunklen Theme der Tools; echte Aufnahmen unter public/media/<Tool>.* ersetzen sie.
+   Reine Illustration mit erfundenen Beispieldaten im dunklen Theme der Tools. Hat ein Tool echte Ansichten
+   (public/media/<Tool>/<Sprache>-<Nr>.png aus tools/ProductShots, Liste in assets/shots.js), zeigt mount() diese statt der Szene.
    Einbinden: <div class="mock-stage" data-mock="QuickScope"></div>; Showcase und Hero rufen PlcMock.mount(el, id) auf. */
 (function () {
   'use strict';
@@ -868,9 +869,55 @@
 
   // ---------- Einhaengen ----------
   var live = new WeakMap();
+  // Vergroesserung einer echten Ansicht in voller Aufloesung; Klick, Escape oder Zurueck schliesst
+  function zoom(src) {
+    var box = document.createElement('div');
+    box.className = 'shot-zoom';
+    box.innerHTML = '<img src="' + esc(src) + '" alt="">';
+    function close() { box.remove(); document.removeEventListener('keydown', key); }
+    function key(e) { if (e.key === 'Escape') close(); }
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', key);
+    document.body.appendChild(box);
+  }
+
+  // Echte Ansichten (tools/ProductShots, Liste in assets/shots.js): Bilder in der Sprache der Seite, sanft ueberblendet
+  function mountShots(el, scene, shots) {
+    var lang = (document.documentElement.lang || 'en').slice(0, 2);
+    var frames = shots[lang] || shots.en || [];
+    var d = scene ? scene.d : { title: '', icon: 'Icon.Tools' };
+    var imgs = frames.map(function (src, i) {
+      return '<img src="' + BASE + src + '" alt="" width="' + shots.w + '" height="' + shots.h + '"' + (i ? ' loading="lazy"' : ' class="on"') + '>';
+    }).join('');
+    el.innerHTML = '<div class="mw shot" aria-hidden="true"><div class="mw-title">' + ic(d.icon) + '<span>' + esc(d.title) + '</span><span class="host">' + esc(d.host || '') + '</span><span class="dots"><i></i><i></i><i></i></span></div>' +
+      '<div class="mw-body" style="aspect-ratio:' + shots.w + ' / ' + shots.h + '">' + imgs + '</div></div>';
+    if (!el.hasAttribute('data-zoom')) {
+      el.setAttribute('data-zoom', '');
+      el.addEventListener('click', function () { var on = el.querySelector('.mw.shot img.on'); if (on) zoom(on.src); });
+    }
+    if (frames.length < 2 || reduce) return;
+    var runner = new Runner(el);
+    live.set(el, runner);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) { runner.visible = entries[0].isIntersecting; if (!runner.alive) io.disconnect(); });
+      io.observe(el);
+    }
+    var list = runner.qa('.mw-body img'), index = 0;
+    (function next() {
+      runner.wait(4200).then(function () {
+        list[index].classList.remove('on');
+        index = (index + 1) % list.length;
+        list[index].classList.add('on');
+        next();
+      });
+    })();
+  }
+
   function mount(el, id) {
     var old = live.get(el); if (old) old.alive = false;
     var scene = S[id];
+    var shots = window.PlcShots && window.PlcShots[id];
+    if (shots) { mountShots(el, scene, shots); return; }
     if (!scene) { el.innerHTML = ''; return; }
     el.innerHTML = win(scene.d, scene.body ? scene.body() : '');
     var runner = new Runner(el);

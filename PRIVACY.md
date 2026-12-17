@@ -1,10 +1,10 @@
 # Datenschutzerklärung für PLC#
 
-Stand 15.12.2026
+Stand 17.12.2026
 
 ## 1. Verantwortlicher
 
-**Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Deutschland**
+Verantwortlich ist der Anbieter von PLC#; Name und Anschrift stehen im **Impressum unter https://plcsharp.dev/impressum.html**.
 E-Mail: plc.sharp.dev@gmail.com
 
 Einen Datenschutzbeauftragten haben wir nicht bestellt; dazu besteht keine Pflicht.

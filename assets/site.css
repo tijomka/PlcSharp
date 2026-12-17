@@ -43,7 +43,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface3); 
 .site-header.scrolled { background: rgba(11, 14, 19, .78); backdrop-filter: saturate(150%) blur(14px); -webkit-backdrop-filter: saturate(150%) blur(14px); border-color: var(--border); box-shadow: 0 8px 30px -18px rgba(0, 0, 0, .8); }
 .site-header .wrap { display: flex; align-items: center; gap: 8px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 18px; letter-spacing: .2px; margin-right: auto; }
-.brand img { width: 44px; height: auto; transition: transform .5s var(--ease); }
+.brand img { height: 42px; width: auto; transition: transform .5s var(--ease); }
 .brand:hover { color: var(--text); }
 .brand:hover img { transform: rotate(-6deg) scale(1.06); }
 .nav { display: flex; align-items: center; gap: 2px; }
@@ -201,14 +201,18 @@ h3 { font-size: 19px; }
 .tool-card .go { margin-left: auto; color: var(--faint); font-size: 18px; transition: transform .3s var(--ease), color .3s; }
 .tool-card:hover .go { color: var(--accent2); transform: translateX(4px); }
 .tool-card.hide { display: none; }
+.tag { transition: opacity .3s, filter .3s; }
+html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-card .tag.tc { opacity: .3; filter: grayscale(1); }
 .empty { display: none; color: var(--muted); text-align: center; padding: 30px; }
 
 /* ---------- Editions-Baum ---------- */
-.etree { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+/* overflow: clip statt hidden: hidden macht den Baum zum Scroll-Container, der klebende Kopf rutscht dann in den Baum hinein */
+.etree { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: visible; overflow: clip; }
 .etree-cols { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 92px); align-items: center; }
-.etree-head { position: sticky; top: 64px; z-index: 2; background: rgba(21, 26, 34, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 14px; }
-.etree-head .tools-col { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; }
-.etree-head .tools-col button { border: 1px solid var(--border2); background: transparent; color: var(--muted); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 12.5px; cursor: pointer; transition: color .2s, border-color .2s; }
+.etree-head { position: sticky; top: 64px; z-index: 2; background: rgba(21, 26, 34, .97); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; padding: 8px 14px; }
+.etree-head .tools-col { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.etree-head .tools-col button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border2); background: transparent; color: var(--muted); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 12.5px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.etree-head .tools-col button .icon { font-size: 15px; }
 .etree-head .tools-col button:hover { color: var(--text); border-color: var(--steel); }
 .etree-head .edcol { justify-self: center; border: 0; background: transparent; cursor: pointer; padding: 6px 4px; border-radius: 9px; transition: background .2s, transform .2s var(--ease); }
 .etree-head .edcol:hover { background: rgba(255, 255, 255, .05); transform: translateY(-1px); }
@@ -219,6 +223,13 @@ h3 { font-size: 19px; }
 .etree-row .name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .etree-row .chev { width: 18px; height: 18px; flex: none; color: var(--faint); transition: transform .35s var(--ease), color .2s; }
 .etree-row[aria-expanded="true"] .chev { transform: rotate(90deg); color: var(--accent2); }
+/* Aufgeklapptes Tool farbig hinterlegt, damit es sich vom naechsten absetzt */
+.etree-tool { transition: background .3s; }
+.etree-tool.open { background: rgba(60, 140, 230, .07); box-shadow: inset 3px 0 0 var(--accent); }
+.etree-tool.open > .etree-row { background: rgba(60, 140, 230, .12); }
+.etree-tool.open > .etree-row .name > span:last-child { color: #fff; font-weight: 600; }
+.etree-tool.open .etree-row.feature { border-bottom-color: rgba(60, 140, 230, .16); }
+.etree-tool.open > .etree-kids > div > :last-child { border-bottom-color: var(--border2); }
 .etree-row.leaf { cursor: default; }
 .etree-row.leaf .chev { visibility: hidden; }
 .etree-row.group { background: rgba(255, 255, 255, .025); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--steel2); }
@@ -372,6 +383,15 @@ h3 { font-size: 19px; }
 .mw-tools .sp { flex: 1; }
 .mw-body { position: relative; height: 320px; overflow: hidden; }
 .mw.tall .mw-body { height: 360px; }
+/* Echte Ansichten (tools/ProductShots): Hoehe aus dem Seitenverhaeltnis des Bildes, Bilder uebereinander, sanft ueberblendet */
+.mw.shot .mw-body { height: auto; background: #1f1f1f; }
+.mw.shot .mw-body img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s var(--ease); }
+.mw.shot .mw-body img.on { opacity: 1; }
+[data-zoom] { cursor: zoom-in; }
+.shot-zoom { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5, 7, 10, .88); cursor: zoom-out; overflow: auto; animation: fade-in .2s var(--ease); }
+.shot-zoom img { max-width: min(1520px, 100%); max-height: 100%; border-radius: 8px; border: 1px solid #3f3f46; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9); }
+@media (max-width: 860px) { .shot-zoom { align-items: flex-start; justify-content: flex-start; } .shot-zoom img { max-width: none; max-height: none; width: 1140px; } }
+@keyframes fade-in { from { opacity: 0; } }
 .mw-status { display: flex; gap: 14px; align-items: center; padding: 4px 10px; border-top: 1px solid #333337; background: #2a2a2d; color: #9a9aa0; font-size: 11px; height: 26px; }
 .mw-status .ok { color: #89d185; } .mw-status .warn { color: #cca700; } .mw-status .err { color: #f48771; }
 .caret { display: inline-block; width: 1px; height: 13px; background: #f1f1f1; vertical-align: -2px; animation: caret 1s steps(2) infinite; }
@@ -514,7 +534,9 @@ h3 { font-size: 19px; }
   section { padding: 72px 0; }
   .stats { grid-template-columns: 1fr 1fr; }
   .etree-cols { grid-template-columns: minmax(0, 1fr) repeat(4, 48px); }
+  .etree-head { padding: 6px 10px; }
   .etree-head .tools-col span { display: none; }
+  .etree-head .tools-col button { padding: 5px 7px; }
   .etree-head .edcol .ed { font-size: 10.5px; padding: 2px 6px; }
   .etree-row.feature { padding-left: 34px; }
 }
@@ -523,6 +545,7 @@ h3 { font-size: 19px; }
   .tool-cards, .cards, .plans, .pager { grid-template-columns: 1fr; }
   .hero { padding-top: 40px; }
   .mw-body { height: 280px; }
+  .mw.shot .mw-body { height: auto; }
   .m-split { grid-template-columns: 1fr; }
   .m-split > div + div { display: none; }
   .tier { grid-template-columns: 1fr; gap: 8px; }

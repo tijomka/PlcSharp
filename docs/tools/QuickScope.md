@@ -3,9 +3,9 @@
 # QuickScope
 
 [← Back to PLC#](../../README.md) · [Deutsch](QuickScope.de.md)
-<!-- summary: Record and analyse PLC signals over ADS or OPC UA with triggers and cursors – without XAE, TIA Portal or scope licenses. -->
+<!-- summary: Record and analyse PLC signals over ADS or OPC UA with triggers and cursors – straight from the controller. -->
 
-Record and analyse PLC variables without TwinCAT XAE or TIA Portal and without their scope licenses: Beckhoff over ADS, Siemens S7-1200/1500 over OPC UA.
+Record and analyse PLC variables straight from the controller, without opening the engineering project: Beckhoff over ADS, Siemens S7-1200/1500 over OPC UA.
 
 ## How it works
 

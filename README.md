@@ -5,7 +5,7 @@
 
 ## One toolset to rule them all
 
-**Programming, commissioning and diagnostics for Beckhoff TwinCAT 3 and Siemens TIA Portal – in the IDE you already use.**
+**Engineering, commissioning, diagnostics and maintenance for Beckhoff TwinCAT 3 and Siemens TIA Portal – in your IDE, next to TIA Portal or standalone.**
 
 [![Latest release](https://img.shields.io/github/v/release/tijomka/PlcSharp?label=release&color=56748F)](https://github.com/tijomka/PlcSharp/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/tijomka/PlcSharp/total?color=56748F)](https://github.com/tijomka/PlcSharp/releases)
@@ -18,19 +18,19 @@
 
 </div>
 
-PLC# takes the routine out of PLC work. Renumber a step chain with one hotkey, find any line of a project in seconds, format ST and SCL, check IO links before commissioning and diagnose a running machine – inside **Visual Studio 2022/2026**, the **TwinCAT XAE Shell** or the standalone **PLC# Companion**. Built by a PLC programmer for everyday work on real machines.
+PLC# is the booster for your PLC workflow: engineering, commissioning, diagnostics and maintenance for Beckhoff TwinCAT 3 and Siemens TIA Portal. It does not replace your engineering tools, it adds what they are missing – integrated into **Visual Studio 2022/2026** and the **TwinCAT XAE Shell**, running next to **TIA Portal** or standalone in the **PLC# Companion**.
 
 ## Why PLC#
 
 | | |
 |---|---|
-| ⏱️ **Hours saved, not minutes** | Jobs that take an afternoon by hand – renumbering step chains, hunting down IO links, comparing machine states, writing commissioning notes – take seconds. Less time at the keyboard, faster on site. |
-| 🩺 **Diagnosis without the heavy suite** | Check EtherCAT lines, ADS routes, target systems and live signals straight from the controller – without starting a slow, overloaded engineering environment and without its scope licenses. |
-| ⚡ **Fast by design** | Native Windows tools that run locally. Searching, analysing and formatting take milliseconds to seconds, even in large projects. No loading screens, no waiting for a cloud. |
-| 📴 **Works offline** | Activate once, then work without internet – in the plant network, on the commissioning laptop, behind the firewall. Every tool works offline. With a connection, the license is synchronised in the background (at least every 30 days). |
+| 🧩 **Three ways to work** | Integrated into Visual Studio and the TwinCAT XAE Shell, next to TIA Portal with hotkeys and context menu, or standalone in the Companion on the service laptop. One license covers all of them; hide the vendor you do not use. |
+| ⏱️ **Routine done in seconds** | Renumbering step chains, tracing IO links, comparing machine states, documenting blocks: work that used to fill an afternoon now takes a few clicks – leaving more time for the machine itself. |
+| 🩺 **Diagnostics at the machine** | Check EtherCAT lines, ADS routes, target systems, step chains and live signals straight from the controller – quickly, without opening the complete engineering project first. |
+| 🛠️ **Built for maintenance, too** | Maintenance teams build their own dashboards and tools for any plant and keep them on the desktop as widgets: the values that matter, at a glance. |
+| 📴 **Works offline** | Activate once, then work without internet – in the plant network, on the service laptop, behind the firewall. Every tool works offline. With a connection, the license is synchronised in the background (at least every 30 days). |
 | 🧠 **AI Chat for in-depth work** | The AI Chat drives all PLC# tools and analyses automatically – with access to PLC code and live values – for in-depth development and diagnosis. With your own AI account or a local model (Ollama, LM Studio), always within your edition; writes only after your confirmation. |
-| 🔒 **Your project stays yours** | Everything runs on your PC. Only license and update checks go online (plus the AI Chat if you choose a cloud provider). PLC# never writes to a PLC without asking first. |
-| 🧩 **One toolset, two worlds** | The same tools for Beckhoff TwinCAT 3 and Siemens TIA Portal, in Visual Studio, the XAE Shell and the Companion. One license covers all of them; hide the vendor you do not use. |
+| 🔒 **Your project stays yours** | Everything runs locally and fast on your PC, even in large projects. Only license and update checks go online (plus the AI Chat if you choose a cloud provider). PLC# never writes to a PLC without asking first. |
 
 ## Tools
 
@@ -45,6 +45,7 @@ Three groups, one sentence each – every name links to a short guide.
 |---|---|:---:|:---:|:---:|:---:|:---:|
 | [**Solution Explorer**](docs/tools/ProjectExplorer.md) | Pick a TwinCAT or TIA project once – every tool works with it, no more folder dialogs. | ✔ | ✔ |  | ✔ | Free* |
 | [**Case-Of Refresh**](docs/tools/CaseOfRefresh.md) | Renumber a CASE step chain with one hotkey – every jump follows automatically. | ✔ | ✔ | ✔ | ✔ | Basic* |
+| [**CodeSnippets**](docs/tools/CodeSnippets.md) | Your own library of reusable ST/SCL blocks – insert by drag and drop, copy or hotkey. | ✔ | ✔ | ✔ | ✔ | Basic* |
 | [**RegionExplorer**](docs/tools/RegionExplorer.md) | Outline of the open POU with regions and step chains – one click jumps to the line. | ✔ | ✔ | ✔ | ✔ | Basic* |
 | [**QuickCommand**](docs/tools/TextTransform.md) | Hotkeys in the TIA Portal SCL editor: renumber step chains, store snippets – no Openness needed. |  | ✔ |  | ✔ | Basic |
 | [**POU Editor**](docs/tools/PouEditor.md) | Read and change a POU on the commissioning laptop without starting TwinCAT XAE or Visual Studio. | ✔ | ✔ |  | ✔ | Pro |
@@ -54,7 +55,6 @@ Three groups, one sentence each – every name links to a short guide.
 | [**Library Inventory**](docs/tools/LibraryInventory.md) | Which libraries the TwinCAT PLC projects use in which version – compared across projects and with the local repository. | ✔ |  | ✔ | ✔ | Pro |
 | [**ST/SCL Formatter**](docs/tools/StFormatter.md) | Formats ST and SCL consistently with one hotkey – indentation, spacing, keyword case, aligned declarations. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**Create documentation**](docs/tools/BlockDoc.md) | Generate a readable documentation of blocks from the code: interface tables, regions, step chains and calls, as Markdown or HTML. | ✔ | ✔ |  | ✔ | Pro |
-| [**CodeSnippets**](docs/tools/CodeSnippets.md) | Your own library of reusable ST/SCL blocks – insert by drag and drop, copy or hotkey. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**QuickSearch**](docs/tools/QuickSearch.md) | Find any text in a TwinCAT project while you type and jump straight to the line. | ✔ |  | ✔ | ✔ | Pro |
 | [**LineId Cleaner**](docs/tools/LineIdCleaner.md) | Removes the LineIds blocks TwinCAT writes on every build, so Git diffs show only real changes. | ✔ |  | ✔ | ✔ | Pro |
 | [**TIA Portal Explorer**](docs/tools/TiaExplorer.md) | Browse blocks, data types and tags of a running TIA Portal and edit SCL in a fast editor. |  | ✔ | ✔ |  | Ultimate |
@@ -82,7 +82,7 @@ Three groups, one sentence each – every name links to a short guide.
 | [**Target Inspector**](docs/tools/TargetInspector.md) | Read TwinCAT version, state, boot project and library versions of a controller – without the engineering project. | ✔ |  |  | ✔ | Pro |
 | [**EtherCAT Diagnostics**](docs/tools/EtherCatDiagnostics.md) | Draws the EtherCAT line with live state and CRC errors per port, so the faulty cable is found in seconds. | ✔ |  | ✔ | ✔ | Ultimate |
 | [**MiniScope**](docs/tools/MiniScope.md) | Drag a few variables into a small always-on-top window and watch them live – no scope project needed. | ✔ | ✔ | ✔ | ✔ | Ultimate |
-| [**QuickScope**](docs/tools/QuickScope.md) | Record and analyse PLC signals over ADS or OPC UA with triggers and cursors – without XAE, TIA Portal or scope licenses. | ✔ | ✔ |  | ✔ | Ultimate |
+| [**QuickScope**](docs/tools/QuickScope.md) | Record and analyse PLC signals over ADS or OPC UA with triggers and cursors – straight from the controller. | ✔ | ✔ |  | ✔ | Ultimate |
 | [**Performance Analysis**](docs/tools/PerformanceAnalysis.md) | Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 
 <sub>* More features in a higher edition – see the tool page. VS / XAE: Visual Studio 2022/2026 and TwinCAT XAE Shell.</sub>
@@ -121,7 +121,7 @@ All files are attached to every release. The setup contains everything and also 
 
 | | Basic | Pro | Ultimate |
 |---|:---:|:---:|:---:|
-| Price per year (net) | **39 €** | **79 €** | **99 €** |
+| Price per year (net) | **59 €** | **99 €** | **129 €** |
 | Devices | 2 | 2 | 2 |
 | Tools | Basic tools | Everything in Basic, plus the Pro tools | Everything in Pro, plus the Ultimate tools |
 

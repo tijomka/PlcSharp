@@ -114,7 +114,13 @@
       card.classList.toggle('hide', !ok);
       if (ok) shown++;
     });
-    $$('.tools-group').forEach(function (g) { g.hidden = !$('.tool-card:not(.hide)', g); });
+    $$('.tools-group').forEach(function (g) {
+      var visible = $$('.tool-card:not(.hide)', g).length, n = $('h3 .n', g);
+      g.hidden = !visible;
+      if (n) n.textContent = visible;
+    });
+    // Plattform-Filter sichtbar machen: das andere Plattform-Etikett tritt zurueck
+    root.setAttribute('data-platform', platform);
     var empty = $('.tools-empty'); if (empty) empty.style.display = shown ? 'none' : 'block';
   }
   if (search) search.addEventListener('input', applyFilter);
