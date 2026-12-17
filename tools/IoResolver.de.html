@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IO-Resolver &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal</title>
+<meta name="description" content="Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable h&#228;ngt – auch &#252;ber Byte-Arrays – und findet doppelte und fehlende Verkn&#252;pfungen.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/IoResolver.de.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/IoResolver.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/IoResolver.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IO-Resolver &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal">
+<meta property="og:description" content="Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable h&#228;ngt – auch &#252;ber Byte-Arrays – und findet doppelte und fehlende Verkn&#252;pfungen.">
+<meta property="og:url" content="https://plcsharp.dev/tools/IoResolver.de.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../de.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="IoResolver.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Men&uuml;" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Inbetriebnahme</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Ethernet"/></svg></span><h1>IO-Resolver</h1></div>
+      <p class="lead">Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable h&#228;ngt – auch &#252;ber Byte-Arrays – und findet doppelte und fehlende Verkn&#252;pfungen.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="IoResolver" role="img" aria-label="Animierte Darstellung mit Beispieldaten: IO-Resolver"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Voller Funktionsumfang</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#verknuepfen">Verkn&#252;pfen</a><a href="#befunde">Befunde</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
+    <article class="guide reveal">
+<p>Zeigt zu jeder Variable mit AT-Adresse, an welcher Klemme und welchem Kanal sie h&#228;ngt – auch dann, wenn die Klemmen nicht einzeln, sondern bitweise auf ein Byte-Array verkn&#252;pft sind (<code>aIn AT %IB0 : ARRAY[…] OF BYTE</code>, Variablen absolut <code>AT %IX135.4</code>, Adressen wie im EPLAN). TwinCAT zeigt diese Zuordnung sonst nirgends als Spalte.</p>
+<h2 id="so-geht-s">So geht&#39;s</h2>
+<ol><li><strong>Projekt:</strong> In der Companion folgt das Tool dem gew&#228;hlten TwinCAT-Projekt, in Visual Studio der ge&#246;ffneten Projektmappe. Sonst <em>Durchsuchen</em> und eine <code>.tsproj</code>, <code>.sln</code> oder <code>.plcproj</code> w&#228;hlen.</li><li><strong>Einlesen:</strong> Liest die Verkn&#252;pfungen aus der <code>.tsproj</code> und die Deklarationen aller GVLs und POUs. Das Projekt wird nicht ver&#228;ndert.</li><li><strong>Tabelle:</strong> Variable &#183; Adresse &#183; Klemme &#183; Kanal &#183; Kommentar &#183; <em>Verkn&#252;pft mit</em> (z. B. <code>.aIn[135].4</code>). Der Tooltip der Klemme zeigt den ganzen Ger&#228;tepfad.</li><li><strong>Filtern:</strong> Suchfeld f&#252;r Variable, Adresse, Klemme, Kanal oder Kommentar (mehrere Begriffe mit Leerzeichen, z. B. <code>EL1008 s05</code>); die Chips zeigen <em>Alle</em>, <em>Eing&#228;nge</em> oder <em>Ausg&#228;nge</em>. Ein Klick auf eine Kennzahl (verkn&#252;pft, nicht verkn&#252;pft, doppelt, freie Kan&#228;le) zeigt nur diese Kategorie, ein zweiter Klick wieder alle.</li><li><strong>Gruppieren (optional):</strong> <em>Byte</em> fasst die Zeilen je Byte im Prozessabbild zusammen (%IB135 mit den beteiligten Klemmen), <em>Klemme</em> je Klemme mit Ger&#228;tepfad. Gruppen klappen per Klick auf den Kopf oder mit ←/→ auf und zu; die Wahl bleibt gespeichert.</li><li><strong>Springen:</strong> Doppelklick oder Enter &#246;ffnet die Deklaration der Variable.</li><li><strong>Export:</strong> <em>CSV</em> speichert die gefilterte Tabelle (Semikolon, f&#252;r Excel).</li></ol>
+<h2 id="verknuepfen">Verkn&#252;pfen</h2>
+<p>Umschalter <em>Verkn&#252;pfen</em> zeigt den IO-Baum mit Spalten (Name, Typ, Kan&#228;le, Byte, Versatz, geplante Adresse, aktuelle Verkn&#252;pfung).</p>
+<ul><li><strong>Byte-Verkn&#252;pfung</strong> (wie bei Siemens): Jede Klemme bekommt ein Byte und bei 2-/4-Kanal-Klemmen einen Versatz (z. B. zweite EL1104 auf Byte 11 mit Versatz 4). Die Kan&#228;le landen dann auf dem Byte-Array (<code>i_status_byte[11].4</code> = <code>%IX11.4</code>), die Variablen werden wie gewohnt mit <code>AT %IX11.4</code> deklariert. Voraussetzung: je Richtung ein Byte-Array ab Byte 0, mindestens so gro&#223; wie das h&#246;chste Byte. <em>GVL anlegen</em> erzeugt bzw. vergr&#246;&#223;ert daf&#252;r die GVL <code>PlcSharp</code>; danach das PLC-Projekt &#252;bersetzen. <em>Vorschl&#228;ge</em> f&#252;llt leere Byte-Felder aus dem Klemmennamen (<code>BZI11_4</code> → Byte 11, Versatz 4).</li><li><strong>Einzeln / Mehrfach</strong>: Kan&#228;le im Baum und Variablen rechts w&#228;hlen (Strg/Umschalt f&#252;r mehrere), <em>Verkn&#252;pfen</em> (Strg+L) &#252;bernimmt sie der Reihe nach als geplante Verkn&#252;pfung (erst <em>&#220;bernehmen</em> schreibt). Alternativ Variablen aus der Tabelle (Name, Datentyp, Richtung, Kommentar) auf einen Kanal ziehen: die erste bekommt den Kanal, die weiteren die folgenden Kan&#228;le gleicher Richtung in derselben Klemme. <em>Verwerfen</em> setzt alles Geplante zur&#252;ck, Strg+Z / Strg+Y machen Schritte r&#252;ckg&#228;ngig bzw. wiederholen sie. Die Breite der Variablentabelle l&#228;sst sich am Teiler zwischen Baum und Tabelle ziehen.</li><li><strong>Umbenennen</strong>: Namen von Kopplern und Klemmen direkt im Baum &#228;ndern.</li><li><strong>Sicherheitsklemmen</strong> (TwinSAFE, z. B. EL1904, EL6910) tragen ein gelbes Badge „FS“ (FailSafe) und sind hier aus Sicherheitsgr&#252;nden nicht verkn&#252;pfbar; sie werden direkt in Visual Studio bzw. der XAE Shell bearbeitet.</li><li><strong>Ger&#228;tebilder</strong> kommen aus dem Projekt bzw. den installierten Ger&#228;tebeschreibungen (ESI). Fehlt eins, sucht der Globus-Knopf die Ger&#228;tebeschreibung online.</li><li><strong>&#220;bernehmen</strong> pr&#252;ft vorher auf &#220;berschneidungen, fehlende oder zu kleine Byte-Arrays und ung&#252;ltige Namen, fragt nach und schreibt dann in das ge&#246;ffnete TwinCAT-Projekt (Visual Studio bzw. XAE Shell). In der Companion wird nur geplant.</li></ul>
+<h2 id="befunde">Befunde</h2>
+<ul><li><strong>Gelbes Dreieck – nicht verkn&#252;pft:</strong> Die Variable hat eine absolute Adresse, an der im IO-Baum kein Kanal h&#228;ngt.</li><li><strong>Rotes Symbol – doppelte Adresse:</strong> Mehrere Variablen liegen auf derselben Adresse (oft eine Reserve-Variable auf einem belegten Bit).</li><li><strong>Graues Symbol – freier Kanal:</strong> Der Kanal ist mit dem Byte-Array verkn&#252;pft, aber keine Variable nutzt diese Adresse.</li></ul>
+<h2 id="gut-zu-wissen">Gut zu wissen</h2>
+<ul><li>Variablen in Funktionsbausteinen (<code>AT %I*</code> in einem FB) erscheinen mit dem Namen aus TwinCAT, ohne Datentyp und Kommentar.</li><li>Verkn&#252;pfungen ohne Gr&#246;&#223;enangabe (z. B. Bit 0 einer Klemme) werden bis zur n&#228;chsten Verkn&#252;pfung im selben Byte gerechnet.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="WriteJournal.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Schreibprotokoll</b></a>
+      <a class="card next" href="CommissioningReport.de.html"><small>N&auml;chstes Tool</small><b>IBN-Protokoll<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Probier es an deinem Projekt aus</h2>
+      <p>7 Tage kostenlos mit allen Tools. Alle Tools laufen offline &ndash; im Anlagennetz, auf dem IBN-Laptop, hinter der Firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programmieren, in Betrieb nehmen und diagnostizieren f&uuml;r Beckhoff TwinCAT 3 und Siemens TIA Portal.</p></div>
+      <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
+      <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
+    </div>
+    <div class="fine"><p>PLC# ist ein Produkt von Thomas Ditz, Turnstr. 29, 66953 Pirmasens.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

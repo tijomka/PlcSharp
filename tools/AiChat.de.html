@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Chat &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal</title>
+<meta name="description" content="Chat mit dem eigenen KI-Konto, das PLC# steuert: Variablen suchen, Werte lesen, Signale aufzeichnen, Dashboards anlegen, Diagnosedaten auswerten; mit lokalem Modell komplett offline, Claude Code &#252;ber MCP.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/AiChat.de.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/AiChat.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/AiChat.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI-Chat &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal">
+<meta property="og:description" content="Chat mit dem eigenen KI-Konto, das PLC# steuert: Variablen suchen, Werte lesen, Signale aufzeichnen, Dashboards anlegen, Diagnosedaten auswerten; mit lokalem Modell komplett offline, Claude Code &#252;ber MCP.">
+<meta property="og:url" content="https://plcsharp.dev/tools/AiChat.de.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../de.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="AiChat.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Men&uuml;" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Inbetriebnahme</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Message"/></svg></span><h1>AI-Chat</h1></div>
+      <p class="lead">Chat mit dem eigenen KI-Konto, das PLC# steuert: Variablen suchen, Werte lesen, Signale aufzeichnen, Dashboards anlegen, Diagnosedaten auswerten; mit lokalem Modell komplett offline, Claude Code &#252;ber MCP.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-free">Kostenlos+</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="AiChat" role="img" aria-label="Animierte Darstellung mit Beispieldaten: AI-Chat"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-free">Kostenlos</span><p>Chat mit dem eigenen KI-Konto oder komplett offline mit einem lokalen Modell, Antworten aus den PLC#-Anleitungen, Claude Code &#252;ber MCP</p></div>
+<div class="tier reveal"><span class="ed ed-basic">Basic</span><p>Nutzt die PLC#-Tools deiner Edition: Variablen suchen, Werte lesen, nach deiner Best&#228;tigung schreiben</p></div>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Dazu die Pro-Tools und ihre Ergebnisse, z. B. Schrittketten mit gemessenen Schrittzeiten</p></div>
+<div class="tier reveal"><span class="ed ed-ultimate">Ultimate</span><p>Dazu Signale aufzeichnen und auswerten (QuickScope) und alle Diagnosedaten</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#voraussetzungen">Voraussetzungen</a><a href="#kostenlos-starten">Kostenlos starten</a><a href="#komplett-offline">Komplett offline</a><a href="#so-geht-s">So geht&#39;s</a><a href="#werkzeuge-der-ki">Werkzeuge der KI</a><a href="#vorhandene-daten-und-tools-nutzen">Vorhandene Daten und Tools nutzen</a><a href="#hinweise">Hinweise</a></nav>
+    <article class="guide reveal">
+<p>Ein einfacher Chat mit deinem <strong>eigenen</strong> KI-Konto (Claude, ChatGPT, Gemini oder ein lokales Modell). Die KI bekommt Werkzeuge von PLC#. Damit sucht sie Variablen, liest Werte, zeichnet Signale auf und legt QuickDashboards an. Gedacht ist der Chat f&#252;r Projektvorbereitung und Inbetriebnahme, wenn Internet da ist. Ohne Internet geht es mit einem lokalen Modell.</p>
+<p>Du kannst die KI auch einfach fragen, wie PLC# funktioniert („Wie zeichne ich mit QuickScope auf?“). Sie antwortet aus den mitgelieferten Anleitungen der Tools.</p>
+<h2 id="voraussetzungen">Voraussetzungen</h2>
+<ul><li>Ein <strong>API-Schl&#252;ssel</strong> des Anbieters. Ein Chat-Abo (Claude Pro, ChatGPT Plus) reicht nicht. Die Nutzung rechnet der Anbieter &#252;ber dein Konto ab.</li><li>Oder ein lokaler Server mit OpenAI-kompatibler API (Ollama, LM Studio).</li></ul>
+<h2 id="kostenlos-starten">Kostenlos starten</h2>
+<ul><li><strong>Gemini Flash:</strong> Google AI Studio gibt mit einem Google-Konto einen kostenlosen Schl&#252;ssel, ohne Zahlungsmittel. Die Flash-Modelle laufen in einem kostenlosen Kontingent mit Tageslimit. Im kostenlosen Kontingent darf Google die Eingaben zur Verbesserung nutzen: keine vertraulichen Projektdaten senden.</li><li><strong>Lokales Modell:</strong> Mit Ollama oder LM Studio l&#228;uft das Modell auf deinem Rechner, ohne Konto und ohne Internet. Die Qualit&#228;t h&#228;ngt vom Modell und vom Rechner ab.</li><li>Claude (auch Haiku) und ChatGPT haben kein kostenloses API-Kontingent.</li><li>Im leeren Chat bietet PLC# beide kostenlosen Wege mit einem Klick an.</li><li>F&#252;r Steuerungswerte eine Verbindung wie bei QuickDashboard:</li><li>Visual Studio/XAE: das TwinCAT-Projekt der aktiven Datei.</li><li>Companion: eine gespeicherte ADS- oder OPC-UA-Verbindung.</li></ul>
+<h2 id="komplett-offline">Komplett offline</h2>
+<p>Mit einem lokalen Modell arbeitet der AI-Chat ohne Internet: im Anlagennetz, auf dem IBN-Laptop, hinter der Firewall. Alle Werkzeuge, die abgelegten Daten und die Hilfe laufen lokal; nichts verl&#228;sst den Rechner. Oben in der Eingabe steht dann die gr&#252;ne Pille <em>Offline</em>.</p>
+<ol><li><strong>Ollama</strong> (ollama.com) oder <strong>LM Studio</strong> (lmstudio.ai) installieren, solange noch Internet da ist, und ein Modell laden, das Werkzeuge kann, zum Beispiel <code>ollama pull qwen2.5</code> (oder <code>qwen3</code>, <code>llama3.1</code>, <code>gpt-oss</code>). In LM Studio den lokalen Server einschalten.</li><li>Im leeren Chat <em>Lokales Modell (offline)</em> klicken oder in den Einstellungen <em>Suchen</em>. PLC# findet den Server (eingetragene URL, Ollama auf Port 11434, LM Studio auf Port 1234), &#252;bernimmt die Modelle und w&#228;hlt eines mit Werkzeugen.</li><li>Kann ein Modell keine Werkzeuge, sagt der Chat das und nennt geeignete Modelle. Antwortet der Server nicht, kommt der Hinweis, ihn zu starten.</li></ol>
+<p>Tipp: Kleine Modelle (7–8 B) laufen auch ohne Grafikkarte, sind aber langsamer und ungenauer als Cloud-Modelle. F&#252;r lange Werkzeuglisten in Ollama einen gr&#246;&#223;eren Kontext einstellen (<code>OLLAMA_CONTEXT_LENGTH=16384</code>). Lokale Agenten mit MCP-Unterst&#252;tzung (z. B. LM Studio) k&#246;nnen die PLC#-Werkzeuge auch &#252;ber den MCP-Server nutzen.</p>
+<h2 id="so-geht-s">So geht&#39;s</h2>
+<ol><li><strong>&#214;ffnen:</strong> In Visual Studio/XAE &#252;ber <em>Erweiterungen</em> → <em>PLC#</em> → <em>AI-Chat</em>, in der Companion &#252;ber <em>Inbetriebnahme</em> → <em>AI-Chat</em>.</li><li><strong>Schl&#252;ssel eintragen:</strong> Das Zahnrad &#246;ffnet die Einstellungen. Dort tr&#228;gst du je Anbieter den API-Schl&#252;ssel ein. Er wird verschl&#252;sselt gespeichert und ist nur f&#252;r deinen Windows-Benutzer lesbar. F&#252;r einen lokalen Server gibst du die URL an, zum Beispiel <code>http://localhost:11434/v1</code>.</li><li><strong>Modell w&#228;hlen:</strong> Anbieter und Modell w&#228;hlst du unten in der Eingabe. Sie gelten f&#252;r den angezeigten Chat und sind die Vorgabe f&#252;r neue Chats. Der Pfeilkreis l&#228;dt die Modelle, die dein Schl&#252;ssel nutzen darf. Einen Modellnamen kannst du auch direkt eingeben.</li><li><strong>Chatten:</strong> Die Nachricht unten eingeben. <code>Enter</code> sendet, <code>Umschalt+Enter</code> macht einen Zeilenumbruch. Werkzeugaufrufe der KI erscheinen als kleine Zeile; das Ergebnis steht im Tooltip. <em>Stopp</em> bricht eine laufende Antwort ab.</li><li><strong>Chats ordnen (wie bei CodeSnippets):</strong></li><li><code>+</code> legt einen neuen Chat im gew&#228;hlten Ordner bzw. im Ordner des offenen Chats an. Der Papierkorb l&#246;scht den angezeigten Chat.</li><li>Der Ordnerknopf legt einen Ordner mit Name und Farbe an. Unterordner, Bearbeiten und L&#246;schen gibt es per Rechtsklick. Beim L&#246;schen eines Ordners wandert sein Inhalt eine Ebene nach oben.</li><li>Chats und Ordner ziehst du auf einen Ordner, um sie zu verschieben. Ordner lassen sich auch sortieren. Ohne Ziehen geht es per Rechtsklick › <em>Verschieben nach</em>.</li><li>Je Ordner steht der neueste Chat oben.</li><li>Den Titel &#228;nderst du oben in der Werkzeugzeile, per Doppelklick oder mit <code>F2</code> in der Liste.</li><li>Das Feld &#252;ber der Liste filtert nach Titel, Ordner und Text.</li><li>Der Listenknopf ganz links klappt die Liste ein und aus.</li><li><strong>Als schmales Seitenfenster:</strong> Unter etwa 560 Pixel Breite stellt sich das Fenster um. Die Liste liegt dann bei Bedarf &#252;ber dem Chat und schlie&#223;t sich nach der Auswahl eines Chats. Anbieter und Modell stehen immer unten in der Eingabe und zeigen im schmalen Fenster kurze Namen.</li><li><strong>Dateien anh&#228;ngen:</strong> Mit der B&#252;roklammer links in der Eingabe oder durch Ziehen auf den Chat h&#228;ngst du Textdateien an (Code, TcPOU/XML, CSV, JSON, Log, bis 4 MB). CSV-Dateien mit Zahlen wertet die KI wie eine Aufnahme aus.</li><li><strong>R&#252;ckfragen:</strong> Fehlt der KI eine Angabe, fragt sie &#252;ber der Eingabe nach: mit Antworten zum Anklicken und/oder einem Eingabefeld. <em>&#220;berspringen</em> l&#228;sst sie ohne Antwort weitermachen.</li><li><strong>Code &#252;bernehmen:</strong> Codebl&#246;cke stehen als Karte mit Sprache und Kopierknopf. ST und SCL sind farbig wie im Editor.</li><li><strong>Schnelleingabe:</strong> <code>Strg+Umschalt+Alt+A</code> &#246;ffnet eine kleine Sprechblase am Cursor, ohne das gro&#223;e Fenster. Prompt eingeben (oder sprechen), <code>Enter</code> sendet, die Antwort erscheint in der Blase. Oben: <em>Hauptchat</em> &#246;ffnet den Chat im AI-Chat-Fenster, der Pin h&#228;lt die Blase im Vordergrund, <code>X</code> oder <code>Esc</code> schlie&#223;t. In der Companion l&#228;sst sich das K&#252;rzel unter QuickCommand &#228;ndern oder abschalten.</li><li><strong>Spracheingabe:</strong> Das Mikrofon neben der B&#252;roklammer startet das Diktat mit der Windows-Spracherkennung (offline). Die erkannten S&#228;tze landen im Eingabefeld; pr&#252;fen und senden. Erneut klicken beendet. Fehlt die Spracherkennung, das Sprachpaket mit Spracherkennung in den Windows-Einstellungen hinzuf&#252;gen (oder <code>Win+H</code> nutzen).</li><li><strong>Schreiben in die Steuerung:</strong> Will die KI einen Wert schreiben, erscheint &#252;ber der Eingabe ein gelber Hinweis mit Variable und Wert. Erst der Blitz schreibt, <em>Ablehnen</em> verwirft.</li><li><strong>Claude Code verbinden (MCP):</strong></li><li>In den Einstellungen <em>MCP-Server an</em> einschalten.</li><li><em>Befehl kopieren</em> klicken und den kopierten Befehl im Terminal ausf&#252;hren (<code>claude mcp add … plcsharp …</code>).</li><li>Danach nutzt Claude Code dieselben Werkzeuge, solange das AI-Chat-Fenster offen ist.</li></ol>
+<p>Der Server lauscht nur auf <code>127.0.0.1</code> und verlangt ein Token. <em>Neues Token</em> macht den alten Zugang ung&#252;ltig.</p>
+<h2 id="werkzeuge-der-ki">Werkzeuge der KI</h2>
+<div class="table-wrap"><table><tr><th>Werkzeug</th><th>Zweck</th></tr><tr><td><code>plc_list_connections</code></td><td>Verbindungen anzeigen</td></tr><tr><td><code>plc_find_symbols</code></td><td>Variablen suchen</td></tr><tr><td><code>plc_read</code></td><td>Aktualwerte lesen</td></tr><tr><td><code>plc_write</code></td><td>Einen Wert schreiben, nur nach deiner Best&#228;tigung</td></tr><tr><td><code>plc_record</code></td><td>Bis 60 s aufzeichnen und auswerten (Min, Max, Mittelwert, Flanken). Braucht Ultimate (QuickScope)</td></tr><tr><td><code>dashboard_list</code> / <code>dashboard_create</code></td><td>QuickDashboards anzeigen bzw. anlegen. Neue Dashboards erscheinen sofort in QuickDashboard</td></tr><tr><td><code>plcsharp_help_list</code> / <code>_read</code> / <code>_search</code></td><td>Die Anleitungen der PLC#-Tools auflisten, lesen und durchsuchen (f&#252;r Fragen zu PLC#)</td></tr><tr><td><code>plcsharp_status</code></td><td>Edition, freigegebene Werkzeuge, offene Tools und vorhandene Daten</td></tr><tr><td><code>plcsharp_data_list</code> / <code>_read</code> / <code>_analyze</code></td><td>Vorhandene Ergebnisse der Tools lesen und Aufnahmen auswerten</td></tr><tr><td><code>plcsharp_actions</code> / <code>plcsharp_run</code></td><td>Funktionen ge&#246;ffneter Tools ansto&#223;en</td></tr><tr><td><code>ask_user</code></td><td>R&#252;ckfrage an dich, nur im Chat</td></tr></table></div>
+<h2 id="vorhandene-daten-und-tools-nutzen">Vorhandene Daten und Tools nutzen</h2>
+<p>Die KI arbeitet wie ein Assistent: Sie schaut zuerst, was PLC# schon wei&#223;, und nutzt die Funktionen der Tools, statt alles selbst neu zu ermitteln. Das spart Zeit und Kosten.</p>
+<ul><li><strong>Abgelegte Ergebnisse:</strong> Die eingelesene EtherCAT-Topologie mit Online-Diagnose, der letzte PROFINET-Scan (TIA Hardware), die Schrittketten mit gemessenen Schrittzeiten, Aufnahmen aus QuickScope und von der KI sowie angeh&#228;ngte Dateien. Sie bleiben auch nach dem Neustart erhalten (die letzten 40).</li><li><strong>Funktionen offener Tools:</strong> Solange ein Tool offen ist, kann die KI dort etwas ansto&#223;en, zum Beispiel die EtherCAT-Topologie lesen und kurz online diagnostizieren, einen PROFINET-Scan starten, Schrittketten einige Sekunden online beobachten oder die Aufnahmen des QuickScope-Projekts &#252;bernehmen. Danach ist alles wie vorher (Online nur so lange wie n&#246;tig).</li><li><strong>Edition:</strong> Die KI nutzt nur, was deine Edition enth&#228;lt. In der Testversion gelten die Tageslimits der Tools.</li></ul>
+<h2 id="hinweise">Hinweise</h2>
+<ul><li>Was du teilst (Variablennamen, Werte), geht an den gew&#228;hlten Anbieter. Mit einem lokalen Modell bleibt alles auf dem Rechner.</li><li>Chats liegen unter <code>%AppData%\PlcSharp\AiChat</code>.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="TiaExplorer.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>TIA Portal Explorer</b></a>
+      <a class="card next" href="TiaHardware.de.html"><small>N&auml;chstes Tool</small><b>TIA Hardware<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Probier es an deinem Projekt aus</h2>
+      <p>7 Tage kostenlos mit allen Tools. Alle Tools laufen offline &ndash; im Anlagennetz, auf dem IBN-Laptop, hinter der Firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programmieren, in Betrieb nehmen und diagnostizieren f&uuml;r Beckhoff TwinCAT 3 und Siemens TIA Portal.</p></div>
+      <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
+      <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
+    </div>
+    <div class="fine"><p>PLC# ist ein Produkt von Thomas Ditz, Turnstr. 29, 66953 Pirmasens.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

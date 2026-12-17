@@ -4,6 +4,8 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](ProjectExplorer.md)
 <!-- summary: Projekt einmal wählen – alle Tools arbeiten damit, ohne erneute Ordnerauswahl. -->
+<!-- edition: Free | Ein TwinCAT- oder TIA-Projekt für alle Tools -->
+<!-- edition: Pro | Mappen mit mehreren Projekten, Bausteine direkt öffnen -->
 
 Zentrale Projektauswahl der Companion für Beckhoff und Siemens. Das gewählte Projekt nutzen die Tools direkt – QuickSearch, LineId Cleaner, Target Inspector und TIA Explorer fragen nicht mehr selbst nach einem Ordner. Gemerkte Projekte bringen dich am nächsten Tag mit einem Klick wieder hinein.
 

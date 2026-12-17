@@ -44,6 +44,10 @@ Für seltene Fehler: Trigger einschalten, Modus *Wiederholt* wählen und unter *
 - Die Statusleiste zeigt mit rotem Punkt, dass der Trigger aktiv ist und wie oft er ausgelöst hat; ein Klick öffnet QuickScope.
 - Solange aufgenommen wird, gibt es ein eigenes Tray-Symbol mit rotem Punkt. Bei verstecktem Fenster meldet eine Sprechblase jede Auslösung; Rechtsklick beendet die Aufnahme.
 
+## CSV importieren
+
+*Datei › CSV importieren …* liest Zeitreihen aus einer CSV- oder Textdatei als Aufnahme: den eigenen CSV-Export, einen Export aus TwinCAT Scope View (Zeit/Wert-Paare je Kanal) oder Tabellen mit Zeit- bzw. Datumsspalte. Trennzeichen (`;`, Tab, `,`), Dezimalkomma und die Einheit der Zeitspalte (`[s]`, `[ms]` …) werden erkannt. Die Aufnahme lässt sich wie jede andere anzeigen, vergleichen und als Referenzkurve setzen; fehlende Kanäle werden im ersten Diagramm angelegt.
+
 ## Gut zu wissen
 
 - Je Variable und Aufnahme höchstens 1 000 000 Werte (bei 1 ms also 1000 s).

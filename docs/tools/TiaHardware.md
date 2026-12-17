@@ -4,6 +4,8 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](TiaHardware.de.md)
 <!-- summary: All devices and modules of a TIA project as table and topology, plus a PROFINET scan against the project. -->
+<!-- edition: Free | Devices as table and topology, PROFINET scan and compare, flash, assign name and IP – also without a license -->
+<!-- edition: Pro | Create scanned devices in TIA and apply addresses -->
 
 Shows all devices and modules of the connected TIA project as a compact table: PROFINET name, IP address, inputs, outputs, article number, firmware, subnet mask, subnet, IO system, device number, slot and comment. Devices with an installed GSDML show their symbol. Only what you explicitly apply is written to the project (start addresses, scanned devices).
 

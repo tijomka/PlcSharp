@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross references &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<meta name="description" content="See where a variable is declared, read, written or called – without opening XAE.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/CrossReference.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CrossReference.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CrossReference.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cross references &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:description" content="See where a variable is declared, read, written or called – without opening XAE.">
+<meta property="og:url" content="https://plcsharp.dev/tools/CrossReference.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="CrossReference.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Link"/></svg></span><h1>Cross references</h1></div>
+      <p class="lead">See where a variable is declared, read, written or called – without opening XAE.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="CrossReference" role="img" aria-label="Animated illustration with sample data: Cross references"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Full feature set</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to-companion">How to (Companion)</a><a href="#check-project">Check project</a><a href="#access-kinds">Access kinds</a><a href="#rules">Rules</a></nav>
+    <article class="guide reveal">
+<p>Shows where a variable is declared, read, written or called – like the cross reference list in TwinCAT, but without XAE. One click in the POU editor is enough.</p>
+<h2 id="how-to-companion">How to (Companion)</h2>
+<ol><li><strong>Choose a variable:</strong> Click a variable in the POU editor. <code>Shift+F12</code> or <em>Find all references</em> in the context menu opens the window at the bottom below the editor.</li><li><strong>Read:</strong> The references are grouped by section (POU, methods, actions). Each row shows the access, the line number and the code line with the name highlighted.</li><li><strong>Filter:</strong> <em>All</em>, <em>Read</em>, <em>Write</em> or <em>Calls</em>.</li><li><strong>Jump:</strong> A click (or <code>Enter</code>) on a reference opens it in the POU editor.</li></ol>
+<h2 id="check-project">Check project</h2>
+<p>The <em>Check project</em> toggle in the header lists the variables of the whole project that are <strong>never used</strong>, <strong>only written</strong> or <strong>only read</strong> – grouped by block, with the count per category in the chips. A click (or <code>Enter</code>) jumps to the declaration, <em>Refresh</em> checks again, clicking the toggle again shows the cross references.</p>
+<ul><li>Calling an instance counts as read and write; variables of a block also count in derived blocks (<code>EXTENDS</code>).</li><li>Inputs and outputs are only checked for whether the block uses them at all. Constants, parameters with an initial value and <code>AT %I</code>/<code>AT %Q</code> do not count as</li></ul>
+<h2 id="access-kinds">Access kinds</h2>
+<ul><li><strong>Declaration</strong> – the line in the declaration part.</li><li><strong>Write</strong> – assignment <code>x := …</code>, call output <code>fb(Q =&gt; x)</code>, <code>S=</code>/<code>R=</code> and accesses like <code>x.bBusy := TRUE</code>.</li><li><strong>Call</strong> – <code>fbTimer(…)</code>, methods and actions.</li><li><strong>Read</strong> – everything else.</li></ul>
+<h2 id="rules">Rules</h2>
+<ul><li>Local variables of a method are only searched in that method. A local variable with the same name hides the POU variable.</li><li>Global variables, POUs and types are searched in the whole project (in the background, the bar at the top runs meanwhile). <code>GVL.x</code> counts, <code>otherBlock.x</code> does not.</li><li>Comments and strings do not count. Parameter names in calls (<code>fb(IN := …)</code>) belong to the called block and are not counted.</li><li>Clicking <code>fbTimer.Q</code> shows the references of <code>fbTimer</code>.</li><li>Unsaved changes in the open POU are included; other files count with their saved state.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="DeclarationEditor.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Declarations</b></a>
+      <a class="card next" href="CodeCompare.html"><small>Next tool</small><b>Code Compare<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Try it on your own project</h2>
+      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the commissioning laptop, behind the firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programming, commissioning and diagnostics for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
+    </div>
+    <div class="fine"><p>PLC# is a product of Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

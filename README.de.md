@@ -12,7 +12,7 @@
 [![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/tijomka.PlcSharp?label=VS%20Marketplace&color=56748F)](https://marketplace.visualstudio.com/items?itemName=tijomka.PlcSharp)
 [![Lizenz: EULA](https://img.shields.io/badge/Lizenz-EULA-788C9F)](EULA.md)
 
-`Offline nach Aktivierung` · `Keine KI, keine Token` · `Nativ und schnell` · `TwinCAT 3 + TIA Portal`
+`Offline nach Aktivierung` · `Alle Tools offline` · `Nativ und schnell` · `TwinCAT 3 + TIA Portal`
 
 [English](README.md) · **Deutsch**
 
@@ -27,9 +27,9 @@ PLC# nimmt der SPS-Arbeit die Routine ab. Schrittkette per Tastenkürzel neu num
 | ⏱️ **Stunden sparen, nicht Minuten** | Was von Hand einen Nachmittag dauert – Schrittketten umnummerieren, IO-Verknüpfungen suchen, Maschinenstände vergleichen, Inbetriebnahme dokumentieren – erledigt PLC# in Sekunden. Weniger Zeit an der Tastatur, schneller fertig auf der Baustelle. |
 | 🩺 **Diagnose ohne schwere Suite** | EtherCAT-Strang, ADS-Routen, Zielsysteme und Live-Signale direkt von der Steuerung prüfen – ohne eine träge, überladene Engineering-Software zu starten und ohne deren Scope-Lizenzen. |
 | ⚡ **Auf Tempo gebaut** | Native Windows-Tools, die lokal laufen. Suchen, Analysieren und Formatieren dauern Millisekunden bis Sekunden, auch in großen Projekten. Keine Ladebildschirme, kein Warten auf eine Cloud. |
-| 📴 **Läuft offline** | Einmal aktivieren, danach ohne Internet arbeiten – im Anlagennetz, auf dem IBN-Laptop, hinter der Firewall. Mit Verbindung wird die Lizenz im Hintergrund abgeglichen (spätestens alle 30 Tage). |
-| 🧠 **Keine KI, keine Token** | PLC# macht genau das, was du klickst: nachvollziehbare, immer gleiche Ergebnisse. Kein KI-Dienst, keine Token-Kosten, keine Prompts – und dein Code wird nirgendwohin geschickt. |
-| 🔒 **Dein Projekt bleibt deins** | Alles läuft auf deinem Rechner. Nur Lizenz- und Update-Prüfung gehen ins Netz. PLC# schreibt nie ohne Rückfrage auf eine SPS. |
+| 📴 **Läuft offline** | Einmal aktivieren, danach ohne Internet arbeiten – im Anlagennetz, auf dem IBN-Laptop, hinter der Firewall. Jedes Tool läuft offline. Mit Verbindung wird die Lizenz im Hintergrund abgeglichen (spätestens alle 30 Tage). |
+| 🧠 **AI-Chat für tiefgehende Arbeit** | Der AI-Chat steuert alle PLC#-Tools und Analysen automatisiert – mit Zugriff auf SPS-Code und Aktualwerte – für tiefgehende Entwicklung und Diagnose. Mit deinem eigenen KI-Konto oder einem lokalen Modell (Ollama, LM Studio), immer im Rahmen deiner Edition; geschrieben wird nur nach deiner Bestätigung. |
+| 🔒 **Dein Projekt bleibt deins** | Alles läuft auf deinem Rechner. Nur Lizenz- und Update-Prüfung gehen ins Netz (und der AI-Chat, wenn du einen Cloud-Anbieter wählst). PLC# schreibt nie ohne Rückfrage auf eine SPS. |
 | 🧩 **Ein Werkzeugkasten, zwei Welten** | Dieselben Tools für Beckhoff TwinCAT 3 und Siemens TIA Portal, in Visual Studio, der XAE Shell und der Companion. Eine Lizenz für alles; den nicht genutzten Hersteller blendest du aus. |
 
 ## Tools
@@ -51,22 +51,25 @@ Drei Gruppen, je ein Satz pro Tool – jeder Name führt zu einer kurzen Anleitu
 | [**Deklarationen**](docs/tools/DeclarationEditor.de.md) | Variablen von Baustein, GVL oder DUT als übersichtliche Tabelle bearbeiten statt im Text zu scrollen. | ✔ |  | ✔ | ✔ | Pro |
 | [**Querverweise**](docs/tools/CrossReference.de.md) | Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – ohne XAE. | ✔ |  |  | ✔ | Pro* |
 | [**Code-Vergleich**](docs/tools/CodeCompare.de.md) | Zwei TwinCAT-Projekte Baustein für Baustein vergleichen, z. B. Stand an der Maschine gegen Büro. | ✔ |  |  | ✔ | Pro |
+| [**Bibliotheks-Inventar**](docs/tools/LibraryInventory.de.md) | Welche Bibliotheken die TwinCAT-SPS-Projekte in welcher Version verwenden – mit Abgleich über Projekte und mit dem lokalen Repository. | ✔ |  | ✔ | ✔ | Pro |
 | [**ST/SCL-Formatter**](docs/tools/StFormatter.de.md) | Formatiert ST und SCL einheitlich per Tastenkürzel – Einrückung, Abstände, Schreibweise, ausgerichtete Deklarationen. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**Doku erstellen**](docs/tools/BlockDoc.de.md) | Lesbare Doku von Bausteinen aus dem Code erzeugen: Schnittstellentabellen, Regionen, Schrittketten und Aufrufe, als Markdown oder HTML. | ✔ | ✔ |  | ✔ | Pro |
 | [**CodeSnippets**](docs/tools/CodeSnippets.de.md) | Eigene Bibliothek wiederverwendbarer ST/SCL-Bausteine – einfügen per Drag & Drop, Kopieren oder Tastenkürzel. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**QuickSearch**](docs/tools/QuickSearch.de.md) | Jeden Text in einem TwinCAT-Projekt schon beim Tippen finden und direkt zur Zeile springen. | ✔ |  | ✔ | ✔ | Pro |
 | [**LineId Cleaner**](docs/tools/LineIdCleaner.de.md) | Entfernt die LineIds-Blöcke, die TwinCAT bei jedem Übersetzen schreibt – Git-Diffs zeigen nur echte Änderungen. | ✔ |  | ✔ | ✔ | Pro |
 | [**TIA Portal Explorer**](docs/tools/TiaExplorer.de.md) | Bausteine, Datentypen und Variablen eines laufenden TIA Portals durchsuchen und SCL im schnellen Editor bearbeiten. |  | ✔ | ✔ |  | Ultimate |
-| [**SCL-Prüfung**](docs/tools/SclLinter.de.md) | Prüft SCL-Quellen in Millisekunden auf Strukturfehler – bevor sie ins TIA Portal gehen. |  | ✔ | ✔ | ✔ | Ultimate |
 
 ### Inbetriebnahme
 
 | Tool | Was es macht | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
+| [**AI-Chat**](docs/tools/AiChat.de.md) | Chat mit dem eigenen KI-Konto, das PLC# steuert: Variablen suchen, Werte lesen, Signale aufzeichnen, Dashboards anlegen, Diagnosedaten auswerten; mit lokalem Modell komplett offline, Claude Code über MCP. | ✔ | ✔ | ✔ | ✔ | Frei* |
 | [**TIA Hardware**](docs/tools/TiaHardware.de.md) | Alle Geräte und Module eines TIA-Projekts als Tabelle und Topologie, dazu ein PROFINET-Scan gegen das Projekt. |  | ✔ | ✔ | ✔ | Frei* |
 | [**WatchTable**](docs/tools/WatchTable.de.md) | Beobachtungstabelle mit Aktualwert, Min/Max, Ordnern, Kommentaren und vorbereiteten Werten – für TwinCAT und TIA. | ✔ | ✔ | ✔ | ✔ | Basic |
+| [**Schreibprotokoll**](docs/tools/WriteJournal.de.md) | Jeder Wert, den PLC# in eine Steuerung schreibt – mit Zeit, Tool, altem und neuem Wert; alten Wert per Klick zurückschreiben. | ✔ | ✔ | ✔ | ✔ | Basic* |
 | [**IO-Resolver**](docs/tools/IoResolver.de.md) | Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable hängt – auch über Byte-Arrays – und findet doppelte und fehlende Verknüpfungen. | ✔ |  | ✔ | ✔ | Pro |
 | [**IBN-Protokoll**](docs/tools/CommissioningReport.de.md) | Maschinendaten, Checklisten und Notizen für FAT/SAT in einer Datei – und der PDF-Bericht für den Kunden mit einem Klick. | ✔ | ✔ |  | ✔ | Ultimate |
+| [**QuickDashboard**](docs/tools/QuickDashboard.de.md) | Mini-HMI: Steuerelemente per Drag & Drop auf eine Fläche legen, mit SPS-Variablen verknüpfen und online bedienen. | ✔ | ✔ | ✔ | ✔ | Ultimate* |
 | [**Machine Backup**](docs/tools/MachineBackup.de.md) | Bootordner einer TwinCAT-Steuerung mit einem Klick samt Prüfsummen sichern und bei Bedarf zurückspielen. | ✔ |  |  | ✔ | Ultimate |
 | [**QuickSnapshot**](docs/tools/QuickSnapshot.de.md) | Persistente Werte oder gewählte Datenbausteine einer SPS als CSV sichern und vor dem Zurückschreiben vergleichen. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 
@@ -80,6 +83,7 @@ Drei Gruppen, je ein Satz pro Tool – jeder Name führt zu einer kurzen Anleitu
 | [**EtherCAT-Diagnose**](docs/tools/EtherCatDiagnostics.de.md) | Zeichnet den EtherCAT-Strang mit Live-Zustand und CRC-Fehlern je Port – das defekte Kabel ist in Sekunden gefunden. | ✔ |  | ✔ | ✔ | Ultimate |
 | [**MiniScope**](docs/tools/MiniScope.de.md) | Ein paar Variablen in ein kleines Fenster ziehen und live verfolgen – ohne Scope-Projekt. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**QuickScope**](docs/tools/QuickScope.de.md) | SPS-Signale über ADS oder OPC UA mit Trigger und Cursorn aufzeichnen und auswerten – ohne XAE, TIA Portal oder Scope-Lizenz. | ✔ | ✔ |  | ✔ | Ultimate |
+| [**Performance-Analysis**](docs/tools/PerformanceAnalysis.de.md) | Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 
 <sub>* Weitere Funktionen in einer höheren Edition – siehe Tool-Seite. VS / XAE: Visual Studio 2022/2026 und TwinCAT XAE Shell.</sub>
 <!-- tools:end -->

@@ -4,6 +4,8 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](CaseOfRefresh.de.md)
 <!-- summary: Renumber a CASE step chain with one hotkey – every jump follows automatically. -->
+<!-- edition: Basic | Renumber step chains in Visual Studio/XAE and in the Companion -->
+<!-- edition: Pro | Hotkey directly in the TIA Portal SCL editor -->
 
 Renumbers the steps of a CASE step chain and updates all jumps (`Step := 30;`). Handy after inserting a step when the numbers should be even again.
 

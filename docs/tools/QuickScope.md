@@ -44,6 +44,10 @@ For rare faults: switch the trigger on, choose mode *Repeat* and set under *Keep
 - The status bar shows with a red dot that the trigger is armed and how often it fired; clicking it opens QuickScope.
 - While recording, a separate tray icon with a red dot appears. With the window hidden, a balloon reports each trigger; right-click stops the recording.
 
+## Import CSV
+
+*File › Import CSV …* reads time series from a CSV or text file as a recording: the own CSV export, an export from TwinCAT Scope View (time/value pairs per channel) or tables with a time or date column. Delimiter (`;`, tab, `,`), decimal comma and the unit of the time column (`[s]`, `[ms]` …) are detected. The recording can be shown, compared and set as reference like any other; missing channels are added to the first chart.
+
 ## Good to know
 
 - At most 1,000,000 values per variable and recording (1000 s at 1 ms).

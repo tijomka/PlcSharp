@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StepChain Diagnostics &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<meta name="description" content="Shows every step chain as a tree with jumps and conditions, flags dead steps and follows the active step online.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/StepChainViewer.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/StepChainViewer.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/StepChainViewer.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StepChain Diagnostics &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:description" content="Shows every step chain as a tree with jumps and conditions, flags dead steps and follows the active step online.">
+<meta property="og:url" content="https://plcsharp.dev/tools/StepChainViewer.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="StepChainViewer.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Diagnostics</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ListCheck"/></svg></span><h1>StepChain Diagnostics</h1></div>
+      <p class="lead">Shows every step chain as a tree with jumps and conditions, flags dead steps and follows the active step online.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-pro">Pro+</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="StepChainViewer" role="img" aria-label="Animated illustration with sample data: StepChain Diagnostics"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Step chains as a tree, dead steps, follow the active step online</p></div>
+<div class="tier reveal"><span class="ed ed-ultimate">Ultimate</span><p>Track and record several blocks at once</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to-visual-studio-xae-shell">How to (Visual Studio, XAE Shell)</a><a href="#how-to-companion">How to (Companion)</a><a href="#reorder-and-renumber-steps">Reorder and renumber steps</a><a href="#paste-code-no-connection">Paste code (no connection)</a><a href="#online-active-step-and-time-per-step">Online: active step and time per step</a><a href="#track-and-record-several-blocks-ultimate">Track and record several blocks (Ultimate)</a><a href="#jump-colours">Jump colours</a><a href="#hints-yellow-symbol">Hints (yellow symbol)</a><a href="#rules">Rules</a></nav>
+    <article class="guide reveal">
+<p>Checks and shows the step chains (<code>CASE … OF</code> with step numbers) of a POU as a tree: every step with its jumps and the conditions under which they happen. Even in large POUs you quickly see how the chain flows.</p>
+<h2 id="how-to-visual-studio-xae-shell">How to (Visual Studio, XAE Shell)</h2>
+<ol><li><strong>Open:</strong> <em>PLC# → StepChain Diagnostics</em> (in the XAE Shell under <em>Tools → PLC#</em>).</li><li><strong>Choose a POU:</strong> Just open the POU in the editor – the viewer follows the active editor and updates while you type.</li><li><strong>Read:</strong> chain → steps → transitions <code>→ 20   [bStart]</code>. Step names come from the comment after the label, otherwise from the first condition. Resting the mouse on a step shows its whole code block.</li><li><strong>Jump:</strong> Click (or <code>Enter</code>) on a chain, step or transition to go to that place in the editor.</li></ol>
+<h2 id="how-to-companion">How to (Companion)</h2>
+<ul><li><strong>Just like Visual Studio:</strong> If a POU editor is open (e.g. from the solution), the diagnostics show the step chains of the selected section – including unsaved changes. A click jumps into the editor; moving and renumbering go into the editor (<code>Ctrl+Z</code>).</li><li><strong>Without an open editor:</strong> <em>Browse</em> selects a <code>.TcPOU</code>, <code>.st</code> or <code>.scl</code> file. For TcPOU all ST parts (methods, actions) are read; the view is rebuilt when the file is saved.</li></ul>
+<h2 id="reorder-and-renumber-steps">Reorder and renumber steps</h2>
+<ul><li><strong>Multi-select:</strong> <code>Ctrl</code>/<code>Shift</code> + click selects several steps.</li><li><strong>Move:</strong> drag the selected steps to another place (a blue line shows the target) or use <code>Alt+↑</code>/<code>Alt+↓</code> or the arrow buttons. Numbers stay as they are, comment lines directly above a label move along, <code>ELSE</code> stays at the end.</li><li><strong>Case-Of Refresh</strong> (button with the numbers): renumbers the selected steps in their order – starting at the smallest selected number, with the chain&#39;s usual increment (e.g. 10). If the chain itself is selected, the whole chain is renumbered. Jumps to these steps are updated; if a new number is already used, nothing changes.</li><li><strong>Change a number:</strong> Click the step number (or press <code>F2</code>), type the new number, <code>Enter</code>. Jumps to the step are updated. A number that is already used is allowed; the step is then reported as duplicate. <code>Esc</code> cancels.</li><li>After every change, <strong>Undo</strong> appears at the bottom right. In Visual Studio the change goes into the editor, in the Companion directly into the file (for TcPOU only the affected ST part).</li></ul>
+<h2 id="paste-code-no-connection">Paste code (no connection)</h2>
+<ul><li>The <strong><code>&lt;/&gt;</code></strong> button shows a code field below the list. Paste ST/SCL code there, e.g. an SCL block copied from TIA Portal – the step chains appear at once, without an Openness connection or an open project.</li><li>Clicking a step or transition marks the line in the code field; moving and renumbering change the code in the field. Clicking <code>&lt;/&gt;</code> again hides the field and shows the active block again.</li><li>Recognised formats: fixed numbers (often in steps of 10), relative jumps such as <code>nStep := nStep + 10;</code> (the target is calculated) – renumbering adapts the distance and a separate variable for the next step (<code>nNext := 20;</code> … <code>nStep := nNext;</code>).</li></ul>
+<h2 id="online-active-step-and-time-per-step">Online: active step and time per step</h2>
+<ol><li>Switch on <strong>Online</strong> (network icon) in the toolbar. PLC# only reads, it never writes.</li><li><strong>Connection:</strong> In Visual Studio the target of the TwinCAT project is used (ADS). In the Companion the saved PLC connections are offered (ADS or OPC UA).</li><li><strong>Instance:</strong> For Beckhoff, PLC# finds the instances of the POU in the symbol table, e.g. <code>MAIN</code> for a program or <code>MAIN.fbStation1</code> for a function block. If none is found, type the instance as text, e.g. <code>station_1</code> (<code>step</code> becomes <code>station_1.step</code>). For Siemens, type the instance DB, e.g. <code>station_1_DB</code> (<code>#step</code> becomes <code>&quot;station_1_DB&quot;.step</code>), and press <code>Enter</code>. Global variables such as <code>&quot;DB_Global&quot;.step</code> need no instance; the path read is shown in the tooltip of the chain row.</li><li>The <strong>active step</strong> is highlighted in pastel green, also in nested chains. The chain row shows the current step number and how long it has been active (<code>▶ 20 &#183; 3.2 s</code>).</li><li>Each step shows the running or the last measured <strong>time in step</strong>. The tooltip shows the last, shortest, average and longest time and the number of runs. The step that was already active when going online counts from the next change on. The circular arrow button resets the times.</li></ol>
+<h2 id="track-and-record-several-blocks-ultimate">Track and record several blocks (Ultimate)</h2>
+<ol><li>Switch on <strong>Blocks</strong> (tree icon) in the toolbar. The block overview of the project appears below the chain list; drag the divider to resize it. In Visual Studio the project is the PLC project of the active file, in the Companion the active project.</li><li>Tick the <strong>checkbox</strong> on the left of single blocks or whole folders. The filter searches by name. The selection is saved per project.</li><li>Switch on <strong>Online</strong>: the list now shows the step chains of all selected blocks, one group per instance (<code>FB_Station &#183; MAIN.fbStation1</code>). For Beckhoff all instances from the symbol table are read, for Siemens all instance DBs of the FB; global step variables apply to all.</li><li>Every <strong>step change</strong> is recorded (time, block, instance, variable, from, to, duration of the previous step). The count is shown at the bottom; the CSV icon saves the recording, the eraser clears it. After going offline the recording is kept so you can still save it.</li><li><strong>Code:</strong> Beckhoff blocks are always read fresh from the project when going online. For TIA the block is exported if the project is connected; otherwise the last exported state (cache) is used. Only SCL blocks can be selected.</li><li>While several blocks are shown, editing is locked. Offline the list shows the block from the editor again. At most 100 step variables are read.</li></ol>
+<h2 id="jump-colours">Jump colours</h2>
+<ul><li>Green ↓ <strong>forward</strong>, blue ↑ <strong>back</strong> (loop), grey <strong>stays in step</strong>, red <strong>target missing</strong>, yellow <strong>relative or computed</strong>.</li></ul>
+<h2 id="hints-yellow-symbol">Hints (yellow symbol)</h2>
+<ul><li><strong>Jump to a step that does not exist</strong> – transition shown in red.</li><li><strong>No jump leads to this step</strong> – step shown grey and italic (the first step and jumps outside the chain, e.g. initialisation, are taken into account).</li><li><strong>Relative or computed jump</strong> (<code>Step := Step + 10;</code>) – the target is not checked, and reachability is then not judged for the whole chain.</li><li><strong>Duplicate step number</strong> and <strong>missing END_CASE</strong>.</li></ul>
+<h2 id="rules">Rules</h2>
+<ul><li>Only CASE with numeric steps (<code>10:</code>, <code>10, 20:</code>, <code>ELSE</code>) counts as a step chain. ENUM-based CASE is not shown.</li><li>Nested CASE appears as a child of its step (<em>Nested CASE</em> can be switched off, the choice is remembered) and never changes the outer chain.</li><li>Conditions are shortened; the full text is in the tooltip. For <code>ELSE</code> the negated condition is shown, e.g. <code>NOT (bA)</code>.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="RouteDoctor.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>ADS Route Doctor</b></a>
+      <a class="card next" href="TargetInspector.html"><small>Next tool</small><b>Target Inspector<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Try it on your own project</h2>
+      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the commissioning laptop, behind the firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programming, commissioning and diagnostics for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
+    </div>
+    <div class="fine"><p>PLC# is a product of Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

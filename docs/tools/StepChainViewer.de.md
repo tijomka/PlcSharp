@@ -4,6 +4,8 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](StepChainViewer.md)
 <!-- summary: Zeigt jede Schrittkette als Baum mit Sprüngen und Bedingungen, meldet tote Schritte und zeigt online den aktiven Schritt. -->
+<!-- edition: Pro | Schrittketten als Baum, tote Schritte, aktiven Schritt online verfolgen -->
+<!-- edition: Ultimate | Mehrere Bausteine gleichzeitig verfolgen und aufzeichnen -->
 
 Prüft und zeigt die Schrittketten (`CASE … OF` mit Schrittnummern) eines Bausteins als Baum: jeden Schritt mit seinen Sprüngen und den Bedingungen, unter denen gesprungen wird. So sieht man auch in großen Bausteinen schnell, wie die Kette abläuft.
 
@@ -36,10 +38,19 @@ Prüft und zeigt die Schrittketten (`CASE … OF` mit Schrittnummern) eines Baus
 ## Online: aktiver Schritt und Zeit je Schritt
 
 1. Den Knopf **Online** (Netzwerk-Symbol) in der Werkzeugzeile einschalten. Es wird nur gelesen, nie geschrieben.
-2. **Verbindung:** In Visual Studio gilt das Ziel des TwinCAT-Projekts (ADS). In der Companion werden die gespeicherten Steuerungsverbindungen angeboten (ADS oder OPC UA).
+2. **Verbindung:** In Visual Studio gilt das Ziel des TwinCAT-Projekts (ADS). In der Companion werden die gespeicherten SPS-Verbindungen angeboten (ADS oder OPC UA).
 3. **Instanz:** Bei Beckhoff sucht PLC# die Instanzen des Bausteins in der Symboltabelle, z. B. `MAIN` bei einem Programm oder `MAIN.fbStation1` bei einem Funktionsbaustein. Wird nichts gefunden, die Instanz als Text eintippen, z. B. `station_1` (aus `step` wird `station_1.step`). Bei Siemens den Instanz-DB eintippen, z. B. `station_1_DB` (aus `#step` wird `"station_1_DB".step`), und mit `Enter` übernehmen. Globale Variablen wie `"DB_Global".step` brauchen keine Instanz; der gelesene Pfad steht im Tooltip der Kettenzeile.
 4. Der **aktive Schritt** wird pastellgrün hinterlegt, auch in untergeordneten Ketten. In der Kettenzeile stehen die aktuelle Schrittnummer und wie lange sie schon aktiv ist (`▶ 20 · 3,2 s`).
 5. Jeder Schritt zeigt die laufende bzw. die zuletzt gemessene **Verweildauer**. Der Tooltip zeigt die letzte, kürzeste, mittlere und längste Dauer und die Anzahl der Durchläufe. Der Schritt, der beim Einschalten schon aktiv war, zählt erst ab dem nächsten Wechsel. Der Knopf mit dem Kreispfeil setzt die Zeiten zurück.
+
+## Mehrere Bausteine verfolgen und aufzeichnen (Ultimate)
+
+1. Den Knopf **Bausteine** (Baum-Symbol) in der Werkzeugzeile einschalten. Unter der Kettenliste erscheint die Bausteinübersicht des Projekts; die Trennlinie lässt sich verschieben. Projekt ist in Visual Studio das SPS-Projekt der aktiven Datei, in der Companion das aktive Projekt.
+2. Links die **Checkbox** einzelner Bausteine oder ganzer Ordner setzen. Der Filter sucht nach Namen. Die Auswahl wird je Projekt gespeichert.
+3. **Online** einschalten: Die Liste zeigt jetzt die Schrittketten aller gewählten Bausteine, je Instanz eine Gruppe (`FB_Station · MAIN.fbStation1`). Bei Beckhoff werden alle Instanzen aus der Symboltabelle gelesen, bei Siemens alle Instanz-DBs des FB; globale Schrittvariablen gelten für alle.
+4. Jeder **Schrittwechsel** wird aufgezeichnet (Zeit, Baustein, Instanz, Variable, von, nach, Dauer des vorigen Schritts). Unten steht die Anzahl; das CSV-Symbol speichert sie, der Radierer leert sie. Nach dem Offline-Schalten bleibt die Aufzeichnung zum Speichern erhalten.
+5. **Code:** Beckhoff-Bausteine liest PLC# beim Online-Schalten immer frisch aus dem Projekt. Bei TIA wird der Baustein exportiert, wenn das Projekt verbunden ist; sonst gilt der zuletzt exportierte Stand (Cache). Wählbar sind nur SCL-Bausteine.
+6. Solange mehrere Bausteine angezeigt werden, ist Bearbeiten gesperrt. Offline zeigt die Liste wieder den Baustein aus dem Editor. Höchstens 100 Schrittvariablen werden gelesen.
 
 ## Farben der Sprünge
 

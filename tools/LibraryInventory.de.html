@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliotheks-Inventar &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal</title>
+<meta name="description" content="Welche Bibliotheken die TwinCAT-SPS-Projekte in welcher Version verwenden – mit Abgleich &#252;ber Projekte und mit dem lokalen Repository.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/LibraryInventory.de.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/LibraryInventory.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/LibraryInventory.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bibliotheks-Inventar &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal">
+<meta property="og:description" content="Welche Bibliotheken die TwinCAT-SPS-Projekte in welcher Version verwenden – mit Abgleich &#252;ber Projekte und mit dem lokalen Repository.">
+<meta property="og:url" content="https://plcsharp.dev/tools/LibraryInventory.de.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../de.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="LibraryInventory.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Men&uuml;" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programmieren</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Books"/></svg></span><h1>Bibliotheks-Inventar</h1></div>
+      <p class="lead">Welche Bibliotheken die TwinCAT-SPS-Projekte in welcher Version verwenden – mit Abgleich &#252;ber Projekte und mit dem lokalen Repository.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="LibraryInventory" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Bibliotheks-Inventar"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Voller Funktionsumfang</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#hinweise">Hinweise</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
+    <article class="guide reveal">
+<p>Zeigt, welche Bibliotheken die TwinCAT-SPS-Projekte in welcher Version einbinden, ob diese Versionen auf diesem Rechner installiert sind und wo Projekte voneinander abweichen – zum Beispiel vor dem &#220;bergeben, Archivieren oder Aktualisieren einer Anlage. PLC# liest nur die Projektdateien; an den Projekten wird nichts ge&#228;ndert.</p>
+<h2 id="so-geht-s">So geht&#39;s</h2>
+<ol><li><strong>&#214;ffnen:</strong> In Visual Studio/XAE unter <em>Erweiterungen</em> → <em>PLC#</em> → <em>Library Inventory</em>, in der Companion unter <em>Beckhoff TwinCAT</em> → <em>Bibliotheks-Inventar</em>. Das aktuelle Projekt (ge&#246;ffnete Projektmappe bzw. aktives TwinCAT-Projekt) wird sofort gelesen.</li><li><strong>Vergleichen:</strong> Mit <em>Ordner hinzuf&#252;gen</em> weitere Ordner aufnehmen, etwa die Projekte anderer Anlagen. Jeder Ordner wird nach SPS-Projekten (<code>.plcproj</code>) durchsucht und bleibt gemerkt; <code>&#215;</code> in der Liste links entfernt ihn wieder.</li><li><strong>Lesen:</strong> Die Tabelle ist nach Bibliothek gruppiert. Der Kopf zeigt Firma, installierte Versionen und in wie vielen Projekten die Bibliothek vorkommt; jede Zeile zeigt Projekt, Art, eingestellte und aufgel&#246;ste Version und die Hinweise.</li><li><strong>Eingrenzen:</strong> Filter &#252;ber Bibliothek, Projekt und Version; <em>Nur Hinweise</em> zeigt nur Zeilen mit Hinweis.</li><li><strong>Exportieren:</strong> <em>Export</em> speichert die angezeigten Zeilen als CSV.</li></ol>
+<h2 id="hinweise">Hinweise</h2>
+<ul><li><strong>Nicht installiert</strong> – die eingestellte Version (bei <code>*</code> &#252;berhaupt keine Version) fehlt im Repository dieses Rechners; das Projekt l&#228;sst sich hier so nicht &#252;bersetzen.</li><li><strong>Immer neueste</strong> – <code>*</code> nimmt die neueste installierte Version. Ein anderer Rechner kann damit eine andere Version verwenden; f&#252;r reproduzierbare St&#228;nde eine feste Version einstellen.</li><li><strong>Abweichend</strong> – dieselbe Bibliothek wird in den Projekten in verschiedenen Versionen verwendet (Tooltip nennt die Versionen).</li><li><strong>Neuere installiert</strong> – eine feste Version ist &#228;lter als die neueste installierte.</li></ul>
+<h2 id="gut-zu-wissen">Gut zu wissen</h2>
+<ul><li>Platzhalter mit fester Aufl&#246;sung z&#228;hlen mit der festen Version. Interne Systembibliotheken (Firma „System“) werden nicht gelistet.</li><li>Das Repository wird an den Standardorten von TwinCAT 3.1 gesucht (<code>C:\TwinCAT\3.1\…</code> und <code>C:\Program Files (x86)\Beckhoff\TwinCAT\3.1\…</code>). Weitere Repositories mit <code>+</code> in der Karte <em>Repository</em> hinzuf&#252;gen (Ordner „Managed Libraries“). Ohne Repository entfallen die Hinweise <em>Nicht installiert</em> und <em>Neuere installiert</em>.</li><li>Den Abgleich mit dem Zielsystem macht der Target Inspector.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="CodeCompare.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Code-Vergleich</b></a>
+      <a class="card next" href="StFormatter.de.html"><small>N&auml;chstes Tool</small><b>ST/SCL-Formatter<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Probier es an deinem Projekt aus</h2>
+      <p>7 Tage kostenlos mit allen Tools. Alle Tools laufen offline &ndash; im Anlagennetz, auf dem IBN-Laptop, hinter der Firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programmieren, in Betrieb nehmen und diagnostizieren f&uuml;r Beckhoff TwinCAT 3 und Siemens TIA Portal.</p></div>
+      <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
+      <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
+    </div>
+    <div class="fine"><p>PLC# ist ein Produkt von Thomas Ditz, Turnstr. 29, 66953 Pirmasens.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

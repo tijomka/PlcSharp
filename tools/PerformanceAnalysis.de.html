@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance-Analysis &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal</title>
+<meta name="description" content="Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/PerformanceAnalysis.de.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/PerformanceAnalysis.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/PerformanceAnalysis.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Performance-Analysis &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal">
+<meta property="og:description" content="Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart.">
+<meta property="og:url" content="https://plcsharp.dev/tools/PerformanceAnalysis.de.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../de.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="PerformanceAnalysis.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Men&uuml;" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Diagnose</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ChartFunnel"/></svg></span><h1>Performance-Analysis</h1></div>
+      <p class="lead">Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-ultimate">Ultimate</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="PerformanceAnalysis" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Performance-Analysis"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-ultimate">Ultimate</span><p>Voller Funktionsumfang</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#voraussetzungen">Voraussetzungen</a><a href="#so-geht-s">So geht&#39;s</a><a href="#hinweise">Hinweise</a></nav>
+    <article class="guide reveal">
+<p>Eine erweiterte Beobachtungstabelle f&#252;r Schrittketten, in Visual Studio/XAE und in der Companion. Sie zeichnet beliebig viele Schrittketten („Abl&#228;ufe“) gleichzeitig auf, misst die Zeit jedes Schritts und die Zykluszeit und zeigt die Takte pro Minute. Der Funnel-Chart rechts neben den Abl&#228;ufen macht den Engpass (Bottleneck) der Anlage sichtbar: je enger der Kanal, desto weniger Takte schafft die Station.</p>
+<h2 id="voraussetzungen">Voraussetzungen</h2>
+<ul><li>TwinCAT &#252;ber ADS (Visual Studio/XAE: das TwinCAT-Projekt der aktiven Datei; Companion: eine gespeicherte ADS-Verbindung) oder Siemens S7-1200/1500 &#252;ber OPC UA (Companion, gespeicherte Verbindung).</li><li>Je Schrittkette eine Variable mit der Schrittnummer (ganze Zahl). Code in der Steuerung ist nicht n&#246;tig.</li></ul>
+<h2 id="so-geht-s">So geht&#39;s</h2>
+<ol><li><strong>&#214;ffnen:</strong> In Visual Studio/XAE unter <em>Erweiterungen</em> → <em>PLC#</em> → <em>Performance Analysis</em>, in der Companion unter <em>Inbetriebnahme</em> → <em>Performance-Analysis</em>.</li><li><strong>Analyse anlegen:</strong> In der Liste links (Umschalter am Anfang der Werkzeugzeile) legt <code>+</code> eine Analyse an. Rechts in den Eigenschaften stehen Name, Zielsteuerung, Beschreibung, die Abtastzeit (Standard 50 ms) und die Schichtdauer f&#252;r die Hochrechnung (Standard 480 min). Analysen lassen sich in Ordnern sortieren und per Maus verschieben.</li><li><strong>Abl&#228;ufe hinzuf&#252;gen:</strong> <em>Ablauf</em> legt eine Schrittkette an; alternativ eine Variable aus Editor, Deklaration oder TIA Portal auf die Liste ziehen. In den Eigenschaften des Ablaufs die <strong>Schrittvariable</strong> eintragen.</li><li><strong>Trigger festlegen:</strong> Ein Trigger markiert einen Takt, z. B. „Teil fertig“. Ausdr&#252;cke wie im QuickDashboard mit Variablen in geschweiften Klammern, z. B. <code>{MAIN.fbStation.nStep} = 100</code> oder <code>{MAIN.bTeilFertig} AND {MAIN.bAuto}</code>. Jede steigende Flanke eines aktiven Triggers beendet einen Zyklus. Mehrere Trigger gelten als ODER, jeder z&#228;hlt seine Flanken. Das H&#228;kchen links schaltet einen Trigger ab. Rechts im Ausdrucksfeld &#246;ffnet <code>…</code> den Ausdruckseditor mit Variablenauswahl und Online-Test.</li><li><strong>Init-Trigger (optional):</strong> Solange er wahr ist (z. B. <code>{MAIN.fbStation.nStep} = 0</code> oder die Grundstellung), wird der laufende Zyklus verworfen. St&#246;rungen und Grundstellungsfahrten verf&#228;lschen so die Taktzeit nicht. Die bisherige Statistik bleibt.</li><li><strong>Aktiv und Pausen (optional):</strong> Der Ausdruck <em>Aktiv</em> &#252;ber dem Init-Trigger schaltet die Messung des Ablaufs, z. B. <code>{MAIN.bAnlageLaeuft}</code>: Steht die Anlage, stehen auch die Zeiten und Trigger z&#228;hlen nicht; der aktuelle Schritt wird weiter angezeigt. <em>Pausen</em> unter dem Init-Trigger halten Schritt- und Zykluszeit an, solange sie wahr sind, z. B. ein Warteschritt auf eine andere Station <code>{MAIN.fbStation.nStep} = 40</code>. Die Zeit wird nur eingefroren, nicht zur&#252;ckgesetzt. Das H&#228;kchen vor <em>Aktiv</em> bzw. <em>Init</em> schaltet den Ausdruck ab, ohne ihn zu l&#246;schen: Der Ablauf ist dann immer aktiv bzw. ein neuer Zyklus beginnt nur mit einem Trigger.</li><li><strong>Online:</strong> Der Online-Schalter liest alle Variablen in der Abtastzeit. Jede gesehene Schrittnummer erscheint als Unterzeile des Ablaufs mit Anzahl, letzter und mittlerer Schrittzeit und ihrem Anteil am Takt. Der aktive Schritt ist gr&#252;n. Die Ablaufzeile zeigt den aktuellen Schritt, den laufenden Zyklus, die mittlere Zykluszeit (Sekunden) und die <strong>Takte pro Minute</strong> (60 s / Zykluszeit), bei Bedarf <em>Inaktiv</em>, <em>Pause</em> oder <em>Init</em>. In den Eigenschaften zeigt eine Lampe vor jedem Ausdruck seinen Zustand (gr&#252;n = wahr, grau = falsch); online sind die Einstellungen gesperrt (Pille <em>Gesperrt</em> neben dem Titel).</li><li><strong>Mittelwert:</strong> In den Eigenschaften des Ablaufs legt <em>Mittelwert &#252;ber</em> fest, &#252;ber wie viele der letzten Zyklen gemittelt wird (Standard 10). &#216;, Takte/min und der Funnel nutzen diesen Wert.</li><li><strong>Engpass finden:</strong> Der Funnel-Chart scrollt mit der Liste. Seine Breite ist der Takt jedes Ablaufs im Verh&#228;ltnis zum schnellsten; der langsamste ist rot markiert, ebenso sein Bereich, und steht unten in der Statuszeile mit den Teilen je Schicht. Der Trichter-Schalter blendet den Chart aus.</li><li><strong>Warten von Arbeit trennen:</strong> In einer verketteten Linie haben alle Stationen denselben Takt, weil sie aufeinander warten. Rechtsklick auf eine Schrittzeile → <em>Schrittart</em> → <em>Wartet auf Teil</em> (Hungern) bzw. <em>Wartet auf Abnahme</em> (Blockiert) markiert Warteschritte (auch online). Die Spalte <em>Arbeit</em> zeigt dann die Anteile Arbeit, Hungern und Blockiert als Balken. Funnel und Engpass rechnen mit dem <strong>Netto-Takt</strong> (Takt ohne Warten): Der Engpass ist die Station, die am meisten arbeitet.</li><li><strong>Stillstand:</strong> <em>Stillstand ab</em> in den Eigenschaften des Ablaufs (z. B. 30 s, 0 = aus). H&#228;ngt ein Arbeitsschritt l&#228;nger, z&#228;hlt das als Stillstand: Der Zyklus wird verworfen, die Schrittzeit z&#228;hlt nicht, und die Zeile zeigt die Pille <em>Stillstand</em>. Das Ergebnis zeigt Anzahl und Dauer der Stillst&#228;nde und die Verf&#252;gbarkeit. Warteschritte l&#246;sen keinen Stillstand aus.</li><li><strong>Streuung und Trend:</strong> Die Spalten <em>P95</em> und <em>σ</em> zeigen, wie stark Zyklus- und Schrittzeiten schwanken (letzte 100 Werte); ein Ausrei&#223;er (&#252;ber &#216; + 3σ) f&#228;rbt <em>Aktuell</em>. <em>Trend</em> zeichnet den Verlauf der letzten Werte. Das Diagramm-Symbol in der Werkzeugzeile blendet die Spalten aus.</li><li><strong>Zyklen ansehen:</strong> Rechtsklick auf Ablauf oder Schritt → <em>Zyklen ansehen…</em> (oder der Knopf im Ergebnis) zeigt die letzten 50 Zyklen mit ihren Schritten. Der langsamste ist gew&#228;hlt; rechts steht, welcher Schritt ihn langsam gemacht hat.</li><li><strong>Durchsatz:</strong> Der Tooltip am Takt und das Ergebnis zeigen Teile pro Stunde und die Hochrechnung je Schicht (Schichtdauer &#215; Verf&#252;gbarkeit).</li><li><strong>Bereiche:</strong> <em>Bereich</em> (Ordner-Symbol) gruppiert Abl&#228;ufe, z. B. nach Anlagenbereichen, auch verschachtelt. Abl&#228;ufe per Maus auf die Bereichszeile ziehen; die Bereichszeile zeigt den Takt ihres langsamsten Ablaufs. <code>Entf</code> l&#246;st einen Bereich auf, die Abl&#228;ufe bleiben. <code>Strg+C</code>/<code>Strg+V</code> kopiert ganze Bereiche samt Abl&#228;ufen; die Kopie erscheint direkt unter dem gew&#228;hlten Bereich.</li><li><strong>Ordnen, umbenennen und kopieren:</strong> Abl&#228;ufe per Maus umsortieren. <code>F2</code> oder ein zweiter, langsamer Klick auf die gew&#228;hlte Zeile benennt Bereiche, Abl&#228;ufe, Analysen und Ordner direkt in der Liste um (<code>Enter</code> &#252;bernimmt, <code>Esc</code> bricht ab). <code>Strg+C</code>/<code>Strg+V</code> kopiert Abl&#228;ufe, auch in eine andere Analyse. In der Liste dupliziert <code>Strg+D</code> eine Analyse, <code>Strg+C</code>/<code>Strg+V</code> kopiert sie. Kopien beginnen ohne Messung, &#252;bernehmen aber die Schrittarten.</li><li><strong>Weitergeben:</strong> <em>Exportieren</em> speichert eine Analyse oder einen ganzen Ordner samt Messung als <code>.plcperf</code>-Datei; <em>Importieren</em> oder das Ziehen einer solchen Datei nimmt sie auf. Das CSV-Symbol speichert die Messung als Tabelle f&#252;r Excel (mit P95, σ, Ausrei&#223;ern, Stillst&#228;nden und Schrittart).</li></ol>
+<h2 id="hinweise">Hinweise</h2>
+<ul><li>Die Messung bleibt beim Offline-Gehen und beim Schlie&#223;en erhalten und wird automatisch gespeichert (online alle 5 s). <em>Zur&#252;cksetzen</em> l&#246;scht die Messung der Analyse, das Kontextmen&#252; die eines Ablaufs.</li><li>Zeiten sind auf etwa eine Abtastzeit genau. F&#252;r sehr kurze Schritte die Abtastzeit verkleinern (ab 20 ms).</li><li>Ein rotes Warnsymbol am Ablauf zeigt fehlende Schrittvariable, ung&#252;ltige Ausdr&#252;cke, fehlende Trigger oder nicht lesbare Variablen (Tooltip).</li><li>Es wird nur gelesen, nie geschrieben.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="QuickScope.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>QuickScope</b></a>
+      <a class="card next" href="ProjectExplorer.de.html"><small>N&auml;chstes Tool</small><b>Projektmappen-Explorer<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Probier es an deinem Projekt aus</h2>
+      <p>7 Tage kostenlos mit allen Tools. Alle Tools laufen offline &ndash; im Anlagennetz, auf dem IBN-Laptop, hinter der Firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programmieren, in Betrieb nehmen und diagnostizieren f&uuml;r Beckhoff TwinCAT 3 und Siemens TIA Portal.</p></div>
+      <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
+      <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
+    </div>
+    <div class="fine"><p>PLC# ist ein Produkt von Thomas Ditz, Turnstr. 29, 66953 Pirmasens.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

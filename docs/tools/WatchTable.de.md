@@ -20,7 +20,7 @@ Eine Beobachtungstabelle für Variablen der Steuerung, in Visual Studio/XAE und 
 5. **Online:** Der Online-Schalter liest alle Werte zyklisch (200 ms). BOOL-Werte zeigen einen Kreis (grau = FALSE, grün = TRUE). Unbekannte Variablen stehen rot, der Fehler steht im Tooltip.
 6. **Min/Max:** Min und Max werden seit dem Einschalten mitgeschrieben, nur für Zahlen. Beim Überfahren der Zelle erscheint ein Knopf, der den Wert zurücksetzt. *Min/Max zurücksetzen* gilt für alle Zeilen.
 7. **Werte schreiben:** Ein Klick in die leere Spalte *Vorbereitet* übernimmt den Aktualwert, ein Doppelklick invertiert BOOL, `Esc` leert die Zelle. Der Blitz in der Werkzeugzeile blinkt, solange etwas vorbereitet ist. Er schreibt alle vorbereiteten Werte einmalig nach einer Bestätigung („alt → neu“). Fehler stehen an der Zelle.
-8. **Mehrere Tabellen:** Die Liste links (Umschalter am Anfang der Werkzeugzeile) enthält beliebig viele Tabellen. `+` legt eine neue an, `F2` oder ein Doppelklick benennt um, der Rechtsklick dupliziert oder löscht. Jede Tabelle merkt sich ihre Steuerungsverbindung.
+8. **Mehrere Tabellen:** Die Liste links (Umschalter am Anfang der Werkzeugzeile) enthält beliebig viele Tabellen. `+` legt eine neue an, `F2` oder ein Doppelklick benennt um, der Rechtsklick dupliziert oder löscht. Jede Tabelle merkt sich ihre SPS-Verbindung.
 9. **Weitergeben:** *Exportieren* speichert die angezeigte Tabelle als `.plcwatch`-Datei, z. B. für Kollegen oder zum Projekt. *Importieren* oder das Ziehen einer solchen Datei auf das Fenster nimmt sie in die Liste auf.
 10. **Speichern:** Alle Tabellen werden automatisch gespeichert, mit Ordnern, Kommentaren und vorbereiteten Werten.
 

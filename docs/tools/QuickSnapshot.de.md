@@ -18,7 +18,7 @@ Liest alle persistenten Variablen einer TwinCAT-Steuerung mit ihren Aktualwerten
 ## Was gesichert wird
 
 - Die Auswahlliste **Werte** in der Werkzeugzeile wählt, was gesichert wird:
-  - TwinCAT: **Persistent** (Vorgabe), **Retain** oder **Persistent + Retain**. RETAIN-Variablen liest PLC# aus den Quelldateien des PLC-Projekts (`VAR_GLOBAL RETAIN`, `VAR RETAIN`), die Instanzen aus der Steuerung. Dafür muss das Projekt bekannt sein (VS/XAE: aktive Datei, Companion: gewähltes Projekt).
+  - TwinCAT: **Alle Werte** (jede elementare Variable der globalen Variablenlisten, ohne Systemlisten), **Persistent** (Vorgabe), **Retain** oder **Persistent + Retain**. RETAIN-Variablen liest PLC# aus den Quelldateien des PLC-Projekts (`VAR_GLOBAL RETAIN`, `VAR RETAIN`), die Instanzen aus der Steuerung. Dafür muss das Projekt bekannt sein (VS/XAE: aktive Datei, Companion: gewähltes Projekt).
   - Siemens: **Alle Werte** (jedes Element der gewählten Datenbausteine), **Remanent** (Vorgabe), **Einstellwerte** (Variablen mit dem Attribut „Einstellwert“) oder **Remanent + Einstellwerte**.
 - Die Spalte *Art* zeigt, wozu eine Variable gehört. Eine Variable mit beiden Arten steht nur einmal in der Tabelle.
 - **Getrennte Dateien:** Ist die Checkbox gesetzt (nicht bei *Alle Werte*), schreibt *CSV* je Art eine eigene Datei (`<Name>_Retain.csv`, `<Name>_SetPoint.csv` usw.). Vorhandene Dateien werden erst nach Rückfrage überschrieben.
@@ -26,8 +26,9 @@ Liest alle persistenten Variablen einer TwinCAT-Steuerung mit ihren Aktualwerten
 
 ## Siemens S7-1200/1500 (Companion)
 
-- **Projekt wählen:** Die Auswahlliste zeigt alle offenen Projekte der Mappe, TwinCAT und TIA gemischt. Bei einem TIA-Projekt wählt man zusätzlich die PLC und die OPC-UA-Verbindung zur CPU (unter *Steuerungsverbindungen* angelegt).
+- **Projekt wählen:** Die Auswahlliste zeigt alle offenen Projekte der Mappe, TwinCAT und TIA gemischt. Bei einem TIA-Projekt wählt man zusätzlich die PLC und die OPC-UA-Verbindung zur CPU (unter *SPS-Verbindungen* angelegt).
 - **Verbinden:** Ist das TIA-Projekt nicht verbunden, fragt PLC# nach. Mit *Ja* wird es das aktive Projekt, wird über Openness verbunden, und danach läuft der Snapshot.
+- **Ohne Verbindung:** Stehen alle gewählten Datenbausteine im Cache der letzten Verbindung, läuft der Snapshot ohne TIA Portal (Werte über OPC UA). Bei **Alle Werte** werden Datenbausteine, die im Cache fehlen, über OPC UA durchsucht (jedes dort erreichbare Element; der Typ kommt aus dem Wert). Steht sonst nur ein Teil im Cache, fragt PLC# nach: *Ja* verbindet, *Nein* nimmt nur den Cache und überspringt die fehlenden Datenbausteine (im Protokoll aufgeführt).
 - **Datenbausteine:** Links zeigt eine Liste alle Datenbausteine der PLC mit ihren Ordnern wie im TIA-Projektbaum, jeweils mit Checkbox. Die Checkbox eines Ordners wählt alle Datenbausteine darin. Über der Liste stehen Filter, *Alle* und *Keine*; der Knopf ganz links in der Werkzeugzeile blendet sie ein und aus. Gelesen werden nur die gewählten Datenbausteine. Die Liste kommt ohne Exporte aus dem Projektbaum; die Auswahl bleibt je Projekt und PLC erhalten, solange die Companion läuft (beim ersten Mal: alle).
 - **Aus dem TIA Portal:** Mit dem PLC#-Add-in öffnet *DB-Werte sichern* im Kontextmenü von Datenbausteinen oder Ordnern den QuickSnapshot mit genau diesen Datenbausteinen, liest alle Werte und bietet *Speichern unter* an.
 - **Woher die Werte kommen:** Welche Variablen remanent sind, liest PLC# aus dem TIA-Projekt, und zwar alle DB-Elemente mit Remanenz *Retain*. Die Werte liest es über OPC UA. Die CPU muss dafür den OPC-UA-Server aktiv haben, und die Elemente müssen „Erreichbar aus HMI/OPC UA“ sein; andere werden übersprungen und gezählt.
@@ -40,6 +41,12 @@ Liest alle persistenten Variablen einer TwinCAT-Steuerung mit ihren Aktualwerten
 - Status: *Gleich*, *Abweichend*, *Symbol fehlt* (nicht persistent oder nicht mehr in der Steuerung), *Typ geändert*, *Ungültiger Wert* (Dateiwert passt nicht zum Typ). Verglichen werden Werte, nicht Texte (`16#FF` ist gleich `255`); REAL/LREAL mit relativer Toleranz 1e-6.
 - *Nur Abweichungen* ist vorgewählt, *Alle* zeigt auch gleiche Zeilen. Abweichende Zeilen sind vorausgewählt, andere Zeilen lassen sich nicht wählen.
 - **Ausgewählte schreiben** fragt zuerst nach (Anzahl, Ziel, Sicherheitshinweis) und schreibt die Dateiwerte dann einmalig in die Steuerung. Danach werden die Werte neu gelesen und verglichen; das Ergebnis je Zeile bleibt sichtbar.
+
+## Snapshots vergleichen
+
+- **Vergleichen** in der Werkzeugzeile vergleicht zwei Snapshots ohne Steuerung: links der geladene Snapshot (oder eine Datei über den Ordner-Knopf), rechts eine CSV-Datei. Der Knopf zwischen den Seiten tauscht sie.
+- Die Tabelle zeigt Status, Symbol, Typ, Wert links und rechts sowie den Kommentar. Status: *Abweichend*, *Fehlend* (nur links), *Zusätzlich* (nur rechts), *Typ geändert* und *Gleich*.
+- Chips mit der Anzahl je Status filtern die Tabelle (*Gleich* ist zunächst aus), dazu ein Textfilter. *Strg+C* kopiert die markierten Zeilen.
 
 ## Gut zu wissen
 

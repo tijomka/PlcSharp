@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIA Portal Explorer &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal</title>
+<meta name="description" content="Bausteine, Datentypen und Variablen eines laufenden TIA Portals durchsuchen und SCL im schnellen Editor bearbeiten.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/TiaExplorer.de.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TiaExplorer.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TiaExplorer.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TIA Portal Explorer &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal">
+<meta property="og:description" content="Bausteine, Datentypen und Variablen eines laufenden TIA Portals durchsuchen und SCL im schnellen Editor bearbeiten.">
+<meta property="og:url" content="https://plcsharp.dev/tools/TiaExplorer.de.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../de.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="TiaExplorer.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Men&uuml;" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programmieren</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Cpu"/></svg></span><h1>TIA Portal Explorer</h1></div>
+      <p class="lead">Bausteine, Datentypen und Variablen eines laufenden TIA Portals durchsuchen und SCL im schnellen Editor bearbeiten.</p>
+      <div class="tags"><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="ed ed-ultimate">Ultimate</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="TiaExplorer" role="img" aria-label="Animierte Darstellung mit Beispieldaten: TIA Portal Explorer"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-ultimate">Ultimate</span><p>Voller Funktionsumfang</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#voraussetzungen">Voraussetzungen</a><a href="#so-geht-s">So geht&#39;s</a><a href="#ohne-tia-oberflaeche-projektdatei-oeffnen">Ohne TIA-Oberfl&#228;che: Projektdatei &#246;ffnen</a><a href="#sicherheit">Sicherheit</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
+    <article class="guide reveal">
+<p>Verbindet sich &#252;ber TIA Openness mit einem laufenden TIA Portal und zeigt Bausteine, PLC-Datentypen und Variablen. SCL-Bausteine lassen sich im schnellen Editor bearbeiten und zur&#252;ck nach TIA &#252;bertragen – inklusive &#220;bersetzen.</p>
+<h2 id="voraussetzungen">Voraussetzungen</h2>
+<ul><li>TIA Portal (V20) mit Openness ist installiert.</li><li>Der Windows-Benutzer ist Mitglied der Gruppe <strong>Siemens TIA Openness</strong> (danach einmal ab- und wieder anmelden).</li><li>TIA Portal l&#228;uft und hat ein Projekt ge&#246;ffnet – oder du &#246;ffnest die Projektdatei direkt (siehe unten).</li></ul>
+<h2 id="so-geht-s">So geht&#39;s</h2>
+<ol><li><strong>&#214;ffnen:</strong> <em>PLC# → TIA Portal Explorer</em> (Visual Studio) oder in der Companion.</li><li><strong>Verbinden:</strong> TIA-Version und Instanz w&#228;hlen, <em>Verbinden</em> klicken und den Openness-Zugriff in TIA best&#228;tigen.</li><li><strong>Baustein &#246;ffnen:</strong> Doppelklick auf einen SCL-Baustein, DB oder Datentyp. Er wird in den Arbeitsordner <code>%LocalAppData%\PlcSharp\Tia\…</code> exportiert und im Editor ge&#246;ffnet.</li><li><strong>Bearbeiten:</strong> In Visual Studio mit Hervorhebung, IntelliSense (<code>#</code> lokale Variablen, <code>&quot;</code> globale Symbole, <code>.</code> Mitglieder) und Fehlerpr&#252;fung beim Tippen.</li><li><strong>Speichern = &#220;bertragen:</strong> <code>Strg+S</code> pr&#252;ft den Code, importiert ihn in TIA und &#252;bersetzt ihn. Meldungen erscheinen in der Fehlerliste und im Ausgabebereich <em>PLC# TIA Portal</em>. In der Companion: <em>Nach TIA importieren</em>.</li><li><strong>Neuer Baustein:</strong> <em>Neuer Baustein</em> w&#228;hlt Typ (FB, FC, DB, UDT) und Namen, legt eine Vorlage an und &#246;ffnet sie. Beim ersten Speichern entsteht der Baustein in TIA.</li><li><strong>Online-Modus:</strong> Der Online-Schalter vergleicht alle Bausteine offline mit der PLC (TIA-Verbindung wie in TIA eingestellt): gr&#252;ner Punkt = gleich, Kreis blau-orange = unterschiedlich, blau-orange ungef&#252;llt = online nicht vorhanden. Ordner zeigen, ob darin etwas abweicht. Der Pfeil daneben vergleicht erneut. Der Schalter steht auch im Projektbaum der Companion.</li></ol>
+<h2 id="ohne-tia-oberflaeche-projektdatei-oeffnen">Ohne TIA-Oberfl&#228;che: Projektdatei &#246;ffnen</h2>
+<p>Der Ordner-Knopf neben <em>Aktualisieren</em> w&#228;hlt eine Projektdatei (<code>.ap20</code> …). PLC# startet TIA Portal unsichtbar im Hintergrund und &#246;ffnet das Projekt – das dauert beim ersten Mal 20–60 Sekunden, spart danach aber die volle TIA-Oberfl&#228;che. Zuletzt verwendete Projektdateien stehen in der Instanzliste („TIA V20 &#183; Linie3 &#183; Projektdatei“); in der Companion wird die Datei des gew&#228;hlten TIA-Projekts vorgeschlagen.</p>
+<ul><li><strong>Gespeichert wird automatisch</strong> nach jedem Import, neuen Baustein und &#220;bersetzen – ohne Oberfl&#228;che kann das sonst niemand.</li><li><em>Trennen</em> schlie&#223;t das Projekt und beendet das unsichtbare TIA.</li><li>Ist das Projekt schon in einem laufenden TIA offen, verbindet sich PLC# mit diesem.</li><li>Nicht m&#246;glich: Projekte mit Benutzerverwaltung (UMAC), Archive (<code>.zap20</code>) und Projekte &#228;lterer TIA-Versionen (vorher in TIA hochr&#252;sten).</li></ul>
+<h2 id="sicherheit">Sicherheit</h2>
+<ul><li>Wurde der Baustein inzwischen in TIA ge&#228;ndert, fragt PLC# vor dem &#220;berschreiben nach.</li><li>Ist die PLC online verbunden, wird vorher gefragt, ob die Verbindung getrennt werden soll – sonst l&#228;sst TIA den Import nicht zu.</li><li>Bei lokalen Syntaxfehlern wird nicht importiert (abschaltbar unter <em>Extras → Optionen → PLC# → General → TIA Portal</em>).</li><li>Know-how-gesch&#252;tzte Bausteine und KOP/FUP lassen sich nicht &#246;ffnen.</li></ul>
+<h2 id="gut-zu-wissen">Gut zu wissen</h2>
+<ul><li>Openness l&#228;uft in einem eigenen Hilfsprozess. St&#252;rzt er ab, bleiben Visual Studio und die Companion offen; einfach neu verbinden.</li><li>TIA dr&#228;ngt sich beim Import in den Vordergrund. PLC# holt danach den Editor wieder nach vorn (in VS abschaltbar: Option <em>Return focus after import</em>).</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="LineIdCleaner.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>LineId Cleaner</b></a>
+      <a class="card next" href="AiChat.de.html"><small>N&auml;chstes Tool</small><b>AI-Chat<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Probier es an deinem Projekt aus</h2>
+      <p>7 Tage kostenlos mit allen Tools. Alle Tools laufen offline &ndash; im Anlagennetz, auf dem IBN-Laptop, hinter der Firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programmieren, in Betrieb nehmen und diagnostizieren f&uuml;r Beckhoff TwinCAT 3 und Siemens TIA Portal.</p></div>
+      <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
+      <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
+    </div>
+    <div class="fine"><p>PLC# ist ein Produkt von Thomas Ditz, Turnstr. 29, 66953 Pirmasens.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -14,6 +14,13 @@ Zeigt, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird �
 3. **Filtern:** *Alle*, *Lesen*, *Schreiben* oder *Aufrufe*.
 4. **Springen:** Ein Klick (oder `Enter`) auf eine Fundstelle öffnet sie im Baustein-Editor.
 
+## Projekt prüfen
+
+Der Umschalter *Projekt prüfen* in der Kopfzeile listet die Variablen des ganzen Projekts, die **nie verwendet**, **nur geschrieben** oder **nur gelesen** werden – nach Baustein gruppiert, mit der Anzahl je Kategorie in den Chips. Ein Klick (oder `Enter`) springt zur Deklaration, *Aktualisieren* prüft neu, erneutes Klicken auf den Umschalter zeigt wieder die Querverweise.
+
+- Ein Aufruf einer Instanz zählt als Lesen und Schreiben; Variablen eines Bausteins zählen auch in abgeleiteten Bausteinen (`EXTENDS`).
+- Ein- und Ausgänge werden nur darauf geprüft, ob der Baustein sie überhaupt verwendet. Konstanten, Parameter mit Initialwert und `AT %I`/`AT %Q` gelten nicht als 
+
 ## Zugriffsarten
 
 - **Deklaration** – die Zeile im Deklarationsteil.

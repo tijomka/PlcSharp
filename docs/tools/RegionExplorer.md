@@ -4,6 +4,8 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](RegionExplorer.de.md)
 <!-- summary: Outline of the open POU with regions and step chains – one click jumps to the line. -->
+<!-- edition: Basic | Outline with regions, one click jumps to the line -->
+<!-- edition: Pro | Step chains in the outline and custom rules -->
 
 Shows the outline of the open PLC POU as a tree: regions, step chains and custom rules. A click jumps to the line in the ST editor. In the Companion, the RegionExplorer shows the outline of a file with a code preview.
 

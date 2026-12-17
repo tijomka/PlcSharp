@@ -4,6 +4,8 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](TiaHardware.md)
 <!-- summary: Alle Geräte und Module eines TIA-Projekts als Tabelle und Topologie, dazu ein PROFINET-Scan gegen das Projekt. -->
+<!-- edition: Free | Geräte als Tabelle und Topologie, PROFINET-Scan und Abgleich, Blinken, Name und IP zuweisen – auch ohne Lizenz -->
+<!-- edition: Pro | Gescannte Geräte in TIA anlegen und Adressen übernehmen -->
 
 Zeigt alle Geräte und Baugruppen des verbundenen TIA-Projekts als kompakte Tabelle: PROFINET-Name, IP-Adresse, Eingänge, Ausgänge, Artikelnummer, Firmware, Subnetzmaske, Subnetz, IO-System, Gerätenummer, Steckplatz und Kommentar. Geräte mit installierter GSDML zeigen ihr Symbol. Ins Projekt geschrieben wird nur, was Sie ausdrücklich übernehmen (Startadressen, gescannte Geräte).
 

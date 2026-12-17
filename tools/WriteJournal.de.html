@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schreibprotokoll &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal</title>
+<meta name="description" content="Jeder Wert, den PLC# in eine Steuerung schreibt – mit Zeit, Tool, altem und neuem Wert; alten Wert per Klick zur&#252;ckschreiben.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/WriteJournal.de.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/WriteJournal.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/WriteJournal.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Schreibprotokoll &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal">
+<meta property="og:description" content="Jeder Wert, den PLC# in eine Steuerung schreibt – mit Zeit, Tool, altem und neuem Wert; alten Wert per Klick zur&#252;ckschreiben.">
+<meta property="og:url" content="https://plcsharp.dev/tools/WriteJournal.de.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../de.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="WriteJournal.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Men&uuml;" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Inbetriebnahme</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.History"/></svg></span><h1>Schreibprotokoll</h1></div>
+      <p class="lead">Jeder Wert, den PLC# in eine Steuerung schreibt – mit Zeit, Tool, altem und neuem Wert; alten Wert per Klick zur&#252;ckschreiben.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-basic">Basic+</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="WriteJournal" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Schreibprotokoll"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-basic">Basic</span><p>Protokoll der Sitzung, alten Wert mit einem Klick zur&#252;cksetzen</p></div>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Verlauf &#252;ber 30 Tage und CSV-Export</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#voraussetzungen">Voraussetzungen</a><a href="#so-geht-s">So geht&#39;s</a><a href="#hinweise">Hinweise</a></nav>
+    <article class="guide reveal">
+<p>Listet jeden Wert, den PLC# in eine Steuerung schreibt: aus WatchTable, MiniScope, QuickDashboard, Baustein-Editor, Deklarationseditor, QuickSnapshot-Wiederherstellen und AI-Chat. Jeder Eintrag zeigt Zeit, Tool, Ziel, Variable, alten und neuen Wert und das Ergebnis.</p>
+<h2 id="voraussetzungen">Voraussetzungen</h2>
+<ul><li>Schreibende Tools von PLC# in Visual Studio/XAE oder der Companion. Das Protokoll selbst braucht keine Verbindung.</li></ul>
+<h2 id="so-geht-s">So geht&#39;s</h2>
+<ol><li><strong>&#214;ffnen:</strong> In Visual Studio/XAE unter <em>Erweiterungen</em> → <em>PLC#</em> → <em>Schreibprotokoll</em>, in der Companion unter <em>Inbetriebnahme</em> → <em>Schreibprotokoll</em>.</li><li><strong>Lesen:</strong> Der neueste Eintrag steht oben. Das Suchfeld filtert nach Variable, Ziel, Tool und Werten; <code>Esc</code> leert es. <em>Nur Fehler</em> zeigt fehlgeschlagene Schreibvorg&#228;nge.</li><li><strong>Zur&#252;cksetzen:</strong> Eintrag w&#228;hlen und den Blitz-Knopf klicken. Nach einer R&#252;ckfrage wird der alte Wert auf dasselbe Ziel zur&#252;ckgeschrieben. Das Zur&#252;cksetzen erscheint als eigener Eintrag.</li><li><strong>Verlauf (Pro):</strong> <em>Verlauf</em> zeigt die Schreibvorg&#228;nge der letzten 30 Tage aus Visual Studio/XAE und der Companion. Mit Pro wird jeder Schreibvorgang automatisch gespeichert.</li><li><strong>CSV (Pro):</strong> <em>Export</em> speichert die angezeigten Eintr&#228;ge als CSV-Datei, z. B. f&#252;r das IBN-Protokoll.</li><li><strong>Leeren:</strong> <em>Leeren</em> leert die Liste dieser Sitzung. Gespeicherte Eintr&#228;ge bleiben.</li></ol>
+<h2 id="hinweise">Hinweise</h2>
+<ul><li>Der alte Wert wird direkt vor dem Schreiben gelesen. Taster im QuickDashboard lassen das aus, damit sie ohne Verz&#246;gerung reagieren; ihre Eintr&#228;ge haben keinen alten Wert.</li><li>Felder, Strukturen und Byte-Werte lassen sich nicht zur&#252;cksetzen.</li><li>Zur&#252;cksetzen geht in der Sitzung, in der der Wert geschrieben wurde.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="WatchTable.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>WatchTable</b></a>
+      <a class="card next" href="IoResolver.de.html"><small>N&auml;chstes Tool</small><b>IO-Resolver<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Probier es an deinem Projekt aus</h2>
+      <p>7 Tage kostenlos mit allen Tools. Alle Tools laufen offline &ndash; im Anlagennetz, auf dem IBN-Laptop, hinter der Firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programmieren, in Betrieb nehmen und diagnostizieren f&uuml;r Beckhoff TwinCAT 3 und Siemens TIA Portal.</p></div>
+      <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
+      <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
+    </div>
+    <div class="fine"><p>PLC# ist ein Produkt von Thomas Ditz, Turnstr. 29, 66953 Pirmasens.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

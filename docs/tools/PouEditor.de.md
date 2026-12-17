@@ -30,6 +30,13 @@
 - **Instanz:** Programme und GVLs brauchen nichts. Bei einem Funktionsbaustein die Instanz wählen (z. B. `MAIN.fbStation`) – der Editor listet die Instanzen, die er im Projekt findet.
 - Gezeigt werden Variablen des Bausteins, globale Variablen und Programmvariablen mit vollem Pfad. Nicht gezeigt: lokale Variablen von Methoden und Funktionen, `VAR_TEMP`, Konstanten, `VAR_IN_OUT`, Zeiger, Strukturen und ganze Arrays.
 
+## KI: Kommentare übersetzen und Baustein erklären
+
+Im Kontextmenü stehen unten zwei KI-Hilfen mit dem Anbieter und Modell aus dem AI-Chat:
+
+- **Kommentare übersetzen (KI) …** übersetzt alle Kommentare des Bausteins nach Englisch oder Deutsch. Nur die Kommentartexte gehen an den Anbieter. Die Vorschau zeigt je Kommentar alt und neu; neue Texte lassen sich bearbeiten oder abwählen. *Übernehmen* ersetzt nur die Kommentare, `Strg+Z` nimmt es zurück.
+- **Baustein erklären (KI) …** beschreibt Zweck, Ein-/Ausgänge und Ablauf des Bausteins; *Kopieren* übernimmt die Erklärung in die Zwischenablage.
+
 ## In Visual Studio und der XAE Shell
 
 - Derselbe Editor steht als Dokumentfenster bereit: *PLC# → Im PLC#-Editor öffnen* (auch im Kontextmenü des TwinCAT-ST-Editors) öffnet den markierten bzw. aktiven Baustein.

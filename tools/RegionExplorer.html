@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegionExplorer &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<meta name="description" content="Outline of the open POU with regions and step chains – one click jumps to the line.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/RegionExplorer.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RegionExplorer.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RegionExplorer.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RegionExplorer &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:description" content="Outline of the open POU with regions and step chains – one click jumps to the line.">
+<meta property="og:url" content="https://plcsharp.dev/tools/RegionExplorer.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="RegionExplorer.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ListTree"/></svg></span><h1>RegionExplorer</h1></div>
+      <p class="lead">Outline of the open POU with regions and step chains – one click jumps to the line.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-basic">Basic+</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="RegionExplorer" role="img" aria-label="Animated illustration with sample data: RegionExplorer"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-basic">Basic</span><p>Outline with regions, one click jumps to the line</p></div>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Step chains in the outline and custom rules</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#in-the-companion">In the Companion</a><a href="#step-chains-pro">Step chains (Pro)</a><a href="#custom-rules-pro">Custom rules (Pro)</a><a href="#good-to-know">Good to know</a></nav>
+    <article class="guide reveal">
+<p>Shows the outline of the open PLC POU as a tree: regions, step chains and custom rules. A click jumps to the line in the ST editor. In the Companion, the RegionExplorer shows the outline of a file with a code preview.</p>
+<h2 id="how-to">How to</h2>
+<ol><li><strong>Open:</strong> <em>PLC# → RegionExplorer</em>. The window always follows the active editor.</li><li><strong>Create regions:</strong> In ST use <code>{region &quot;Name&quot;}</code> … <code>{endregion}</code>, in SCL <code>REGION Name</code> … <code>END_REGION</code>.</li><li><strong>Jump:</strong> Click a node – the editor jumps to the line.</li><li><strong>Expand:</strong> The buttons in the header expand or collapse all nodes.</li><li><strong>Filter:</strong> The search box shows only regions and steps whose name contains the text, together with their parents. <em>Esc</em> clears the search.</li></ol>
+<h2 id="in-the-companion">In the Companion</h2>
+<ul><li><strong>Just like Visual Studio:</strong> The RegionExplorer follows the active POU editor (e.g. opened from the solution), including unsaved changes. A click jumps to the line in the editor.</li><li><strong>Methods and actions</strong> of a TcPOU appear as their own nodes.</li><li><strong>Without an open editor:</strong> use <em>Browse…</em> to pick a TcPOU, ST or SCL file (reloaded when saved). A click shows the node&#39;s code below as a preview, a double-click opens it in the POU editor (Pro).</li></ul>
+<h2 id="step-chains-pro">Step chains (Pro)</h2>
+<p>Turn on <em>Step chains</em>: every <code>CASE … OF</code> appears below its region, with the steps underneath. A step is named after the comment behind the label (<code>10: // Wait for start</code>), otherwise after the first <code>IF</code> condition.</p>
+<h2 id="custom-rules-pro">Custom rules (Pro)</h2>
+<p><em>Rules</em> lets you define your own outline entries with regular expressions, e.g. for comment banners or XML elements.</p>
+<ul><li><em>Edit global rules…</em> opens <code>%AppData%\PlcSharp\RegionRules.json</code>.</li><li><em>Edit repository rules…</em> opens <code>.plcsharp\regions.json</code> in the repository – the whole team shares the same rules via Git.</li><li>Invalid rules are marked with a warning icon in the drop-down; the tooltip names the error.</li></ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul><li>Structure errors (e.g. a region that is not closed) appear as their own node with a warning icon.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="CaseOfRefresh.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Case-Of Refresh</b></a>
+      <a class="card next" href="TextTransform.html"><small>Next tool</small><b>QuickCommand<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Try it on your own project</h2>
+      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the commissioning laptop, behind the firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programming, commissioning and diagnostics for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
+    </div>
+    <div class="fine"><p>PLC# is a product of Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

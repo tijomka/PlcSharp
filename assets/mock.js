@@ -1,0 +1,886 @@
+/* Animierte Nachbauten der PLC#-Tools fuer die Produktseite (docs/specs/GitHubLanding.md 3.5).
+   Reine Illustration mit erfundenen Beispieldaten im dunklen Theme der Tools; echte Aufnahmen unter public/media/<Tool>.* ersetzen sie.
+   Einbinden: <div class="mock-stage" data-mock="QuickScope"></div>; Showcase und Hero rufen PlcMock.mount(el, id) auf. */
+(function () {
+  'use strict';
+  var BASE = document.documentElement.getAttribute('data-base') || '';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Hilfen ----------
+  function ic(n) { return '<svg class="icon" aria-hidden="true"><use href="' + BASE + 'assets/icons.svg#' + n + '"/></svg>'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var KW = 'IF|THEN|ELSIF|ELSE|END_IF|CASE|OF|END_CASE|FOR|TO|DO|END_FOR|RETURN|VAR|VAR_INPUT|VAR_OUTPUT|VAR_GLOBAL|END_VAR|FUNCTION_BLOCK|END_FUNCTION_BLOCK|PROGRAM|END_PROGRAM|AND|OR|NOT|TRUE|FALSE|REGION|END_REGION|AT';
+  var TY = 'BOOL|INT|DINT|UINT|REAL|LREAL|TIME|TON|TOF|R_TRIG|STRING|WORD|BYTE|ARRAY|Bool|Int|Time|Real';
+  var TOKEN = new RegExp("('[^']*')|(T#[\\w.]+)|\\b(" + TY + ")\\b|\\b(" + KW + ")\\b|(%[IQM][XBWD]?[\\d.*]+)|\\b(\\d+(?:\\.\\d+)?)\\b|(§\\d+§)", 'g');
+  // Eine Zeile ST/SCL einfaerben; §n§ sind Platzhalter fuer austauschbare Zahlen
+  function hl(line, nums) {
+    var m = line.match(/^(.*?)(\/\/.*|\(\*.*)$/);
+    var code = m ? m[1] : line, com = m ? m[2] : '';
+    var out = esc(code).replace(TOKEN, function (all, str, time, ty, kw, addr, num, ph) {
+      if (str) return '<span class="s">' + str + '</span>';
+      if (time) return '<span class="n">' + time + '</span>';
+      if (ty) return '<span class="t">' + ty + '</span>';
+      if (kw) return '<span class="k">' + kw + '</span>';
+      if (addr) return '<span class="n">' + addr + '</span>';
+      if (num) return '<span class="n">' + num + '</span>';
+      var k = ph.replace(/§/g, '');
+      return '<span class="n" data-k="' + k + '">' + (nums ? nums[k] : k) + '</span>';
+    });
+    return out + (com ? '<span class="c">' + esc(com) + '</span>' : '');
+  }
+  function codeHtml(lines, nums, start) {
+    return '<div class="m-code">' + lines.map(function (l, i) { return '<div class="ln"><i>' + ((start || 1) + i) + '</i><span>' + hl(l, nums) + '</span></div>'; }).join('') + '</div>';
+  }
+  function bar(items) {
+    return items.map(function (t) {
+      if (t === '|') return '<span class="sp"></span>';
+      if (t.input !== undefined) return '<span class="in' + (t.focus ? ' focus' : '') + '">' + ic(t.i || 'Icon.Search') + '<span class="txt">' + esc(t.input) + '</span></span>';
+      var cls = 'b' + (t.l ? '' : ' icon-only') + (t.on ? ' on' : '') + (t.cls ? ' ' + t.cls : '');
+      return '<span class="' + cls + '"' + (t.id ? ' data-id="' + t.id + '"' : '') + '>' + (t.i ? ic(t.i) : '') + (t.l ? '<span>' + esc(t.l) + '</span>' : '') + '</span>';
+    }).join('');
+  }
+  function win(d, body) {
+    return '<div class="mw' + (d.tall ? ' tall' : '') + '" aria-hidden="true"><div class="mw-title">' + ic(d.icon) + '<span>' + esc(d.title) + '</span><span class="host">' + esc(d.host || '') + '</span><span class="dots"><i></i><i></i><i></i></span></div>' +
+      (d.tools ? '<div class="mw-tools">' + bar(d.tools) + '</div>' : '') + '<div class="mw-body">' + body + '</div>' +
+      (d.status ? '<div class="mw-status">' + d.status + '</div>' : '') + '</div>';
+  }
+  function table(cols, rows, widths) {
+    var head = '<tr>' + cols.map(function (c, i) { return '<th' + (widths ? ' style="width:' + widths[i] + '"' : '') + '>' + c + '</th>'; }).join('') + '</tr>';
+    return '<table class="m-table"><thead>' + head + '</thead><tbody>' + rows.map(rowHtml).join('') + '</tbody></table>';
+  }
+  function rowHtml(r) { return '<tr' + (r.cls ? ' class="' + r.cls + '"' : '') + '>' + r.c.map(function (c) { return '<td' + (typeof c === 'object' && c.cls ? ' class="' + c.cls + '"' : '') + '>' + (typeof c === 'object' ? c.h : esc(c)) + '</td>'; }).join('') + '</tr>'; }
+  function pill(text, kind) { return '<span class="m-pill p-' + kind + '">' + esc(text) + '</span>'; }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  // Ablaufsteuerung: wartet nur, solange die Ansicht sichtbar ist; nach unmount laeuft nichts weiter
+  function Runner(el) { this.el = el; this.alive = true; this.visible = true; }
+  Runner.prototype.wait = function (ms) {
+    var self = this;
+    return new Promise(function (resolve) {
+      function tick() {
+        if (!self.alive) return;
+        if (!self.visible || document.hidden) { setTimeout(tick, 300); return; }
+        resolve();
+      }
+      setTimeout(tick, reduce ? Math.min(ms, 50) : ms);
+    });
+  };
+  Runner.prototype.q = function (s) { return this.el.querySelector(s); };
+  Runner.prototype.qa = function (s) { return Array.prototype.slice.call(this.el.querySelectorAll(s)); };
+  Runner.prototype.type = function (target, text, speed) {
+    var self = this, i = 0;
+    target.textContent = '';
+    return new Promise(function (resolve) {
+      (function next() {
+        if (!self.alive) return;
+        if (i > text.length) { resolve(); return; }
+        target.textContent = text.slice(0, i++);
+        self.wait(speed || 70).then(next);
+      })();
+    });
+  };
+  // Mauszeiger innerhalb der Ansicht
+  Runner.prototype.cursor = function () {
+    var body = this.q('.mw-body');
+    var c = body.querySelector('.m-cursor');
+    if (!c) { c = document.createElement('div'); c.className = 'm-cursor'; c.style.left = '85%'; c.style.top = '85%'; body.appendChild(c); }
+    return c;
+  };
+  Runner.prototype.moveTo = function (target, dx, dy) {
+    var c = this.cursor(), body = this.q('.mw-body');
+    var br = body.getBoundingClientRect(), tr = target.getBoundingClientRect();
+    c.style.left = (tr.left - br.left + (dx === undefined ? Math.min(40, tr.width / 2) : dx)) + 'px';
+    c.style.top = (tr.top - br.top + (dy === undefined ? tr.height / 2 : dy)) + 'px';
+    return this.wait(850);
+  };
+  Runner.prototype.click = function () {
+    var c = this.cursor();
+    c.classList.remove('click'); void c.offsetWidth; c.classList.add('click');
+    return this.wait(300);
+  };
+  function toast(r, html) {
+    var t = r.q('.m-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'm-toast'; r.q('.mw-body').appendChild(t); }
+    t.innerHTML = ic('Icon.Check') + '<span>' + html + '</span>';
+    t.classList.add('show');
+    return r.wait(1800).then(function () { t.classList.remove('show'); });
+  }
+  function flash(el) { if (!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+
+  // ---------- Szenen ----------
+  var S = {};
+
+  // Schrittkette neu nummerieren (Case-Of Refresh, QuickCommand)
+  function renumberScene(d, lines, before, after) {
+    return {
+      d: d, body: function () { return codeHtml(lines, before); },
+      run: async function (r) {
+        while (r.alive) {
+          r.qa('[data-k]').forEach(function (n) { n.textContent = before[n.getAttribute('data-k')]; });
+          await r.wait(1400);
+          var ln = r.qa('.ln');
+          for (var i = 0; i < ln.length; i++) { ln[i].classList.add('sel'); await r.wait(45); }
+          var key = r.q('[data-id="hotkey"]'); if (key) key.classList.add('on');
+          await r.wait(900);
+          var nodes = r.qa('[data-k]');
+          for (var j = 0; j < nodes.length; j++) {
+            var k = nodes[j].getAttribute('data-k');
+            if (after[k] !== before[k]) { nodes[j].textContent = after[k]; flash(nodes[j]); await r.wait(160); }
+          }
+          ln.forEach(function (l) { l.classList.remove('sel'); });
+          if (key) key.classList.remove('on');
+          await toast(r, d.done);
+          await r.wait(1200);
+        }
+      }
+    };
+  }
+  var caseLines = [
+    'CASE nStep OF', '  §1§: // Wait for start', '    IF bStart THEN nStep := §2§; END_IF', '  §3§: // Clamp part', '    bClamp := TRUE;',
+    '    IF bClamped THEN nStep := §4§; END_IF', '  §5§: // Drill', '    bDrill := TRUE;', '    IF tDrill.Q THEN nStep := §6§; END_IF',
+    '  §7§: // Release', '    bClamp := FALSE;', '    nStep := §8§;', 'END_CASE'];
+  var caseBefore = { 1: 10, 2: 15, 3: 15, 4: 25, 5: 25, 6: 40, 7: 40, 8: 10 };
+  var caseAfter = { 1: 10, 2: 20, 3: 20, 4: 30, 5: 30, 6: 40, 7: 40, 8: 10 };
+  S.CaseOfRefresh = renumberScene({ title: 'FB_Station.TcPOU', icon: 'Icon.Sort', host: 'Visual Studio', tools: [{ i: 'Icon.Sort', l: 'Ctrl+Alt+Shift+R', id: 'hotkey' }, '|', { i: 'Icon.Settings' }], status: '<span>Step chain: 4 steps</span><span class="ok">Increment 10</span>', done: 'Steps renumbered – jumps updated' }, caseLines, caseBefore, caseAfter);
+  S.TextTransform = renumberScene({ title: 'FB_Station [FB1] – SCL', icon: 'Icon.LetterCase', host: 'TIA Portal + Companion', tools: [{ i: 'Icon.LetterCase', l: 'QuickCommand', id: 'hotkey' }, { i: 'Icon.Code', l: 'Snippets' }, '|', { i: 'Icon.Settings' }], status: '<span>TIA Portal V20</span><span class="ok">No Openness needed</span>', done: 'Renumbered in the TIA editor' },
+    caseLines.map(function (l) { return l.replace(/\bnStep\b/g, '#step').replace(/\b(bStart|bClamp|bClamped|bDrill|tDrill)\b/g, '#$1'); }), caseBefore, caseAfter);
+
+  S.StFormatter = {
+    d: { title: 'FB_Conveyor.TcPOU', icon: 'Icon.AlignLeft', host: 'Visual Studio', tools: [{ i: 'Icon.AlignLeft', l: 'Format document', id: 'fmt' }, { i: 'Icon.Settings', l: 'Rules' }, '|', { l: 'Keywords: UPPER', cls: '' }], status: '<span>ST · TwinCAT 3</span><span id="fmtstate">Unformatted</span>' },
+    messy: ['if bRun and not bError then', 'nSpeed:=nSpeed+1;', '     bMotor:=true;', 'elsif bStop then', 'bMotor :=false ;nSpeed:=0;', 'end_if', 'fbTimer(IN:=bMotor,PT:=T#2S);'],
+    clean: ['IF bRun AND NOT bError THEN', '    nSpeed := nSpeed + 1;', '    bMotor := TRUE;', 'ELSIF bStop THEN', '    bMotor := FALSE;', '    nSpeed := 0;', 'END_IF', 'fbTimer(IN := bMotor, PT := T#2S);'],
+    body: function () { return codeHtml(this.messy); },
+    run: async function (r) {
+      var self = S.StFormatter;
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = codeHtml(self.messy);
+        r.q('#fmtstate').textContent = 'Unformatted';
+        await r.wait(1800);
+        r.q('[data-id="fmt"]').classList.add('on');
+        await r.wait(500);
+        r.q('.mw-body').innerHTML = codeHtml(self.clean);
+        var ln = r.qa('.ln');
+        for (var i = 0; i < ln.length; i++) { ln[i].classList.add('add', 'hl'); await r.wait(110); }
+        r.q('[data-id="fmt"]').classList.remove('on');
+        r.q('#fmtstate').innerHTML = '<span class="ok">Formatted in 4 ms</span>';
+        await r.wait(900);
+        ln.forEach(function (l) { l.classList.remove('hl'); });
+        await r.wait(2600);
+      }
+    }
+  };
+
+  S.LineIdCleaner = {
+    d: { title: 'Pending changes – Git', icon: 'Icon.Eraser', host: 'Visual Studio', tools: [{ i: 'Icon.Eraser', l: 'Clean LineIds', id: 'go' }, { l: 'On save', on: true }, '|', { i: 'Icon.Refresh' }], status: '<span id="lid">3 files changed</span>' },
+    lines: ['<POU Name="FB_Station" Id="{4f1a…}">', '  <Implementation>', '    <ST><![CDATA[nStep := 20;]]></ST>', '  </Implementation>', '  <LineIds Name="FB_Station">', '    <LineId Id="3" Count="0" />', '    <LineId Id="2" Count="4" />', '  </LineIds>', '  <LineIds Name="FB_Station.Run">', '    <LineId Id="9" Count="0" />', '  </LineIds>', '</POU>'],
+    body: function () {
+      return '<div class="m-code">' + this.lines.map(function (l, i) { return '<div class="ln' + (/LineId/.test(l) ? ' lid' : '') + '"><i>' + (i + 1) + '</i><span class="' + (/LineId/.test(l) ? 'c' : 'v') + '">' + esc(l) + '</span></div>'; }).join('') + '</div>';
+    },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.LineIdCleaner.body();
+        r.q('#lid').textContent = '3 files changed · only LineIds';
+        await r.wait(1600);
+        var lid = r.qa('.ln.lid');
+        lid.forEach(function (l) { l.classList.add('del'); });
+        r.q('[data-id="go"]').classList.add('on');
+        await r.wait(1100);
+        lid.forEach(function (l) { l.classList.add('gone'); });
+        await r.wait(450);
+        lid.forEach(function (l) { l.style.display = 'none'; });
+        r.q('[data-id="go"]').classList.remove('on');
+        r.q('#lid').innerHTML = '<span class="ok">0 files changed – Git diff clean</span>';
+        await toast(r, '2 LineIds blocks removed');
+        await r.wait(1500);
+      }
+    }
+  };
+
+  S.PouEditor = {
+    d: { title: 'FB_Station – POU Editor', icon: 'Icon.Edit', host: 'Companion', tall: true, tools: [{ i: 'Icon.FolderOpen' }, { i: 'Icon.Save' }, '|', { input: 'Find in POU', i: 'Icon.Search' }, { i: 'Icon.AlignLeft' }], status: '<span>PLC_Station · TwinCAT 3.1</span><span class="ok">Saved</span>' },
+    body: function () {
+      return codeHtml(['FUNCTION_BLOCK FB_Station', 'VAR_INPUT', '    bStart   : BOOL;      // Start request', '    tDelay   : TIME := T#2S;', 'END_VAR', 'VAR', '    nStep    : INT;', '    fbTimer  : TON;', 'END_VAR', '', 'fbTimer(IN := nStep = 20, PT := tDelay);', 'IF fbTimer.Q THEN', '    nStep := 30;', 'END_IF']) +
+        '<div class="m-tip" id="tip"></div>';
+    },
+    run: async function (r) {
+      var tips = [
+        { line: 10, word: 'tDelay', html: '<b>tDelay</b> : TIME<br>VAR_INPUT · Initial T#2S<br><span style="color:#9a9aa0">Declared in FB_Station, line 4</span>' },
+        { line: 10, word: 'fbTimer', html: '<b>fbTimer</b> : TON<br>Standard block (Tc2_Standard)<br><span style="color:#9a9aa0">IN, PT → Q, ET</span>' }];
+      while (r.alive) {
+        for (var i = 0; i < tips.length && r.alive; i++) {
+          var ln = r.qa('.ln')[tips[i].line], span = ln.querySelector('span');
+          var idx = span.textContent.indexOf(tips[i].word);
+          await r.moveTo(ln, 50 + idx * 7.5 + 10, 12);
+          var tip = r.q('#tip'), body = r.q('.mw-body');
+          tip.innerHTML = tips[i].html;
+          tip.style.left = Math.min(50 + idx * 7.5, body.clientWidth - 230) + 'px';
+          tip.style.top = (ln.offsetTop + 26) + 'px';
+          tip.classList.add('show');
+          await r.wait(2400);
+          tip.classList.remove('show');
+          await r.wait(500);
+        }
+      }
+    }
+  };
+
+  S.CodeSnippets = {
+    d: { title: 'CodeSnippets', icon: 'Icon.Code', host: 'Visual Studio', tools: [{ input: 'Filter snippets', i: 'Icon.Search' }, { i: 'Icon.Plus' }, { i: 'Icon.FolderAdd' }], status: '<span>12 snippets · 3 folders</span>' },
+    body: function () {
+      var list = [['Icon.Folder', 'Motion', 0], ['Icon.Code', 'Axis enable', 1], ['Icon.Code', 'Jog with limits', 1], ['Icon.Folder', 'Patterns', 0], ['Icon.Code', 'Edge detection', 1], ['Icon.Code', 'Timer pattern', 1, 'drag'], ['Icon.Code', 'Step chain skeleton', 1]];
+      return '<div class="m-split"><div><div class="m-list">' + list.map(function (x) { return '<div class="m-row' + (x[3] ? ' src' : '') + '" style="padding-left:' + (10 + x[2] * 16) + 'px">' + ic(x[0]) + '<span>' + x[1] + '</span></div>'; }).join('') +
+        '</div></div><div class="ed">' + codeHtml(['PROGRAM MAIN', 'VAR', '    fbStation : FB_Station;', 'END_VAR', '', 'fbStation();', '']) + '</div></div>';
+    },
+    run: async function (r) {
+      var insert = ['IF NOT fbDelay.Q THEN', '    fbDelay(IN := TRUE, PT := T#500MS);', 'END_IF'];
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.CodeSnippets.body();
+        await r.wait(1000);
+        var src = r.q('.m-row.src');
+        await r.moveTo(src, 40);
+        src.classList.add('sel');
+        await r.click();
+        var body = r.q('.mw-body'), drag = document.createElement('div');
+        drag.className = 'm-drag'; drag.textContent = 'Timer pattern';
+        drag.style.left = (src.offsetLeft + 30) + 'px'; drag.style.top = src.offsetTop + 'px';
+        body.appendChild(drag);
+        var target = r.qa('.ed .ln')[6];
+        await r.wait(60);
+        var br = body.getBoundingClientRect(), tr = target.getBoundingClientRect();
+        drag.style.left = (tr.left - br.left + 60) + 'px'; drag.style.top = (tr.top - br.top) + 'px';
+        await r.moveTo(target, 70, 10);
+        drag.style.opacity = '0';
+        var code = r.q('.ed .m-code');
+        insert.forEach(function (l, i) {
+          var div = document.createElement('div'); div.className = 'ln add hl';
+          div.innerHTML = '<i>' + (7 + i) + '</i><span>' + hl(l) + '</span>';
+          code.appendChild(div);
+        });
+        src.classList.remove('sel');
+        await r.wait(2600);
+      }
+    }
+  };
+
+  S.CodeCompare = {
+    d: { title: 'Code Compare – Site ↔ Office', icon: 'Icon.Exchange', host: 'Companion', tools: [{ i: 'Icon.FolderOpen', l: 'Machine (site)' }, { i: 'Icon.Exchange' }, { i: 'Icon.FolderOpen', l: 'Office' }, '|', { l: 'Changed only', on: true }], status: '<span>48 POUs · <span class="warn">3 changed</span> · 1 only on site</span>' },
+    body: function () {
+      var rows = [['FB_Station', 'Changed', 'warn'], ['FB_Conveyor', 'Equal', 'mute'], ['FB_Drill', 'Changed', 'warn'], ['FC_Scale', 'Only site', 'acc']];
+      return '<div class="m-split"><div><div class="m-list">' + rows.map(function (x) { return '<div class="m-row">' + ic('Icon.File') + '<span>' + x[0] + '</span><span class="r">' + pill(x[1], x[2]) + '</span></div>'; }).join('') + '</div></div><div class="diff"></div></div>';
+    },
+    run: async function (r) {
+      var left = ['IF bClamped THEN', '    nStep := 30;', 'END_IF', 'tDrill(IN := bDrill, PT := T#3S);'];
+      var right = ['IF bClamped AND bDoorClosed THEN', '    nStep := 30;', 'END_IF', 'tDrill(IN := bDrill, PT := T#3500MS);'];
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.CodeCompare.body();
+        var rows = r.qa('.m-row');
+        await r.wait(900);
+        await r.moveTo(rows[0]); await r.click(); rows[0].classList.add('sel');
+        var diff = r.q('.diff');
+        diff.innerHTML = '<div class="m-pane-title">Site</div>' + codeHtml(left, null, 34) + '<div class="m-pane-title">Office</div>' + codeHtml(right, null, 34);
+        var blocks = diff.querySelectorAll('.m-code');
+        [0, 3].forEach(function (i) { blocks[0].children[i].classList.add('del'); blocks[1].children[i].classList.add('hl'); });
+        await r.wait(3200);
+        rows[0].classList.remove('sel');
+        await r.moveTo(rows[2]); await r.click(); rows[2].classList.add('sel');
+        diff.innerHTML = '<div class="m-pane-title">Site</div>' + codeHtml(['bDrill := nStep = 30;', 'bCool  := bDrill;'], null, 12) + '<div class="m-pane-title">Office</div>' + codeHtml(['bDrill := nStep = 30;'], null, 12);
+        diff.querySelectorAll('.m-code')[0].children[1].classList.add('del');
+        await r.wait(2800);
+      }
+    }
+  };
+
+  S.BlockDoc = {
+    d: { title: 'Create documentation', icon: 'Icon.FileText', host: 'Companion', tools: [{ i: 'Icon.FolderOpen', l: 'PLC_Station' }, '|', { l: 'Markdown' }, { l: 'HTML', on: true }, { i: 'Icon.Export', l: 'Export', id: 'exp' }] },
+    body: function () {
+      var blocks = ['FB_Station', 'FB_Conveyor', 'FB_Drill', 'GVL_IO'];
+      return '<div class="m-split"><div><div class="m-list">' + blocks.map(function (b) { return '<div class="m-row">' + ic('Icon.Square') + '<span>' + b + '</span></div>'; }).join('') + '</div></div><div class="prev" style="padding:12px 14px"></div></div>';
+    },
+    run: async function (r) {
+      var parts = ['<div style="font-size:16px;font-weight:700;margin-bottom:6px">FB_Station</div>', '<div style="color:#9a9aa0;margin-bottom:8px">Clamps, drills and releases a part.</div>',
+        table(['Name', 'Type', 'Comment'], [{ c: ['bStart', 'BOOL', 'Start request'] }, { c: ['tDelay', 'TIME', 'Clamp delay'] }, { c: ['bDone', 'BOOL', 'Cycle done'] }]),
+        '<div style="margin-top:10px;font-weight:600">Step chain nStep</div>', '<div style="color:#9a9aa0">10 Wait → 20 Clamp → 30 Drill → 40 Release</div>'];
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.BlockDoc.body();
+        var rows = r.qa('.m-row');
+        for (var i = 0; i < 3; i++) { rows[i].querySelector('use').setAttribute('href', BASE + 'assets/icons.svg#Icon.Checkbox'); rows[i].classList.add('sel'); await r.wait(350); rows[i].classList.remove('sel'); }
+        var prev = r.q('.prev');
+        for (var j = 0; j < parts.length; j++) { var div = document.createElement('div'); div.className = 'm-row enter'; div.style.cssText = 'height:auto;padding:0;display:block;white-space:normal'; div.innerHTML = parts[j]; prev.appendChild(div); await r.wait(380); }
+        r.q('[data-id="exp"]').classList.add('on');
+        await toast(r, 'Documentation.html – 3 blocks');
+        r.q('[data-id="exp"]').classList.remove('on');
+        await r.wait(1200);
+      }
+    }
+  };
+
+  // Baum-Szene (Solution Explorer, Bibliotheken, TIA Explorer)
+  function treeHtml(nodes) {
+    return '<div class="m-list">' + nodes.map(function (n, i) {
+      return '<div class="m-row' + (n.d > 0 ? ' hidden' : '') + '" data-d="' + n.d + '" data-i="' + i + '" style="padding-left:' + (8 + n.d * 16) + 'px"><span class="tw">' + (n.k ? '›' : '') + '</span>' + ic(n.i) + '<span>' + esc(n.t) + '</span>' + (n.r ? '<span class="r">' + n.r + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  async function expandTree(r, delay) {
+    var rows = r.qa('.m-row');
+    for (var i = 0; i < rows.length && r.alive; i++) {
+      if (!rows[i].classList.contains('hidden')) continue;
+      var tw = rows[i - 1] && rows[i - 1].querySelector('.tw');
+      for (var p = i - 1; p >= 0; p--) { if (+rows[p].getAttribute('data-d') < +rows[i].getAttribute('data-d')) { var t = rows[p].querySelector('.tw'); if (t) t.classList.add('open'); break; } }
+      rows[i].classList.remove('hidden'); rows[i].classList.add('enter');
+      await r.wait(delay || 170);
+    }
+    return rows;
+  }
+  S.ProjectExplorer = {
+    d: { title: 'Solution Explorer', icon: 'Icon.FolderOpen', host: 'Companion', tools: [{ i: 'Icon.FolderOpen', l: 'Project' }, { i: 'Icon.Refresh' }, '|', { input: 'Filter', i: 'Icon.Filter' }], status: '<span>Line 3 · 2 projects</span><span class="ok">All tools use this project</span>' },
+    nodes: [{ d: 0, i: 'Icon.Books', t: 'Packaging line 3', k: 1 }, { d: 1, i: 'Icon.Cpu', t: 'PLC_Station (TwinCAT 3.1)', k: 1, r: pill('Active', 'acc') }, { d: 2, i: 'Icon.Folder', t: 'POUs', k: 1 }, { d: 3, i: 'Icon.File', t: 'MAIN' }, { d: 3, i: 'Icon.File', t: 'FB_Station' }, { d: 3, i: 'Icon.File', t: 'FB_Conveyor' }, { d: 2, i: 'Icon.Folder', t: 'DUTs' }, { d: 2, i: 'Icon.Folder', t: 'GVLs' }, { d: 1, i: 'Icon.Cpu', t: 'S7-1500 Infeed (TIA V20)', k: 1 }, { d: 2, i: 'Icon.Folder', t: 'Program blocks' }, { d: 2, i: 'Icon.Folder', t: 'PLC tags' }],
+    body: function () { return treeHtml(this.nodes); },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.ProjectExplorer.body();
+        var rows = await expandTree(r, 200);
+        await r.moveTo(rows[4]); await r.click(); rows[4].classList.add('sel');
+        await r.wait(2600);
+      }
+    }
+  };
+  S.TiaExplorer = {
+    d: { title: 'TIA Portal Explorer', icon: 'Icon.Cpu', host: 'Visual Studio', tools: [{ i: 'Icon.Online', l: 'TIA V20', on: true }, { input: 'Filter blocks', i: 'Icon.Search' }, '|', { i: 'Icon.Bolt', l: 'Apply', cls: 'write', id: 'w' }], status: '<span>Line3_Infeed.ap20 · PLC_1</span><span id="ts">Connected</span>' },
+    nodes: [{ d: 0, i: 'Icon.Cpu', t: 'PLC_1 [CPU 1516-3 PN/DP]', k: 1 }, { d: 1, i: 'Icon.Folder', t: 'Program blocks', k: 1 }, { d: 2, i: 'Icon.File', t: 'Main [OB1]' }, { d: 2, i: 'Icon.File', t: 'FB_Conveyor [FB10]' }, { d: 2, i: 'Icon.Table', t: 'DB_Settings [DB5]' }, { d: 1, i: 'Icon.Folder', t: 'PLC data types' }, { d: 1, i: 'Icon.Folder', t: 'PLC tags' }],
+    body: function () { return '<div class="m-split"><div>' + treeHtml(this.nodes) + '</div><div class="ed"></div></div>'; },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.TiaExplorer.body();
+        r.q('[data-id="w"]').classList.remove('pending'); r.q('#ts').textContent = 'Connected';
+        var rows = await expandTree(r, 160);
+        await r.moveTo(rows[3]); await r.click(); rows[3].classList.add('sel');
+        r.q('.ed').innerHTML = codeHtml(['IF #enable AND NOT #fault THEN', '    #speed := #setpoint;', 'ELSE', '    #speed := 0.0;', 'END_IF;', '']);
+        await r.wait(1200);
+        var last = r.qa('.ed .ln')[5].querySelector('span');
+        await r.type(last, '#running := #speed > 0.0;', 45);
+        last.innerHTML = hl('#running := #speed > 0.0;');
+        r.q('[data-id="w"]').classList.add('pending'); r.q('#ts').innerHTML = '<span class="warn">1 change pending</span>';
+        await r.wait(2400);
+      }
+    }
+  };
+  S.LibraryInventory = {
+    d: { title: 'Library Inventory', icon: 'Icon.Books', host: 'Visual Studio', tools: [{ i: 'Icon.Refresh', l: 'Scan' }, { input: 'Filter libraries', i: 'Icon.Filter' }, '|', { l: 'Differences only' }], status: '<span>2 projects · 18 libraries</span><span class="warn" id="li"></span>' },
+    rows: [['Tc2_Standard', '3.4.5.0', '3.4.5.0', 'Equal', 'ok'], ['Tc2_MC2', '3.3.52.0', '3.3.48.0', 'Different', 'warn'], ['Tc3_EventLogger', '3.1.30.0', '–', 'Newer installed', 'acc'], ['Tc2_EtherCAT', '3.3.17.0', '3.3.17.0', 'Equal', 'ok'], ['Lib_Machine', '1.4.0', '1.2.1', 'Not installed', 'err'], ['Tc2_Utilities', '3.3.59.0', '3.3.59.0', 'Equal', 'ok']],
+    body: function () { return table(['Library', 'PLC_Station', 'PLC_Robot', 'State'], [], ['34%', '22%', '22%', '22%']); },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.LibraryInventory.body();
+        var tb = r.q('tbody'); r.q('#li').textContent = '';
+        for (var i = 0; i < S.LibraryInventory.rows.length && r.alive; i++) {
+          var x = S.LibraryInventory.rows[i];
+          tb.insertAdjacentHTML('beforeend', rowHtml({ cls: 'enter', c: [{ h: ic('Icon.Books') + ' ' + esc(x[0]) }, { h: esc(x[1]), cls: 'num' }, { h: esc(x[2]), cls: 'num' }, { h: pill(x[3], x[4]) }] }));
+          await r.wait(260);
+        }
+        r.q('#li').textContent = '3 differences';
+        await r.wait(3800);
+      }
+    }
+  };
+
+  S.RegionExplorer = {
+    d: { title: 'RegionExplorer', icon: 'Icon.ListTree', host: 'Visual Studio', tools: [{ input: 'Filter', i: 'Icon.Filter' }, { i: 'Icon.ExpandAll' }, { i: 'Icon.CollapseAll' }], status: '<span>FB_Station · 3 regions · 4 steps</span>' },
+    body: function () {
+      var nodes = [{ d: 0, i: 'Icon.Square', t: 'Init', k: 1 }, { d: 0, i: 'Icon.Square', t: 'Sequence', k: 1 }, { d: 1, i: 'Icon.ListCheck', t: 'Step chain nStep', k: 1 }, { d: 2, i: 'Icon.AngleRight', t: '10  Wait for start' }, { d: 2, i: 'Icon.AngleRight', t: '20  Clamp part' }, { d: 2, i: 'Icon.AngleRight', t: '30  Drill' }, { d: 2, i: 'Icon.AngleRight', t: '40  Release' }, { d: 0, i: 'Icon.Square', t: 'Outputs', k: 1 }];
+      return '<div class="m-split"><div>' + treeHtml(nodes) + '</div><div class="ed" style="overflow:hidden"><div class="scr" style="transition:transform .7s cubic-bezier(.2,.8,.2,1)">' + codeHtml(['REGION Init', '    bReady := bAirOk AND bDoorClosed;', 'END_REGION', '', 'REGION Sequence', 'CASE nStep OF', '  10: // Wait for start', '    IF bStart THEN nStep := 20; END_IF', '  20: // Clamp part', '    bClamp := TRUE;', '  30: // Drill', '    bDrill := TRUE;', '  40: // Release', '    bClamp := FALSE;', 'END_CASE', 'END_REGION', 'REGION Outputs', '    Q_Clamp := bClamp;', 'END_REGION']) + '</div></div></div>';
+    },
+    run: async function (r) {
+      var jumps = [[5, 10], [6, 12], [3, 6]];
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.RegionExplorer.body();
+        var rows = await expandTree(r, 140);
+        for (var j = 0; j < jumps.length && r.alive; j++) {
+          var row = rows[jumps[j][0]], line = r.qa('.ed .ln')[jumps[j][1]];
+          await r.moveTo(row); await r.click();
+          rows.forEach(function (x) { x.classList.remove('sel'); }); row.classList.add('sel');
+          r.qa('.ed .ln').forEach(function (x) { x.classList.remove('sel'); });
+          r.q('.scr').style.transform = 'translateY(' + (-Math.max(0, line.offsetTop - 80)) + 'px)';
+          line.classList.add('sel');
+          await r.wait(1600);
+        }
+      }
+    }
+  };
+
+  S.StepChainViewer = {
+    d: { title: 'StepChain Diagnostics', icon: 'Icon.ListCheck', host: 'Visual Studio', tools: [{ i: 'Icon.Online', l: 'Online', on: true }, { i: 'Icon.Record', l: 'Record' }, '|', { input: 'FB_Station.nStep', i: 'Icon.Search' }], status: '<span>FB_Station · ADS 851</span><span class="warn">1 dead step</span>' },
+    steps: [['10', 'Wait for start'], ['20', 'Clamp part'], ['30', 'Drill'], ['35', 'Cool down'], ['40', 'Release']],
+    body: function () {
+      return '<div class="m-list">' + '<div class="m-row">' + ic('Icon.ListCheck') + '<b>CASE nStep</b><span class="r">Cycle <b id="cyc" style="font-family:var(--mono)">0.00 s</b></span></div>' +
+        this.steps.map(function (s, i) { return '<div class="m-row st" style="padding-left:26px">' + ic('Icon.AngleRight') + '<span style="font-family:var(--mono);width:26px">' + s[0] + '</span><span>' + s[1] + '</span><span class="r">' + (i === 3 ? pill('Unreachable', 'warn') : '<span class="t" style="font-family:var(--mono)">–</span>') + '</span></div>'; }).join('') +
+        '<div class="m-row" style="padding-left:44px;color:#9a9aa0">' + ic('Icon.ArrowRight') + 'Jump 30 → 40 when tDrill.Q</div></div>';
+    },
+    run: async function (r) {
+      var order = [0, 1, 2, 4], times = [0.42, 1.18, 2.35, 0.61];
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.StepChainViewer.body();
+        var rows = r.qa('.m-row.st'), total = 0;
+        for (var k = 0; k < order.length && r.alive; k++) {
+          var row = rows[order[k]], t = row.querySelector('.t');
+          row.classList.add('sel');
+          var start = Date.now(), span = times[k] * 1000;
+          while (Date.now() - start < span && r.alive) { t.textContent = ((Date.now() - start) / 1000).toFixed(2) + ' s'; r.q('#cyc').textContent = (total + (Date.now() - start) / 1000).toFixed(2) + ' s'; await r.wait(60); }
+          total += times[k]; t.textContent = times[k].toFixed(2) + ' s';
+          row.classList.remove('sel');
+        }
+        await r.wait(2200);
+      }
+    }
+  };
+
+  // Tabellen mit Live-Werten
+  S.WatchTable = {
+    d: { title: 'WatchTable – Commissioning', icon: 'Icon.Eye', host: 'Companion', tools: [{ i: 'Icon.Online', l: 'Online', on: true }, { i: 'Icon.Bolt', l: 'Write', cls: 'write', id: 'w' }, '|', { input: 'Filter', i: 'Icon.Filter' }], status: '<span>PLC_Station · ADS 851</span><span class="ok">Online · 100 ms</span>' },
+    vars: [['MAIN.fbStation.nStep', 'INT', 20], ['GVL_IO.rPressure', 'REAL', 6.12], ['MAIN.fbConveyor.rSpeed', 'REAL', 0.84], ['GVL_IO.bDoorClosed', 'BOOL', true], ['MAIN.nPartsTotal', 'DINT', 18342]],
+    body: function () {
+      return table(['Variable', 'Type', 'Value', 'Min', 'Max', 'Prepared'], this.vars.map(function (v) { return { c: [v[0], v[1], { h: String(v[2]).toUpperCase(), cls: 'num' }, { h: String(v[2]).toUpperCase(), cls: 'num' }, { h: String(v[2]).toUpperCase(), cls: 'num' }, { h: '', cls: 'num' }] }; }), ['36%', '10%', '14%', '13%', '13%', '14%']);
+    },
+    run: async function (r) {
+      var v = S.WatchTable.vars.map(function (x) { return x[2]; }), min = v.slice(), max = v.slice(), tick = 0;
+      r.q('.mw-body').innerHTML = S.WatchTable.body();
+      while (r.alive) {
+        tick++;
+        var rows = r.qa('tbody tr');
+        v[0] = [10, 20, 30, 40][Math.floor(tick / 12) % 4];
+        v[1] = +(6 + Math.sin(tick / 6) * 0.4 + rnd(-0.05, 0.05)).toFixed(2);
+        v[2] = +(0.8 + Math.sin(tick / 9) * 0.2).toFixed(2);
+        v[3] = (tick % 40) < 34;
+        v[4] = 18342 + Math.floor(tick / 10);
+        rows.forEach(function (row, i) {
+          var cells = row.children, val = v[i];
+          if (typeof val === 'number') { min[i] = Math.min(min[i], val); max[i] = Math.max(max[i], val); }
+          var txt = String(val).toUpperCase();
+          if (cells[2].textContent !== txt) { cells[2].textContent = txt; flash(cells[2]); }
+          if (typeof val === 'number') { cells[3].textContent = min[i]; cells[4].textContent = max[i]; }
+        });
+        if (tick % 60 === 20) { rows[2].children[5].textContent = '1.20'; r.q('[data-id="w"]').classList.add('pending'); }
+        if (tick % 60 === 40) { rows[2].children[5].textContent = ''; r.q('[data-id="w"]').classList.remove('pending'); rows[2].classList.add('sel'); }
+        if (tick % 60 === 46) rows[2].classList.remove('sel');
+        await r.wait(320);
+      }
+    }
+  };
+  S.WriteJournal = {
+    d: { title: 'Write Journal', icon: 'Icon.History', host: 'Visual Studio', tools: [{ input: 'Search', i: 'Icon.Search' }, { l: 'Errors only' }, '|', { i: 'Icon.History', l: 'History' }, { i: 'Icon.Csv' }], status: '<span id="wj">Session · 3 writes</span>' },
+    seed: [['14:02:11', 'WatchTable', 'GVL.rSetSpeed', '0.80', '1.20', 'ok'], ['14:01:47', 'QuickDashboard', 'MAIN.bJogFwd', 'FALSE', 'TRUE', 'ok'], ['13:58:30', 'AI Chat', 'GVL.tClampDelay', 'T#2S', 'T#1S500MS', 'ok']],
+    body: function () { return table(['Time', 'Tool', 'Variable', 'Old', 'New', ''], this.seed.map(function (x) { return { c: [{ h: x[0], cls: 'num' }, x[1], x[2], { h: x[3], cls: 'num' }, { h: x[4], cls: 'num' }, { h: ic('Icon.Check') }] }; }), ['15%', '20%', '27%', '14%', '16%', '8%']); },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.WriteJournal.body(); r.q('#wj').textContent = 'Session · 3 writes';
+        await r.wait(1500);
+        var tb = r.q('tbody');
+        tb.insertAdjacentHTML('afterbegin', rowHtml({ cls: 'enter', c: [{ h: '14:03:05', cls: 'num' }, 'Declarations', 'FB_Drill.nRpm', { h: '1800', cls: 'num' }, { h: '2400', cls: 'num' }, { h: ic('Icon.Check') }] }));
+        r.q('#wj').textContent = 'Session · 4 writes';
+        await r.wait(1400);
+        var row = r.qa('tbody tr')[0];
+        await r.moveTo(row); await r.click(); row.classList.add('sel');
+        await r.wait(700);
+        tb.insertAdjacentHTML('afterbegin', rowHtml({ cls: 'enter', c: [{ h: '14:03:12', cls: 'num' }, 'Restore', 'FB_Drill.nRpm', { h: '2400', cls: 'num' }, { h: '1800', cls: 'num' }, { h: ic('Icon.Restore') }] }));
+        row.classList.remove('sel');
+        await toast(r, 'Old value restored');
+        await r.wait(1200);
+      }
+    }
+  };
+  S.IoResolver = {
+    d: { title: 'IO Resolver', icon: 'Icon.Ethernet', host: 'Visual Studio', tools: [{ input: 'EL1008 s05', i: 'Icon.Search' }, { l: 'All', on: true, id: 'all' }, { l: 'Inputs' }, { l: 'Outputs' }], status: '<span><span class="ok">124 linked</span> · <span class="warn">2 not linked</span> · <span class="err" id="dup">1 duplicate</span> · 9 free</span>' },
+    rows: [['GVL_IO.I_PartPresent', '%IX12.0', 'Term 5 (EL1008)', 'Ch 1', 'ok'], ['GVL_IO.I_ClampClosed', '%IX12.1', 'Term 5 (EL1008)', 'Ch 2', 'ok'], ['GVL_IO.I_DoorClosed', '%IX12.2', 'Term 5 (EL1008)', 'Ch 3', 'err'], ['GVL_IO.I_AirOk', '%IX12.2', 'Term 5 (EL1008)', 'Ch 3', 'err'], ['GVL_IO.Q_Clamp', '%QX20.0', 'Term 7 (EL2008)', 'Ch 1', 'ok'], ['GVL_IO.Q_Drill', '%QX20.1', '–', '–', 'warn']],
+    body: function () {
+      return table(['Variable', 'Address', 'Terminal', 'Ch', ''], this.rows.map(function (x) { return { cls: 'k-' + x[4], c: [x[0], { h: x[1], cls: 'num' }, x[2], x[3], { h: x[4] === 'ok' ? '<span style="color:#89d185">' + ic('Icon.Check') + '</span>' : x[4] === 'err' ? pill('Duplicate', 'err') : pill('Not linked', 'warn') }] }; }), ['34%', '15%', '27%', '9%', '15%']);
+    },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.IoResolver.body();
+        var rows = r.qa('tbody tr');
+        rows.forEach(function (x) { x.style.display = ''; });
+        await r.wait(2200);
+        flash(r.q('#dup'));
+        await r.moveTo(rows[2]); await r.click();
+        rows.forEach(function (x) { if (!x.classList.contains('k-err')) x.style.display = 'none'; else x.classList.add('sel'); });
+        await r.wait(2600);
+        rows.forEach(function (x) { x.style.display = ''; x.classList.remove('sel'); });
+        await r.wait(1200);
+      }
+    }
+  };
+  S.DeclarationEditor = {
+    d: { title: 'Declarations – FB_Station', icon: 'Icon.List', host: 'Visual Studio', tools: [{ i: 'Icon.Plus', l: 'Variable' }, { i: 'Icon.Trash' }, '|', { input: 'Filter', i: 'Icon.Filter' }, { i: 'Icon.Save' }], status: '<span>12 variables</span><span id="de"></span>' },
+    body: function () {
+      var rows = [['VAR_INPUT', 'bStart', 'BOOL', '', 'Start request'], ['VAR_INPUT', 'tDelay', 'TIME', 'T#2S', 'Clamp delay'], ['VAR_OUTPUT', 'bDone', 'BOOL', '', 'Cycle done'], ['VAR', 'nStep', 'INT', '10', 'Step of the sequence'], ['VAR', 'fbTimer', 'TON', '', '']];
+      return table(['Section', 'Name', 'Type', 'Initial', 'Comment'], rows.map(function (x) { return { c: [{ h: '<span style="color:#9a9aa0">' + x[0] + '</span>' }, { h: '<span class="v">' + x[1] + '</span>' }, { h: '<span class="t">' + x[2] + '</span>' }, { h: x[3], cls: 'num' }, x[4]] }; }), ['18%', '20%', '14%', '16%', '32%']);
+    },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.DeclarationEditor.body(); r.q('#de').textContent = '';
+        await r.wait(1200);
+        var cell = r.qa('tbody tr')[1].children[3];
+        await r.moveTo(cell); await r.click(); await r.click();
+        cell.style.outline = '1px solid #3c8ce6';
+        await r.type(cell, 'T#1S500MS', 90);
+        cell.style.outline = '';
+        flash(cell);
+        r.q('#de').innerHTML = '<span class="ok">Saved to FB_Station.TcPOU</span>';
+        await r.wait(1200);
+        r.q('tbody').insertAdjacentHTML('beforeend', rowHtml({ cls: 'enter', c: [{ h: '<span style="color:#9a9aa0">VAR</span>' }, { h: '<span class="v">rPressure</span>' }, { h: '<span class="t">REAL</span>' }, { h: '6.0', cls: 'num' }, 'Air pressure in bar'] }));
+        await r.wait(2600);
+      }
+    }
+  };
+  S.CrossReference = {
+    d: { title: 'Cross references', icon: 'Icon.Link', host: 'Companion', tools: [{ input: '', i: 'Icon.Search', focus: true }, { l: 'Writes' }, { l: 'Reads' }], status: '<span id="xr">Type a variable</span>' },
+    body: function () { return table(['POU', 'Line', 'Access', 'Code'], [], ['24%', '10%', '14%', '52%']); },
+    run: async function (r) {
+      var hits = [['FB_Station', '12', 'Declared', 'acc', 'bClamp : BOOL;'], ['FB_Station', '34', 'Write', 'warn', 'bClamp := TRUE;'], ['FB_Station', '51', 'Write', 'warn', 'bClamp := FALSE;'], ['FB_Station', '58', 'Read', 'ok', 'Q_Clamp := bClamp;'], ['MAIN', '20', 'Read', 'ok', 'IF fbStation.bClamp THEN']];
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.CrossReference.body(); r.q('#xr').textContent = 'Type a variable';
+        await r.wait(800);
+        await r.type(r.q('.mw-tools .txt'), 'bClamp', 110);
+        var tb = r.q('tbody');
+        for (var i = 0; i < hits.length && r.alive; i++) { var h = hits[i]; tb.insertAdjacentHTML('beforeend', rowHtml({ cls: 'enter', c: [h[0], { h: h[1], cls: 'num' }, { h: pill(h[2], h[3]) }, { h: hl(h[4]), cls: 'num' }] })); await r.wait(200); }
+        r.q('#xr').innerHTML = '<span class="ok">5 places · 2 POUs</span> · without XAE';
+        await r.wait(3400);
+      }
+    }
+  };
+  S.QuickSearch = {
+    d: { title: 'QuickSearch', icon: 'Icon.Search', host: 'Visual Studio', tools: [{ input: '', i: 'Icon.Search', focus: true }, { l: 'Aa' }, { l: '.*' }], status: '<span id="qs">PLC_Station · 214 files indexed</span>' },
+    body: function () { return '<div class="m-list"></div>'; },
+    run: async function (r) {
+      var res = [['FB_Station', '34', '    bClamp := TRUE;'], ['FB_Station', '51', '    bClamp := FALSE;'], ['FB_Gripper', '18', '    IF bClampOk AND bArmDown THEN'], ['MAIN', '20', 'IF fbStation.bClamp THEN'], ['GVL_IO', '7', '    Q_Clamp AT %QX20.0 : BOOL;']];
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.QuickSearch.body(); r.q('#qs').textContent = 'PLC_Station · 214 files indexed';
+        var input = r.q('.mw-tools .txt'), list = r.q('.m-list');
+        input.textContent = '';
+        await r.wait(700);
+        var q = 'clamp';
+        for (var i = 1; i <= q.length && r.alive; i++) {
+          input.textContent = q.slice(0, i);
+          list.innerHTML = res.slice(0, Math.min(res.length, i + 1)).map(function (x) {
+            var line = esc(x[2]).replace(/(clamp)/i, '<mark style="background:#614d00;color:#fff;border-radius:2px">$1</mark>');
+            return '<div class="m-row enter">' + ic('Icon.File') + '<span style="width:86px;color:#9cdcfe">' + x[0] + '</span><span style="width:30px;color:#6a6a70;font-family:var(--mono)">' + x[1] + '</span><span style="font-family:var(--mono)">' + line + '</span></div>';
+          }).join('');
+          await r.wait(180);
+        }
+        r.q('#qs').innerHTML = '<span class="ok">5 hits in 4 POUs · 12 ms</span>';
+        var rows = r.qa('.m-row');
+        await r.moveTo(rows[1]); await r.click(); rows[1].classList.add('sel');
+        await r.wait(2600);
+      }
+    }
+  };
+  S.QuickSnapshot = {
+    d: { title: 'QuickSnapshot – Compare', icon: 'Icon.Copy', host: 'Companion', tools: [{ i: 'Icon.Online', l: 'Online', on: true }, { i: 'Icon.Save', l: 'Snapshot' }, { i: 'Icon.Exchange', l: 'Compare', on: true }, '|', { i: 'Icon.Bolt', l: 'Restore', cls: 'write', id: 'w' }], status: '<span id="qn">Snapshot 2026-12-10 08:14 · 1 248 values</span>' },
+    rows: [['Recipe.rFeedRate', '1.250', '1.250'], ['Recipe.nDrillRpm', '2400', '2600'], ['Axis1.rHomeOffset', '12.40', '12.40'], ['Counters.nPartsTotal', '18342', '18511'], ['Recipe.tClampDelay', 'T#2S', 'T#1S500MS']],
+    body: function () { return table(['Variable', 'Snapshot', 'PLC now', ''], this.rows.map(function (x) { var diff = x[1] !== x[2]; return { cls: diff ? 'df' : '', c: [x[0], { h: x[1], cls: 'num' }, { h: x[2], cls: 'num' }, { h: diff ? pill('Changed', 'warn') : pill('Equal', 'mute') }] }; }), ['38%', '20%', '22%', '20%']); },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.QuickSnapshot.body();
+        r.q('[data-id="w"]').classList.remove('pending');
+        await r.wait(1400);
+        var diffs = r.qa('tbody tr.df');
+        for (var i = 0; i < diffs.length; i++) { diffs[i].classList.add('sel'); await r.wait(450); }
+        r.q('[data-id="w"]').classList.add('pending');
+        r.q('#qn').innerHTML = '<span class="warn">3 differences · selected for restore</span>';
+        await r.wait(2600);
+        diffs.forEach(function (d) { d.classList.remove('sel'); });
+        r.q('#qn').textContent = 'Snapshot 2026-12-10 08:14 · 1 248 values';
+        await r.wait(800);
+      }
+    }
+  };
+  S.TargetInspector = {
+    d: { title: 'Target Inspector', icon: 'Icon.Monitor', host: 'Companion', tools: [{ input: '192.168.10.20.1.1', i: 'Icon.NetworkGlobe' }, { i: 'Icon.Refresh', l: 'Read', id: 'go' }], status: '<span id="ti">Not read yet</span>' },
+    kv: [['Target', 'CX5140 · Line3-Station'], ['TwinCAT', '3.1.4026.12'], ['State', pill('Run', 'ok')], ['Boot project', pill('Matches running project', 'ok')], ['PLC runtimes', '2 (Port 851, 852)'], ['Libraries', '18 · 2 newer in repository'], ['Uptime', '41 d 06 h']],
+    body: function () { return '<div class="m-kv"></div>'; },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.TargetInspector.body(); r.q('#ti').textContent = 'Not read yet';
+        await r.wait(900);
+        r.q('[data-id="go"]').classList.add('on');
+        await r.wait(600);
+        var box = r.q('.m-kv');
+        for (var i = 0; i < S.TargetInspector.kv.length && r.alive; i++) { box.insertAdjacentHTML('beforeend', '<div class="enter">' + S.TargetInspector.kv[i][0] + '</div><div class="enter">' + S.TargetInspector.kv[i][1] + '</div>'); await r.wait(220); }
+        r.q('[data-id="go"]').classList.remove('on');
+        r.q('#ti').innerHTML = '<span class="ok">Read in 0.4 s – without the engineering project</span>';
+        await r.wait(3600);
+      }
+    }
+  };
+
+  // Pruefschritte (Route Doctor, Machine Backup, IBN-Protokoll)
+  function checksHtml(items) { return '<div style="padding:8px 0">' + items.map(function (t) { return '<div class="m-check"><span class="st"></span><span>' + t[0] + '</span><span class="r" style="color:#9a9aa0;font-size:11px"></span></div>'; }).join('') + '</div>'; }
+  S.RouteDoctor = {
+    d: { title: 'ADS Route Doctor', icon: 'Icon.World', host: 'Companion', tools: [{ input: 'CX-Line3 (192.168.10.20)', i: 'Icon.NetworkGlobe' }, { i: 'Icon.Play', l: 'Diagnose', id: 'go' }], status: '<span id="rd">Ready</span>' },
+    items: [['Target answers ping', 'ok', '2 ms'], ['ADS port 48898 reachable', 'ok', 'open'], ['AMS Net ID of the target', 'ok', '192.168.10.20.1.1'], ['Route on the target for this PC', 'bad', 'missing'], ['Local route to the target', 'ok', 'found']],
+    body: function () { return checksHtml(this.items) + '<div class="m-fix">' + ic('Icon.Bulb') + ' <b>Fix:</b> On the target, the route for <b>ENG-PC-07</b> is missing. Use <i>Add Route</i> with “Remote route: IP address” – PLC# shows you the exact values.</div>'; },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.RouteDoctor.body(); r.q('#rd').textContent = 'Ready';
+        await r.wait(900);
+        r.q('[data-id="go"]').classList.add('on');
+        var rows = r.qa('.m-check');
+        for (var i = 0; i < rows.length && r.alive; i++) {
+          var st = rows[i].querySelector('.st'); st.className = 'st run';
+          await r.wait(520);
+          st.className = 'st ' + S.RouteDoctor.items[i][1];
+          rows[i].querySelector('.r').textContent = S.RouteDoctor.items[i][2];
+        }
+        r.q('[data-id="go"]').classList.remove('on');
+        r.q('#rd').innerHTML = '<span class="err">1 problem found</span>';
+        r.q('.m-fix').classList.add('show');
+        await r.wait(4200);
+      }
+    }
+  };
+  S.MachineBackup = {
+    d: { title: 'Machine Backup', icon: 'Icon.Reset', host: 'Companion', tools: [{ input: 'CX-Line3', i: 'Icon.NetworkGlobe' }, { i: 'Icon.Download', l: 'Back up', id: 'go' }, { i: 'Icon.Upload', l: 'Restore' }], status: '<span id="mb">Last backup: 3 days ago</span>' },
+    files: ['Boot\\CurrentConfig.xml', 'Boot\\Plc\\Port_851.app', 'Boot\\Plc\\Port_851.crc', 'Boot\\TC\\TcRegistry.xml', 'Boot\\Plc\\Port_851_boot.tizip'],
+    body: function () { return '<div class="m-progress"><i></i></div>' + checksHtml(this.files.map(function (f) { return ['<span style="font-family:var(--mono)">' + f + '</span>']; })); },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.MachineBackup.body(); r.q('#mb').textContent = 'Last backup: 3 days ago';
+        await r.wait(900);
+        r.q('[data-id="go"]').classList.add('on');
+        var rows = r.qa('.m-check'), bar = r.q('.m-progress i');
+        for (var i = 0; i < rows.length && r.alive; i++) {
+          rows[i].querySelector('.st').className = 'st run';
+          await r.wait(420);
+          rows[i].querySelector('.st').className = 'st ok';
+          rows[i].querySelector('.r').textContent = 'SHA-256 ' + Math.random().toString(16).slice(2, 10);
+          bar.style.width = ((i + 1) / rows.length * 100) + '%';
+        }
+        r.q('[data-id="go"]').classList.remove('on');
+        r.q('#mb').innerHTML = '<span class="ok">Backup complete · 128 files · checksums verified</span>';
+        await toast(r, 'Saved to Backups\\CX-Line3\\2026-12-16');
+        await r.wait(1500);
+      }
+    }
+  };
+  S.CommissioningReport = {
+    d: { title: 'Commissioning Report – SAT Line 3', icon: 'Icon.ListCheck', host: 'Companion', tools: [{ l: 'Machine data' }, { l: 'Checklist', on: true }, { l: 'Notes' }, '|', { i: 'Icon.Pdf', l: 'PDF report', id: 'pdf' }], status: '<span id="cr">0 / 6 checked</span>' },
+    items: ['Emergency stop circuit tested', 'Safety doors and interlocks', 'Axis homing and limits', 'IO check against IO list', 'Recipe parameters verified', 'Backup of the controller saved'],
+    body: function () { return checksHtml(this.items.map(function (t) { return [t]; })) + '<div class="m-fix" style="background:rgba(255,255,255,.04);border-color:#3f3f46;color:#cfcfcf">' + ic('Icon.Note') + ' 14:20 – Proximity switch B12 replaced, customer informed.</div>'; },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.CommissioningReport.body(); r.q('#cr').textContent = '0 / 6 checked';
+        var rows = r.qa('.m-check');
+        await r.wait(700);
+        for (var i = 0; i < rows.length && r.alive; i++) { rows[i].querySelector('.st').className = 'st ok'; rows[i].querySelector('.r').textContent = 'T. D. · 14:' + (10 + i * 2); r.q('#cr').textContent = (i + 1) + ' / 6 checked'; await r.wait(380); }
+        r.q('.m-fix').classList.add('show');
+        await r.wait(1000);
+        r.q('[data-id="pdf"]').classList.add('on');
+        await toast(r, 'SAT_Line3_2026-12-16.pdf created');
+        r.q('[data-id="pdf"]').classList.remove('on');
+        await r.wait(1400);
+      }
+    }
+  };
+
+  // Diagramme
+  function wave(fn, n, w, h, pad) {
+    var pts = [];
+    for (var i = 0; i <= n; i++) { var x = i / n; pts.push((pad + x * (w - 2 * pad)).toFixed(1) + ',' + (h / 2 - fn(x) * (h / 2 - pad)).toFixed(1)); }
+    return 'M' + pts.join(' L');
+  }
+  function grid(w, h) {
+    var s = '';
+    for (var i = 1; i < 10; i++) s += '<line x1="' + (w * i / 10) + '" y1="0" x2="' + (w * i / 10) + '" y2="' + h + '" stroke="#2b2b2e"/>';
+    for (var j = 1; j < 6; j++) s += '<line x1="0" y1="' + (h * j / 6) + '" x2="' + w + '" y2="' + (h * j / 6) + '" stroke="#2b2b2e"/>';
+    return s;
+  }
+  S.QuickScope = {
+    d: { title: 'QuickScope – Clamp cycle', icon: 'Icon.Activity', host: 'Companion', tall: true, tools: [{ i: 'Icon.Online', l: 'Online', on: true }, { i: 'Icon.Record', l: 'Record', id: 'rec' }, { l: 'Trigger: bClamp ↑' }, '|', { i: 'Icon.CursorLine' }, { i: 'Icon.ZoomIn' }, { i: 'Icon.Fit' }], status: '<span>ADS 851 · 1 ms</span><span id="qsc">Waiting for trigger</span>' },
+    body: function () { return '<div class="m-legend"><span><i style="background:#5aa2f0"></i>rPressure</span><span><i style="background:#89d185"></i>bClamp</span><span><i style="background:#e0b341"></i>rDrillCurrent</span></div><div class="m-chart"><svg viewBox="0 0 600 330" preserveAspectRatio="none"></svg></div>'; },
+    run: async function (r) {
+      var W = 600, H = 330;
+      while (r.alive) {
+        var svg = r.q('.m-chart svg');
+        r.q('#qsc').textContent = 'Waiting for trigger';
+        svg.innerHTML = grid(W, H);
+        await r.wait(700);
+        r.q('[data-id="rec"]').classList.add('on');
+        var p1 = wave(function (x) { return x < 0.25 ? -0.55 : -0.55 + 1.2 * (1 - Math.exp(-(x - 0.25) * 9)) + Math.sin(x * 60) * 0.03; }, 160, W, H, 22);
+        var p2 = 'M22,250 L170,250 L170,190 L470,190 L470,250 L578,250';
+        var p3 = wave(function (x) { return x < 0.42 || x > 0.78 ? -0.85 : -0.85 + 0.9 * Math.sin((x - 0.42) / 0.36 * Math.PI) + rnd(-0.04, 0.04); }, 140, W, H, 22);
+        svg.insertAdjacentHTML('beforeend', '<line x1="170" y1="0" x2="170" y2="' + H + '" stroke="#f48771" stroke-dasharray="4 4"/>' +
+          [[p1, '#5aa2f0'], [p2, '#89d185'], [p3, '#e0b341']].map(function (p) { return '<path d="' + p[0] + '" fill="none" stroke="' + p[1] + '" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="transition:stroke-dashoffset 2.2s linear"/>'; }).join(''));
+        await r.wait(60);
+        r.qa('.m-chart path').forEach(function (p) { p.style.strokeDashoffset = '0'; });
+        r.q('#qsc').innerHTML = '<span class="ok">Triggered · recording 2.0 s</span>';
+        await r.wait(2400);
+        r.q('[data-id="rec"]').classList.remove('on');
+        svg.insertAdjacentHTML('beforeend', '<g id="cur"><line x1="250" y1="0" x2="250" y2="' + H + '" stroke="#fff" stroke-opacity=".7"/><line x1="250" y1="0" x2="250" y2="' + H + '" stroke="#fff" stroke-opacity=".7" id="c2"/><rect x="258" y="8" width="128" height="22" rx="4" fill="#2d2d30" stroke="#4a4a50"/><text x="266" y="23" fill="#e6e6e6" font-size="12" font-family="Consolas,monospace" id="dt">Δt 0 ms</text></g>');
+        await r.wait(400);
+        var c2 = r.q('#c2');
+        for (var i = 0; i <= 16 && r.alive; i++) {
+          var p = 1 - Math.pow(1 - i / 16, 3), x = 250 + 220 * p;
+          c2.setAttribute('x1', x); c2.setAttribute('x2', x);
+          r.q('#dt').textContent = 'Δt ' + Math.round(p * 734) + ' ms';
+          await r.wait(60);
+        }
+        r.q('#qsc').innerHTML = '<span class="ok">Clamp time 734 ms · max 6.4 bar</span>';
+        await r.wait(3200);
+      }
+    }
+  };
+  S.MiniScope = {
+    d: { title: 'MiniScope', icon: 'Icon.Activity', host: 'Visual Studio', tools: [{ i: 'Icon.Pin', on: true }, { i: 'Icon.Pause' }, '|', { l: '10 s' }], status: '<span>3 signals · always on top</span><span class="ok">Live</span>' },
+    body: function () { return '<div class="m-legend"><span><i style="background:#5aa2f0"></i>rSpeed</span><span><i style="background:#89d185"></i>bMotorOn</span><span><i style="background:#e0b341"></i>rTorque</span></div><div class="m-chart"><svg viewBox="0 0 600 320" preserveAspectRatio="none"></svg></div>'; },
+    run: async function (r) {
+      var W = 600, H = 320, t = 0, svg = r.q('.m-chart svg');
+      svg.innerHTML = grid(W, H) + '<path id="a" fill="none" stroke="#5aa2f0" stroke-width="2"/><path id="b" fill="none" stroke="#89d185" stroke-width="2"/><path id="c" fill="none" stroke="#e0b341" stroke-width="1.6"/>';
+      var a = r.q('#a'), b = r.q('#b'), c = r.q('#c');
+      while (r.alive) {
+        t += 0.03;
+        a.setAttribute('d', wave(function (x) { return 0.55 * Math.sin((x + t) * 9) * Math.cos((x + t) * 2); }, 120, W, H, 16));
+        b.setAttribute('d', wave(function (x) { return Math.sin((x + t) * 4) > 0 ? 0.75 : 0.35; }, 120, W, H, 16));
+        c.setAttribute('d', wave(function (x) { return -0.45 + 0.25 * Math.sin((x + t) * 15) + 0.05 * Math.sin((x + t) * 70); }, 160, W, H, 16));
+        await r.wait(60);
+      }
+    }
+  };
+  S.PerformanceAnalysis = {
+    d: { title: 'Performance Analysis', icon: 'Icon.ChartFunnel', host: 'Visual Studio', tall: true, tools: [{ i: 'Icon.Online', l: 'Online', on: true }, { i: 'Icon.Record', l: 'Measure', on: true }, '|', { l: '6 step chains' }], status: '<span>Line 3 · 42 cycles measured</span><span class="warn">Bottleneck: Drill station</span>' },
+    bars: [['Infeed', 2.1], ['Clamp', 3.0], ['Drill station', 4.8, 1], ['Deburr', 3.6], ['Inspect', 2.4], ['Outfeed', 1.7]],
+    body: function () {
+      return '<div class="m-kpis"><div class="m-kpi"><small>Cycle time</small><b id="k1">0.00 s</b></div><div class="m-kpi"><small>Cycles / min</small><b id="k2">0.0</b></div><div class="m-kpi"><small>Wait share</small><b id="k3">0 %</b></div></div><div class="m-bars">' +
+        this.bars.map(function (b) { return '<div class="m-bar' + (b[2] ? ' hot' : '') + '"><span>' + b[0] + '</span><div class="track"><div class="fill" data-w="' + (b[1] / 5 * 100) + '"></div></div><span class="val">' + b[1].toFixed(2) + ' s</span></div>'; }).join('') + '</div>';
+    },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.PerformanceAnalysis.body();
+        await r.wait(500);
+        var fills = r.qa('.fill');
+        for (var i = 0; i < fills.length; i++) { fills[i].style.width = fills[i].getAttribute('data-w') + '%'; await r.wait(140); }
+        for (var k = 0; k <= 20 && r.alive; k++) { var p = k / 20; r.q('#k1').textContent = (4.82 * p).toFixed(2) + ' s'; r.q('#k2').textContent = (12.4 * p).toFixed(1); r.q('#k3').textContent = Math.round(18 * p) + ' %'; await r.wait(45); }
+        await r.wait(4200);
+      }
+    }
+  };
+
+  S.AiChat = {
+    d: { title: 'AI Chat', icon: 'Icon.Message', host: 'Visual Studio', tall: true, tools: [{ i: 'Icon.Sidebar' }, { l: 'Diagnosis station 3' }, '|', { i: 'Icon.Plus' }, { i: 'Icon.Settings' }] },
+    body: function () { return '<div class="m-chat"></div>'; },
+    run: async function (r) {
+      var script = [
+        ['me', 'Why does station 3 lose time in the clamp step?'],
+        ['call', 'plcsharp_data_read – step times FB_Station'], ['call', 'plc_find_symbols – “clamp”'], ['call', 'plc_record – 3 signals, 10 s'],
+        ['ai', 'Step 20 <b>Clamp part</b> takes 1.18 s instead of 0.45 s. The pressure <b>rPressure</b> only reaches 6 bar after 0.9 s – the clamp waits for <b>bClamped</b>. Check the throttle valve or lower <b>tClampDelay</b>.'],
+        ['ai', 'Shall I add <b>rPressure</b> and <b>bClamped</b> to a QuickDashboard for the test?']];
+      while (r.alive) {
+        var box = r.q('.m-chat'); box.innerHTML = '';
+        for (var i = 0; i < script.length && r.alive; i++) {
+          var s = script[i];
+          if (s[0] === 'call') {
+            box.insertAdjacentHTML('beforeend', '<div class="m-call"><span class="spin"></span><span>' + esc(s[1]) + '</span></div>');
+            var call = box.lastElementChild;
+            await r.wait(700);
+            call.querySelector('.spin').outerHTML = ic('Icon.Check');
+          } else {
+            box.insertAdjacentHTML('beforeend', '<div class="m-msg ' + s[0] + '">' + (s[0] === 'me' ? esc(s[1]) : '') + '</div>');
+            if (s[0] === 'ai') {
+              var msg = box.lastElementChild, parts = s[1].split(' ');
+              for (var w = 1; w <= parts.length && r.alive; w += 2) { msg.innerHTML = parts.slice(0, w).join(' '); await r.wait(55); }
+              msg.innerHTML = s[1];
+            }
+            await r.wait(s[0] === 'me' ? 900 : 1300);
+          }
+        }
+        await r.wait(3800);
+      }
+    }
+  };
+
+  // Topologie (EtherCAT, PROFINET)
+  S.EtherCatDiagnostics = {
+    d: { title: 'EtherCAT Diagnostics', icon: 'Icon.Ethernet', host: 'Visual Studio', tools: [{ i: 'Icon.Online', l: 'Online', on: true }, { i: 'Icon.Refresh' }, '|', { l: 'CRC errors' }], status: '<span id="ec">Device 2 (EtherCAT) · 6 slaves</span>' },
+    nodes: [['Master', 'CX5140'], ['Term 1', 'EK1100'], ['Term 5', 'EL1008'], ['Term 7', 'EL2008'], ['Term 9', 'EL7041'], ['Term 11', 'EK1110']],
+    body: function () {
+      return '<div class="m-topo">' + this.nodes.map(function (n, i) { return (i ? '<div class="m-link"></div>' : '') + '<div class="m-node"><b>' + n[1] + '</b>' + n[0] + '<br><span class="st">' + pill(i ? 'OP' : 'Run', 'ok') + '</span></div>'; }).join('') + '</div>';
+    },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.EtherCatDiagnostics.body(); r.q('#ec').textContent = 'Device 2 (EtherCAT) · 6 slaves · all OP';
+        await r.wait(2200);
+        var link = r.qa('.m-link')[3], node = r.qa('.m-node')[4];
+        link.classList.add('err'); link.innerHTML = '<span class="crc">CRC 0</span>';
+        node.classList.add('err'); node.querySelector('.st').innerHTML = pill('SAFEOP', 'warn');
+        for (var i = 1; i <= 14 && r.alive; i++) { link.querySelector('.crc').textContent = 'CRC ' + i; await r.wait(170); }
+        r.q('#ec').innerHTML = '<span class="err">Term 9 port A: 14 CRC errors – check the cable between Term 7 and Term 9</span>';
+        await r.wait(3800);
+      }
+    }
+  };
+  S.TiaHardware = {
+    d: { title: 'TIA Hardware – PROFINET scan', icon: 'Icon.Monitor', host: 'Companion', tools: [{ l: 'Table' }, { l: 'Topology', on: true }, { i: 'Icon.ZoomScan', l: 'Scan', id: 'scan' }, '|', { i: 'Icon.Plus', l: 'Add to TIA' }], status: '<span id="th">Line3_Infeed · PN/IE_1</span>' },
+    devs: [['CPU 1516', 'plc-line3', 'ok', 'In project'], ['IM155-6', 'et200sp-1', 'ok', 'In project'], ['G120 CU250', 'drive-feed', 'ok', 'In project'], ['IM155-6', 'et200sp-2', 'warn', 'Not in project'], ['KTP700', 'hmi-line3', 'ok', 'In project']],
+    body: function () { return '<div class="m-topo"></div>'; },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.TiaHardware.body(); r.q('#th').textContent = 'Line3_Infeed · PN/IE_1';
+        await r.wait(700);
+        r.q('[data-id="scan"]').classList.add('on');
+        var topo = r.q('.m-topo');
+        for (var i = 0; i < S.TiaHardware.devs.length && r.alive; i++) {
+          var d = S.TiaHardware.devs[i];
+          topo.insertAdjacentHTML('beforeend', (i ? '<div class="m-link"></div>' : '') + '<div class="m-node scan' + (d[2] === 'warn' ? ' err' : '') + '" style="width:86px"><b>' + d[0] + '</b>' + d[1] + '<br><span class="st">' + pill(d[3], d[2] === 'warn' ? 'warn' : 'ok') + '</span></div>');
+          await r.wait(480);
+        }
+        r.q('[data-id="scan"]').classList.remove('on');
+        r.q('#th').innerHTML = '<span class="ok">5 devices found</span> · <span class="warn">1 not in the project</span>';
+        await r.wait(3600);
+      }
+    }
+  };
+
+  S.QuickDashboard = {
+    d: { title: 'QuickDashboard – Station 3', icon: 'Icon.Dashboard', host: 'Companion', tools: [{ i: 'Icon.Online', l: 'Online', on: true }, { i: 'Icon.Edit', l: 'Design' }, '|', { i: 'Icon.Gauge' }, { i: 'Icon.ToggleOn' }, { i: 'Icon.Sliders' }], status: '<span>PLC_Station · ADS 851</span><span class="ok">Online</span>' },
+    body: function () {
+      return '<div class="m-dash">' +
+        '<div class="m-w" style="left:4%;top:7%"><small>Speed</small><svg class="m-gauge" viewBox="0 0 100 56"><path d="M8,52 A42,42 0 0 1 92,52" fill="none" stroke="#3a3a3f" stroke-width="8" stroke-linecap="round"/><path id="g" d="M8,52 A42,42 0 0 1 92,52" fill="none" stroke="#3c8ce6" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="60" style="transition:stroke-dashoffset .5s"/></svg><b id="gv">0.84</b> <small style="display:inline">m/s</small></div>' +
+        '<div class="m-w" style="left:38%;top:7%"><small>State</small><div style="margin-top:6px"><span class="m-lamp on" id="l1"></span>Motor on</div><div style="margin-top:6px"><span class="m-lamp" id="l2"></span>Fault</div></div>' +
+        '<div class="m-w" style="left:68%;top:7%"><small>Jog forward</small><div style="margin-top:8px"><span class="m-btn" id="jb">Jog</span></div></div>' +
+        '<div class="m-w" id="sl" style="left:4%;top:56%"><small>Setpoint</small><div class="m-slider"><i id="sk" style="left:40%"></i></div><b id="sv">0.80</b></div>' +
+        '<div class="m-w" id="cnt" style="left:46%;top:56%"><small>Parts</small><b id="pc">18 342</b></div></div>';
+    },
+    run: async function (r) {
+      var tick = 0;
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.QuickDashboard.body();
+        for (tick = 0; tick < 40 && r.alive; tick++) {
+          var v = 0.8 + Math.sin(tick / 4) * 0.15;
+          r.q('#gv').textContent = v.toFixed(2); r.q('#g').style.strokeDashoffset = String(100 - v * 55);
+          r.q('#pc').textContent = '18 ' + (342 + Math.floor(tick / 3));
+          if (tick === 10) { await r.moveTo(r.q('#jb')); r.q('#jb').classList.add('press'); await r.click(); }
+          if (tick === 13) r.q('#jb').classList.remove('press');
+          if (tick === 20) { r.q('#sk').style.left = '70%'; r.q('#sv').textContent = '1.20'; }
+          if (tick === 28) { var w = r.q('#cnt'); w.classList.add('sel'); await r.moveTo(w); w.style.left = '70%'; w.style.top = '58%'; await r.wait(900); w.classList.remove('sel'); }
+          await r.wait(220);
+        }
+      }
+    }
+  };
+
+  // ---------- Einhaengen ----------
+  var live = new WeakMap();
+  function mount(el, id) {
+    var old = live.get(el); if (old) old.alive = false;
+    var scene = S[id];
+    if (!scene) { el.innerHTML = ''; return; }
+    el.innerHTML = win(scene.d, scene.body ? scene.body() : '');
+    var runner = new Runner(el);
+    live.set(el, runner);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) { runner.visible = entries[0].isIntersecting; if (!runner.alive) io.disconnect(); });
+      io.observe(el);
+    }
+    Promise.resolve().then(function () { return scene.run(runner); }).catch(function (e) { if (window.console) console.warn('PlcMock', id, e); });
+  }
+  window.PlcMock = { mount: mount, ids: Object.keys(S) };
+  Array.prototype.forEach.call(document.querySelectorAll('.mock-stage[data-mock]:not([data-manual])'), function (el) { mount(el, el.getAttribute('data-mock')); });
+})();

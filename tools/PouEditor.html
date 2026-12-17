@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POU Editor &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<meta name="description" content="Read and change a POU on the commissioning laptop without starting TwinCAT XAE or Visual Studio.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/PouEditor.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/PouEditor.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/PouEditor.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="POU Editor &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:description" content="Read and change a POU on the commissioning laptop without starting TwinCAT XAE or Visual Studio.">
+<meta property="og:url" content="https://plcsharp.dev/tools/PouEditor.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="PouEditor.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Edit"/></svg></span><h1>POU Editor</h1></div>
+      <p class="lead">Read and change a POU on the commissioning laptop without starting TwinCAT XAE or Visual Studio.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="PouEditor" role="img" aria-label="Animated illustration with sample data: POU Editor"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Full feature set</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#variables-tooltip-completion-cross-references">Variables: tooltip, completion, cross references</a><a href="#online-values">Online values</a><a href="#ai-translate-comments-and-explain-block">AI: translate comments and explain block</a><a href="#in-visual-studio-and-the-xae-shell">In Visual Studio and the XAE Shell</a><a href="#good-to-know">Good to know</a></nav>
+    <article class="guide reveal">
+<p>Opens a POU directly in the Companion – without TwinCAT XAE or Visual Studio. Ideal for quick reading and changes on the commissioning laptop.</p>
+<h2 id="how-to">How to</h2>
+<ol><li><strong>Open:</strong> In the <em>Solution Explorer</em>, double-click a POU, DUT or GVL or choose <em>Open in editor</em> in the context menu. <code>.st</code> and <code>.scl</code> files work too.</li><li><strong>Choose a section:</strong> Methods, actions and properties are in the picker at the top right and in the project tree below the POU (double-click opens the section directly). The declaration is on top, the implementation below – as in TwinCAT. Actions show the variables of their POU on top; changes there apply to the POU.</li><li><strong>Edit:</strong> Coloured syntax, line numbers, <code>Ctrl+Z</code>/<code>Ctrl+Y</code>, <code>Ctrl+F</code> (find), <code>Ctrl+H</code> (find and replace, &quot;All sections&quot; covers the whole POU), <code>Alt</code>+drag for rectangular selection.</li><li><strong>Split:</strong> The <em>top/bottom</em> and <em>side by side</em> buttons show a second view of the same code for each part – see and edit two places at once.</li><li><strong>Format:</strong> Button or <code>Ctrl+Shift+K</code> formats the part with the focus (settings of the ST/SCL Formatter).</li><li><strong>Save:</strong> <code>Ctrl+S</code>. For TwinCAT files only the code is replaced, the rest of the XML stays unchanged.</li></ol>
+<h2 id="variables-tooltip-completion-cross-references">Variables: tooltip, completion, cross references</h2>
+<ul><li><strong>Tooltip:</strong> Rest the mouse on a variable. The card shows type, section (e.g. <code>VAR_INPUT</code>), qualifiers like <code>CONSTANT</code>, address, initial value, comment and where it is declared – also for global variables, inherited variables (<code>EXTENDS</code>) and standard blocks like <code>TON</code>.</li><li><strong>Completion:</strong> <code>Ctrl+Space</code> or just start typing; after <code>.</code> the members appear (e.g. <code>fbTimer.</code> → <code>IN</code>, <code>PT</code>, <code>Q</code>, <code>ET</code>, <code>GVL_Main.</code> → global variables). In the declaration after <code>:</code> you get the data types. <code>Tab</code>/<code>Enter</code> accepts, <code>Esc</code> closes.</li><li><strong>Cross references:</strong> Clicking a variable updates the <em>Cross references</em> window; <code>Shift+F12</code> or <em>Find all references</em> in the context menu opens it.</li></ul>
+<h2 id="online-values">Online values</h2>
+<ul><li><strong>Online</strong> in the header connects to the PLC (ADS, read only) and shows the current values of the visible variables as small badges at the top right of each name – green <code>TRUE</code>, grey <code>FALSE</code>, numbers compact (<code>123k</code>, <code>12.5</code>). The code stays exactly where it is: no values inserted into the text, no taller lines.</li><li>Rest the mouse on a badge or name for the full value, type and symbol path.</li><li><strong>Target:</strong> taken from the TwinCAT project (<code>.tsproj</code>: AMS Net ID and port of the PLC project); change it in the online bar, e.g. <code>5.1.2.3.1.1:851</code> or <code>local:851</code>.</li><li><strong>Instance:</strong> programs and GVLs need nothing. For a function block choose the instance (e.g. <code>MAIN.fbStation</code>) – the editor lists the instances it finds in the project.</li><li>Shown are variables of the POU, global variables and program variables with full path. Not shown: locals of methods and functions, <code>VAR_TEMP</code>, constants, <code>VAR_IN_OUT</code>, pointers, structures and whole arrays.</li></ul>
+<h2 id="ai-translate-comments-and-explain-block">AI: translate comments and explain block</h2>
+<p>At the bottom of the context menu are two AI helpers that use the provider and model of the AI chat:</p>
+<ul><li><strong>Translate comments (AI) …</strong> translates all comments of the block into English or German. Only the comment texts are sent to the provider. The preview shows old and new text per comment; new texts can be edited or unchecked. <em>Apply</em> replaces only the comments, <code>Ctrl+Z</code> undoes it.</li><li><strong>Explain block (AI) …</strong> describes purpose, inputs and outputs and flow of the block; <em>Copy</em> puts the explanation on the clipboard.</li></ul>
+<h2 id="in-visual-studio-and-the-xae-shell">In Visual Studio and the XAE Shell</h2>
+<ul><li>The same editor is available as a document window: <em>PLC# → Open in PLC# Editor</em> (also in the context menu of the TwinCAT ST editor) opens the selected or active POU.</li><li>To use it by default: right-click the file, <em>Open With…</em>, choose <strong>PLC# POU Editor</strong> and <em>Set as Default</em>. Until then the TwinCAT editor stays the default.</li><li>Saving goes through Visual Studio (<code>Ctrl+S</code>, <em>Save All</em>, prompt when closing). TwinCAT notices the changed file and asks to reload it – confirm, otherwise TwinCAT keeps its own version.</li><li>A POU can only be open in one editor at a time; Visual Studio offers to close the other one.</li></ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul><li>If another program (e.g. TwinCAT XAE) changes the file, the editor reloads it automatically when you have no changes; otherwise a hint with <em>Reload</em> appears.</li><li>Closing with unsaved changes asks first.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="TextTransform.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>QuickCommand</b></a>
+      <a class="card next" href="DeclarationEditor.html"><small>Next tool</small><b>Declarations<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Try it on your own project</h2>
+      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the commissioning laptop, behind the firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programming, commissioning and diagnostics for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
+    </div>
+    <div class="fine"><p>PLC# is a product of Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

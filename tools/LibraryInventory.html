@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library Inventory &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<meta name="description" content="Which libraries the TwinCAT PLC projects use in which version – compared across projects and with the local repository.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/LibraryInventory.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/LibraryInventory.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/LibraryInventory.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Library Inventory &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:description" content="Which libraries the TwinCAT PLC projects use in which version – compared across projects and with the local repository.">
+<meta property="og:url" content="https://plcsharp.dev/tools/LibraryInventory.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="LibraryInventory.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Books"/></svg></span><h1>Library Inventory</h1></div>
+      <p class="lead">Which libraries the TwinCAT PLC projects use in which version – compared across projects and with the local repository.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="LibraryInventory" role="img" aria-label="Animated illustration with sample data: Library Inventory"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Full feature set</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#hints">Hints</a><a href="#good-to-know">Good to know</a></nav>
+    <article class="guide reveal">
+<p>Shows which libraries the TwinCAT PLC projects reference in which version, whether these versions are installed on this computer and where projects differ – for example before handing over, archiving or updating a machine. PLC# only reads the project files; nothing is changed in the projects.</p>
+<h2 id="how-to">How to</h2>
+<ol><li><strong>Open:</strong> In Visual Studio/XAE under <em>Extensions</em> → <em>PLC#</em> → <em>Library Inventory</em>, in the Companion under <em>Beckhoff TwinCAT</em> → <em>Library Inventory</em>. The current project (open solution or active TwinCAT project) is read right away.</li><li><strong>Compare:</strong> <em>Add folder</em> adds more folders, such as the projects of other machines. Each folder is searched for PLC projects (<code>.plcproj</code>) and kept; <code>&#215;</code> in the list on the left removes it again.</li><li><strong>Read:</strong> The table is grouped by library. The header shows company, installed versions and in how many projects the library is used; each row shows project, kind, set and resolved version and the hints.</li><li><strong>Narrow down:</strong> Filter by library, project and version; <em>Issues only</em> shows only rows with a hint.</li><li><strong>Export:</strong> <em>Export</em> saves the shown rows as CSV.</li></ol>
+<h2 id="hints">Hints</h2>
+<ul><li><strong>Not installed</strong> – the set version (with <code>*</code>, any version at all) is missing in the repository of this computer; the project cannot be built here like this.</li><li><strong>Always newest</strong> – <code>*</code> takes the newest installed version. Another computer may therefore use a different version; set a fixed version for reproducible builds.</li><li><strong>Differs</strong> – the same library is used in different versions across the projects (the tooltip lists the versions).</li><li><strong>Newer installed</strong> – a fixed version is older than the newest installed one.</li></ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul><li>Placeholders with a fixed resolution count with the fixed version. Internal system libraries (company “System”) are not listed.</li><li>The repository is searched in the standard locations of TwinCAT 3.1 (<code>C:\TwinCAT\3.1\…</code> and <code>C:\Program Files (x86)\Beckhoff\TwinCAT\3.1\…</code>). Add further repositories with <code>+</code> in the <em>Repository</em> card (folder “Managed Libraries”). Without a repository, the hints <em>Not installed</em> and <em>Newer installed</em> are skipped.</li><li>The comparison with the target system is done by the Target Inspector.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="CodeCompare.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Code Compare</b></a>
+      <a class="card next" href="StFormatter.html"><small>Next tool</small><b>ST/SCL Formatter<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Try it on your own project</h2>
+      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the commissioning laptop, behind the firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programming, commissioning and diagnostics for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
+    </div>
+    <div class="fine"><p>PLC# is a product of Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

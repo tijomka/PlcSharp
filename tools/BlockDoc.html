@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create documentation &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<meta name="description" content="Generate a readable documentation of blocks from the code: interface tables, regions, step chains and calls, as Markdown or HTML.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/BlockDoc.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/BlockDoc.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/BlockDoc.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Create documentation &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:description" content="Generate a readable documentation of blocks from the code: interface tables, regions, step chains and calls, as Markdown or HTML.">
+<meta property="og:url" content="https://plcsharp.dev/tools/BlockDoc.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="BlockDoc.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.FileText"/></svg></span><h1>Create documentation</h1></div>
+      <p class="lead">Generate a readable documentation of blocks from the code: interface tables, regions, step chains and calls, as Markdown or HTML.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="BlockDoc" role="img" aria-label="Animated illustration with sample data: Create documentation"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Full feature set</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#what-is-documented">What is documented</a><a href="#good-to-know">Good to know</a></nav>
+    <article class="guide reveal">
+<p>Creates a documentation of function blocks, functions, data blocks and data types directly from the code. It works for TwinCAT (POUs, DUTs, GVLs) and Siemens TIA Portal (SCL sources of FB, FC, OB, DB and UDT). Nothing in the project is changed.</p>
+<h2 id="how-to">How to</h2>
+<ol><li><strong>Choose blocks:</strong></li><li>Companion, solution explorer: <em>Create documentation</em> in the context menu of a TwinCAT file or folder, or of a TIA block or folder (TIA project connected). Folders are read recursively.</li><li>TIA Portal: with the PLC# add-in, <em>PLC#</em> → <em>Create documentation</em> in the context menu of blocks or groups.</li><li>In the tool: <em>Open files…</em> reads <code>.TcPOU</code>, <code>.TcDUT</code>, <code>.TcGVL</code>, <code>.scl</code>, <code>.db</code> and <code>.udt</code> files.</li><li><strong>Preview:</strong> The documentation appears as a preview. Large groups are read in the background with a progress bar; <em>Cancel</em> stops reading.</li><li><strong>Content:</strong> <em>Content</em> chooses the interface sections (inputs, outputs, in/out, static, constants, temp), regions, step chains, a Mermaid diagram of the step chains, calls and the language of the headings (English or German). The preview follows at once.</li><li><strong>Save:</strong> Choose <em>Markdown</em> or <em>HTML</em> and click <em>Save as…</em>. One block gives one file; several blocks give one file with a title and a list of contents. <em>Copy</em> puts the Markdown text on the clipboard.</li></ol>
+<h2 id="what-is-documented">What is documented</h2>
+<ul><li><strong>Header:</strong> name, kind and number, path in the project, language, title, version and author (TIA), comment before the first declaration, the function block an instance DB is based on.</li><li><strong>Interface:</strong> one table per section with name, data type, start value and comment. Structures are indented below their parent (HTML: collapsible). Tags show <em>Retain</em>, <em>Persistent</em> and <em>Setpoint</em> (TIA attribute <code>S7_SetPoint</code>).</li><li><strong>Structure:</strong> regions (<code>{region}</code> in TwinCAT, <code>REGION</code> in SCL) as an indented list.</li><li><strong>Step chains:</strong> <code>CASE</code> step chains with step number, name (comment of the step) and transitions to the next steps; optionally as a Mermaid diagram (GitHub, VS Code and many wikis draw it).</li><li><strong>Calls:</strong> instances with a function block type and called blocks (TIA: <code>&quot;FC_Name&quot;(...)</code>).</li></ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul><li>Only SCL/ST code is read. LAD/FBD networks of TIA blocks appear with header and interface only.</li><li>The HTML file is self-contained (styles inline, no scripts) and can be sent or put in a wiki.</li><li>Know-how-protected TIA blocks cannot be exported and are skipped.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="StFormatter.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>ST/SCL Formatter</b></a>
+      <a class="card next" href="CodeSnippets.html"><small>Next tool</small><b>CodeSnippets<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Try it on your own project</h2>
+      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the commissioning laptop, behind the firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programming, commissioning and diagnostics for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
+    </div>
+    <div class="fine"><p>PLC# is a product of Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

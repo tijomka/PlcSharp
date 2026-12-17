@@ -14,6 +14,13 @@ Shows where a variable is declared, read, written or called – like the cross r
 3. **Filter:** *All*, *Read*, *Write* or *Calls*.
 4. **Jump:** A click (or `Enter`) on a reference opens it in the POU editor.
 
+## Check project
+
+The *Check project* toggle in the header lists the variables of the whole project that are **never used**, **only written** or **only read** – grouped by block, with the count per category in the chips. A click (or `Enter`) jumps to the declaration, *Refresh* checks again, clicking the toggle again shows the cross references.
+
+- Calling an instance counts as read and write; variables of a block also count in derived blocks (`EXTENDS`).
+- Inputs and outputs are only checked for whether the block uses them at all. Constants, parameters with an initial value and `AT %I`/`AT %Q` do not count as 
+
 ## Access kinds
 
 - **Declaration** – the line in the declaration part.

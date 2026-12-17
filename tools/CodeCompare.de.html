@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code-Vergleich &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal</title>
+<meta name="description" content="Zwei TwinCAT-Projekte Baustein f&#252;r Baustein vergleichen, z. B. Stand an der Maschine gegen B&#252;ro.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/CodeCompare.de.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CodeCompare.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CodeCompare.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Code-Vergleich &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal">
+<meta property="og:description" content="Zwei TwinCAT-Projekte Baustein f&#252;r Baustein vergleichen, z. B. Stand an der Maschine gegen B&#252;ro.">
+<meta property="og:url" content="https://plcsharp.dev/tools/CodeCompare.de.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../de.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="CodeCompare.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Men&uuml;" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programmieren</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Exchange"/></svg></span><h1>Code-Vergleich</h1></div>
+      <p class="lead">Zwei TwinCAT-Projekte Baustein f&#252;r Baustein vergleichen, z. B. Stand an der Maschine gegen B&#252;ro.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="CodeCompare" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Code-Vergleich"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Voller Funktionsumfang</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
+    <article class="guide reveal">
+<p>Vergleicht zwei TwinCAT-Projekte Baustein f&#252;r Baustein – z. B. Stand auf der Baustelle gegen Stand im B&#252;ro oder zwei Serienmaschinen. Verglichen wird der Code (Deklaration und Implementierung aller Methoden, Aktionen und Properties), nicht das XML: LineIds und Ids st&#246;ren nicht.</p>
+<h2 id="so-geht-s">So geht&#39;s</h2>
+<ol><li><strong>Ordner w&#228;hlen:</strong> links ist das aktuelle Projekt vorbelegt, rechts das Vergleichsprojekt.</li><li><strong>Vergleichen</strong> klicken. Links erscheinen die Bausteine mit Status: ge&#228;ndert (gelb), nur links (rot), nur rechts (gr&#252;n), gleich. <em>Nur Unterschiede</em> blendet gleiche aus.</li><li><strong>Baustein w&#228;hlen:</strong> rechts stehen beide St&#228;nde nebeneinander. Ge&#228;nderte Zeilen sind gelb, entfernte rot, hinzugef&#252;gte gr&#252;n; fehlende Zeilen bleiben grau, damit gleiche Stellen nebeneinander stehen.</li><li><strong>Navigieren:</strong> Beide Seiten scrollen gemeinsam, die aktuelle Zeile ist auf beiden Seiten markiert. <code>F8</code> springt zur n&#228;chsten, <code>Umschalt+F8</code> zur vorigen &#196;nderung.</li></ol>
+<h2 id="gut-zu-wissen">Gut zu wissen</h2>
+<ul><li>Bausteine werden &#252;ber ihren Namen gepaart, nicht &#252;ber den Ordner – umsortierte Projekte lassen sich trotzdem vergleichen.</li><li>In einer ge&#228;nderten Zeile sind die ge&#228;nderten W&#246;rter kr&#228;ftiger hinterlegt: links rot (entfernt), rechts gr&#252;n (hinzugef&#252;gt).</li><li><em>Leerraum ignorieren</em> blendet reine Einr&#252;ckungs- und Leerzeichen&#228;nderungen aus.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="CrossReference.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Querverweise</b></a>
+      <a class="card next" href="LibraryInventory.de.html"><small>N&auml;chstes Tool</small><b>Bibliotheks-Inventar<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Probier es an deinem Projekt aus</h2>
+      <p>7 Tage kostenlos mit allen Tools. Alle Tools laufen offline &ndash; im Anlagennetz, auf dem IBN-Laptop, hinter der Firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programmieren, in Betrieb nehmen und diagnostizieren f&uuml;r Beckhoff TwinCAT 3 und Siemens TIA Portal.</p></div>
+      <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
+      <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
+    </div>
+    <div class="fine"><p>PLC# ist ein Produkt von Thomas Ditz, Turnstr. 29, 66953 Pirmasens.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

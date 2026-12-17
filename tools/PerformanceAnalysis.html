@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance Analysis &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<meta name="description" content="Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/PerformanceAnalysis.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/PerformanceAnalysis.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/PerformanceAnalysis.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Performance Analysis &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:description" content="Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart.">
+<meta property="og:url" content="https://plcsharp.dev/tools/PerformanceAnalysis.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="PerformanceAnalysis.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Diagnostics</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ChartFunnel"/></svg></span><h1>Performance Analysis</h1></div>
+      <p class="lead">Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-ultimate">Ultimate</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="PerformanceAnalysis" role="img" aria-label="Animated illustration with sample data: Performance Analysis"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-ultimate">Ultimate</span><p>Full feature set</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#requirements">Requirements</a><a href="#how-to">How to</a><a href="#notes">Notes</a></nav>
+    <article class="guide reveal">
+<p>An extended watch table for step chains, in Visual Studio/XAE and in the Companion. It records any number of step chains (&quot;sequences&quot;) at the same time, measures the time of every step and the cycle time and shows the cycles per minute. The funnel chart to the right of the sequences shows the bottleneck of the machine: the narrower the channel, the fewer cycles the station manages.</p>
+<h2 id="requirements">Requirements</h2>
+<ul><li>TwinCAT via ADS (Visual Studio/XAE: the TwinCAT project of the active file; Companion: a saved ADS connection) or Siemens S7-1200/1500 via OPC UA (Companion, saved connection).</li><li>One variable with the step number (whole number) per step chain. No code in the PLC is needed.</li></ul>
+<h2 id="how-to">How to</h2>
+<ol><li><strong>Open:</strong> In Visual Studio/XAE under <em>Extensions</em> → <em>PLC#</em> → <em>Performance Analysis</em>, in the Companion under <em>Commissioning</em> → <em>Performance Analysis</em>.</li><li><strong>Create an analysis:</strong> In the list on the left (toggle at the start of the toolbar) <code>+</code> creates an analysis. The properties on the right hold name, target PLC, description, the sample time (default 50 ms) and the shift length for the projection (default 480 min). Analyses can be sorted into folders and moved with the mouse.</li><li><strong>Add sequences:</strong> <em>Sequence</em> adds a step chain; or drag a variable from an editor, the declaration or the TIA Portal onto the list. Enter the <strong>step variable</strong> in the properties of the sequence.</li><li><strong>Set triggers:</strong> A trigger marks a cycle, e.g. &quot;part done&quot;. Expressions as in the QuickDashboard with variables in curly brackets, e.g. <code>{MAIN.fbStation.nStep} = 100</code> or <code>{MAIN.bPartDone} AND {MAIN.bAuto}</code>. Each rising edge of an active trigger ends a cycle. Several triggers count as OR, each counts its own edges. The check box on the left switches a trigger off. <code>…</code> at the right of the expression field opens the expression editor with variable selection and online test.</li><li><strong>Init trigger (optional):</strong> While it is true (e.g. <code>{MAIN.fbStation.nStep} = 0</code> or the home position), the running cycle is discarded. Faults and homing runs do not distort the cycle time. The statistics so far are kept.</li><li><strong>Active and pauses (optional):</strong> The <em>Active</em> expression above the init trigger switches the measurement of the sequence, e.g. <code>{MAIN.bMachineRunning}</code>: while the machine stands, the times stand still and triggers do not count; the current step is still shown. <em>Pauses</em> below the init trigger hold step and cycle time while they are true, e.g. a step waiting for another station <code>{MAIN.fbStation.nStep} = 40</code>. The time is only frozen, not reset. The check box in front of <em>Active</em> or <em>Init</em> switches the expression off without deleting it: the sequence is then always active, or a new cycle starts only with a trigger.</li><li><strong>Online:</strong> The online toggle reads all variables in the sample time. Every step number seen appears as a child row of the sequence with count, last and average step time and its share of the cycle. The active step is green. The sequence row shows the current step, the running cycle, the average cycle time (seconds) and the <strong>cycles per minute</strong> (60 s / cycle time), and <em>Inactive</em>, <em>Paused</em> or <em>Init</em> when it applies. In the properties a lamp in front of every expression shows its state (green = true, grey = false); online the settings are locked (<em>Locked</em> pill next to the title).</li><li><strong>Average:</strong> <em>Average over</em> in the properties of the sequence sets how many of the last cycles are averaged (default 10). &#216;, cycles/min and the funnel use this value.</li><li><strong>Find the bottleneck:</strong> The funnel chart scrolls with the list. Its width is the rate of each sequence relative to the fastest one; the slowest is marked red, and so is its area, and it is named in the status bar with the parts per shift. The funnel toggle hides the chart.</li><li><strong>Separate waiting from work:</strong> In a linked line all stations run at the same rate because they wait for each other. Right-click a step row → <em>Step type</em> → <em>Waiting for a part</em> (starved) or <em>Waiting for removal</em> (blocked) marks wait steps (also online). The <em>Work</em> column then shows the shares of work, starved and blocked as a bar. Funnel and bottleneck use the <strong>net rate</strong> (rate without waiting): the bottleneck is the station that works the most.</li><li><strong>Standstill:</strong> <em>Standstill after</em> in the properties of the sequence (e.g. 30 s, 0 = off). If a work step hangs longer, it counts as a standstill: the cycle is discarded, the step time is not counted, and the row shows the <em>Standstill</em> pill. The result shows the number and duration of standstills and the availability. Wait steps never cause a standstill.</li><li><strong>Spread and trend:</strong> The <em>P95</em> and <em>σ</em> columns show how much cycle and step times vary (last 100 values); an outlier (above mean + 3σ) colours <em>Current</em>. <em>Trend</em> draws the course of the last values. The chart icon in the toolbar hides these columns.</li><li><strong>Show cycles:</strong> Right-click a sequence or step → <em>Show cycles…</em> (or the button in the result) shows the last 50 cycles with their steps. The slowest is selected; the right side shows which step made it slow.</li><li><strong>Throughput:</strong> The tooltip of the rate and the result show parts per hour and the projection per shift (shift length &#215; availability).</li><li><strong>Areas:</strong> <em>Area</em> (folder icon) groups sequences, e.g. by plant section, also nested. Drag sequences onto the area row; the area row shows the rate of its slowest sequence. <code>Del</code> dissolves an area, the sequences are kept. <code>Ctrl+C</code>/<code>Ctrl+V</code> copies whole areas with their sequences; the copy appears right below the selected area.</li><li><strong>Sort, rename and copy:</strong> Reorder sequences with the mouse. <code>F2</code> or a second, slow click on the selected row renames areas, sequences, analyses and folders directly in the list (<code>Enter</code> applies, <code>Esc</code> cancels). <code>Ctrl+C</code>/<code>Ctrl+V</code> copies sequences, also into another analysis. In the list <code>Ctrl+D</code> duplicates an analysis, <code>Ctrl+C</code>/<code>Ctrl+V</code> copies it. Copies start without a measurement but keep the step types.</li><li><strong>Share:</strong> <em>Export</em> saves an analysis or a whole folder including the measurement as a <code>.plcperf</code> file; <em>Import</em> or dragging such a file adds it. The CSV icon saves the measurement as a table for Excel (with P95, σ, outliers, standstills and step type).</li></ol>
+<h2 id="notes">Notes</h2>
+<ul><li>The measurement is kept when going offline and when closing and is saved automatically (every 5 s while online). <em>Reset</em> clears the measurement of the analysis, the context menu that of one sequence.</li><li>Times are accurate to about one sample time. For very short steps reduce the sample time (from 20 ms).</li><li>A red warning icon on a sequence shows a missing step variable, invalid expressions, missing triggers or variables that cannot be read (tooltip).</li><li>It only reads, it never writes.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="QuickScope.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>QuickScope</b></a>
+      <a class="card next" href="ProjectExplorer.html"><small>Next tool</small><b>Solution Explorer<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Try it on your own project</h2>
+      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the commissioning laptop, behind the firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programming, commissioning and diagnostics for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
+    </div>
+    <div class="fine"><p>PLC# is a product of Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

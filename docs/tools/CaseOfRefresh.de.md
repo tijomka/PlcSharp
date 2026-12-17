@@ -4,6 +4,8 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](CaseOfRefresh.md)
 <!-- summary: CASE-Schrittkette per Tastenkürzel neu nummerieren – alle Sprünge ziehen automatisch mit. -->
+<!-- edition: Basic | Schrittketten in Visual Studio/XAE und in der Companion neu nummerieren -->
+<!-- edition: Pro | Hotkey direkt im SCL-Editor des TIA Portals -->
 
 Nummeriert die Schritte einer CASE-Schrittkette neu und passt alle Sprünge (`Schritt := 30;`) mit an. Praktisch, wenn ein Schritt eingefügt wurde und die Nummern wieder gleichmäßig sein sollen.
 

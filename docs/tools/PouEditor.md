@@ -30,6 +30,13 @@ Opens a POU directly in the Companion – without TwinCAT XAE or Visual Studio. 
 - **Instance:** programs and GVLs need nothing. For a function block choose the instance (e.g. `MAIN.fbStation`) – the editor lists the instances it finds in the project.
 - Shown are variables of the POU, global variables and program variables with full path. Not shown: locals of methods and functions, `VAR_TEMP`, constants, `VAR_IN_OUT`, pointers, structures and whole arrays.
 
+## AI: translate comments and explain block
+
+At the bottom of the context menu are two AI helpers that use the provider and model of the AI chat:
+
+- **Translate comments (AI) …** translates all comments of the block into English or German. Only the comment texts are sent to the provider. The preview shows old and new text per comment; new texts can be edited or unchecked. *Apply* replaces only the comments, `Ctrl+Z` undoes it.
+- **Explain block (AI) …** describes purpose, inputs and outputs and flow of the block; *Copy* puts the explanation on the clipboard.
+
 ## In Visual Studio and the XAE Shell
 
 - The same editor is available as a document window: *PLC# → Open in PLC# Editor* (also in the context menu of the TwinCAT ST editor) opens the selected or active POU.

@@ -1,6 +1,6 @@
 # Privacy policy for PLC#
 
-As of 1 December 2026. The [German version](PRIVACY.md) prevails in case of differences.
+As of 15 December 2026. The [German version](PRIVACY.md) prevails in case of differences.
 
 ## 1. Controller
 
@@ -11,7 +11,7 @@ We have not appointed a data protection officer; we are not required to.
 
 ## 2. In short
 
-PLC# works locally. Your projects, programs, variables and controller data never leave your device and are not uploaded, stored or analysed by us. There is no telemetry, no usage statistics and no advertising trackers. PLC# only goes online for the license and the update check.
+PLC# works locally. Your projects, programs, variables and controller data never leave your device and are not uploaded, stored or analysed by us. There is no telemetry, no usage statistics and no advertising trackers. PLC# only goes online for the license and the update check – and, in the optional AI Chat, only if you choose a cloud provider yourself (section 6).
 
 ## 3. License (activation, check)
 
@@ -33,22 +33,28 @@ You buy licenses in the Dodo Payments store. Dodo Payments is the merchant of re
 
 At most once a day PLC# asks GitHub (GitHub Inc., USA) whether a new version is available. No license, device or project data is sent; GitHub receives your IP address for technical reasons. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in secure, up-to-date software). You can turn the check off in the settings. Update downloads also come from GitHub.
 
-## 6. Feedback and contact
+## 6. AI Chat (optional)
+
+The AI Chat is optional. With a **local model** (for example Ollama or LM Studio on your computer) all data stays on your device; the chat then works without internet.
+
+If you choose a **cloud provider** yourself (Anthropic, OpenAI, Google) and enter your own API key, PLC# sends your messages, attached files and the results of the tools the AI calls (for example variable names, values, diagnostic data) directly to that provider. We receive none of it. The provider processes the data under its own responsibility according to its terms and privacy policy; in the free tier of Google AI Studio, Google may use inputs to improve its services. PLC# stores keys and chats only locally (keys encrypted for your Windows user).
+
+## 7. Feedback and contact
 
 Feedback and contact only open your browser (GitHub Issues/Discussions) or your e-mail program when you click them. You decide what you send. We use e-mails only to answer your request (Art. 6(1)(b) or (f) GDPR) and delete them once they are no longer needed and no retention obligation applies.
 
-## 7. GitHub repository and Visual Studio Marketplace
+## 8. GitHub repository and Visual Studio Marketplace
 
 The project page and downloads are hosted on GitHub, the extension is also listed on the Visual Studio Marketplace (Microsoft). When you visit these pages, GitHub or Microsoft process data under their own responsibility and privacy policies. We do not use any trackers there.
 
-## 8. Transfers to third countries
+## 9. Transfers to third countries
 
-Dodo Payments, GitHub and Microsoft may process data outside the EU, in particular in the USA, based on the safeguards of these providers, such as the EU Commission's standard contractual clauses or certification under the EU-US Data Privacy Framework.
+Dodo Payments, GitHub and Microsoft, as well as the AI providers you choose (section 6), may process data outside the EU, in particular in the USA, based on the safeguards of these providers, such as the EU Commission's standard contractual clauses or certification under the EU-US Data Privacy Framework.
 
-## 9. Retention
+## 10. Retention
 
 License data is kept as long as the license exists and afterwards as long as statutory retention obligations require. You can delete what PLC# stores on your device (settings, license state, caches) at any time; we release the activation in the license service on request by e-mail.
 
-## 10. Your rights
+## 11. Your rights
 
 You have the right to access, rectification, erasure, restriction of processing, data portability and to object to processing based on Art. 6(1)(f) GDPR. Write to the e-mail address above. You can also lodge a complaint with a data protection supervisory authority, e.g. in your place of residence or the one responsible for our registered office.

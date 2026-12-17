@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IO Resolver &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<meta name="description" content="Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/IoResolver.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/IoResolver.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/IoResolver.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IO Resolver &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:description" content="Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links.">
+<meta property="og:url" content="https://plcsharp.dev/tools/IoResolver.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="IoResolver.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Commissioning</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Ethernet"/></svg></span><h1>IO Resolver</h1></div>
+      <p class="lead">Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="IoResolver" role="img" aria-label="Animated illustration with sample data: IO Resolver"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Full feature set</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#link">Link</a><a href="#findings">Findings</a><a href="#good-to-know">Good to know</a></nav>
+    <article class="guide reveal">
+<p>Shows for every variable with an AT address which terminal and channel it is connected to – also when the terminals are not linked one by one but bit by bit to a byte array (<code>aIn AT %IB0 : ARRAY[…] OF BYTE</code>, variables at absolute addresses <code>AT %IX135.4</code>, addresses as in EPLAN). TwinCAT does not show this as a column anywhere.</p>
+<h2 id="how-to">How to</h2>
+<ol><li><strong>Project:</strong> In the Companion the tool follows the selected TwinCAT project, in Visual Studio the open solution. Otherwise click <em>Browse</em> and choose a <code>.tsproj</code>, <code>.sln</code> or <code>.plcproj</code>.</li><li><strong>Read:</strong> Reads the links from the <code>.tsproj</code> and the declarations of all GVLs and POUs. The project is not changed.</li><li><strong>Table:</strong> Variable &#183; Address &#183; Terminal &#183; Channel &#183; Comment &#183; <em>Linked to</em> (e.g. <code>.aIn[135].4</code>). The terminal tooltip shows the full device path.</li><li><strong>Filter:</strong> Search box for variable, address, terminal, channel or comment (several terms separated by spaces, e.g. <code>EL1008 s05</code>); the chips show <em>All</em>, <em>Inputs</em> or <em>Outputs</em>. Clicking a figure (linked, not linked, duplicate, free channels) shows only that category, a second click shows all again.</li><li><strong>Group (optional):</strong> <em>Byte</em> groups the rows per byte of the process image (%IB135 with the terminals involved), <em>Terminal</em> per terminal with its device path. Click a group header or press ←/→ to expand or collapse; the choice is remembered.</li><li><strong>Jump:</strong> Double-click or Enter opens the declaration of the variable.</li><li><strong>Export:</strong> <em>CSV</em> saves the filtered table (semicolon, for Excel).</li></ol>
+<h2 id="link">Link</h2>
+<p>The <em>Link</em> switch shows the I/O tree with columns (name, type, channels, byte, offset, planned address, current link).</p>
+<ul><li><strong>Byte linking</strong> (as in Siemens): each terminal gets a byte and, for 2/4-channel terminals, an offset (e.g. the second EL1104 on byte 11 with offset 4). Its channels are then linked to the byte array (<code>i_status_byte[11].4</code> = <code>%IX11.4</code>), and variables are declared as usual with <code>AT %IX11.4</code>. Requirement: one byte array per direction starting at byte 0, at least as large as the highest byte. <em>Create GVL</em> creates or enlarges the GVL <code>PlcSharp</code> for this; then build the PLC project. <em>Suggestions</em> fills empty byte fields from the terminal name (<code>BZI11_4</code> → byte 11, offset 4).</li><li><strong>Single / multiple</strong>: select channels in the tree and variables on the right (Ctrl/Shift for several); <em>Link</em> (Ctrl+L) takes them over in order as a planned link (only <em>Apply</em> writes). Alternatively drag variables from the table (name, data type, direction, comment) onto a channel: the first gets that channel, the others the following channels of the same direction in the same terminal. <em>Discard</em> resets everything planned, Ctrl+Z / Ctrl+Y undo and redo steps. Drag the splitter between the tree and the table to change the table width.</li><li><strong>Rename</strong>: change the names of couplers and terminals directly in the tree.</li><li><strong>Safety terminals</strong> (TwinSAFE, e.g. EL1904, EL6910) carry a yellow &quot;FS&quot; (fail-safe) badge and, for safety reasons, cannot be linked here; edit them directly in Visual Studio or the XAE Shell.</li><li><strong>Device images</strong> come from the project or the installed device descriptions (ESI). If one is missing, the globe button searches for the device description online.</li><li><strong>Apply</strong> first checks for overlaps, missing or too small byte arrays and invalid names, asks for confirmation and then writes into the open TwinCAT project (Visual Studio or XAE Shell). The Companion only plans.</li></ul>
+<h2 id="findings">Findings</h2>
+<ul><li><strong>Yellow triangle – not linked:</strong> The variable has an absolute address with no channel linked in the I/O tree.</li><li><strong>Red symbol – duplicate address:</strong> Several variables share the same address (often a reserve variable on a used bit).</li><li><strong>Grey symbol – free channel:</strong> The channel is linked to the byte array, but no variable uses this address.</li></ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul><li>Variables inside function blocks (<code>AT %I*</code> in an FB) are shown with the name from TwinCAT, without data type and comment.</li><li>Links without a size (e.g. bit 0 of a terminal) are counted up to the next link in the same byte.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="WriteJournal.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Write Journal</b></a>
+      <a class="card next" href="CommissioningReport.html"><small>Next tool</small><b>Commissioning Report<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Try it on your own project</h2>
+      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the commissioning laptop, behind the firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programming, commissioning and diagnostics for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
+    </div>
+    <div class="fine"><p>PLC# is a product of Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIA Portal Explorer &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<meta name="description" content="Browse blocks, data types and tags of a running TIA Portal and edit SCL in a fast editor.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/TiaExplorer.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TiaExplorer.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TiaExplorer.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TIA Portal Explorer &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:description" content="Browse blocks, data types and tags of a running TIA Portal and edit SCL in a fast editor.">
+<meta property="og:url" content="https://plcsharp.dev/tools/TiaExplorer.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="PLC#"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="TiaExplorer.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Cpu"/></svg></span><h1>TIA Portal Explorer</h1></div>
+      <p class="lead">Browse blocks, data types and tags of a running TIA Portal and edit SCL in a fast editor.</p>
+      <div class="tags"><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="ed ed-ultimate">Ultimate</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="TiaExplorer" role="img" aria-label="Animated illustration with sample data: TIA Portal Explorer"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-ultimate">Ultimate</span><p>Full feature set</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#requirements">Requirements</a><a href="#how-to">How to</a><a href="#without-the-tia-user-interface-open-a-project-file">Without the TIA user interface: open a project file</a><a href="#safety">Safety</a><a href="#good-to-know">Good to know</a></nav>
+    <article class="guide reveal">
+<p>Connects to a running TIA Portal via TIA Openness and shows blocks, PLC data types and tags. SCL blocks can be edited in the fast editor and transferred back to TIA – including compilation.</p>
+<h2 id="requirements">Requirements</h2>
+<ul><li>TIA Portal (V20) with Openness is installed.</li><li>The Windows user is a member of the group <strong>Siemens TIA Openness</strong> (log off and on again afterwards).</li><li>TIA Portal is running with a project open – or you open the project file directly (see below).</li></ul>
+<h2 id="how-to">How to</h2>
+<ol><li><strong>Open:</strong> <em>PLC# → TIA Portal Explorer</em> (Visual Studio) or in the Companion.</li><li><strong>Connect:</strong> Choose the TIA version and instance, click <em>Connect</em> and confirm the Openness access in TIA.</li><li><strong>Open a block:</strong> Double-click an SCL block, DB or data type. It is exported to the workspace <code>%LocalAppData%\PlcSharp\Tia\…</code> and opened in the editor.</li><li><strong>Edit:</strong> In Visual Studio with highlighting, IntelliSense (<code>#</code> local variables, <code>&quot;</code> global symbols, <code>.</code> members) and checks while typing.</li><li><strong>Save = transfer:</strong> <code>Ctrl+S</code> checks the code, imports it into TIA and compiles it. Messages appear in the Error List and in the output pane <em>PLC# TIA Portal</em>. In the Companion: <em>Import into TIA</em>.</li><li><strong>New block:</strong> <em>New block</em> asks for the type (FB, FC, DB, UDT) and name, creates a template and opens it. The block is created in TIA on the first save.</li><li><strong>Online mode:</strong> The online switch compares all blocks offline with the PLC (using the connection set in TIA): green dot = identical, blue-orange circle = different, blue-orange outline = missing online. Folders show whether anything inside differs. The arrow next to it compares again. The switch is also in the Companion project tree.</li></ol>
+<h2 id="without-the-tia-user-interface-open-a-project-file">Without the TIA user interface: open a project file</h2>
+<p>The folder button next to <em>Refresh</em> picks a project file (<code>.ap20</code> …). PLC# starts TIA Portal invisibly in the background and opens the project – this takes 20–60 seconds the first time, but saves the full TIA user interface afterwards. Recently used project files are listed with the instances (“TIA V20 &#183; Line3 &#183; project file”); in the Companion the file of the selected TIA project is suggested.</p>
+<ul><li><strong>Saved automatically</strong> after each import, new block and compile – without a user interface nobody else can.</li><li><em>Disconnect</em> closes the project and stops the invisible TIA.</li><li>If the project is already open in a running TIA, PLC# connects to it.</li><li>Not supported: projects with user management (UMAC), archives (<code>.zap20</code>) and projects of older TIA versions (upgrade them in TIA first).</li></ul>
+<h2 id="safety">Safety</h2>
+<ul><li>If the block was changed in TIA in the meantime, PLC# asks before overwriting it.</li><li>If the PLC is online, PLC# asks whether to disconnect first – TIA does not allow the import otherwise.</li><li>Nothing is imported while the local check reports syntax errors (can be turned off under <em>Tools → Options → PLC# → General → TIA Portal</em>).</li><li>Know-how protected blocks and LAD/FBD cannot be opened.</li></ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul><li>Openness runs in a separate helper process. If it crashes, Visual Studio and the Companion stay open; simply connect again.</li><li>TIA comes to the front during an import. PLC# brings the editor back afterwards (can be turned off in VS: option <em>Return focus after import</em>).</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="LineIdCleaner.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>LineId Cleaner</b></a>
+      <a class="card next" href="AiChat.html"><small>Next tool</small><b>AI Chat<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Try it on your own project</h2>
+      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the commissioning laptop, behind the firewall.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programming, commissioning and diagnostics for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
+    </div>
+    <div class="fine"><p>PLC# is a product of Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,47 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-base="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy policy for PLC# - PLC#</title>
+<title>Privacy policy for PLC# &ndash; PLC#</title>
+<meta name="description" content="Privacy policy for PLC#">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/privacy.en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy policy for PLC# &ndash; PLC#">
+<meta property="og:description" content="Privacy policy for PLC#">
+<meta property="og:url" content="https://plcsharp.dev/privacy.en.html">
+<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
-</head>
-<body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">PLC#</a><a class="nav" href="index.html">Back to PLC#</a></div></header>
-<main class="legal">
+<script src="assets/mock.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head><body class="page-legal">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="PLC#"><img src="assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#tools">Tools</a><a href="index.html#ai">AI</a><a href="index.html#editions">Editions</a><a href="index.html#pricing">Pricing</a><a href="index.html#help">Help</a><a class="lang" href="datenschutz.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main class="legal" id="top">
 <h1>Privacy policy for PLC#</h1>
-<p>As of 1 December 2026. The <a href="datenschutz.html">German version</a> prevails in case of differences.</p>
-<h2>1. Controller</h2>
-<p><strong>Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany</strong><br>
+<p>As of 15 December 2026. The <a href="datenschutz.html">German version</a> prevails in case of differences.</p>
+<h2 id="1-controller">1. Controller</h2>
+<p><strong>Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany</strong>
 E-mail: plc.sharp.dev@gmail.com</p>
 <p>We have not appointed a data protection officer; we are not required to.</p>
-<h2>2. In short</h2>
-<p>PLC# works locally. Your projects, programs, variables and controller data never leave your device and are not uploaded, stored or analysed by us. There is no telemetry, no usage statistics and no advertising trackers. PLC# only goes online for the license and the update check.</p>
-<h2>3. License (activation, check)</h2>
+<h2 id="2-in-short">2. In short</h2>
+<p>PLC# works locally. Your projects, programs, variables and controller data never leave your device and are not uploaded, stored or analysed by us. There is no telemetry, no usage statistics and no advertising trackers. PLC# only goes online for the license and the update check – and, in the optional AI Chat, only if you choose a cloud provider yourself (section 6).</p>
+<h2 id="3-license-activation-check">3. License (activation, check)</h2>
 <p>When you activate a license and during the periodic check (at most once a day), PLC# sends the following to the Dodo Payments license service:</p>
-<ul>
-<li>the license key,</li>
-<li>a non-reversible device ID derived from the hardware,</li>
-<li>the device name (computer name) together with a short form of that ID, so you can tell your activated devices apart in the customer portal,</li>
-<li>the product ID of the edition,</li>
-<li>your IP address, for technical reasons.</li>
-</ul>
+<ul><li>the license key,</li><li>a non-reversible device ID derived from the hardware,</li><li>the device name (computer name) together with a short form of that ID, so you can tell your activated devices apart in the customer portal,</li><li>the product ID of the edition,</li><li>your IP address, for technical reasons.</li></ul>
 <p>The purpose is to check whether the license is valid and how many devices are activated. Legal basis: Art. 6(1)(b) GDPR (performance of a contract). The trial works offline; its state is only stored locally in the registry.</p>
-<h2>4. Purchase</h2>
+<h2 id="4-purchase">4. Purchase</h2>
 <p>You buy licenses in the Dodo Payments store. Dodo Payments is the merchant of record and processes your name, e-mail address, billing address and payment data under its own responsibility. We receive from Dodo Payments the data we need for license management and support (e.g. name, e-mail address, purchased edition, license key). Legal basis: Art. 6(1)(b) GDPR. The Dodo Payments privacy policy (dodopayments.com) also applies.</p>
-<h2>5. Update check</h2>
+<h2 id="5-update-check">5. Update check</h2>
 <p>At most once a day PLC# asks GitHub (GitHub Inc., USA) whether a new version is available. No license, device or project data is sent; GitHub receives your IP address for technical reasons. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in secure, up-to-date software). You can turn the check off in the settings. Update downloads also come from GitHub.</p>
-<h2>6. Feedback and contact</h2>
+<h2 id="6-ai-chat-optional">6. AI Chat (optional)</h2>
+<p>The AI Chat is optional. With a <strong>local model</strong> (for example Ollama or LM Studio on your computer) all data stays on your device; the chat then works without internet.</p>
+<p>If you choose a <strong>cloud provider</strong> yourself (Anthropic, OpenAI, Google) and enter your own API key, PLC# sends your messages, attached files and the results of the tools the AI calls (for example variable names, values, diagnostic data) directly to that provider. We receive none of it. The provider processes the data under its own responsibility according to its terms and privacy policy; in the free tier of Google AI Studio, Google may use inputs to improve its services. PLC# stores keys and chats only locally (keys encrypted for your Windows user).</p>
+<h2 id="7-feedback-and-contact">7. Feedback and contact</h2>
 <p>Feedback and contact only open your browser (GitHub Issues/Discussions) or your e-mail program when you click them. You decide what you send. We use e-mails only to answer your request (Art. 6(1)(b) or (f) GDPR) and delete them once they are no longer needed and no retention obligation applies.</p>
-<h2>7. GitHub repository and Visual Studio Marketplace</h2>
+<h2 id="8-github-repository-and-visual-studio-marketplace">8. GitHub repository and Visual Studio Marketplace</h2>
 <p>The project page and downloads are hosted on GitHub, the extension is also listed on the Visual Studio Marketplace (Microsoft). When you visit these pages, GitHub or Microsoft process data under their own responsibility and privacy policies. We do not use any trackers there.</p>
-<h2>8. Transfers to third countries</h2>
-<p>Dodo Payments, GitHub and Microsoft may process data outside the EU, in particular in the USA, based on the safeguards of these providers, such as the EU Commission&#39;s standard contractual clauses or certification under the EU-US Data Privacy Framework.</p>
-<h2>9. Retention</h2>
+<h2 id="9-transfers-to-third-countries">9. Transfers to third countries</h2>
+<p>Dodo Payments, GitHub and Microsoft, as well as the AI providers you choose (section 6), may process data outside the EU, in particular in the USA, based on the safeguards of these providers, such as the EU Commission&#39;s standard contractual clauses or certification under the EU-US Data Privacy Framework.</p>
+<h2 id="10-retention">10. Retention</h2>
 <p>License data is kept as long as the license exists and afterwards as long as statutory retention obligations require. You can delete what PLC# stores on your device (settings, license state, caches) at any time; we release the activation in the license service on request by e-mail.</p>
-<h2>10. Your rights</h2>
+<h2 id="11-your-rights">11. Your rights</h2>
 <p>You have the right to access, rectification, erasure, restriction of processing, data portability and to object to processing based on Art. 6(1)(f) GDPR. Write to the e-mail address above. You can also lodge a complaint with a data protection supervisory authority, e.g. in your place of residence or the one responsible for our registered office.</p>
 </main>
-<footer><div class="wrap"><p><a href="impressum.html">Legal notice</a> &middot; <a href="privacy.en.html">Privacy policy</a> &middot; <a href="eula.en.html">License agreement</a></p></div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="44" height="29"><span>PLC#</span></a><p>Programming, commissioning and diagnostics for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><h4>Product</h4><a href="index.html#tools">All tools</a><a href="index.html#editions">Editions</a><a href="index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
+      <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Legal</h4><a href="impressum.html">Legal notice</a><a href="privacy.en.html">Privacy policy</a><a href="eula.en.html">License agreement</a></div>
+    </div>
+    <div class="fine"><p>PLC# is a product of Thomas Ditz, Turnstr. 29, 66953 Pirmasens, Germany.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+  </div>
+</footer>
 </body>
 </html>

@@ -12,7 +12,7 @@
 [![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/tijomka.PlcSharp?label=VS%20Marketplace&color=56748F)](https://marketplace.visualstudio.com/items?itemName=tijomka.PlcSharp)
 [![License: EULA](https://img.shields.io/badge/license-EULA-788C9F)](EULA.en.md)
 
-`Offline after activation` · `No AI, no tokens` · `Native and fast` · `TwinCAT 3 + TIA Portal`
+`Offline after activation` · `All tools offline` · `Native and fast` · `TwinCAT 3 + TIA Portal`
 
 **English** · [Deutsch](README.de.md)
 
@@ -27,9 +27,9 @@ PLC# takes the routine out of PLC work. Renumber a step chain with one hotkey, f
 | ⏱️ **Hours saved, not minutes** | Jobs that take an afternoon by hand – renumbering step chains, hunting down IO links, comparing machine states, writing commissioning notes – take seconds. Less time at the keyboard, faster on site. |
 | 🩺 **Diagnosis without the heavy suite** | Check EtherCAT lines, ADS routes, target systems and live signals straight from the controller – without starting a slow, overloaded engineering environment and without its scope licenses. |
 | ⚡ **Fast by design** | Native Windows tools that run locally. Searching, analysing and formatting take milliseconds to seconds, even in large projects. No loading screens, no waiting for a cloud. |
-| 📴 **Works offline** | Activate once, then work without internet – in the plant network, on the commissioning laptop, behind the firewall. With a connection, the license is synchronised in the background (at least every 30 days). |
-| 🧠 **No AI, no tokens** | PLC# does exactly what you click: deterministic, traceable results. No AI service, no token costs, no prompts – and your code is never sent anywhere. |
-| 🔒 **Your project stays yours** | Everything runs on your PC. Only license and update checks go online. PLC# never writes to a PLC without asking first. |
+| 📴 **Works offline** | Activate once, then work without internet – in the plant network, on the commissioning laptop, behind the firewall. Every tool works offline. With a connection, the license is synchronised in the background (at least every 30 days). |
+| 🧠 **AI Chat for in-depth work** | The AI Chat drives all PLC# tools and analyses automatically – with access to PLC code and live values – for in-depth development and diagnosis. With your own AI account or a local model (Ollama, LM Studio), always within your edition; writes only after your confirmation. |
+| 🔒 **Your project stays yours** | Everything runs on your PC. Only license and update checks go online (plus the AI Chat if you choose a cloud provider). PLC# never writes to a PLC without asking first. |
 | 🧩 **One toolset, two worlds** | The same tools for Beckhoff TwinCAT 3 and Siemens TIA Portal, in Visual Studio, the XAE Shell and the Companion. One license covers all of them; hide the vendor you do not use. |
 
 ## Tools
@@ -51,22 +51,25 @@ Three groups, one sentence each – every name links to a short guide.
 | [**Declarations**](docs/tools/DeclarationEditor.md) | Edit the variables of a POU, GVL or DUT as a clear table instead of scrolling through text. | ✔ |  | ✔ | ✔ | Pro |
 | [**Cross references**](docs/tools/CrossReference.md) | See where a variable is declared, read, written or called – without opening XAE. | ✔ |  |  | ✔ | Pro* |
 | [**Code Compare**](docs/tools/CodeCompare.md) | Compare two TwinCAT projects POU by POU, e.g. the machine on site against the office state. | ✔ |  |  | ✔ | Pro |
+| [**Library Inventory**](docs/tools/LibraryInventory.md) | Which libraries the TwinCAT PLC projects use in which version – compared across projects and with the local repository. | ✔ |  | ✔ | ✔ | Pro |
 | [**ST/SCL Formatter**](docs/tools/StFormatter.md) | Formats ST and SCL consistently with one hotkey – indentation, spacing, keyword case, aligned declarations. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**Create documentation**](docs/tools/BlockDoc.md) | Generate a readable documentation of blocks from the code: interface tables, regions, step chains and calls, as Markdown or HTML. | ✔ | ✔ |  | ✔ | Pro |
 | [**CodeSnippets**](docs/tools/CodeSnippets.md) | Your own library of reusable ST/SCL blocks – insert by drag and drop, copy or hotkey. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**QuickSearch**](docs/tools/QuickSearch.md) | Find any text in a TwinCAT project while you type and jump straight to the line. | ✔ |  | ✔ | ✔ | Pro |
 | [**LineId Cleaner**](docs/tools/LineIdCleaner.md) | Removes the LineIds blocks TwinCAT writes on every build, so Git diffs show only real changes. | ✔ |  | ✔ | ✔ | Pro |
 | [**TIA Portal Explorer**](docs/tools/TiaExplorer.md) | Browse blocks, data types and tags of a running TIA Portal and edit SCL in a fast editor. |  | ✔ | ✔ |  | Ultimate |
-| [**SCL Check**](docs/tools/SclLinter.md) | Checks SCL sources for structure errors in milliseconds – before they reach TIA Portal. |  | ✔ | ✔ | ✔ | Ultimate |
 
 ### Commissioning
 
 | Tool | What it does | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
+| [**AI Chat**](docs/tools/AiChat.md) | Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code via MCP. | ✔ | ✔ | ✔ | ✔ | Free* |
 | [**TIA Hardware**](docs/tools/TiaHardware.md) | All devices and modules of a TIA project as table and topology, plus a PROFINET scan against the project. |  | ✔ | ✔ | ✔ | Free* |
 | [**WatchTable**](docs/tools/WatchTable.md) | Watch table with actual value, min/max, folders, comments and prepared values – for TwinCAT and TIA. | ✔ | ✔ | ✔ | ✔ | Basic |
+| [**Write Journal**](docs/tools/WriteJournal.md) | Every value PLC# writes to a PLC – with time, tool, old and new value; restore the old value with one click. | ✔ | ✔ | ✔ | ✔ | Basic* |
 | [**IO Resolver**](docs/tools/IoResolver.md) | Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links. | ✔ |  | ✔ | ✔ | Pro |
 | [**Commissioning Report**](docs/tools/CommissioningReport.md) | Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click. | ✔ | ✔ |  | ✔ | Ultimate |
+| [**QuickDashboard**](docs/tools/QuickDashboard.md) | Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online. | ✔ | ✔ | ✔ | ✔ | Ultimate* |
 | [**Machine Backup**](docs/tools/MachineBackup.md) | Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed. | ✔ |  |  | ✔ | Ultimate |
 | [**QuickSnapshot**](docs/tools/QuickSnapshot.md) | Save persistent values or selected data blocks of a PLC as CSV and compare them before anything is written back. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 
@@ -80,6 +83,7 @@ Three groups, one sentence each – every name links to a short guide.
 | [**EtherCAT Diagnostics**](docs/tools/EtherCatDiagnostics.md) | Draws the EtherCAT line with live state and CRC errors per port, so the faulty cable is found in seconds. | ✔ |  | ✔ | ✔ | Ultimate |
 | [**MiniScope**](docs/tools/MiniScope.md) | Drag a few variables into a small always-on-top window and watch them live – no scope project needed. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**QuickScope**](docs/tools/QuickScope.md) | Record and analyse PLC signals over ADS or OPC UA with triggers and cursors – without XAE, TIA Portal or scope licenses. | ✔ | ✔ |  | ✔ | Ultimate |
+| [**Performance Analysis**](docs/tools/PerformanceAnalysis.md) | Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 
 <sub>* More features in a higher edition – see the tool page. VS / XAE: Visual Studio 2022/2026 and TwinCAT XAE Shell.</sub>
 <!-- tools:end -->

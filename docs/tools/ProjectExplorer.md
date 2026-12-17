@@ -4,6 +4,8 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](ProjectExplorer.de.md)
 <!-- summary: Pick a TwinCAT or TIA project once – every tool works with it, no more folder dialogs. -->
+<!-- edition: Free | One TwinCAT or TIA project for all tools -->
+<!-- edition: Pro | Solutions with several projects, open POUs directly -->
 
 Central project selection of the Companion for Beckhoff and Siemens. The tools use the selected project directly – QuickSearch, LineId Cleaner, Target Inspector and TIA Explorer no longer ask for a folder. Remembered projects get you back in with one click the next day.
 

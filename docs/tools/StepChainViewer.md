@@ -4,6 +4,8 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](StepChainViewer.de.md)
 <!-- summary: Shows every step chain as a tree with jumps and conditions, flags dead steps and follows the active step online. -->
+<!-- edition: Pro | Step chains as a tree, dead steps, follow the active step online -->
+<!-- edition: Ultimate | Track and record several blocks at once -->
 
 Checks and shows the step chains (`CASE … OF` with step numbers) of a POU as a tree: every step with its jumps and the conditions under which they happen. Even in large POUs you quickly see how the chain flows.
 
@@ -40,6 +42,15 @@ Checks and shows the step chains (`CASE … OF` with step numbers) of a POU as a
 3. **Instance:** For Beckhoff, PLC# finds the instances of the POU in the symbol table, e.g. `MAIN` for a program or `MAIN.fbStation1` for a function block. If none is found, type the instance as text, e.g. `station_1` (`step` becomes `station_1.step`). For Siemens, type the instance DB, e.g. `station_1_DB` (`#step` becomes `"station_1_DB".step`), and press `Enter`. Global variables such as `"DB_Global".step` need no instance; the path read is shown in the tooltip of the chain row.
 4. The **active step** is highlighted in pastel green, also in nested chains. The chain row shows the current step number and how long it has been active (`▶ 20 · 3.2 s`).
 5. Each step shows the running or the last measured **time in step**. The tooltip shows the last, shortest, average and longest time and the number of runs. The step that was already active when going online counts from the next change on. The circular arrow button resets the times.
+
+## Track and record several blocks (Ultimate)
+
+1. Switch on **Blocks** (tree icon) in the toolbar. The block overview of the project appears below the chain list; drag the divider to resize it. In Visual Studio the project is the PLC project of the active file, in the Companion the active project.
+2. Tick the **checkbox** on the left of single blocks or whole folders. The filter searches by name. The selection is saved per project.
+3. Switch on **Online**: the list now shows the step chains of all selected blocks, one group per instance (`FB_Station · MAIN.fbStation1`). For Beckhoff all instances from the symbol table are read, for Siemens all instance DBs of the FB; global step variables apply to all.
+4. Every **step change** is recorded (time, block, instance, variable, from, to, duration of the previous step). The count is shown at the bottom; the CSV icon saves the recording, the eraser clears it. After going offline the recording is kept so you can still save it.
+5. **Code:** Beckhoff blocks are always read fresh from the project when going online. For TIA the block is exported if the project is connected; otherwise the last exported state (cache) is used. Only SCL blocks can be selected.
+6. While several blocks are shown, editing is locked. Offline the list shows the block from the editor again. At most 100 step variables are read.
 
 ## Jump colours
 
