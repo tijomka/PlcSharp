@@ -5,7 +5,8 @@
 (function () {
   'use strict';
   var BASE = document.documentElement.getAttribute('data-base') || '';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Szenen und Bildfolgen laufen immer, auch bei reduzierter Bewegung (Nutzer 2026-12-17: Vorfuehrung der Tools, sonst wirkt die
+  // Seite starr); nur die Deko der Seite (site.js, site.css) bleibt dann ruhig.
 
   // ---------- Hilfen ----------
   function ic(n) { return '<svg class="icon" aria-hidden="true"><use href="' + BASE + 'assets/icons.svg#' + n + '"/></svg>'; }
@@ -63,7 +64,7 @@
         if (!self.visible || document.hidden) { setTimeout(tick, 300); return; }
         resolve();
       }
-      setTimeout(tick, reduce ? Math.min(ms, 50) : ms);
+      setTimeout(tick, ms);
     });
   };
   Runner.prototype.q = function (s) { return this.el.querySelector(s); };
@@ -87,11 +88,15 @@
     if (!c) { c = document.createElement('div'); c.className = 'm-cursor'; c.style.left = '85%'; c.style.top = '85%'; body.appendChild(c); }
     return c;
   };
+  // Lage von el in der Ansicht in deren CSS-Pixeln, auch wenn die Ansicht per zoom vergroessert ist (--mz, breite Seiten)
+  function relRect(body, el) {
+    var br = body.getBoundingClientRect(), tr = el.getBoundingClientRect(), k = (body.offsetWidth && br.width / body.offsetWidth) || 1;
+    return { left: (tr.left - br.left) / k, top: (tr.top - br.top) / k, width: tr.width / k, height: tr.height / k };
+  }
   Runner.prototype.moveTo = function (target, dx, dy) {
-    var c = this.cursor(), body = this.q('.mw-body');
-    var br = body.getBoundingClientRect(), tr = target.getBoundingClientRect();
-    c.style.left = (tr.left - br.left + (dx === undefined ? Math.min(40, tr.width / 2) : dx)) + 'px';
-    c.style.top = (tr.top - br.top + (dy === undefined ? tr.height / 2 : dy)) + 'px';
+    var c = this.cursor(), t = relRect(this.q('.mw-body'), target);
+    c.style.left = (t.left + (dx === undefined ? Math.min(40, t.width / 2) : dx)) + 'px';
+    c.style.top = (t.top + (dy === undefined ? t.height / 2 : dy)) + 'px';
     return this.wait(850);
   };
   Runner.prototype.click = function () {
@@ -99,38 +104,74 @@
     c.classList.remove('click'); void c.offsetWidth; c.classList.add('click');
     return this.wait(300);
   };
-  function toast(r, html) {
+  function toast(r, html, ms) {
     var t = r.q('.m-toast');
     if (!t) { t = document.createElement('div'); t.className = 'm-toast'; r.q('.mw-body').appendChild(t); }
     t.innerHTML = ic('Icon.Check') + '<span>' + html + '</span>';
     t.classList.add('show');
-    return r.wait(1800).then(function () { t.classList.remove('show'); });
+    return r.wait(ms || 1800).then(function () { t.classList.remove('show'); });
   }
   function flash(el) { if (!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  var LANG = (document.documentElement.lang || 'en').slice(0, 2);
+  var KEYNAMES = LANG === 'de' ? { Ctrl: 'Strg', Shift: 'Umschalt', Enter: 'Eingabe' } : {};
+  // Tastenkuerzel unten in der Ansicht einblenden: Tasten nacheinander druecken, halten, loslassen (Ausloeser einer Funktion)
+  function keys(r, combo, hold) {
+    var body = r.q('.mw-body'), k = body.querySelector('.m-key');
+    if (!k) { k = document.createElement('div'); k.className = 'm-key'; body.appendChild(k); }
+    k.innerHTML = combo.map(function (c) { return '<kbd>' + esc(KEYNAMES[c] || c) + '</kbd>'; }).join('<span>+</span>');
+    var kbd = Array.prototype.slice.call(k.querySelectorAll('kbd')), i = 0;
+    k.classList.add('show');
+    function press() { if (i >= kbd.length) return r.wait(hold || 650); kbd[i++].classList.add('down'); return r.wait(170).then(press); }
+    return r.wait(300).then(press).then(function () {
+      kbd.forEach(function (x) { x.classList.remove('down'); });
+      r.wait(900).then(function () { k.classList.remove('show'); });
+    });
+  }
+  // Schreibmarke ans Ende einer Codezeile setzen (vorherige entfernen)
+  function caretAt(r, ln) {
+    r.qa('.caret').forEach(function (c) { c.remove(); });
+    if (ln) ln.querySelector('span').insertAdjacentHTML('beforeend', '<span class="caret"></span>');
+  }
+  // Kleines Fenster am Cursor (Vervollstaendigung, Snippets, Querverweise): rows = [[icon, text, rechts]]
+  function popRows(rows, on) {
+    return rows.map(function (x, i) { return '<div class="m-row' + (i === on ? ' on' : '') + '">' + ic(x[0]) + '<span>' + x[1] + '</span>' + (x[2] ? '<span class="r">' + x[2] + '</span>' : '') + '</div>'; }).join('');
+  }
 
   // ---------- Szenen ----------
   var S = {};
+  // Mehrere Ansichten je Tool (Nutzer 2026-12-17), Eintraege unten vor "Einhaengen"
+  var V = {};
 
   // Schrittkette neu nummerieren (Case-Of Refresh, QuickCommand)
-  function renumberScene(d, lines, before, after) {
+  // opt.keys: ohne Markierung, Schreibmarke in der Kette und Tastenkuerzel (QuickCommand in TIA); opt.step/toast: Tempo und Meldedauer
+  function renumberScene(d, lines, before, after, opt) {
+    opt = opt || {};
     return {
-      d: d, body: function () { return codeHtml(lines, before); },
+      d: d, dur: opt.dur, body: function () { return codeHtml(lines, before); },
       run: async function (r) {
         while (r.alive) {
           r.qa('[data-k]').forEach(function (n) { n.textContent = before[n.getAttribute('data-k')]; });
-          await r.wait(1400);
-          var ln = r.qa('.ln');
-          for (var i = 0; i < ln.length; i++) { ln[i].classList.add('sel'); await r.wait(45); }
-          var key = r.q('[data-id="hotkey"]'); if (key) key.classList.add('on');
-          await r.wait(900);
+          await r.wait(opt.keys ? 1800 : 1400);
+          var ln = r.qa('.ln'), key = r.q('[data-id="hotkey"]');
+          if (opt.keys) {
+            await r.moveTo(ln[2], 240, 10); await r.click();
+            caretAt(r, ln[2]);
+            await r.wait(700);
+            await keys(r, opt.keys);
+          } else {
+            for (var i = 0; i < ln.length; i++) { ln[i].classList.add('sel'); await r.wait(45); }
+            if (key) key.classList.add('on');
+            await r.wait(900);
+          }
           var nodes = r.qa('[data-k]');
           for (var j = 0; j < nodes.length; j++) {
             var k = nodes[j].getAttribute('data-k');
-            if (after[k] !== before[k]) { nodes[j].textContent = after[k]; flash(nodes[j]); await r.wait(160); }
+            if (after[k] !== before[k]) { nodes[j].textContent = after[k]; flash(nodes[j]); await r.wait(opt.step || 160); }
           }
           ln.forEach(function (l) { l.classList.remove('sel'); });
           if (key) key.classList.remove('on');
-          await toast(r, d.done);
+          await toast(r, d.done, opt.toast);
+          caretAt(r, null);
           await r.wait(1200);
         }
       }
@@ -143,33 +184,46 @@
   var caseBefore = { 1: 10, 2: 15, 3: 15, 4: 25, 5: 25, 6: 40, 7: 40, 8: 10 };
   var caseAfter = { 1: 10, 2: 20, 3: 20, 4: 30, 5: 30, 6: 40, 7: 40, 8: 10 };
   S.CaseOfRefresh = renumberScene({ title: 'FB_Station.TcPOU', icon: 'Icon.Sort', host: 'Visual Studio', tools: [{ i: 'Icon.Sort', l: 'Ctrl+Alt+Shift+R', id: 'hotkey' }, '|', { i: 'Icon.Settings' }], status: '<span>Step chain: 4 steps</span><span class="ok">Increment 10</span>', done: 'Steps renumbered – jumps updated' }, caseLines, caseBefore, caseAfter);
-  S.TextTransform = renumberScene({ title: 'FB_Station [FB1] – SCL', icon: 'Icon.LetterCase', host: 'TIA Portal + Companion', tools: [{ i: 'Icon.LetterCase', l: 'QuickCommand', id: 'hotkey' }, { i: 'Icon.Code', l: 'Snippets' }, '|', { i: 'Icon.Settings' }], status: '<span>TIA Portal V20</span><span class="ok">No Openness needed</span>', done: 'Renumbered in the TIA editor' },
-    caseLines.map(function (l) { return l.replace(/\bnStep\b/g, '#step').replace(/\b(bStart|bClamp|bClamped|bDrill|tDrill)\b/g, '#$1'); }), caseBefore, caseAfter);
+  // QuickCommand in TIA: Schreibmarke in der Kette, Strg+Alt+Umschalt+R nummeriert direkt neu (Nutzer 2026-12-17)
+  S.TextTransform = renumberScene({ title: 'FB_Station [FB1] – SCL', icon: 'Icon.LetterCase', host: 'TIA Portal + Companion', status: '<span>TIA Portal V20 · Companion hotkeys</span><span class="ok">No Openness needed</span>', done: 'Steps renumbered – jumps updated' },
+    caseLines.map(function (l) { return l.replace(/\bnStep\b/g, '#step').replace(/\b(bStart|bClamp|bClamped|bDrill|tDrill)\b/g, '#$1'); }), caseBefore, caseAfter,
+    { keys: ['Ctrl', 'Alt', 'Shift', 'R'], step: 280, toast: 3800, dur: 14000 });
 
-  S.StFormatter = {
-    d: { title: 'FB_Conveyor.TcPOU', icon: 'Icon.AlignLeft', host: 'Visual Studio', tools: [{ i: 'Icon.AlignLeft', l: 'Format document', id: 'fmt' }, { i: 'Icon.Settings', l: 'Rules' }, '|', { l: 'Keywords: UPPER', cls: '' }], status: '<span>ST · TwinCAT 3</span><span id="fmtstate">Unformatted</span>' },
-    messy: ['if bRun and not bError then', 'nSpeed:=nSpeed+1;', '     bMotor:=true;', 'elsif bStop then', 'bMotor :=false ;nSpeed:=0;', 'end_if', 'fbTimer(IN:=bMotor,PT:=T#2S);'],
-    clean: ['IF bRun AND NOT bError THEN', '    nSpeed := nSpeed + 1;', '    bMotor := TRUE;', 'ELSIF bStop THEN', '    bMotor := FALSE;', '    nSpeed := 0;', 'END_IF', 'fbTimer(IN := bMotor, PT := T#2S);'],
-    body: function () { return codeHtml(this.messy); },
-    run: async function (r) {
-      var self = S.StFormatter;
-      while (r.alive) {
-        r.q('.mw-body').innerHTML = codeHtml(self.messy);
-        r.q('#fmtstate').textContent = 'Unformatted';
-        await r.wait(1800);
-        r.q('[data-id="fmt"]').classList.add('on');
-        await r.wait(500);
-        r.q('.mw-body').innerHTML = codeHtml(self.clean);
-        var ln = r.qa('.ln');
-        for (var i = 0; i < ln.length; i++) { ln[i].classList.add('add', 'hl'); await r.wait(110); }
-        r.q('[data-id="fmt"]').classList.remove('on');
-        r.q('#fmtstate').innerHTML = '<span class="ok">Formatted in 4 ms</span>';
-        await r.wait(900);
-        ln.forEach(function (l) { l.classList.remove('hl'); });
-        await r.wait(2600);
+  // ST/SCL-Formatierer: wilder Code, Schreibmarke, Strg+Alt+Umschalt+F im Editor von TIA bzw. XAE (Nutzer 2026-12-17: nur das Kuerzel)
+  function formatScene(d, messy, clean) {
+    return {
+      d: d, dur: 8000,
+      body: function () { return '<div class="fmt">' + codeHtml(messy) + '</div>'; },
+      run: async function (r) {
+        while (r.alive) {
+          r.q('.fmt').innerHTML = codeHtml(messy);
+          r.q('#fmtstate').textContent = 'Unformatted';
+          await r.wait(1400);
+          var ln = r.qa('.ln');
+          await r.moveTo(ln[3], 150, 10); await r.click();
+          caretAt(r, ln[3]);
+          await r.wait(250);
+          await keys(r, ['Ctrl', 'Alt', 'Shift', 'F'], 250);
+          r.q('.fmt').innerHTML = codeHtml(clean);
+          ln = r.qa('.ln');
+          for (var i = 0; i < ln.length; i++) { ln[i].classList.add('add', 'hl'); await r.wait(35); }
+          r.q('#fmtstate').innerHTML = '<span class="ok">Formatted in 4 ms</span>';
+          await r.wait(800);
+          ln.forEach(function (l) { l.classList.remove('hl'); });
+          await r.wait(2600);
+        }
       }
-    }
-  };
+    };
+  }
+  S.StFormatter = formatScene({ title: 'FB_Conveyor [FB2] – SCL', icon: 'Icon.AlignLeft', host: 'TIA Portal + Companion', status: '<span>TIA Portal V20 · Companion hotkeys</span><span id="fmtstate">Unformatted</span>' },
+    ['if #bRun and not #bError then #nSpeed:=#nSpeed+1;', '      #bMotor:=true;', ' elsif #bStop    then', '#bMotor :=false ;#nSpeed:=0;', '          end_if;', '#fbTimer(IN:=#bMotor,PT:=t#2s);',
+      'case #nStep of 10:#bValve:=TRUE;  20 : #bValve:=false;', '   end_case;'],
+    ['IF #bRun AND NOT #bError THEN', '    #nSpeed := #nSpeed + 1;', '    #bMotor := TRUE;', 'ELSIF #bStop THEN', '    #bMotor := FALSE;', '    #nSpeed := 0;', 'END_IF;', '#fbTimer(IN := #bMotor, PT := T#2S);',
+      'CASE #nStep OF', '    10: #bValve := TRUE;', '    20: #bValve := FALSE;', 'END_CASE;']);
+  S.StFormatterXae = formatScene({ title: 'FB_Conveyor.TcPOU', icon: 'Icon.AlignLeft', host: 'TwinCAT XAE', status: '<span>ST · TwinCAT 3</span><span id="fmtstate">Unformatted</span>' },
+    ['if bRun and not bError then nSpeed:=nSpeed+1;', '      bMotor:=true;', ' elsif bStop    then', 'bMotor :=false ;nSpeed:=0;', '          end_if', 'FOR i:=1 to 10 do aBuf[i]:=0;end_for', 'fbTimer(IN:=bMotor,PT:=t#2s);'],
+    ['IF bRun AND NOT bError THEN', '    nSpeed := nSpeed + 1;', '    bMotor := TRUE;', 'ELSIF bStop THEN', '    bMotor := FALSE;', '    nSpeed := 0;', 'END_IF', 'FOR i := 1 TO 10 DO', '    aBuf[i] := 0;', 'END_FOR',
+      'fbTimer(IN := bMotor, PT := T#2S);']);
 
   S.LineIdCleaner = {
     d: { title: 'Pending changes – Git', icon: 'Icon.Eraser', host: 'Visual Studio', tools: [{ i: 'Icon.Eraser', l: 'Clean LineIds', id: 'go' }, { l: 'On save', on: true }, '|', { i: 'Icon.Refresh' }], status: '<span id="lid">3 files changed</span>' },
@@ -197,68 +251,134 @@
     }
   };
 
-  S.PouEditor = {
-    d: { title: 'FB_Station – POU Editor', icon: 'Icon.Edit', host: 'Companion', tall: true, tools: [{ i: 'Icon.FolderOpen' }, { i: 'Icon.Save' }, '|', { input: 'Find in POU', i: 'Icon.Search' }, { i: 'Icon.AlignLeft' }], status: '<span>PLC_Station · TwinCAT 3.1</span><span class="ok">Saved</span>' },
-    body: function () {
-      return codeHtml(['FUNCTION_BLOCK FB_Station', 'VAR_INPUT', '    bStart   : BOOL;      // Start request', '    tDelay   : TIME := T#2S;', 'END_VAR', 'VAR', '    nStep    : INT;', '    fbTimer  : TON;', 'END_VAR', '', 'fbTimer(IN := nStep = 20, PT := tDelay);', 'IF fbTimer.Q THEN', '    nStep := 30;', 'END_IF']) +
-        '<div class="m-tip" id="tip"></div>';
-    },
+  var pouTools = [{ i: 'Icon.FolderOpen' }, { i: 'Icon.Save' }, '|', { input: 'Find in POU', i: 'Icon.Search' }, { i: 'Icon.LayoutStacked', id: 'tb' }, { i: 'Icon.LayoutSide', id: 'sbs' }, { i: 'Icon.Online', l: 'Online', id: 'on' }];
+  var pouDecl = ['FUNCTION_BLOCK FB_Station', 'VAR_INPUT', '    bStart   : BOOL;', '    tDelay   : TIME := T#2S;', 'END_VAR', 'VAR', '    nStep    : INT;', '    bClamp   : BOOL;', '    fbTimer  : TON;', '    fbTrig   : R_TRIG;', 'END_VAR'];
+
+  // Vervollstaendigung: Namen beim Tippen, nach dem Punkt die Elemente (fbTimer. -> IN, PT, Q, ET)
+  S.PouIntelli = {
+    d: { title: 'FB_Station.TcPOU – ' + (DE ? 'Baustein-Editor' : 'POU Editor'), icon: 'Icon.Edit', host: 'Companion', tall: true, tools: pouTools, status: '<span>PLC_Station · TwinCAT 3.1</span><span>' + (DE ? 'Strg+Leertaste · Tab/Enter übernimmt' : 'Ctrl+Space · Tab/Enter accepts') + '</span>' }, dur: 15000,
+    body: function () { return codeHtml(pouDecl.concat(['', 'fbTimer(IN := nStep = 20, PT := tDelay);', '', ''])) + '<div class="m-pop" id="pop"></div>'; },
     run: async function (r) {
-      var tips = [
-        { line: 10, word: 'tDelay', html: '<b>tDelay</b> : TIME<br>VAR_INPUT · Initial T#2S<br><span style="color:#9a9aa0">Declared in FB_Station, line 4</span>' },
-        { line: 10, word: 'fbTimer', html: '<b>fbTimer</b> : TON<br>Standard block (Tc2_Standard)<br><span style="color:#9a9aa0">IN, PT → Q, ET</span>' }];
+      var names = [['Icon.Box', 'fbTimer', 'TON'], ['Icon.Box', 'fbTrig', 'R_TRIG'], ['Icon.Code', 'FB_Station', 'FUNCTION_BLOCK']];
+      var members = [['Icon.Box', 'IN', 'BOOL'], ['Icon.Box', 'PT', 'TIME'], ['Icon.Box', 'Q', 'BOOL'], ['Icon.Box', 'ET', 'TIME']];
       while (r.alive) {
-        for (var i = 0; i < tips.length && r.alive; i++) {
-          var ln = r.qa('.ln')[tips[i].line], span = ln.querySelector('span');
-          var idx = span.textContent.indexOf(tips[i].word);
-          await r.moveTo(ln, 50 + idx * 7.5 + 10, 12);
-          var tip = r.q('#tip'), body = r.q('.mw-body');
-          tip.innerHTML = tips[i].html;
-          tip.style.left = Math.min(50 + idx * 7.5, body.clientWidth - 230) + 'px';
-          tip.style.top = (ln.offsetTop + 26) + 'px';
-          tip.classList.add('show');
-          await r.wait(2400);
-          tip.classList.remove('show');
-          await r.wait(500);
+        r.q('.mw-body').innerHTML = S.PouIntelli.body();
+        var ln = r.qa('.ln'), line = ln[13], span = line.querySelector('span'), pop = r.q('#pop'), text = '';
+        function put(t) { text = t; span.innerHTML = hl(t) + '<span class="caret"></span>'; }
+        function popAt(rows, on) {
+          pop.innerHTML = popRows(rows, on);
+          // Unten zu wenig Platz: ueber der Zeile oeffnen (wie im Editor)
+          var below = line.offsetTop + 22, room = r.q('.mw-body').clientHeight - below;
+          pop.style.left = (50 + text.length * 7.6) + 'px'; pop.style.top = (pop.offsetHeight > room ? line.offsetTop - pop.offsetHeight - 2 : below) + 'px';
+          pop.classList.add('show');
         }
+        await r.wait(1200);
+        await r.moveTo(line, 60, 10); await r.click();
+        put('');
+        await r.wait(500);
+        var typed = 'IF fbT';
+        for (var i = 1; i <= typed.length; i++) {
+          put(typed.slice(0, i));
+          if (i >= 5) popAt(names.filter(function (n) { return n[1].toLowerCase().indexOf(typed.slice(3, i).toLowerCase()) === 0; }), 0);
+          await r.wait(260);
+        }
+        await r.wait(1300);
+        await keys(r, ['Tab'], 300);
+        pop.classList.remove('show');
+        put('IF fbTimer');
+        await r.wait(700);
+        put('IF fbTimer.');
+        popAt(members, 0);
+        await r.wait(1500);
+        popAt(members, 1); await r.wait(500);
+        popAt(members, 2); await r.wait(1100);
+        await keys(r, ['Enter'], 300);
+        pop.classList.remove('show');
+        put('IF fbTimer.Q');
+        await r.wait(500);
+        var rest = ' THEN';
+        for (var j = 1; j <= rest.length; j++) { put('IF fbTimer.Q' + rest.slice(0, j)); await r.wait(120); }
+        ln[14].querySelector('span').innerHTML = hl('    nStep := 30;');
+        ln[14].classList.add('add');
+        span.innerHTML = hl(text);
+        await r.wait(3600);
       }
     }
   };
 
+  // Snippet per Drag & Drop in den Editor von TwinCAT XAE (Tool-Fenster angedockt), ruhiger als zuvor (Nutzer 2026-12-17)
   S.CodeSnippets = {
-    d: { title: 'CodeSnippets', icon: 'Icon.Code', host: 'Visual Studio', tools: [{ input: 'Filter snippets', i: 'Icon.Search' }, { i: 'Icon.Plus' }, { i: 'Icon.FolderAdd' }], status: '<span>12 snippets · 3 folders</span>' },
+    d: { title: 'MAIN.TcPOU', icon: 'Icon.Code', host: 'TwinCAT XAE', tools: [{ input: 'Filter snippets', i: 'Icon.Search' }, { i: 'Icon.Plus' }, { i: 'Icon.FolderAdd' }], status: '<span>CodeSnippets · 8 snippets · 4 folders</span>' }, dur: 12000,
     body: function () {
-      var list = [['Icon.Folder', 'Motion', 0], ['Icon.Code', 'Axis enable', 1], ['Icon.Code', 'Jog with limits', 1], ['Icon.Folder', 'Patterns', 0], ['Icon.Code', 'Edge detection', 1], ['Icon.Code', 'Timer pattern', 1, 'drag'], ['Icon.Code', 'Step chain skeleton', 1]];
+      var list = [['Icon.Folder', 'SCL / ST', 0], ['Icon.Code', 'Edge detection', 1], ['Icon.Code', 'Timeout monitoring', 1, 'drag'], ['Icon.Code', 'Step chain skeleton', 1], ['Icon.Folder', 'C#', 0], ['Icon.Code', 'ADS read', 1], ['Icon.Folder', 'XML', 0], ['Icon.Code', 'Task configuration', 1], ['Icon.Folder', 'TIA – LAD/FBD', 0], ['Icon.Code', 'Door warning lamp', 1]];
       return '<div class="m-split"><div><div class="m-list">' + list.map(function (x) { return '<div class="m-row' + (x[3] ? ' src' : '') + '" style="padding-left:' + (10 + x[2] * 16) + 'px">' + ic(x[0]) + '<span>' + x[1] + '</span></div>'; }).join('') +
-        '</div></div><div class="ed">' + codeHtml(['PROGRAM MAIN', 'VAR', '    fbStation : FB_Station;', 'END_VAR', '', 'fbStation();', '']) + '</div></div>';
+        '</div></div><div class="m-ed">' + codeHtml(['PROGRAM MAIN', 'VAR', '    nStep     : INT;', '    bClamped  : BOOL;', '    tTimeout  : TON;', 'END_VAR', '', '']) + '</div></div>';
     },
     run: async function (r) {
-      var insert = ['IF NOT fbDelay.Q THEN', '    fbDelay(IN := TRUE, PT := T#500MS);', 'END_IF'];
+      var insert = ['tTimeout(IN := nStep = 20 AND NOT bClamped, PT := T#5S);', 'IF tTimeout.Q THEN', '    nStep := 900; // clamp timeout', 'END_IF'];
       while (r.alive) {
         r.q('.mw-body').innerHTML = S.CodeSnippets.body();
-        await r.wait(1000);
+        await r.wait(1600);
         var src = r.q('.m-row.src');
         await r.moveTo(src, 40);
         src.classList.add('sel');
         await r.click();
+        await r.wait(500);
         var body = r.q('.mw-body'), drag = document.createElement('div');
-        drag.className = 'm-drag'; drag.textContent = 'Timer pattern';
+        drag.className = 'm-drag'; drag.textContent = 'Timeout monitoring';
         drag.style.left = (src.offsetLeft + 30) + 'px'; drag.style.top = src.offsetTop + 'px';
         body.appendChild(drag);
-        var target = r.qa('.ed .ln')[6];
-        await r.wait(60);
-        var br = body.getBoundingClientRect(), tr = target.getBoundingClientRect();
-        drag.style.left = (tr.left - br.left + 60) + 'px'; drag.style.top = (tr.top - br.top) + 'px';
+        var target = r.qa('.m-ed .ln')[7];
+        await r.wait(120);
+        var tr = relRect(body, target);
+        drag.style.left = (tr.left + 60) + 'px'; drag.style.top = tr.top + 'px';
         await r.moveTo(target, 70, 10);
+        await r.wait(400);
         drag.style.opacity = '0';
-        var code = r.q('.ed .m-code');
-        insert.forEach(function (l, i) {
+        target.remove();
+        var code = r.q('.m-ed .m-code');
+        for (var i = 0; i < insert.length; i++) {
           var div = document.createElement('div'); div.className = 'ln add hl';
-          div.innerHTML = '<i>' + (7 + i) + '</i><span>' + hl(l) + '</span>';
+          div.innerHTML = '<i>' + (8 + i) + '</i><span>' + hl(insert[i]) + '</span>';
           code.appendChild(div);
-        });
+          await r.wait(180);
+        }
         src.classList.remove('sel');
-        await r.wait(2600);
+        await r.wait(4200);
+      }
+    }
+  };
+
+  // Strg+Alt+Umschalt+# am Cursor: das echte Auswahlfenster der Companion (Bilder SnippetPicker), Enter fuegt ein (TIA Portal)
+  S.SnipKey = {
+    d: { title: 'FB_Station [FB1] – SCL', icon: 'Icon.Code', host: 'TIA Portal + Companion', status: '<span>TIA Portal V20 · Companion hotkeys</span><span id="sk">Ready</span>' }, dur: 13000,
+    lines: ['REGION Clamp', '    #bClamp := #nStep = 20;', 'END_REGION', '', '', '', '', '', '', '', 'REGION Outputs', '    "Q_Clamp" := #bClamp;', 'END_REGION'],
+    body: function () { return codeHtml(this.lines) + pickerHtml([1, 2]); },
+    run: async function (r) {
+      var self = S.SnipKey;
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = self.body();
+        var ln = r.qa('.ln'), pick = r.q('#pick');
+        r.q('#sk').textContent = 'Ready';
+        await r.wait(1400);
+        await r.moveTo(ln[3], 60, 10); await r.click();
+        caretAt(r, ln[3]);
+        await r.wait(600);
+        await keys(r, ['Ctrl', 'Alt', 'Shift', '#']);
+        pick.style.left = '56px'; pick.style.top = (relTop(r, ln[3]) + 20) + 'px';
+        pickerShow(r, 1);
+        await r.wait(2000);
+        // Tippen „time“ filtert auf den Snippet mit Kuerzel timeout
+        pickerShow(r, 2);
+        await r.wait(2000);
+        await keys(r, ['Enter'], 300);
+        pick.classList.remove('show');
+        caretAt(r, null);
+        for (var j = 0; j < SNIP_TIMEOUT.length; j++) { ln[3 + j].querySelector('span').innerHTML = hl(SNIP_TIMEOUT[j]); ln[3 + j].classList.add('add', 'hl'); await r.wait(140); }
+        r.q('#sk').innerHTML = '<span class="ok">Snippet inserted</span>';
+        await r.wait(1400);
+        ln.forEach(function (l) { l.classList.remove('hl'); });
+        await r.wait(3000);
       }
     }
   };
@@ -348,16 +468,16 @@
   S.TiaExplorer = {
     d: { title: 'TIA Portal Explorer', icon: 'Icon.Cpu', host: 'Visual Studio', tools: [{ i: 'Icon.Online', l: 'TIA V20', on: true }, { input: 'Filter blocks', i: 'Icon.Search' }, '|', { i: 'Icon.Bolt', l: 'Apply', cls: 'write', id: 'w' }], status: '<span>Line3_Infeed.ap20 · PLC_1</span><span id="ts">Connected</span>' },
     nodes: [{ d: 0, i: 'Icon.Cpu', t: 'PLC_1 [CPU 1516-3 PN/DP]', k: 1 }, { d: 1, i: 'Icon.Folder', t: 'Program blocks', k: 1 }, { d: 2, i: 'Icon.File', t: 'Main [OB1]' }, { d: 2, i: 'Icon.File', t: 'FB_Conveyor [FB10]' }, { d: 2, i: 'Icon.Table', t: 'DB_Settings [DB5]' }, { d: 1, i: 'Icon.Folder', t: 'PLC data types' }, { d: 1, i: 'Icon.Folder', t: 'PLC tags' }],
-    body: function () { return '<div class="m-split"><div>' + treeHtml(this.nodes) + '</div><div class="ed"></div></div>'; },
+    body: function () { return '<div class="m-split"><div>' + treeHtml(this.nodes) + '</div><div class="m-ed"></div></div>'; },
     run: async function (r) {
       while (r.alive) {
         r.q('.mw-body').innerHTML = S.TiaExplorer.body();
         r.q('[data-id="w"]').classList.remove('pending'); r.q('#ts').textContent = 'Connected';
         var rows = await expandTree(r, 160);
         await r.moveTo(rows[3]); await r.click(); rows[3].classList.add('sel');
-        r.q('.ed').innerHTML = codeHtml(['IF #enable AND NOT #fault THEN', '    #speed := #setpoint;', 'ELSE', '    #speed := 0.0;', 'END_IF;', '']);
+        r.q('.m-ed').innerHTML = codeHtml(['IF #enable AND NOT #fault THEN', '    #speed := #setpoint;', 'ELSE', '    #speed := 0.0;', 'END_IF;', '']);
         await r.wait(1200);
-        var last = r.qa('.ed .ln')[5].querySelector('span');
+        var last = r.qa('.m-ed .ln')[5].querySelector('span');
         await r.type(last, '#running := #speed > 0.0;', 45);
         last.innerHTML = hl('#running := #speed > 0.0;');
         r.q('[data-id="w"]').classList.add('pending'); r.q('#ts').innerHTML = '<span class="warn">1 change pending</span>';
@@ -384,25 +504,36 @@
     }
   };
 
+  // RegionExplorer angedockt neben dem Editor (echtes Panel, Bilder RegionPanel je gewaehltem Knoten): Klick springt zur Stelle
   S.RegionExplorer = {
-    d: { title: 'RegionExplorer', icon: 'Icon.ListTree', host: 'Visual Studio', tools: [{ input: 'Filter', i: 'Icon.Filter' }, { i: 'Icon.ExpandAll' }, { i: 'Icon.CollapseAll' }], status: '<span>FB_Station · 3 regions · 4 steps</span>' },
+    d: { title: 'FB_Station.TcPOU', icon: 'Icon.ListTree', host: 'Visual Studio / XAE', tall: true, status: '<span>RegionExplorer · FB_Station · 5 regions · 1 step chain</span>' }, dur: 15000,
+    lines: ['{region "Eingänge"}', 'bStart := xButtonStart AND NOT xEmergency;', 'bReset := xButtonReset;', '{endregion}', '', '{region "Ablauf"}', '    {region "Schrittkette Greifer"}', '    CASE nStep OF',
+      '        0: // Grundstellung', '            IF bStart THEN nStep := 10; END_IF', '        10: // Greifer öffnen', '            bGripperOpen := TRUE;', '            IF bGripperIsOpen THEN nStep := 20; END_IF',
+      '        20: // Teil greifen', '            bGripperOpen := FALSE;', '            IF bPartGripped THEN nStep := 0; END_IF', '    END_CASE', '    {endregion}', '{endregion}', '',
+      '{region "Ausgänge"}', 'qGripper := bGripperOpen;', '', '{region "Meldungen"}', 'bAlarm := tTimeout.Q;'],
+    // [Bild, x %, y % (ShotKit.Mark), Zeile]
+    jumps: [[7, 62, 53.9, 11], [9, 53, 65.2, 21], [2, 53, 25.7, 1], [8, 62, 59.6, 14]],
     body: function () {
-      var nodes = [{ d: 0, i: 'Icon.Square', t: 'Init', k: 1 }, { d: 0, i: 'Icon.Square', t: 'Sequence', k: 1 }, { d: 1, i: 'Icon.ListCheck', t: 'Step chain nStep', k: 1 }, { d: 2, i: 'Icon.AngleRight', t: '10  Wait for start' }, { d: 2, i: 'Icon.AngleRight', t: '20  Clamp part' }, { d: 2, i: 'Icon.AngleRight', t: '30  Drill' }, { d: 2, i: 'Icon.AngleRight', t: '40  Release' }, { d: 0, i: 'Icon.Square', t: 'Outputs', k: 1 }];
-      return '<div class="m-split"><div>' + treeHtml(nodes) + '</div><div class="ed" style="overflow:hidden"><div class="scr" style="transition:transform .7s cubic-bezier(.2,.8,.2,1)">' + codeHtml(['REGION Init', '    bReady := bAirOk AND bDoorClosed;', 'END_REGION', '', 'REGION Sequence', 'CASE nStep OF', '  10: // Wait for start', '    IF bStart THEN nStep := 20; END_IF', '  20: // Clamp part', '    bClamp := TRUE;', '  30: // Drill', '    bDrill := TRUE;', '  40: // Release', '    bClamp := FALSE;', 'END_CASE', 'END_REGION', 'REGION Outputs', '    Q_Clamp := bClamp;', 'END_REGION']) + '</div></div></div>';
+      var imgs = '';
+      for (var k = 1; k <= 10; k++) { var u = shot('RegionPanel', k); if (u) imgs += '<img src="' + u + '" data-k="' + k + '"' + (k === 1 ? ' class="on"' : '') + ' alt="">'; }
+      return '<div class="rx"><div class="m-ed"><div class="scr">' + codeHtml(this.lines) + '</div></div><div class="rx-panel">' + imgs + '</div></div>';
     },
     run: async function (r) {
-      var jumps = [[5, 10], [6, 12], [3, 6]];
+      var self = S.RegionExplorer;
       while (r.alive) {
-        r.q('.mw-body').innerHTML = S.RegionExplorer.body();
-        var rows = await expandTree(r, 140);
-        for (var j = 0; j < jumps.length && r.alive; j++) {
-          var row = rows[jumps[j][0]], line = r.qa('.ed .ln')[jumps[j][1]];
-          await r.moveTo(row); await r.click();
-          rows.forEach(function (x) { x.classList.remove('sel'); }); row.classList.add('sel');
-          r.qa('.ed .ln').forEach(function (x) { x.classList.remove('sel'); });
-          r.q('.scr').style.transform = 'translateY(' + (-Math.max(0, line.offsetTop - 80)) + 'px)';
+        r.q('.mw-body').innerHTML = self.body();
+        var panel = r.q('.rx-panel'), lines = r.qa('.m-ed .ln');
+        await r.wait(1400);
+        for (var j = 0; j < self.jumps.length && r.alive; j++) {
+          var p = self.jumps[j];
+          await r.moveTo(panel, panel.offsetWidth * (p[1] - 22) / 100, panel.offsetHeight * p[2] / 100);
+          await r.click();
+          r.qa('.rx-panel img').forEach(function (img) { img.classList.toggle('on', +img.getAttribute('data-k') === p[0]); });
+          lines.forEach(function (x) { x.classList.remove('sel'); });
+          var line = lines[p[3] - 1];
+          r.q('.scr').style.transform = 'translateY(' + (-Math.max(0, line.offsetTop - 70)) + 'px)';
           line.classList.add('sel');
-          await r.wait(1600);
+          await r.wait(2600);
         }
       }
     }
@@ -867,6 +998,208 @@
     }
   };
 
+  // ---------- Arbeitsweisen (Nutzer 2026-12-17): VS und XAE als Erweiterung, TIA Portal sprachuebergreifend, Companion echt ----------
+  // Menue Erweiterungen > PLC# wie in Visual Studio und der TwinCAT XAE Shell (Gruppen, Tastenkuerzel)
+  var DE = LANG === 'de', KEY = DE ? 'Strg+Umschalt+Alt+' : 'Ctrl+Shift+Alt+';
+  var PLCM = [['h', DE ? 'Allgemein' : 'General'], ['Icon.Sort', 'Case-Of Refresh', KEY + 'R'], ['Icon.AlignLeft', DE ? 'ST/SCL-Formatter' : 'ST/SCL Formatter', KEY + 'F'],
+    ['Icon.ListCheck', DE ? 'StepChain-Diagnose' : 'StepChain Diagnostics', '', 'sc'], ['Icon.Code', 'CodeSnippets'], ['Icon.Code', 'Insert Snippet by Key', KEY + '#'],
+    ['Icon.Code', 'Save Selection as Snippet', KEY + 'C'], ['Icon.List', DE ? 'Deklarationen' : 'Declarations'], ['Icon.Activity', 'QuickScope'],
+    ['Icon.Edit', DE ? 'Im PLC#-Editor öffnen' : 'Open in PLC# Editor'], ['Icon.Activity', 'MiniScope', KEY + 'M'], ['Icon.Eye', 'WatchTable', '', 'wt'], ['Icon.FileText', 'QuickSnapshot'],
+    ['-'], ['h', 'Siemens TIA Portal'], ['Icon.Cpu', 'TIA Portal Explorer'], ['-'], ['Icon.Help', DE ? 'Tool-Anleitungen' : 'Tool guides'], ['Icon.Info', 'Info'], ['Icon.Message', 'Feedback']];
+  function menuRows(rows) {
+    return rows.map(function (x) {
+      if (x[0] === '-') return '<div class="sep"></div>';
+      if (x[0] === 'h') return '<div class="hd">' + esc(x[1]) + '</div>';
+      return '<div class="m-row"' + (x[3] ? ' data-k="' + x[3] + '"' : '') + '>' + ic(x[0]) + '<span>' + esc(x[1]) + '</span>' + (x[2] ? '<span class="r">' + esc(x[2]) + '</span>' : '') + (x[4] ? '<span class="r">›</span>' : '') + '</div>';
+    }).join('');
+  }
+  // Echtes Bild aus tools/ProductShots (assets/shots.js) fuer Szenen: Ordner, Bild 1-basiert
+  function shot(id, k) { var s = window.PlcShots && window.PlcShots[id], f = s && (s[LANG] || s.en); return f && f[k - 1] ? BASE + f[k - 1] : ''; }
+  // TwinCAT-Projekt im Projektmappen-Explorer (Visual Studio und XAE Shell)
+  var TC_TREE = [['Icon.Folder', DE ? "Projektmappe 'Line3'" : "Solution 'Line3'", 0], ['Icon.Cpu', 'Line3', 1], ['Icon.Folder', 'SYSTEM', 2], ['Icon.Folder', 'MOTION', 2], ['Icon.Folder', 'PLC', 2],
+    ['Icon.Folder', 'Line3_PLC', 3], ['Icon.Folder', 'POUs', 4], ['Icon.File', 'FB_Station', 5], ['Icon.File', 'MAIN', 5], ['Icon.Folder', 'GVLs', 4], ['Icon.Folder', 'SAFETY', 2], ['Icon.Folder', 'I/O', 2]];
+  // Visual Studio bzw. XAE: Erweiterungen > PLC# > Tool, das Tool-Fenster (echtes Bild) dockt rechts an
+  function idePlugin(o) {
+    return {
+      d: o.d, dur: 15000, tall: true,
+      body: function () {
+        var menu = o.menu.map(function (m, i) { return '<span' + (i === o.ext ? ' id="ext"' : '') + '>' + esc(m) + '</span>'; }).join('');
+        return '<div class="ide"><div class="ide-menu">' + menu + '</div><div class="ide-main"><div class="ide-tree"><div class="m-list">' +
+          TC_TREE.map(function (x, i) { return '<div class="m-row' + (x[1] === 'FB_Station' ? ' sel' : '') + '" style="padding-left:' + (6 + x[2] * 11) + 'px">' + ic(x[0]) + '<span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div></div><div class="ide-ed">' +
+          codeHtml(['CASE nStep OF', '    0:  IF bStart THEN nStep := 10; END_IF', '    10: bClamp := TRUE;', '        IF bClamped THEN nStep := 20; END_IF', '    20: bDrill := TRUE;', '        IF tDrill.Q THEN nStep := 30; END_IF', '    30: bClamp := FALSE;', '        nStep := 0;', 'END_CASE']) + '</div></div>' +
+          '<div class="ide-dock right" id="dock"><div class="ide-tab">' + ic(o.toolIcon) + esc(o.toolName) + '</div><img src="' + shot(o.shot, o.frame) + '" alt=""></div>' +
+          '<div class="m-menu ext" id="dd">' + menuRows([['Icon.Settings', DE ? 'Erweiterungen verwalten' : 'Manage Extensions'], ['-'], ['Icon.Code', 'PLC#', '', 'plc', true]]) + '</div>' +
+          '<div class="m-menu sub" id="sub">' + menuRows(PLCM) + '</div>' + (o.badge ? '<div class="ide-badge">' + o.badge + '</div>' : '') + '</div>';
+      },
+      run: async function (r) {
+        var self = this;
+        while (r.alive) {
+          r.q('.mw-body').innerHTML = self.body();
+          await r.wait(1400);
+          var ext = r.q('#ext'), dd = r.q('#dd'), sub = r.q('#sub');
+          await r.moveTo(ext, 18); await r.click();
+          ext.classList.add('on'); dd.style.left = ext.offsetLeft + 'px'; dd.classList.add('show');
+          await r.wait(700);
+          var plc = dd.querySelector('[data-k="plc"]');
+          await r.moveTo(plc, 30); plc.classList.add('on');
+          // Untermenue rechts neben dem Menue, bei zu wenig Platz links davon (wie unter Windows)
+          var right = dd.offsetLeft + dd.offsetWidth - 4, width = r.q('.mw-body').clientWidth;
+          sub.style.left = (right + sub.offsetWidth <= width - 4 ? right : Math.max(4, dd.offsetLeft - sub.offsetWidth + 4)) + 'px'; sub.classList.add('show');
+          await r.wait(1600);
+          var item = sub.querySelector('[data-k="' + o.item + '"]');
+          await r.moveTo(item, 40); item.classList.add('on'); await r.click();
+          dd.classList.remove('show'); sub.classList.remove('show'); ext.classList.remove('on');
+          r.q('#dock').classList.add('show');
+          await r.wait(6500);
+        }
+      }
+    };
+  }
+  S.WaysVs = idePlugin({
+    d: { title: 'Line3 – Microsoft Visual Studio', icon: 'Icon.AppWindow', host: 'Visual Studio 2022', tall: true, status: '<span>' + (DE ? 'PLC# als Erweiterung (VSIX) · Menü Erweiterungen › PLC#' : 'PLC# as an extension (VSIX) · Extensions › PLC# menu') + '</span>' },
+    menu: DE ? ['Datei', 'Bearbeiten', 'Ansicht', 'Git', 'Projekt', 'Erstellen', 'Debuggen', 'Test', 'Extras', 'Erweiterungen', 'Fenster', 'Hilfe'] : ['File', 'Edit', 'View', 'Git', 'Project', 'Build', 'Debug', 'Test', 'Tools', 'Extensions', 'Window', 'Help'],
+    ext: 9, item: 'sc', shot: 'StepChainViewer', frame: 4, toolIcon: 'Icon.ListCheck', toolName: DE ? 'StepChain-Diagnose' : 'StepChain Diagnostics'
+  });
+  S.WaysXae = idePlugin({
+    d: { title: 'Line3 – TcXaeShell', icon: 'Icon.AppWindow', host: 'Beckhoff TwinCAT XAE Shell', tall: true, status: '<span>' + (DE ? 'Direkt in der TwinCAT XAE Shell · gleiche Erweiterung wie in Visual Studio' : 'Right inside the TwinCAT XAE Shell · same extension as in Visual Studio') + '</span>' },
+    menu: DE ? ['Datei', 'Bearbeiten', 'Ansicht', 'Projekt', 'Erstellen', 'Debuggen', 'TwinCAT', 'SPS', 'Scope', 'Extras', 'Erweiterungen', 'Fenster', 'Hilfe'] : ['File', 'Edit', 'View', 'Project', 'Build', 'Debug', 'TwinCAT', 'PLC', 'Scope', 'Tools', 'Extensions', 'Window', 'Help'],
+    ext: 10, item: 'wt', shot: 'WatchTable', frame: 3, toolIcon: 'Icon.Eye', toolName: 'WatchTable', badge: 'TwinCAT XAE'
+  });
+
+  // TIA Portal mit der Companion: dieselben Snippets in FUP, KOP und SCL (Popup am Cursor und angedocktes Fenster, echte Bilder)
+  var SNIP_TIMEOUT = [DE ? '// Überwachung je Schritt' : '// Watchdog per step', 'tTimeout(IN := nStep = nLastStep, PT := T#5S);', 'IF tTimeout.Q THEN', '    nError := nStep;', '    nStep  := 900;', 'END_IF', 'nLastStep := nStep;'];
+  function pickerHtml(ks) { return '<div class="m-pick" id="pick">' + ks.map(function (k) { return '<img src="' + shot('SnippetPicker', k) + '" data-k="' + k + '" alt="">'; }).join('') + '</div>'; }
+  function relTop(r, el) { return relRect(r.q('.mw-body'), el).top; }
+  function pickerShow(r, k) { var p = r.q('#pick'); p.querySelectorAll('img').forEach(function (img) { img.classList.toggle('on', +img.getAttribute('data-k') === k); }); p.classList.add('show'); }
+  // FUP und KOP wie die Vorschau der Snippets im CodeSnippets-Fenster (gleiche Variablen): UND mit negiertem Eingang auf eine
+  // Zuweisung bzw. Oeffner, TON und Spule
+  function fbdSvg() {
+    return '<svg class="tia-svg" viewBox="0 0 460 92" preserveAspectRatio="xMinYMid meet"><text x="6" y="22">"Start_Button"</text><text x="6" y="46">"Air_Pressure_OK"</text><text x="6" y="70">"Fault_Active"</text>' +
+      '<line x1="124" y1="18" x2="170" y2="18"/><line x1="124" y1="42" x2="170" y2="42"/><line x1="124" y1="66" x2="163" y2="66"/><circle cx="166.5" cy="66" r="3.5"/>' +
+      '<rect x="170" y="6" width="56" height="74"/><text x="191" y="22" class="op">&amp;</text><line x1="226" y1="42" x2="290" y2="42"/>' +
+      '<rect x="290" y="28" width="46" height="28"/><text x="308" y="47" class="op">=</text><text x="268" y="20">"Conveyor_Release"</text></svg>';
+  }
+  function ladSvg() {
+    return '<svg class="tia-svg" viewBox="0 0 460 92" preserveAspectRatio="xMinYMid meet"><line x1="6" y1="6" x2="6" y2="86"/><line x1="6" y1="44" x2="46" y2="44"/><line x1="46" y1="32" x2="46" y2="56"/><line x1="58" y1="32" x2="58" y2="56"/><line x1="44" y1="56" x2="60" y2="32"/><text x="10" y="24">"Door_Closed"</text>' +
+      '<line x1="58" y1="44" x2="150" y2="44"/><text x="150" y="12">#Door_Timer</text><rect x="150" y="18" width="78" height="66"/><text x="176" y="32" class="op">TON</text><text x="155" y="48">IN</text><text x="155" y="74">PT</text><text x="214" y="48">Q</text>' +
+      '<line x1="110" y1="70" x2="150" y2="70"/><text x="84" y="74">T#2s</text><line x1="228" y1="44" x2="330" y2="44"/><path d="M336 32 q-8 12 0 24 M352 32 q8 12 0 24"/><text x="304" y="24">"Warning_Lamp"</text>' +
+      '<line x1="358" y1="44" x2="452" y2="44"/><line x1="452" y1="6" x2="452" y2="86"/></svg>';
+  }
+  // FUP und KOP lassen sich nicht als Text einfuegen (CodeSnippetManager.Search zeigt sie im Popup nicht): per Drag & Drop aus
+  // dem angedockten CodeSnippets-Fenster (echte Bilder 5 = FUP, 4 = KOP gewaehlt); SCL ueber das Popup am Cursor
+  S.WaysTia = {
+    d: { title: 'Line3_Infeed – TIA Portal V20', icon: 'Icon.Cpu', host: 'TIA Portal + Companion', tall: true, status: '<span>' + (DE ? 'Companion im Infobereich · Snippets in FUP, KOP und SCL' : 'Companion in the tray · snippets in FBD, LAD and SCL') + '</span><span id="lang"></span>' }, dur: 26000,
+    blocks: [['FB_Conveyor [FB2]', DE ? 'FUP' : 'FBD', 5, 0.75, DE ? 'Freigabe Förderband' : 'Conveyor release'], ['FB_Door [FB3]', DE ? 'KOP' : 'LAD', 4, 0.82, DE ? 'Warnlampe Tür' : 'Door warning lamp'], ['FB_Station [FB1]', 'SCL']],
+    body: function () {
+      var tree = [['Icon.Cpu', 'PLC_Line3 [CPU 1516F]', 0], ['Icon.Folder', DE ? 'Programmbausteine' : 'Program blocks', 1], ['Icon.File', 'Main [OB1]', 2], ['Icon.File', 'FB_Station [FB1]', 2, 2], ['Icon.File', 'FB_Conveyor [FB2]', 2, 0], ['Icon.File', 'FB_Door [FB3]', 2, 1], ['Icon.Folder', DE ? 'PLC-Variablen' : 'PLC tags', 1]];
+      return '<div class="ide"><div class="ide-main tia"><div class="ide-tree"><div class="m-list">' + tree.map(function (x) { return '<div class="m-row"' + (x[3] !== undefined ? ' data-b="' + x[3] + '"' : '') + ' style="padding-left:' + (6 + x[2] * 12) + 'px">' + ic(x[0]) + '<span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div></div>' +
+        '<div class="ide-ed tia-ed"><div class="tia-head"><b id="bn"></b><span class="m-pill p-acc" id="bl"></span></div><div id="pane"></div></div></div>' +
+        '<div class="tia-dock" id="dock"><div class="ide-tab">' + ic('Icon.Code') + 'CodeSnippets – Companion</div><div class="tia-shot"><img src="' + shot('CodeSnippets', 5) + '" data-k="5" class="on" alt=""><img src="' + shot('CodeSnippets', 4) + '" data-k="4" alt=""></div></div>' + pickerHtml([1, 2]) + '</div>';
+    },
+    open: function (r, k) {
+      var b = S.WaysTia.blocks[k];
+      r.qa('.ide-tree .m-row').forEach(function (x) { x.classList.toggle('sel', x.getAttribute('data-b') === String(k)); });
+      r.q('#bn').textContent = b[0]; r.q('#bl').textContent = b[1]; r.q('#lang').textContent = b[1];
+      r.q('#pane').innerHTML = k === 2 ? codeHtml(['REGION Clamp', '    #bClamp := #nStep = 20;', 'END_REGION', '', '', '', '', '', '', '', 'REGION Outputs', '    "Q_Clamp" := #bClamp;', 'END_REGION'])
+        : [1, 2].map(function (n) { return '<div class="tia-net"><b>' + (DE ? 'Netzwerk ' : 'Network ') + n + ':' + (n === 1 ? ' ' + esc(b[4]) : '') + '</b><div class="area"><div class="ph"></div></div></div>'; }).join('');
+    },
+    // Snippet im angedockten Fenster anklicken und ins erste Netzwerk ziehen
+    drop: async function (r, k, draw) {
+      var b = S.WaysTia.blocks[k], dock = r.q('#dock'), body = r.q('.mw-body');
+      r.qa('#dock img').forEach(function (img) { img.classList.toggle('on', +img.getAttribute('data-k') === b[2]); });
+      var shotEl = r.q('#dock .tia-shot'), y = shotEl.offsetTop + shotEl.offsetHeight * b[3];
+      await r.moveTo(dock, dock.offsetWidth * 0.14, y); await r.click();
+      await r.wait(300);
+      var drag = document.createElement('div');
+      drag.className = 'm-drag'; drag.textContent = b[4];
+      drag.style.left = (dock.offsetLeft + 30) + 'px'; drag.style.top = (dock.offsetTop + y - 10) + 'px';
+      body.appendChild(drag);
+      var area = r.q('.tia-net .area');
+      await r.wait(120);
+      var ar = relRect(body, area);
+      drag.style.left = (ar.left + 40) + 'px'; drag.style.top = (ar.top + 30) + 'px';
+      await r.moveTo(area, 50, 40);
+      await r.wait(300);
+      drag.style.opacity = '0';
+      area.innerHTML = draw(); area.classList.add('drawn');
+      // Fenster zur Seite, damit das eingefuegte Netzwerk ganz zu sehen ist
+      dock.classList.remove('show');
+      await r.wait(2600);
+      drag.remove();
+    },
+    run: async function (r) {
+      var self = S.WaysTia;
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = self.body();
+        // FUP: CodeSnippets angedockt, „Freigabe Förderband“ ins Netzwerk ziehen
+        self.open(r, 0);
+        await r.wait(1000);
+        r.q('#dock').classList.add('show');
+        await r.wait(1200);
+        await self.drop(r, 0, fbdSvg);
+        // KOP: anderer Baustein, „Warnlampe Tür“
+        await r.moveTo(r.q('.ide-tree [data-b="1"]'), 40); await r.click();
+        self.open(r, 1);
+        r.q('#dock').classList.add('show');
+        await r.wait(1100);
+        await self.drop(r, 1, ladSvg);
+        // SCL: Zeile anklicken, Strg+Alt+Umschalt+#, „time“ → Schritt mit Timeout (Popup der Companion)
+        await r.moveTo(r.q('.ide-tree [data-b="2"]'), 40); await r.click();
+        self.open(r, 2);
+        await r.wait(900);
+        var ln = r.qa('#pane .ln'), pick = r.q('#pick');
+        await r.moveTo(ln[3], 60, 10); await r.click();
+        caretAt(r, ln[3]);
+        await keys(r, ['Ctrl', 'Alt', 'Shift', '#']);
+        pick.style.left = '30%'; pick.style.top = (relTop(r, ln[3]) + 20) + 'px';
+        pickerShow(r, 1);
+        await r.wait(1800);
+        pickerShow(r, 2);
+        await r.wait(1800);
+        await keys(r, ['Enter'], 300);
+        pick.classList.remove('show');
+        caretAt(r, null);
+        for (var j = 0; j < SNIP_TIMEOUT.length; j++) { ln[3 + j].querySelector('span').innerHTML = hl(SNIP_TIMEOUT[j]); ln[3 + j].classList.add('add', 'hl'); await r.wait(140); }
+        await r.wait(3600);
+      }
+    }
+  };
+
+  // ---------- Mehrere Ansichten je Tool ----------
+  // { shots: true, from, to, ms, fade, total, en, de, d } = echte Bilder from..to (1-basiert) unter einem Chip; ms/fade als Zahl oder
+  // je Bild als Liste, total = Bildfolge wiederholen bis zu dieser Dauer (Blinken); { scene: 'Id', ms, en, de } = Szene.
+  var CMP = { icon: 'Icon.Exchange', host: 'Companion' };
+  // Arbeitsweisen direkt unter dem Hero: Visual Studio, XAE, TIA Portal, Companion (echte Bilder, Fensterrahmen im Bild)
+  V.Ways = [{ scene: 'WaysVs', en: 'Visual Studio', de: 'Visual Studio' }, { scene: 'WaysXae', en: 'Beckhoff TwinCAT XAE', de: 'Beckhoff TwinCAT XAE' },
+    { scene: 'WaysTia', en: 'TIA Portal: FBD, LAD, SCL', de: 'TIA Portal: FUP, KOP, SCL' },
+    { shots: true, src: 'Companion', ms: [3400, 2600, 6000], fade: 0.5, cur: [[12.1, 13.9, 'click'], [12.1, 27.7, 'click', 0.3]], en: 'Companion standalone', de: 'Companion eigenständig', d: { bare: true } }];
+  V.CodeSnippets = [{ shots: true, ms: 2800, en: 'SCL, C#, XML, LAD, FBD, networks', de: 'SCL, C#, XML, KOP, FUP, Netzwerke', d: { title: 'CodeSnippets', icon: 'Icon.Code', host: 'Companion' } },
+    { scene: 'SnipKey', en: 'Ctrl+Alt+Shift+# at the cursor', de: 'Strg+Alt+Umschalt+# am Cursor' }, { scene: 'CodeSnippets', en: 'Drag & drop into the editor', de: 'Drag & Drop in den Editor' }];
+  // Echter Editor (PouEditorShots): offline, online mit Werten im Code (Schritt 10, 20, 30), geteilt, Seitenleiste
+  var POU = { title: 'FB_Station.TcPOU – ' + (DE ? 'Baustein-Editor' : 'POU Editor'), icon: 'Icon.Edit', host: 'Companion' };
+  V.PouEditor = [{ shots: true, from: 1, to: 4, ms: [3000, 2800, 2000, 3000], fade: 0.35, cur: [[32.5, 2.7, 'click', 0.45], null, null, [28.1, 2.7, 'click', 0.55]], en: 'Online: values in the code', de: 'Online: Werte im Code', d: POU },
+    { shots: true, from: 5, to: 7, ms: [3600, 2800, 4600], fade: 0.4, cur: [[21.9, 2.7, 'click', 0.55], [98.5, 47.8, 'click', 0.5]], en: 'Split view & side panel', de: 'Geteilte Ansicht & Seitenleiste' },
+    { scene: 'PouIntelli', en: 'IntelliSense', de: 'IntelliSense' }];
+  V.StFormatter = [{ scene: 'StFormatter', en: 'TIA Portal', de: 'TIA Portal' }, { scene: 'StFormatterXae', en: 'TwinCAT XAE', de: 'TwinCAT XAE' }];
+  V.CodeCompare = [{ shots: true, ms: 5200, d: { title: 'Code Compare – Maschine_01 ↔ Maschine_02', icon: CMP.icon, host: CMP.host } }];
+  V.BlockDoc = [{ shots: true, ms: 5200, d: { title: 'Create documentation – Maschine_01', icon: 'Icon.FileText', host: 'Companion' } }];
+  V.RegionExplorer = [{ scene: 'RegionExplorer', en: 'Click jumps to the code', de: 'Klick springt zur Stelle' },
+    { shots: true, ms: 5000, en: 'Regions & step chains', de: 'Regionen & Schrittketten', d: { title: 'RegionExplorer', icon: 'Icon.ListTree', host: 'Visual Studio' } }];
+  // Bildfolgen mit Mauszeiger (Lage aus ShotKit.Mark beim Rendern, EN und DE verschieden breite Knoepfe)
+  var TIAH = { title: 'TIA Hardware', icon: 'Icon.Monitor', host: 'Companion' };
+  V.TiaHardware = [{ shots: true, from: 1, to: 4, ms: [3400, 3600, 3000, 4400], fade: 0.5, en: 'Online & IO addresses', de: 'Online & EA-Adressen', d: TIAH,
+    cur: { en: [[63.1, 2.6, 'click'], [1.7, 57.4, 'click'], [8.8, 74.5, 'hover', 0.4], [18.2, 2.6, 'click', 0.55]], de: [[66.8, 2.6, 'click'], [1.7, 57.4, 'click'], [8.8, 74.5, 'hover', 0.4], [18.4, 2.6, 'click', 0.55]] } },
+    { shots: true, from: 5, to: 7, ms: [1500, 1500, 4800], fade: [0.5, 0.35, 0.35], en: 'Project ↔ PROFINET scan', de: 'Projekt ↔ PROFINET-Scan' },
+    { shots: true, from: 8, to: 9, ms: 500, fade: 0.12, total: 4500, en: 'Blink device LED', de: 'Geräte-LED blinken' }];
+  V.StepChainViewer = [{ shots: true, ms: [3600, 1500, 1400, 1600, 1400, 1800, 1400, 5200], fade: [0.6, 0.4, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], cur: [[81.3, 5.6, 'click']],
+    d: { title: 'StepChain Diagnostics – FB_Station', icon: 'Icon.ListCheck', host: 'Companion' } }];
+  V.WatchTable = [{ shots: true, from: 1, to: 7, ms: [1500, 420, 1100, 420, 1500, 420, 1600], fade: [0.35, 0.08, 0.5, 0.08, 0.5, 0.08, 0.5], cur: [null, null, null, null, [93.7, 3.5, 'click', 0.2]],
+    en: 'Online: values flash on change', de: 'Online: Werte leuchten bei Änderung' }, { shots: true, from: 8, to: 8, ms: 3200, en: 'Several tables', de: 'Mehrere Tabellen' }];
+  var QD = { title: 'QuickDashboard', icon: 'Icon.Dashboard', host: 'Companion' };
+  V.QuickDashboard = [{ shots: true, from: 1, to: 3, ms: [3200, 3400, 3400], fade: 0.6, cur: [null, null, [89.2, 3.5, 'click', 0.5]], en: 'Small dashboards', de: 'Kleine Dashboards', d: QD },
+    { shots: true, from: 4, to: 4, ms: 4200, en: 'Designer', de: 'Designer' },
+    { shots: true, from: 5, to: 5, ms: 5400, en: 'Widgets on the desktop', de: 'Widgets auf dem Desktop', d: { title: DE ? 'Desktop – Widgets' : 'Desktop – widgets', icon: 'Icon.Dashboard', host: 'QuickDashboard' } },
+    { shots: true, from: 6, to: 6, ms: 5400, en: 'Widgets while programming', de: 'Widgets beim Programmieren', d: { title: DE ? 'Desktop – Editor mit Widgets' : 'Desktop – editor with widgets', icon: 'Icon.Dashboard', host: 'QuickDashboard' } }];
   // ---------- Einhaengen ----------
   var live = new WeakMap();
   // Vergroesserung einer echten Ansicht in voller Aufloesung; Klick, Escape oder Zurueck schliesst
@@ -881,53 +1214,187 @@
     document.body.appendChild(box);
   }
 
-  // Echte Ansichten (tools/ProductShots, Liste in assets/shots.js): Bilder in der Sprache der Seite, sanft ueberblendet
-  function mountShots(el, scene, shots) {
-    var lang = (document.documentElement.lang || 'en').slice(0, 2);
-    var frames = shots[lang] || shots.en || [];
-    var d = scene ? scene.d : { title: '', icon: 'Icon.Tools' };
-    var imgs = frames.map(function (src, i) {
-      return '<img src="' + BASE + src + '" alt="" width="' + shots.w + '" height="' + shots.h + '"' + (i ? ' loading="lazy"' : ' class="on"') + '>';
+  // Ansichten eines Tools (Nutzer 2026-12-17): echte Bilder (tools/ProductShots, assets/shots.js) und Szenen gemischt.
+  // V[Tool] legt Reihenfolge, Chips und Dauer fest: { shots: true, from, to, ms, en, de } = Bilder from..to (1-basiert) unter
+  // einem Chip, { scene: 'Id', ms, en, de } = Szene. Ohne Eintrag die Bilder bzw. die Szene des Tools ohne Chips.
+  // Weitere Angaben fuer Bilder: src = Bilder eines anderen Ordners, d = Fenstertitel ab hier, join = im Chip davor weiter,
+  // cur = Mauszeiger je Bild [x %, y %, 'click'|'hover', Start als Anteil der Dauer] (Lage aus ShotKit.Mark), auch { en, de }.
+  function viewsOf(id) {
+    var list = [], chips = [], shotD = null;
+    function at(x, k, def) { return Array.isArray(x) ? (x[k] === undefined ? def : x[k]) : (x === undefined ? def : x); }
+    (V[id] || [window.PlcShots && window.PlcShots[id] ? { shots: true } : { scene: id }]).forEach(function (v) {
+      var cap = v[LANG] || v.en || '';
+      if (v.shots) {
+        var shots = window.PlcShots && window.PlcShots[v.src || id];
+        if (!shots) return;
+        var frames = shots[LANG] || shots.en || [];
+        var to = Math.min(v.to || frames.length, frames.length), from = (v.from || 1) - 1;
+        if (from >= to) return;
+        // Fenstertitel gilt fuer die folgenden Bilder (das Bildfenster wird zwischen Chips weiterverwendet)
+        shotD = v.d || shotD || (S[id] ? S[id].d : null);
+        var cur = v.cur && !Array.isArray(v.cur) ? (v.cur[LANG] || v.cur.en) : v.cur;
+        var chip = v.join && chips.length ? chips.length - 1 : chips.push({ cap: cap, start: list.length, ms: 0 }) - 1, ms0 = chips[chip].ms;
+        do {
+          for (var i = from; i < to; i++) {
+            var ms = at(v.ms, i - from, 4200);
+            chips[chip].ms += ms;
+            list.push({ img: frames[i], frame: (v.src || id) + i, shots: shots, d: shotD, ms: ms, fade: at(v.fade, i - from, 0.9), cur: cur ? cur[i - from] || null : null, chip: chip });
+          }
+        } while (v.total && chips[chip].ms - ms0 < v.total);
+      } else if (S[v.scene]) {
+        var dur = v.ms || S[v.scene].dur || 12000;
+        list.push({ scene: S[v.scene], id: v.scene, ms: dur, chip: chips.push({ cap: cap, start: list.length, ms: dur }) - 1 });
+      }
+    });
+    return { views: list, chips: chips };
+  }
+
+  // Fenster mit allen Bildern einer Bildfolge (sanft ueberblendet); Klick vergroessert das sichtbare Bild
+  function shotWindow(view, views) {
+    var d = view.d || { title: '', icon: 'Icon.Tools' }, shots = view.shots, seen = {}, first = true;
+    var imgs = views.filter(function (v) { if (!v.img || v.shots !== shots || seen[v.frame]) return false; seen[v.frame] = true; return true; }).map(function (v) {
+      var html = '<img src="' + BASE + v.img + '" alt="" width="' + shots.w + '" height="' + shots.h + '" data-frame="' + v.frame + '"' + (first ? '' : ' loading="lazy"') + '>';
+      first = false;
+      return html;
     }).join('');
-    el.innerHTML = '<div class="mw shot" aria-hidden="true"><div class="mw-title">' + ic(d.icon) + '<span>' + esc(d.title) + '</span><span class="host">' + esc(d.host || '') + '</span><span class="dots"><i></i><i></i><i></i></span></div>' +
-      '<div class="mw-body" style="aspect-ratio:' + shots.w + ' / ' + shots.h + '">' + imgs + '</div></div>';
+    return '<div class="mw shot' + (d.bare ? ' bare' : '') + '" aria-hidden="true"><div class="mw-title">' + ic(d.icon || 'Icon.Tools') + '<span class="t">' + esc(d.title) + '</span><span class="host">' + esc(d.host || '') + '</span><span class="dots"><i></i><i></i><i></i></span></div>' +
+      '<div class="mw-body" style="aspect-ratio:' + shots.w + ' / ' + shots.h + '">' + imgs + '<div class="m-cursor gone"></div></div></div>';
+  }
+
+  // Ansichten auf die Chips in pick beschraenken (Hero: ein Ausschnitt je Tool), Chips neu nummerieren
+  function pickChips(views, chips, pick) {
+    var map = {}, out = [];
+    chips.forEach(function (c, i) { if (pick.indexOf(i) >= 0) { map[i] = out.length; out.push({ cap: c.cap, ms: c.ms, start: -1 }); } });
+    views = views.filter(function (v) { return map[v.chip] !== undefined; }).map(function (v, k) {
+      var copy = Object.assign({}, v, { chip: map[v.chip] });
+      if (out[copy.chip].start < 0) out[copy.chip].start = k;
+      return copy;
+    });
+    return { views: views, chips: out };
+  }
+
+  // Breite Buehne (Tool-Seiten, „Wo PLC# laeuft“): Fenster samt Schrift per zoom mitwachsen lassen, gestaltet fuer 720 px
+  // (Nutzer 2026-12-17: „Flaechen fuer Animationen fuer Desktop groesser … Texte koennen schwer gelesen werden“)
+  var MW_WIDTH = 720, MW_MAX = 1.6;
+  function fit(el) {
+    var k = Math.max(1, Math.min(MW_MAX, el.clientWidth / MW_WIDTH));
+    el.style.setProperty('--mz', k.toFixed(3));
+  }
+  var fitter = window.ResizeObserver ? new ResizeObserver(function (list) { list.forEach(function (e) { fit(e.target); }); }) : null;
+
+  // opt.chips = nur diese Chips (0-basiert); liefert die Dauer eines Durchlaufs in ms
+  function mount(el, id, opt) {
+    var old = live.get(el); if (old) old.stop();
+    var set = viewsOf(id), views = set.views, chips = set.chips, hero = !!el.closest('.hero');
+    // Hero: ohne Chips (dort wechseln die Tools), sonst nur der erste Chip bzw. die gewaehlten
+    var pick = opt && opt.chips ? opt.chips : hero ? [0] : null;
+    if (pick && views.length) { set = pickChips(views, chips, pick); views = set.views; chips = set.chips; }
+    if (!views.length) { el.innerHTML = ''; return 0; }
+    var showChips = chips.length > 1 && !hero;
+    el.innerHTML = '<div class="mv-stage"></div>' + (showChips ? '<div class="mv-chips">' + chips.map(function (c, i) { return '<button type="button" data-c="' + i + '"><span>' + esc(c.cap || String(i + 1)) + '</span><i></i></button>'; }).join('') + '</div>' : '');
+    var stage = el.querySelector('.mv-stage');
+    fit(el);
+    if (fitter && !hero) fitter.observe(el);
+    var ctl = { alive: true, visible: true, paused: false, index: -1, chip: -1, timer: null, runner: null, cur: [] };
+    // Mauszeiger ueber einem Bild: faehrt zum Ziel des naechsten Schritts und klickt kurz vor dem Wechsel
+    function shotCursor(view) {
+      ctl.cur.forEach(clearTimeout); ctl.cur = [];
+      var c = stage.querySelector('.mw.shot .m-cursor'), p = view.cur;
+      if (!c) return;
+      if (!p) { c.classList.add('gone'); return; }
+      if (c.classList.contains('gone')) { c.style.transition = 'none'; c.style.left = Math.min(p[0] + 14, 92) + '%'; c.style.top = Math.min(p[1] + 18, 90) + '%'; void c.offsetWidth; c.style.transition = ''; }
+      c.classList.remove('gone', 'click');
+      ctl.cur.push(setTimeout(function () { c.style.left = p[0] + '%'; c.style.top = p[1] + '%'; }, Math.max(200, view.ms * (p[3] || 0.15))));
+      if (p[2] === 'click') ctl.cur.push(setTimeout(function () { c.classList.remove('click'); void c.offsetWidth; c.classList.add('click'); }, Math.max(view.ms - 420, view.ms * (p[3] || 0.15) + 900)));
+    }
+    // Naechste Ansicht; angehalten (Chip geklickt) nur innerhalb des Chips
+    function nextIndex() {
+      if (!ctl.paused) return ctl.index + 1;
+      var c = views[ctl.index].chip, j = ctl.index + 1;
+      return j < views.length && views[j].chip === c ? j : chips[c].start;
+    }
+    ctl.stop = function () { ctl.alive = false; clearTimeout(ctl.timer); ctl.cur.forEach(clearTimeout); if (ctl.runner) ctl.runner.alive = false; };
+    live.set(el, ctl);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) { ctl.visible = entries[0].isIntersecting; el.classList.toggle('idle', !ctl.visible); if (ctl.runner) ctl.runner.visible = ctl.visible; if (!ctl.alive) io.disconnect(); });
+      io.observe(el);
+    }
+    function schedule(ms) {
+      clearTimeout(ctl.timer);
+      var next = nextIndex() % views.length;
+      if (next === ctl.index) return;
+      var left = ms;
+      (function tick() {
+        ctl.timer = setTimeout(function () {
+          if (!ctl.alive) return;
+          if (!ctl.visible || document.hidden) { tick(); return; }
+          left -= 250;
+          if (left > 0) { tick(); return; }
+          show(nextIndex());
+        }, 250);
+      })();
+    }
+    function show(i) {
+      if (!ctl.alive) return;
+      i = (i + views.length) % views.length;
+      var view = views[i], prev = views[ctl.index];
+      ctl.index = i;
+      // Hoehe nicht springen lassen (Bilder und Szenen sind verschieden hoch)
+      if (stage.offsetHeight) stage.style.minHeight = Math.max(stage.offsetHeight, parseFloat(stage.style.minHeight) || 0) + 'px';
+      if (view.img) {
+        if (!(prev && prev.img && prev.shots === view.shots && stage.querySelector('.mw.shot'))) {
+          if (ctl.runner) { ctl.runner.alive = false; ctl.runner = null; }
+          stage.innerHTML = shotWindow(view, views);
+        }
+        var box = stage.querySelector('.mw.shot'), d = view.d || {};
+        // Ueberblenddauer je Bild (Blinken und Aufleuchten schnell, sonst sanft); Titel je Abschnitt (z. B. Desktop mit Widgets)
+        box.style.setProperty('--fade', (view.fade || 0.9) + 's');
+        box.querySelector('.mw-title .t').textContent = d.title || '';
+        box.querySelector('.mw-title .host').textContent = d.host || '';
+        box.querySelectorAll('.mw-body img').forEach(function (img) { img.classList.toggle('on', img.getAttribute('data-frame') === view.frame); });
+        shotCursor(view);
+      } else {
+        if (ctl.runner) ctl.runner.alive = false;
+        ctl.cur.forEach(clearTimeout); ctl.cur = [];
+        stage.innerHTML = win(view.scene.d, view.scene.body ? view.scene.body() : '');
+        var runner = new Runner(stage);
+        runner.visible = ctl.visible;
+        ctl.runner = runner;
+        Promise.resolve().then(function () { return view.scene.run(runner); }).catch(function (e) { if (window.console) console.warn('PlcMock', view.id, e); });
+      }
+      // Chip: Laufbalken ueber alle Ansichten des Chips, neu bei jedem Chip-Wechsel
+      if (view.chip !== ctl.chip) {
+        ctl.chip = view.chip;
+        el.querySelectorAll('.mv-chips button').forEach(function (b, j) {
+          b.classList.toggle('on', j === view.chip);
+          b.style.setProperty('--dur', chips[j].ms + 'ms');
+          b.classList.remove('run'); void b.offsetWidth;
+          if (j === view.chip && !ctl.paused) b.classList.add('run');
+        });
+      }
+      schedule(view.ms);
+    }
+    el.querySelectorAll('.mv-chips button').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        ctl.paused = true; ctl.chip = -1;
+        el.classList.add('paused');
+        show(chips[+b.getAttribute('data-c')].start);
+      });
+    });
     if (!el.hasAttribute('data-zoom')) {
       el.setAttribute('data-zoom', '');
       el.addEventListener('click', function () { var on = el.querySelector('.mw.shot img.on'); if (on) zoom(on.src); });
     }
-    if (frames.length < 2 || reduce) return;
-    var runner = new Runner(el);
-    live.set(el, runner);
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) { runner.visible = entries[0].isIntersecting; if (!runner.alive) io.disconnect(); });
-      io.observe(el);
-    }
-    var list = runner.qa('.mw-body img'), index = 0;
-    (function next() {
-      runner.wait(4200).then(function () {
-        list[index].classList.remove('on');
-        index = (index + 1) % list.length;
-        list[index].classList.add('on');
-        next();
-      });
-    })();
+    show(0);
+    return views.reduce(function (sum, v) { return sum + v.ms; }, 0);
   }
-
-  function mount(el, id) {
-    var old = live.get(el); if (old) old.alive = false;
-    var scene = S[id];
-    var shots = window.PlcShots && window.PlcShots[id];
-    if (shots) { mountShots(el, scene, shots); return; }
-    if (!scene) { el.innerHTML = ''; return; }
-    el.innerHTML = win(scene.d, scene.body ? scene.body() : '');
-    var runner = new Runner(el);
-    live.set(el, runner);
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) { runner.visible = entries[0].isIntersecting; if (!runner.alive) io.disconnect(); });
-      io.observe(el);
-    }
-    Promise.resolve().then(function () { return scene.run(runner); }).catch(function (e) { if (window.console) console.warn('PlcMock', id, e); });
-  }
+  // Nach Groessenaenderung die festgehaltene Hoehe neu bestimmen
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('.mv-stage'), function (s) { s.style.minHeight = ''; }); }, 200);
+  });
   window.PlcMock = { mount: mount, ids: Object.keys(S) };
   Array.prototype.forEach.call(document.querySelectorAll('.mock-stage[data-mock]:not([data-manual])'), function (el) { mount(el, el.getAttribute('data-mock')); });
 })();

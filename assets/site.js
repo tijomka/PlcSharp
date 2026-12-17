@@ -1,4 +1,4 @@
-/* Produktseite PLC#: Navigation, Scroll-Animationen, Tool-Filter, Editions-Baum, Showcase (docs/specs/GitHubLanding.md 3.5) */
+/* Produktseite PLC#: Navigation, Scroll-Animationen, Tool-Filter, Editions-Baum, Hero-Reiter (docs/specs/GitHubLanding.md 3.5) */
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
@@ -16,7 +16,7 @@
   var ticking = false;
   function onScroll() {
     ticking = false;
-    var y = window.scrollY || root.scrollTop, max = root.scrollHeight - window.innerHeight;
+    var y = window.scrollY || root.scrollTop, max = Math.max(root.scrollHeight, root.getBoundingClientRect().height) - window.innerHeight;
     if (header) header.classList.toggle('scrolled', y > 10);
     progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
     top.classList.toggle('show', y > 900);
@@ -68,20 +68,22 @@
   }
 
   // --- Lichtkegel auf Karten, Klick-Welle auf Knoepfen ---
+  // Mausposition in CSS-Pixeln des Elements: auf breiten Bildschirmen ist die Seite per zoom vergroessert (site.css)
+  function scaleOf(el, r) { return (el.offsetWidth && r.width / el.offsetWidth) || 1; }
   doc.addEventListener('pointermove', function (e) {
     var card = e.target.closest && e.target.closest('.card');
     if (!card) return;
-    var r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    var r = card.getBoundingClientRect(), z = scaleOf(card, r);
+    card.style.setProperty('--mx', (e.clientX - r.left) / z + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) / z + 'px');
   }, { passive: true });
   doc.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('.btn');
     if (!btn || reduce) return;
-    var r = btn.getBoundingClientRect(), size = Math.max(r.width, r.height);
+    var r = btn.getBoundingClientRect(), z = scaleOf(btn, r), size = Math.max(r.width, r.height) / z;
     var wave = doc.createElement('span'); wave.className = 'ripple';
     wave.style.width = wave.style.height = size + 'px';
-    wave.style.left = (e.clientX - r.left - size / 2) + 'px'; wave.style.top = (e.clientY - r.top - size / 2) + 'px';
+    wave.style.left = ((e.clientX - r.left) / z - size / 2) + 'px'; wave.style.top = ((e.clientY - r.top) / z - size / 2) + 'px';
     btn.appendChild(wave);
     setTimeout(function () { wave.remove(); }, 650);
   });
@@ -103,15 +105,19 @@
     io.observe(el);
   });
 
-  // --- Tool-Uebersicht: Suche und Filter ---
-  var search = $('#tool-search'), cards = $$('.tool-card'), platform = 'all';
+  // --- Tool-Uebersicht: Suche und Filter (Steuerung, Edition), Karten oder Tabelle ---
+  var search = $('#tool-search'), edition = $('#tool-edition'), cards = $$('.tool-card'), platform = 'all';
+  var table = null, sortKey = 'group', sortDir = 1;
   function applyFilter() {
     var words = (search ? search.value : '').toLowerCase().split(/\s+/).filter(Boolean);
+    var maxEd = edition && edition.value !== '' ? +edition.value : 9;
     var shown = 0;
     cards.forEach(function (card) {
       var text = card.getAttribute('data-text') || card.textContent.toLowerCase();
-      var ok = (platform === 'all' || card.getAttribute('data-' + platform) === '1') && words.every(function (w) { return text.indexOf(w) >= 0; });
+      var ok = (platform === 'all' || card.getAttribute('data-' + platform) === '1') && +(card.getAttribute('data-ed') || 0) <= maxEd &&
+        words.every(function (w) { return text.indexOf(w) >= 0; });
       card.classList.toggle('hide', !ok);
+      if (card._row) card._row.hidden = !ok;
       if (ok) shown++;
     });
     $$('.tools-group').forEach(function (g) {
@@ -124,6 +130,7 @@
     var empty = $('.tools-empty'); if (empty) empty.style.display = shown ? 'none' : 'block';
   }
   if (search) search.addEventListener('input', applyFilter);
+  if (edition) edition.addEventListener('change', applyFilter);
   $$('.chip[data-filter]').forEach(function (chip) {
     chip.addEventListener('click', function () {
       $$('.chip[data-filter]').forEach(function (c) { c.classList.toggle('active', c === chip); c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
@@ -131,6 +138,71 @@
       applyFilter();
     });
   });
+
+  // Tabelle aus den Karten (Nutzer 2026-12-17: „Tool-Übersicht auch tabellarisch anzeigen (umschaltbar, sortierbar und filterbar)“)
+  var DE = (root.lang || 'en').slice(0, 2) === 'de';
+  var COLS = [['name', 'Tool'], ['group', DE ? 'Bereich' : 'Area'], ['desc', DE ? 'Beschreibung' : 'Description'],
+    ['plc', DE ? 'Steuerung' : 'PLC'], ['env', DE ? 'Läuft in' : 'Runs in'], ['ed', 'Edition']];
+  function tag(cls, text) { return '<span class="tag ' + cls + '">' + text + '</span>'; }
+  function buildTable() {
+    var wrap = doc.createElement('div');
+    wrap.className = 'tool-table-wrap';
+    wrap.innerHTML = '<table class="tool-table"><thead><tr>' + COLS.map(function (c) {
+      return '<th class="c-' + c[0] + '"' + (c[0] === 'desc' ? '' : ' aria-sort="none"') + '>' + (c[0] === 'desc' ? c[1] : '<button type="button" data-k="' + c[0] + '">' + c[1] + '</button>') + '</th>';
+    }).join('') + '</tr></thead><tbody></tbody></table>';
+    var body = $('tbody', wrap);
+    cards.forEach(function (card, i) {
+      var tr = doc.createElement('tr');
+      var plc = (card.getAttribute('data-tc') === '1' ? tag('tc', 'TwinCAT') : '') + (card.getAttribute('data-tia') === '1' ? tag('tia', 'TIA Portal') : '');
+      var env = (card.getAttribute('data-vs') === '1' ? tag('', 'VS / XAE') : '') + (card.getAttribute('data-cmp') === '1' ? tag('', 'Companion') : '');
+      var ed = $('.head .ed', card);
+      tr.innerHTML = '<td class="c-name"><a href="' + card.getAttribute('href') + '">' + $('.head .ti', card).innerHTML + '<b>' + $('.head b', card).innerHTML + '</b></a></td>' +
+        '<td class="c-group">' + (card.getAttribute('data-group') || '') + '</td><td class="c-desc">' + ($('p', card) ? $('p', card).innerHTML : '') + '</td>' +
+        '<td class="c-plc">' + plc + '</td><td class="c-env">' + env + '</td><td class="c-ed">' + (ed ? ed.outerHTML : '') + '</td>';
+      tr._sort = {
+        i: i, name: $('.head b', card).textContent.toLowerCase(), group: +(card.getAttribute('data-gi') || 0),
+        plc: (card.getAttribute('data-tc') === '1' ? 1 : 0) * 2 + (card.getAttribute('data-tia') === '1' ? 1 : 0),
+        env: (card.getAttribute('data-vs') === '1' ? 1 : 0) * 2 + (card.getAttribute('data-cmp') === '1' ? 1 : 0), ed: +(card.getAttribute('data-ed') || 0)
+      };
+      card._row = tr;
+      body.appendChild(tr);
+    });
+    $$('th button', wrap).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-k');
+        sortDir = sortKey === k ? -sortDir : 1;
+        sortKey = k;
+        sortTable();
+      });
+    });
+    var groups = $$('.tools-group');
+    groups[groups.length - 1].parentNode.insertBefore(wrap, groups[groups.length - 1].nextSibling);
+    return wrap;
+  }
+  // Sortieren: bei Gleichstand nach Bereich und Reihenfolge der Uebersicht
+  function sortTable() {
+    var body = $('tbody', table), rows = $$('tr', body);
+    rows.sort(function (a, b) {
+      var x = a._sort, y = b._sort, d = 0;
+      if (sortKey === 'name') d = x.name.localeCompare(y.name);
+      else if (sortKey !== 'group') d = x[sortKey] - y[sortKey];
+      return d * sortDir || (x.group - y.group) * (sortKey === 'group' ? sortDir : 1) || x.i - y.i;
+    });
+    rows.forEach(function (r) { body.appendChild(r); });
+    $$('th[aria-sort]', table).forEach(function (th) {
+      var on = $('button', th).getAttribute('data-k') === sortKey;
+      th.setAttribute('aria-sort', on ? (sortDir > 0 ? 'ascending' : 'descending') : 'none');
+    });
+  }
+  function setView(v) {
+    if (v === 'table' && !table) { table = buildTable(); sortTable(); applyFilter(); }
+    var section = $('#tools');
+    if (section) section.classList.toggle('as-table', v === 'table');
+    $$('.chip[data-view]').forEach(function (c) { var on = c.getAttribute('data-view') === v; c.classList.toggle('active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    try { localStorage.setItem('plcsharp.toolview', v); } catch (e) { /* ohne Speicher nur fuer diesen Besuch */ }
+  }
+  $$('.chip[data-view]').forEach(function (chip) { chip.addEventListener('click', function () { setView(chip.getAttribute('data-view')); }); });
+  try { if (localStorage.getItem('plcsharp.toolview') === 'table' && cards.length) setView('table'); } catch (e) { /* ohne Speicher Karten */ }
 
   // --- Editions-Baum ---
   var tree = $('.etree');
@@ -171,32 +243,28 @@
     });
   }
 
-  // --- Showcase und Hero-Reiter ---
-  function mountMock(stage, id) {
-    if (!window.PlcMock || !stage) return;
-    window.PlcMock.mount(stage, id);
-    if (!reduce) { stage.classList.remove('swap-in'); void stage.offsetWidth; stage.classList.add('swap-in'); }
+  // --- Hero-Reiter ---
+  // Vorfuehrung einhaengen; liefert die Dauer eines Durchlaufs in ms (0 ohne mock.js)
+  function mountMock(stage, id, opt) {
+    if (!window.PlcMock || !stage) return 0;
+    var ms = window.PlcMock.mount(stage, id, opt) || 0;
+    stage.classList.remove('swap-in'); void stage.offsetWidth; stage.classList.add('swap-in');
+    return ms;
   }
-  $$('.showcase').forEach(function (box) {
-    var stage = $('.mock-stage', box), more = $('.more', box), buttons = $$('[data-mock]', $('.showcase-list', box));
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        buttons.forEach(function (x) { x.classList.toggle('active', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-        mountMock(stage, b.getAttribute('data-mock'));
-        if (more) more.setAttribute('href', b.getAttribute('data-href'));
-      });
-    });
-  });
+  // Hero: Tools wechseln von selbst (auch bei reduzierter Bewegung, Nutzer 2026-12-17); Dauer = ein Durchlauf der Vorfuehrung,
+  // begrenzt auf data-min..data-max Sekunden; data-chips waehlt den Ausschnitt (z. B. Widgets bei QuickDashboard)
   $$('.hero-tabs').forEach(function (tabs) {
     var stage = $('.mock-stage', tabs.parentNode), buttons = $$('button', tabs), index = 0, timer = null, paused = false;
-    var dur = parseFloat(tabs.getAttribute('data-duration')) || 9;
-    tabs.style.setProperty('--dur', dur + 's');
+    var min = parseFloat(tabs.getAttribute('data-min')) || 8, max = parseFloat(tabs.getAttribute('data-max')) || 16;
     function show(i) {
       index = (i + buttons.length) % buttons.length;
-      buttons.forEach(function (b, j) { b.classList.toggle('active', j === index); b.setAttribute('aria-selected', j === index ? 'true' : 'false'); });
-      mountMock(stage, buttons[index].getAttribute('data-mock'));
+      var b = buttons[index], chips = b.getAttribute('data-chips');
+      buttons.forEach(function (x, j) { x.classList.toggle('active', j === index); x.setAttribute('aria-selected', j === index ? 'true' : 'false'); });
+      var ms = mountMock(stage, b.getAttribute('data-mock'), chips ? { chips: chips.split(',').map(Number) } : null);
+      var dur = Math.min(max, Math.max(min, ms / 1000));
+      tabs.style.setProperty('--dur', dur + 's');
       clearTimeout(timer);
-      if (!paused && !reduce) timer = setTimeout(function () { show(index + 1); }, dur * 1000);
+      if (!paused) timer = setTimeout(function () { show(index + 1); }, dur * 1000);
     }
     buttons.forEach(function (b, j) { b.addEventListener('click', function () { paused = true; tabs.classList.add('paused'); show(j); }); });
     show(0);

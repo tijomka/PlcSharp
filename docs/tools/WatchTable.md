@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](WatchTable.de.md)
 <!-- summary: Watch table with actual value, min/max, folders, comments and prepared values – for TwinCAT and TIA. -->
 
-A watch table for PLC variables, in Visual Studio/XAE and in the Companion. It shows the actual value, min and max since the start, type, address and comment, and writes prepared values at the push of a button. Folders and comment lines structure long lists.
+A watch table for PLC variables, in Visual Studio/XAE and in the Companion. It shows the actual value with its previous value and trend, min and max since the start, type, address and comment, and writes prepared values at the push of a button. Folders and comment lines structure long lists.
 
 ## Requirements
 
@@ -17,7 +17,7 @@ A watch table for PLC variables, in Visual Studio/XAE and in the Companion. It s
 2. **Add variables:** Type the name into the last row *Add variable …*. Suggestions from the PLC appear like IntelliSense (↑/↓, `Enter` adds). You can also drag variables from editors, the declaration, TIA Portal or the MiniScope into the table.
 3. **Structure:** An entry starting with `//` becomes a comment line. *Folder* creates a folder; selected rows move into it. Folders expand and collapse with their arrow, the arrow buttons in the toolbar expand or collapse all. `F2` renames folders and comments.
 4. **Arrange:** Drag rows with the mouse to another place or into a folder. A line shows where they will land. Click a column header to sort; the funnel filters just that column. The search box filters by name, comment, type and address.
-5. **Online:** The online switch reads all values cyclically (200 ms). BOOL values show a circle (grey = FALSE, green = TRUE). Unknown variables are red, with the error in the tooltip.
+5. **Online:** The online switch reads all values cyclically (200 ms). BOOL values show a circle (grey = FALSE, green = TRUE). Unknown variables are red, with the error in the tooltip. A changed value flashes briefly; the *Previous* column keeps the value before the last change, and a small arrow shows whether it went up or down (BOOL: rising or falling edge).
 6. **Min/max:** Min and max are tracked since switching online, for numbers only. Hovering a cell shows a button that resets the value. *Reset min/max* applies to all rows.
 7. **Write values:** Clicking the empty *Prepared* column takes the actual value, a double-click inverts BOOL, `Esc` clears the cell. The lightning button in the toolbar blinks while something is prepared. It writes all prepared values once after a confirmation ("old → new"). Errors are shown at the cell.
 8. **Several tables:** The list on the left (toggle at the start of the toolbar) holds any number of tables. `+` creates a new one, `F2` or a double-click renames, the context menu duplicates or deletes. Each table remembers its PLC connection.
