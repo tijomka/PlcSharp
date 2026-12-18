@@ -24,6 +24,7 @@ Full-text search across all POUs, DUTs, GVLs, methods, actions and properties of
 
 ## Search box, history and filters
 
+- **Several search terms:** `+` in the header of the search table adds a row, the trash can removes it. Every row has its own options and shows its result count; scope and *Search in* apply to all. With several terms the results are grouped per term – click a group header to expand or collapse it, the buttons above the list on the right do it for all.
 - **X** or `Esc` clears the search box. The arrow on the right of the box (or `Alt+↓`) opens the recent searches; `Del` removes an entry.
 - **Symbol search** (toggle with the tag): searches declared names only – POUs, methods, types, variables and enum values. The "Part" column shows section and data type, e.g. `VAR_INPUT · BOOL`; exact names come first.
 - **Search in:** FB, FC, PRG, DUT, GVL can be chosen one by one or together. Without a selection everything is searched; methods, actions and properties belong to their POU.

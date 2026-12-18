@@ -54,6 +54,9 @@
   function pill(text, kind) { return '<span class="m-pill p-' + kind + '">' + esc(text) + '</span>'; }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
+  // Tempo aller Szenen und Bildfolgen (Nutzer 2026-12-18: schneller, weniger Warten vor Mausbewegung und Klick).
+  // Szenen-Wartezeiten und Szenendauer werden mit SPEED multipliziert; die Mausfahrt dauert CURSOR_MS (wie .m-cursor in site.css).
+  var SPEED = 0.6, CURSOR_MS = 450;
   // Ablaufsteuerung: wartet nur, solange die Ansicht sichtbar ist; nach unmount laeuft nichts weiter
   function Runner(el) { this.el = el; this.alive = true; this.visible = true; }
   Runner.prototype.wait = function (ms) {
@@ -64,7 +67,7 @@
         if (!self.visible || document.hidden) { setTimeout(tick, 300); return; }
         resolve();
       }
-      setTimeout(tick, ms);
+      setTimeout(tick, ms * SPEED);
     });
   };
   Runner.prototype.q = function (s) { return this.el.querySelector(s); };
@@ -97,12 +100,13 @@
     var c = this.cursor(), t = relRect(this.q('.mw-body'), target);
     c.style.left = (t.left + (dx === undefined ? Math.min(40, t.width / 2) : dx)) + 'px';
     c.style.top = (t.top + (dy === undefined ? t.height / 2 : dy)) + 'px';
-    return this.wait(850);
+    // Klick direkt nach dem Ankommen
+    return this.wait((CURSOR_MS + 30) / SPEED);
   };
   Runner.prototype.click = function () {
     var c = this.cursor();
     c.classList.remove('click'); void c.offsetWidth; c.classList.add('click');
-    return this.wait(300);
+    return this.wait(220);
   };
   function toast(r, html, ms) {
     var t = r.q('.m-toast');
@@ -184,10 +188,40 @@
   var caseBefore = { 1: 10, 2: 15, 3: 15, 4: 25, 5: 25, 6: 40, 7: 40, 8: 10 };
   var caseAfter = { 1: 10, 2: 20, 3: 20, 4: 30, 5: 30, 6: 40, 7: 40, 8: 10 };
   S.CaseOfRefresh = renumberScene({ title: 'FB_Station.TcPOU', icon: 'Icon.Sort', host: 'Visual Studio', tools: [{ i: 'Icon.Sort', l: 'Ctrl+Alt+Shift+R', id: 'hotkey' }, '|', { i: 'Icon.Settings' }], status: '<span>Step chain: 4 steps</span><span class="ok">Increment 10</span>', done: 'Steps renumbered – jumps updated' }, caseLines, caseBefore, caseAfter);
-  // QuickCommand in TIA: Schreibmarke in der Kette, Strg+Alt+Umschalt+R nummeriert direkt neu (Nutzer 2026-12-17)
-  S.TextTransform = renumberScene({ title: 'FB_Station [FB1] – SCL', icon: 'Icon.LetterCase', host: 'TIA Portal + Companion', status: '<span>TIA Portal V20 · Companion hotkeys</span><span class="ok">No Openness needed</span>', done: 'Steps renumbered – jumps updated' },
-    caseLines.map(function (l) { return l.replace(/\bnStep\b/g, '#step').replace(/\b(bStart|bClamp|bClamped|bDrill|tDrill)\b/g, '#$1'); }), caseBefore, caseAfter,
-    { keys: ['Ctrl', 'Alt', 'Shift', 'R'], step: 280, toast: 3800, dur: 14000 });
+  // QuickCommand: alle Tastenkuerzel von PLC# und wo sie gelten (Nutzer 2026-12-18: Liste statt Wiederholung von Case-Of Refresh).
+  // Spalten v = Visual Studio, x = TwinCAT XAE (beide VSIX), t = TIA Portal (QuickCommand der Companion), c = Companion und jedes andere
+  // Programm (globale Kuerzel der Companion); Stand des Codes, Luecken siehe docs/specs/GitHubLanding.md
+  var QC_DE = LANG === 'de';
+  var QC_ROWS = [['R', 'Renumber step chain', 'Schrittkette nummerieren', 'vxt'], ['F', 'Format ST/SCL', 'ST/SCL formatieren', 'vxt'],
+    ['K', 'Comment lines in/out', 'Zeilen aus-/einkommentieren', 't'], ['X', 'Cross references', 'Querverweise', 't'],
+    ['#', 'Insert snippet', 'Snippet einfügen', 'vxtc'], ['C', 'Selection as snippet', 'Markierung als Snippet', 'vxtc'],
+    ['Q', 'QuickSearch', 'QuickSearch', 'vx'], ['M', 'MiniScope', 'MiniScope', 'vxtc'], ['D', 'QuickDashboard widget', 'QuickDashboard-Widget', 'vxtc'],
+    ['A', 'AI chat at the cursor', 'AI-Chat am Cursor', 'vxtc']];
+  S.TextTransform = {
+    d: { title: QC_DE ? 'QuickCommand – Tastenkürzel' : 'QuickCommand – hotkeys', icon: 'Icon.LetterCase', host: 'PLC#',
+      status: '<span>' + (QC_DE ? 'Strg+Alt+Umschalt + Taste · jedes Kürzel änderbar' : 'Ctrl+Alt+Shift + key · every hotkey can be changed') + '</span><span class="ok">' + (QC_DE ? 'TIA ohne Openness' : 'TIA without Openness') + '</span>' },
+    dur: 22000,
+    body: function () {
+      var mark = function (on) { return '<td class="qc-' + (on ? 'y">' + ic('Icon.Check') : 'n">–') + '</td>'; };
+      return '<table class="m-table qc"><thead><tr><th style="width:17%">' + (QC_DE ? 'Kürzel' : 'Hotkey') + '</th><th>' + (QC_DE ? 'Funktion' : 'Function') + '</th>' +
+        ['VS', 'XAE', 'TIA', 'Companion'].map(function (h) { return '<th class="qc-h">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        QC_ROWS.map(function (x) {
+          return '<tr><td><kbd class="qc-k">' + esc(x[0]) + '</kbd></td><td>' + esc(QC_DE ? x[2] : x[1]) + '</td>' + mark(x[3].indexOf('v') >= 0) + mark(x[3].indexOf('x') >= 0) +
+            mark(x[3].indexOf('t') >= 0) + mark(x[3].indexOf('c') >= 0) + '</tr>';
+        }).join('') + '</tbody></table>';
+    },
+    run: async function (r) {
+      var rows = r.qa('.qc tbody tr');
+      while (r.alive) {
+        for (var i = 0; i < rows.length && r.alive; i++) {
+          rows[i].classList.add('sel');
+          await keys(r, ['Ctrl', 'Alt', 'Shift', QC_ROWS[i][0]], 450);
+          await r.wait(700);
+          rows[i].classList.remove('sel');
+        }
+      }
+    }
+  };
 
   // ST/SCL-Formatierer: wilder Code, Schreibmarke, Strg+Alt+Umschalt+F im Editor von TIA bzw. XAE (Nutzer 2026-12-17: nur das Kuerzel)
   function formatScene(d, messy, clean) {
@@ -1219,6 +1253,12 @@
   // einem Chip, { scene: 'Id', ms, en, de } = Szene. Ohne Eintrag die Bilder bzw. die Szene des Tools ohne Chips.
   // Weitere Angaben fuer Bilder: src = Bilder eines anderen Ordners, d = Fenstertitel ab hier, join = im Chip davor weiter,
   // cur = Mauszeiger je Bild [x %, y %, 'click'|'hover', Start als Anteil der Dauer] (Lage aus ShotKit.Mark), auch { en, de }.
+  // Zeitpunkte des Mauszeigers auf einem Bild (ms ab Bildbeginn): losfahren nach kurzem Blick (p[3] = Anteil, hoechstens 600 ms),
+  // klicken direkt nach dem Ankommen, Bildwechsel 350 ms nach dem Klick
+  function cursorTiming(ms, p) {
+    var move = Math.min(Math.max(120, ms * (p[3] || 0.1)), 600), click = move + CURSOR_MS + 60;
+    return { move: move, click: click, end: click + 350 };
+  }
   function viewsOf(id) {
     var list = [], chips = [], shotD = null;
     function at(x, k, def) { return Array.isArray(x) ? (x[k] === undefined ? def : x[k]) : (x === undefined ? def : x); }
@@ -1236,13 +1276,17 @@
         var chip = v.join && chips.length ? chips.length - 1 : chips.push({ cap: cap, start: list.length, ms: 0 }) - 1, ms0 = chips[chip].ms;
         do {
           for (var i = from; i < to; i++) {
-            var ms = at(v.ms, i - from, 4200);
+            // Kurze Bilder (Blinken, Aufleuchten) behalten ihren Takt, alles andere laeuft mit SPEED
+            var ms = at(v.ms, i - from, 4200), p = cur ? cur[i - from] || null : null;
+            if (ms >= 1000) ms = Math.round(ms * SPEED);
+            // Bild mit Klick endet kurz nach dem Klick (der Klick loest das naechste Bild aus)
+            if (p && p[2] === 'click') ms = Math.min(ms, cursorTiming(ms, p).end);
             chips[chip].ms += ms;
-            list.push({ img: frames[i], frame: (v.src || id) + i, shots: shots, d: shotD, ms: ms, fade: at(v.fade, i - from, 0.9), cur: cur ? cur[i - from] || null : null, chip: chip });
+            list.push({ img: frames[i], frame: (v.src || id) + i, shots: shots, d: shotD, ms: ms, fade: Math.min(at(v.fade, i - from, 0.9), 0.45), cur: p, chip: chip });
           }
         } while (v.total && chips[chip].ms - ms0 < v.total);
       } else if (S[v.scene]) {
-        var dur = v.ms || S[v.scene].dur || 12000;
+        var dur = Math.round((v.ms || S[v.scene].dur || 12000) * SPEED);
         list.push({ scene: S[v.scene], id: v.scene, ms: dur, chip: chips.push({ cap: cap, start: list.length, ms: dur }) - 1 });
       }
     });
@@ -1304,8 +1348,9 @@
       if (!p) { c.classList.add('gone'); return; }
       if (c.classList.contains('gone')) { c.style.transition = 'none'; c.style.left = Math.min(p[0] + 14, 92) + '%'; c.style.top = Math.min(p[1] + 18, 90) + '%'; void c.offsetWidth; c.style.transition = ''; }
       c.classList.remove('gone', 'click');
-      ctl.cur.push(setTimeout(function () { c.style.left = p[0] + '%'; c.style.top = p[1] + '%'; }, Math.max(200, view.ms * (p[3] || 0.15))));
-      if (p[2] === 'click') ctl.cur.push(setTimeout(function () { c.classList.remove('click'); void c.offsetWidth; c.classList.add('click'); }, Math.max(view.ms - 420, view.ms * (p[3] || 0.15) + 900)));
+      var t = cursorTiming(view.ms, p);
+      ctl.cur.push(setTimeout(function () { c.style.left = p[0] + '%'; c.style.top = p[1] + '%'; }, t.move));
+      if (p[2] === 'click') ctl.cur.push(setTimeout(function () { c.classList.remove('click'); void c.offsetWidth; c.classList.add('click'); }, Math.min(t.click, view.ms - 300)));
     }
     // Naechste Ansicht; angehalten (Chip geklickt) nur innerhalb des Chips
     function nextIndex() {

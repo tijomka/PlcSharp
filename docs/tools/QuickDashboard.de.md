@@ -36,6 +36,7 @@ Eine kleine Bedienoberfläche für Inbetriebnahme und Test, ohne HMI-Projekt. St
 - Taster lassen beim Loslassen, beim Wechsel in ein anderes Fenster und beim Offline-Gehen sicher los (FALSE).
 - Das Dashboard ist kein Sicherheits-HMI: Not-Halt und sicherheitsrelevante Funktionen gehören nicht hierher.
 - In Visual Studio/XAE ist nur TwinCAT über ADS möglich; Siemens über OPC UA in der Companion.
+- **Webseite** und **VNC-Ansicht** (Gruppe *Geräte*) zeigen die Weboberfläche eines Geräts bzw. das Live-Bild eines VNC-Servers (Kamera, Scanner; nur Anzeige). Sie verbinden sich nur, solange das Dashboard online ist, und beenden die Sitzung beim Offline-Schalten – so bleibt das Gerät für andere Verbindungen frei. Das VNC-Kennwort wird verschlüsselt nur für Ihren Windows-Benutzer gespeichert. Webseiten zeigt nur die Companion.
 
 ---
 

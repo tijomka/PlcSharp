@@ -36,6 +36,7 @@ A small operator interface for commissioning and testing, without an HMI project
 - Push buttons are released safely (FALSE) on mouse up, when switching to another window and when going offline.
 - The dashboard is not a safety HMI: emergency stop and safety-related functions do not belong here.
 - Visual Studio/XAE supports TwinCAT via ADS only; Siemens via OPC UA in the Companion.
+- **Web page** and **VNC view** (group *Devices*) show the web interface of a device or the live screen of a VNC server (camera, scanner; view only). They connect only while the dashboard is online and end the session when it goes offline, so the device is free for other connections. The VNC password is stored encrypted for your Windows user only. Web pages are shown in the Companion only.
 
 ---
 

@@ -6,14 +6,18 @@ The section of a version becomes the text of its GitHub release.
 ## [Unreleased]
 
 ### Added
+- **OPC UA (Siemens)**: values of technology objects below `Base` (for example `"Axis".Base.StatusWord`) can be read; the CPU names these nodes differently from ordinary data block members.
 - **WatchTable**: changed values flash briefly, a new *Previous* column shows the value before the last change, and a small arrow shows whether the value went up or down (BOOL: rising or falling edge).
 - **QuickDashboard**: per-dashboard widget settings: hide the online switch or the X, pin as a button, always on top or a normal window, and (Companion) open the dashboard as a widget when Windows starts. Widgets reopen where they were last closed.
+- **QuickDashboard: web page and VNC view**: two new elements under *Devices*. *Web page* shows the web server of a device (Companion, Edge WebView2), *VNC view* shows the live screen of a VNC server such as a camera or scanner (view only, optional password stored encrypted for the Windows user). Both connect only while the dashboard is online and close the session when it goes offline, so devices that accept only one session are free again.
+- **QuickSearch: several search terms**: the search box is now a small table. Add terms with *+*; each row keeps its own history, match case, whole word, regex, comment and symbol options and shows its result count, while scope and object types apply to all. With more than one term the results are grouped per term, with *Expand all* / *Collapse all*.
 - **Product page**: the tool overview can be shown as a table, sortable by every column, and filtered by edition (also in the card view).
 
 ### Changed
 - **Product page**: shows the real tool views with sample data instead of animated mock-ups (click to enlarge), new texts on how PLC# fits into engineering, commissioning, diagnostics and maintenance, the official logo, and new prices: Basic 59 EUR, Pro 99 EUR, Ultimate 129 EUR per year.
 - **Product page**: tools with several functions switch automatically between their views (for example TIA Hardware online, scanning PROFINET and blinking a device, the block editor online with values in the code, split view and side panel), recorded sequences show the mouse pointer, a new section *Where PLC# runs* right below the top shows PLC# in Visual Studio, in Beckhoff TwinCAT XAE, in the TIA Portal (FBD, LAD and SCL) and in the Companion, and the top of the page cycles through eight tools with a direct link to all tools. Previous/next tool links at the top of each tool page and calmer animations. The product views also play with reduced motion turned on; only decorative effects stop.
 - **Product page**: tool pages show the views across the full width and scale them up on large screens, the whole page scales up on wide monitors, and the WatchTable and ST/SCL Formatter views play faster.
+- **Product page**: animations play faster and smoother: the mouse pointer starts moving right away and clicks as soon as it arrives. The QuickCommand view now lists every PLC# hotkey and shows where it works (Visual Studio, TwinCAT XAE, TIA Portal, Companion).
 - **Cross references (Companion)**: much faster in large projects: clicking a global variable now shows its references in under 0.1 s (previously several seconds in a real project with a large GVL), the first read of a project takes a fraction of a second, and *Check project* finishes in a fraction of a second instead of over 30 s. Every TwinCAT project of the solution is kept ready in the background, so switching between blocks of different projects updates the cross references at once, and saved or new files are picked up automatically.
 
 ### Fixed

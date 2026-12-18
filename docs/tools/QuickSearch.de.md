@@ -24,6 +24,7 @@ Volltextsuche über alle Bausteine eines TwinCAT-Projekts – POUs, DUTs, GVLs, 
 
 ## Suchfeld, Verlauf und Filter
 
+- **Mehrere Suchbegriffe:** `+` im Kopf der Suchtabelle hängt eine Zeile an, der Papierkorb entfernt sie. Jede Zeile hat eigene Optionen und zeigt ihre Trefferzahl; Bereich und *Suchen in* gelten für alle. Mit mehreren Begriffen erscheinen die Treffer je Begriff gruppiert – Klick auf den Gruppenkopf klappt auf oder zu, die Knöpfe rechts über der Liste klappen alle.
 - **X** oder `Esc` leert das Suchfeld. Der Pfeil rechts im Feld (oder `Alt+↓`) öffnet die letzten Suchen; `Entf` entfernt einen Eintrag.
 - **Symbolsuche** (Schalter mit dem Etikett): sucht nur in deklarierten Namen – Bausteine, Methoden, Typen, Variablen und Enum-Werte. Die Spalte „Teil“ zeigt Bereich und Datentyp, z. B. `VAR_INPUT · BOOL`; gleiche Namen stehen oben.
 - **Suchen in:** FB, FC, PRG, DUT, GVL lassen sich einzeln oder gemeinsam wählen. Ohne Auswahl wird überall gesucht; Methoden, Aktionen und Properties gehören zu ihrem Baustein.

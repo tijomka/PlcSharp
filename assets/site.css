@@ -502,7 +502,7 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .rx-panel img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .rx-panel img.on { opacity: 1; }
 /* Mauszeiger ueber echten Bildern (Bildfolgen mit cur), Companion-Bild mit eigenem Fensterrahmen */
-.mw.shot .m-cursor { transition: left .8s var(--ease), top .8s var(--ease), opacity .3s; }
+.mw.shot .m-cursor { transition: left .45s var(--ease), top .45s var(--ease), opacity .2s; }
 .mw.shot .m-cursor.gone { opacity: 0; }
 .mw.shot.bare .mw-title { display: none; }
 .m-menu { top: 26px; min-width: 210px; }
@@ -561,6 +561,13 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .m-table tr.enter td { animation: rowin .45s var(--ease); }
 .m-table td.num { font-family: var(--mono); font-size: 11.5px; }
 .m-table td .icon { font-size: 13px; vertical-align: -2px; }
+/* QuickCommand: Tastenkuerzel je Umgebung */
+.m-table.qc th.qc-h { width: 12%; text-align: center; }
+.m-table.qc td.qc-y, .m-table.qc td.qc-n { text-align: center; }
+.m-table.qc td.qc-y { color: #89d185; }
+.m-table.qc td.qc-n { color: #55555a; }
+.m-table.qc .qc-k { display: inline-block; min-width: 22px; padding: 1px 6px; border-radius: 5px; background: #3a3a3f; border-bottom: 2px solid #26262a; color: #fff; font: 600 11.5px var(--mono); text-align: center; }
+.m-table.qc tr.sel .qc-k { background: #3c8ce6; border-bottom-color: #2b5fb0; }
 .m-split { display: grid; grid-template-columns: 42% 58%; height: 100%; }
 .m-split > div { overflow: hidden; }
 .m-split > div + div { border-left: 1px solid #333337; }
@@ -571,9 +578,9 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .m-toast { position: absolute; z-index: 4; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 8px; background: #2d4a2d; color: #d7f5d4; border: 1px solid #3f6b3f; font-weight: 600; opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s var(--ease); }
 .m-toast.show { opacity: 1; transform: none; }
 .m-drag { position: absolute; z-index: 5; padding: 3px 10px; border-radius: 4px; background: rgba(60, 140, 230, .85); color: #fff; font: 12px var(--mono); pointer-events: none; transition: left .9s var(--ease), top .9s var(--ease), opacity .3s; }
-.m-cursor { position: absolute; z-index: 6; width: 14px; height: 20px; pointer-events: none; transition: left .8s var(--ease), top .8s var(--ease); }
+.m-cursor { position: absolute; z-index: 6; width: 14px; height: 20px; pointer-events: none; transition: left .45s var(--ease), top .45s var(--ease); }
 .m-cursor::before { content: ""; position: absolute; inset: 0; background: #fff; clip-path: polygon(0 0, 0 78%, 28% 58%, 46% 100%, 60% 94%, 42% 54%, 78% 54%); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .7)); }
-.m-cursor.click::after { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #5aa2f0; animation: clickring .5s ease-out forwards; }
+.m-cursor.click::after { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #5aa2f0; animation: clickring .35s ease-out forwards; }
 @keyframes clickring { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
 /* Diagramme */
 .m-chart { position: absolute; inset: 0; }
