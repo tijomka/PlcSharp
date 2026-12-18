@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](TiaExplorer.de.md)
 <!-- summary: Browse blocks, data types and tags of a running TIA Portal and edit SCL in a fast editor. -->
 
-Connects to a running TIA Portal via TIA Openness and shows blocks, PLC data types and tags. SCL blocks can be edited in the fast editor and transferred back to TIA – including compilation.
+Connects to TIA Portal via Openness and shows blocks, PLC data types and tags. SCL blocks are edited in a fast editor and transferred back to TIA, including compilation.
 
 ## Requirements
 

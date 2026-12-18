@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MiniScope &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal</title>
-<meta name="description" content="Ein paar Variablen in ein kleines Fenster ziehen und live verfolgen – ohne Scope-Projekt.">
+<title>MiniScope &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
+<meta name="description" content="Ein paar Variablen in ein kleines Fenster im Vordergrund ziehen und live verfolgen – ohne Scope-Projekt.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/MiniScope.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/MiniScope.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/MiniScope.de.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MiniScope &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal">
-<meta property="og:description" content="Ein paar Variablen in ein kleines Fenster ziehen und live verfolgen – ohne Scope-Projekt.">
+<meta property="og:title" content="MiniScope &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta property="og:description" content="Ein paar Variablen in ein kleines Fenster im Vordergrund ziehen und live verfolgen – ohne Scope-Projekt.">
 <meta property="og:url" content="https://plcsharp.dev/tools/MiniScope.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -38,7 +38,7 @@
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Activity"/></svg></span><h1>MiniScope</h1></div>
-      <p class="lead">Ein paar Variablen in ein kleines Fenster ziehen und live verfolgen – ohne Scope-Projekt.</p>
+      <p class="lead">Ein paar Variablen in ein kleines Fenster im Vordergrund ziehen und live verfolgen – ohne Scope-Projekt.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-ultimate">Ultimate</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
@@ -55,15 +55,15 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#siemens-companion">Siemens (Companion)</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
     <article class="guide reveal">
-<p>Ein kleines Fenster, das immer im Vordergrund bleibt: Variablen hineinziehen und den Verlauf live sehen, ohne Scope-Projekt und ohne Platz im Layout zu verlieren. Jeder Aufruf des Befehls &#246;ffnet ein weiteres MiniScope.</p>
+<p>Ein kleines Fenster, das immer im Vordergrund bleibt: Variablen hineinziehen und den Verlauf live sehen – ohne Scope-Projekt und ohne Platz im Layout zu verlieren. Jeder Aufruf &#246;ffnet ein weiteres MiniScope.</p>
 <h2 id="so-geht-s">So geht&#39;s</h2>
-<ol><li><strong>&#214;ffnen:</strong> In Visual Studio/XAE unter <em>Erweiterungen</em> → <em>PLC#</em> → <em>MiniScope</em>, in der Companion unter <em>TwinCAT</em> → <em>MiniScope</em>. Tastenk&#252;rzel: <strong>Strg+Alt+Umschalt+M</strong> (in der Companion global, auch wenn ein anderes Programm im Vordergrund ist; &#228;nderbar bzw. abschaltbar in der Hotkey-Liste von <em>Text Transform</em>, in Visual Studio unter Extras → Optionen → Tastatur). Jeder Aufruf &#246;ffnet ein neues Fenster (um einige Pixel versetzt). Das Ziel ist das TwinCAT-Projekt der aktiven Datei (Visual Studio) bzw. die erste ADS-Verbindung (Companion), sonst die lokale PLC auf Port 851.</li><li><strong>Variablen hinzuf&#252;gen:</strong> Per Drag &amp; Drop hineinziehen - aus der Deklarationstabelle, aus einer Zeile des IO-Resolvers oder einen markierten Namen aus einem Editor. Bei einem einfachen Namen wird die Symboltabelle der Steuerung durchsucht; passen mehrere Symbole, w&#228;hlt man eines aus einer kurzen Liste. Bis zu 20 Variablen; BOOL, Zahlen, TIME/LTIME (in ms) und Enumerationen (als Zahl) sind m&#246;glich.</li></ol>
-<p><strong>In MiniScope anzeigen:</strong> Rechtsklick auf eine Variable – im Editor-Kontextmen&#252; von Visual Studio/XAE (Variable markieren), im Deklarationseditor, im Baustein-Editor, in den Querverweisen und in der TIA-Datenbaustein-Tabelle der Companion. Die Variable kommt in das zuletzt benutzte MiniScope, sonst &#246;ffnet sich ein neues; passen mehrere Symbole, gewinnt der Baustein, in dem man gerade arbeitet. Im TIA Portal selbst gibt es den Men&#252;punkt nicht.</p>
-<ol start="3"><li><strong>Kurve lesen:</strong> Der rechte Rand ist <em>jetzt</em>, das Fenster zeigt standardm&#228;&#223;ig 10 s (Feld <em>Zeitfenster</em> in der Fu&#223;zeile, 1 bis 300 s; kein Scrollen oder Zoomen). Analogwerte teilen sich eine automatisch skalierte Achse (Min/Max links oben), BOOL-Werte erscheinen als schmale Spuren am unteren Rand. Mit der Maus &#252;ber der Kurve erscheint eine senkrechte Linie mit den Werten.</li><li><strong>Pause:</strong> Der Knopf oben rechts friert Anzeige und Aufzeichnung ein: es kommen keine neuen Werte hinzu, die Zeitachse bleibt stehen und die Tabellenwerte &#228;ndern sich nicht. <em>Play</em> nimmt wieder auf und beginnt mit leerem Verlauf (es wird keine Linie &#252;ber die Pausenzeit gezogen).</li><li><strong>Tabelle:</strong> Der Pfeil unten links (mit der Anzahl) klappt die Tabelle mit Name, Wert und Typ auf; der Kommentar steht als Tooltip an der Zeile. Ein Klick auf den Farbpunkt blendet die Kurve aus bzw. ein, <em>Entf</em> oder das Kontextmen&#252; entfernt die Variable.</li><li><strong>Siemens (nur Companion):</strong> In der Companion hat die Fu&#223;zeile eine Verbindungsauswahl mit allen gespeicherten SPS-Verbindungen (ADS oder OPC UA; Web API wird nicht angeboten). Mit einer OPC-UA-Verbindung liest MiniScope eine S7-1200/1500 &#252;ber den OPC-UA-Server der CPU (braucht die OPC-UA-Laufzeitlizenz der CPU). Variablen kommen per Drag &amp; Drop des Textes oder durch Eintippen des Pfads im Feld <em>Variable hinzuf&#252;gen</em> (Enter) hinzu, z. B. <code>&quot;DB_Main&quot;.Speed</code>; der Pfad wird ungepr&#252;ft &#252;bernommen und beim ersten Lesen gepr&#252;ft (ein unbekannter Pfad f&#228;rbt die Zeile rot mit der Meldung und l&#228;sst sich entfernen). Der Typ kommt aus dem ersten gelesenen Wert; gezeichnet werden nur BOOL und Zahlen. Die kleinste Abtastzeit ist 50 ms (kleinere Eingaben werden auf 50 angehoben). Beim Wechsel der Verbindung bleiben die Variablen erhalten. Ein nicht gespeichertes Kennwort wird einmal abgefragt; ein unbekanntes Server-Zertifikat braucht dieselbe Best&#228;tigung wie in der Verbindungsansicht.</li><li><strong>Zeitfenster und Abtastzeit:</strong> Das Feld <em>Zeitfenster</em> (in s, 1 bis 300, Standard 10; ung&#252;ltig = roter Rand, alter Wert bleibt) und das Feld neben dem Ziel in der Fu&#223;zeile der Tabelle (Abtastzeit in ms) stellen die Aufnahme ein (Standard 50, Minimum 1). Ab 20 ms wird die Steuerung zyklisch gelesen, darunter kommen ADS-Notifications mit dem Zeitstempel der Steuerung zum Einsatz. Ein Doppelklick auf das Ziel &#228;ndert es (<code>AMS Net ID:Port</code>).</li></ol>
+<ol><li><strong>&#214;ffnen:</strong> <em>Erweiterungen → PLC# → MiniScope</em> (Visual Studio/XAE), <em>TwinCAT → MiniScope</em> (Companion) oder <strong>Strg+Alt+Umschalt+M</strong> (in der Companion global; in der K&#252;rzelliste &#228;nderbar). Ziel ist das TwinCAT-Projekt der aktiven Datei bzw. die erste ADS-Verbindung, sonst die lokale PLC auf Port 851.</li><li><strong>Variablen hinzuf&#252;gen:</strong> aus der Deklarationstabelle, dem IO Resolver oder markiertem Text im Editor hineinziehen. Oder Rechtsklick → <strong>In MiniScope anzeigen</strong> im Editor, Deklarationseditor, Baustein-Editor, in den Querverweisen oder der TIA-Datenbausteintabelle. Bis 20 Variablen: BOOL, Zahlen, TIME/LTIME (in ms) und Enumerationen.</li><li><strong>Lesen:</strong> Der rechte Rand ist <em>jetzt</em>; das <em>Zeitfenster</em> (1–300 s, Standard 10) legt die Spanne fest. Analogwerte teilen sich eine automatisch skalierte Achse, BOOL-Werte stehen als Spuren unten. Beim &#220;berfahren erscheinen die Werte.</li><li><strong>Pause:</strong> h&#228;lt Anzeige und Aufzeichnung an; <em>Play</em> setzt mit leerem Verlauf fort.</li><li><strong>Tabelle:</strong> Der Pfeil unten links zeigt Name, Wert und Typ. Klick auf den Farbpunkt blendet eine Kurve aus, <em>Entf</em> entfernt sie.</li><li><strong>Abtastzeit:</strong> Standard 50 ms, mindestens 1. Ab 20 ms wird zyklisch gelesen, darunter &#252;ber ADS-Notifications mit dem Zeitstempel der Steuerung. Doppelklick auf das Ziel &#228;ndert es (<code>AMS Net ID:Port</code>).</li></ol>
+<h2 id="siemens-companion">Siemens (Companion)</h2>
+<p>Im Fu&#223; eine OPC-UA-Verbindung w&#228;hlen, um eine S7-1200/1500 zu lesen (OPC-UA-Runtime-Lizenz der CPU n&#246;tig). Variablen per Drag &amp; Drop des Textes oder durch Eingabe des Pfads hinzuf&#252;gen, z. B. <code>&quot;DB_Main&quot;.Speed</code>; unbekannte Pfade werden rot. Gezeichnet werden nur BOOL und Zahlen; Abtastzeit mindestens 50 ms.</p>
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
-<ul><li>Je Variable bleibt nur das Zeitfenster erhalten (Abtastzeit &#215; Zeitfenster, h&#246;chstens 60 000 Werte; bei 1 ms sind das 60 s, der Tooltip des Feldes zeigt das wirksame Fenster); &#228;ltere Werte werden verworfen. Eine &#196;nderung von Zeitfenster oder Abtastzeit beh&#228;lt die Werte im neuen Fenster.</li><li>MiniScope liest nur, es schreibt nie in die Steuerung.</li><li>Das Fenster hat keinen Besitzer und bleibt auch bei minimiertem Visual Studio sichtbar; es wird mit Visual Studio bzw. der Companion geschlossen.</li></ul>
+<ul><li>Gehalten wird nur das Zeitfenster (h&#246;chstens 60.000 Werte je Variable; bei 1 ms sind das 60 s).</li><li>MiniScope liest nur, es schreibt nie in die Steuerung.</li><li>Das Fenster bleibt sichtbar, wenn Visual Studio minimiert ist, und schlie&#223;t mit Visual Studio bzw. der Companion.</li></ul>
     </article>
   </div>
 </section>
@@ -75,7 +75,7 @@
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>
-      <p>7 Tage kostenlos mit allen Tools. Alle Tools laufen offline &ndash; im Anlagennetz, auf dem Service-Laptop, hinter der Firewall.</p>
+      <p>Jedes Tool 7 Tage kostenlos. Alle Tools laufen offline.</p>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
   </div>
@@ -84,7 +84,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, Inbetriebnahme, Diagnose und Instandhaltung f&uuml;r Beckhoff TwinCAT 3 und Siemens TIA Portal.</p></div>
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, Inbetriebnahme, Diagnose und Instandhaltung f&uuml;r Siemens TIA Portal und Beckhoff TwinCAT 3.</p></div>
       <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
       <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
       <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>

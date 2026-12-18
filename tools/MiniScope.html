@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MiniScope &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<title>MiniScope &ndash; PLC# for TIA Portal and TwinCAT 3</title>
 <meta name="description" content="Drag a few variables into a small always-on-top window and watch them live – no scope project needed.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/MiniScope.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/MiniScope.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/MiniScope.de.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MiniScope &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:title" content="MiniScope &ndash; PLC# for TIA Portal and TwinCAT 3">
 <meta property="og:description" content="Drag a few variables into a small always-on-top window and watch them live – no scope project needed.">
 <meta property="og:url" content="https://plcsharp.dev/tools/MiniScope.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
@@ -47,7 +47,7 @@
 </section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
-    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Each edition includes everything in the editions below it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
     <div class="tiers" data-stagger>
 <div class="tier reveal"><span class="ed ed-ultimate">Ultimate</span><p>Full feature set</p></div>
     </div>
@@ -55,15 +55,15 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#good-to-know">Good to know</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#siemens-companion">Siemens (Companion)</a><a href="#good-to-know">Good to know</a></nav>
     <article class="guide reveal">
-<p>A small window that always stays on top: drag a few variables into it and watch their curves live, without a scope project and without giving up space in your layout. Every call of the command opens another MiniScope.</p>
+<p>A small always-on-top window: drag a few variables into it and watch their curves live – without a scope project and without giving up space in your layout. Each call opens another MiniScope.</p>
 <h2 id="how-to">How to</h2>
-<ol><li><strong>Open:</strong> In Visual Studio/XAE via <em>Extensions</em> → <em>PLC#</em> → <em>MiniScope</em>, in the Companion via <em>TwinCAT</em> → <em>MiniScope</em>. Hotkey: <strong>Ctrl+Alt+Shift+M</strong> (global in the Companion, even when another program is in the foreground; changeable or switched off in the hotkey list of <em>Text Transform</em>, in Visual Studio under Tools → Options → Keyboard). Every call opens a new window (offset by a few pixels). The target is the TwinCAT project of the active file (Visual Studio) or the first ADS connection (Companion), otherwise the local PLC on port 851.</li><li><strong>Add variables:</strong> Drag them into the window - from the declaration table, from a row of the IO Resolver, or select a name in an editor and drag the text. For a plain name the symbol table of the PLC is searched; if several symbols match, you choose one from a short list. Up to 20 variables; BOOL, numbers, TIME/LTIME (shown in ms) and enumerations (as number) work.</li></ol>
-<p><strong>Show in MiniScope:</strong> right-click a variable – in the editor context menu of Visual Studio/XAE (select the variable), in the Declaration Editor, in the POU Editor, in Cross References and in the Companion&#39;s TIA data block table. The variable goes into the MiniScope used last, otherwise a new one opens; if several symbols match, the block you are working in wins. TIA Portal itself has no such menu item.</p>
-<ol start="3"><li><strong>Read the chart:</strong> The right edge is <em>now</em>, the window spans 10 s by default (<em>Time window</em> field in the footer, 1 to 300 s; no scrolling or zooming). Analog values share one automatically scaled axis (min/max at the top left), BOOL values appear as narrow lanes at the bottom. Hovering shows a vertical line with the values.</li><li><strong>Pause:</strong> The button at the top right freezes display and recording: no new values are added, the time axis stands still and the table values do not change. <em>Play</em> resumes recording with an empty history (no line is drawn across the paused time).</li><li><strong>Table:</strong> The arrow at the bottom left (with the number of variables) opens the table with name, value and type; the comment is the tooltip of the row. A click on the colour dot hides or shows the curve, <em>Delete</em> or the context menu removes the variable.</li><li><strong>Siemens (Companion only):</strong> In the Companion the footer has a connection list with all saved PLC connections (ADS or OPC UA; Web API is not offered). Choosing an OPC UA connection reads a S7-1200/1500 through its OPC UA server (needs the OPC UA runtime licence of the CPU). Variables are added by drag and drop of the text or by typing the path into the <em>Add variable</em> field (Enter), e.g. <code>&quot;DB_Main&quot;.Speed</code>; the path is taken as it is and checked at the first read (an unknown path turns the row red with the message and can be removed). The type comes from the first value read; only BOOL and numbers are drawn. The minimum sample time is 50 ms (smaller entries are raised to 50). Switching the connection keeps the variables. A password that is not saved is asked once; an unknown server certificate needs the same confirmation as in the connections view.</li><li><strong>Time window and sample time:</strong> The <em>Time window</em> field (in s, 1 to 300, default 10; invalid = red border, old value stays) and the field next to the target in the table footer (sample time in ms) set up the recording (default 50, minimum 1). From 20 ms upwards the PLC is read cyclically, below that ADS notifications with the timestamp of the PLC are used. A double-click on the target changes it (<code>AMS Net ID:port</code>).</li></ol>
+<ol><li><strong>Open:</strong> <em>Extensions → PLC# → MiniScope</em> (Visual Studio/XAE), <em>TwinCAT → MiniScope</em> (Companion) or <strong>Ctrl+Alt+Shift+M</strong> (global in the Companion; changeable in the hotkey list). The target is the TwinCAT project of the active file or the first ADS connection, otherwise the local PLC on port 851.</li><li><strong>Add variables:</strong> drag them from the declaration table, the IO Resolver or selected text in an editor. Or right-click → <strong>Show in MiniScope</strong> in the editor, Declaration Editor, POU Editor, Cross References or TIA data block table. Up to 20 variables: BOOL, numbers, TIME/LTIME (in ms) and enumerations.</li><li><strong>Read:</strong> the right edge is <em>now</em>; the <em>Time window</em> (1–300 s, default 10) sets the span. Analog values share an auto-scaled axis, BOOL values appear as lanes at the bottom. Hover for values.</li><li><strong>Pause:</strong> freezes display and recording; <em>Play</em> resumes with an empty history.</li><li><strong>Table:</strong> the arrow at the bottom left shows name, value and type. Click the colour dot to hide a curve, <em>Delete</em> removes it.</li><li><strong>Sample time:</strong> default 50 ms, minimum 1. From 20 ms the PLC is read cyclically, below that via ADS notifications with PLC timestamps. Double-click the target to change it (<code>AMS Net ID:port</code>).</li></ol>
+<h2 id="siemens-companion">Siemens (Companion)</h2>
+<p>Choose an OPC UA connection in the footer to read an S7-1200/1500 (OPC UA runtime licence required). Add variables by dragging text or typing the path, e.g. <code>&quot;DB_Main&quot;.Speed</code>; unknown paths turn red. Only BOOL and numbers are drawn; minimum sample time 50 ms.</p>
 <h2 id="good-to-know">Good to know</h2>
-<ul><li>Per variable only the time window is kept (sample time &#215; time window, at most 60,000 values; at 1 ms that is 60 s, the tooltip of the field shows the effective window); older values are discarded. Changing time window or sample time keeps the values inside the new window.</li><li>MiniScope only reads, it never writes to the PLC.</li><li>The window has no owner, so it stays visible when Visual Studio is minimised; it is closed together with Visual Studio or the Companion.</li></ul>
+<ul><li>Only the time window is kept (at most 60,000 values per variable; at 1 ms that is 60 s).</li><li>MiniScope only reads, it never writes to the PLC.</li><li>The window stays visible when Visual Studio is minimised and closes with Visual Studio or the Companion.</li></ul>
     </article>
   </div>
 </section>
@@ -75,7 +75,7 @@
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>
-      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the service laptop, behind the firewall.</p>
+      <p>Every tool free for 7 days. All tools work offline.</p>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
   </div>
@@ -84,7 +84,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, commissioning, diagnostics and maintenance for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, commissioning, diagnostics and maintenance for Siemens TIA Portal and Beckhoff TwinCAT 3.</p></div>
       <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
       <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
       <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>

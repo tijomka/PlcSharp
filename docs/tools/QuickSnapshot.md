@@ -5,54 +5,47 @@
 [← Back to PLC#](../../README.md) · [Deutsch](QuickSnapshot.de.md)
 <!-- summary: Save persistent values or selected data blocks of a PLC as CSV and compare them before anything is written back. -->
 
-Reads all persistent variables of a TwinCAT PLC with their current values, saves them as a CSV file and compares such a file with the PLC before values are written back. Structures, function block instances and arrays are resolved down to their elements (one row per element, e.g. `GVL.stRecipe.rSpeed`, `GVL.aOffsets[3]`).
+Saves the persistent values of a PLC as a CSV file and compares such a file with the PLC before anything is written back. Structures, FB instances and arrays are resolved to single elements (e.g. `GVL.stRecipe.rSpeed`, `GVL.aOffsets[3]`).
 
 ## How to
 
-1. **Open:** In Visual Studio/XAE via *Extensions* → *PLC#* → *QuickSnapshot*, in the Companion via *Commissioning* → *QuickSnapshot*. The target (AMS Net ID and port) is taken from the TwinCAT project of the active file; in the Companion it is the first ADS connection, otherwise the local PLC on port 851.
-2. **Load:** *Load* reads the symbol table and the current values (read only). The status line shows how many variables were found and how many were skipped (pointers, references, interfaces, arrays above 10,000 elements, unreadable values).
-3. **Filter:** The filter searches symbol, type, value and comment.
-4. **Export:** *CSV* saves the table (semicolon, UTF-8 with BOM, opens in Excel). The file starts with header lines (`# Target`, `# Date`, `# Project`), then `Symbol;Type;Value;Comment`. Values are written as IEC literals (`T#1s500ms`, `TRUE`, REAL with a decimal point), STRING without quotes.
-5. **Import:** *Import…* opens a snapshot file, reads the current PLC values and opens the comparison window. Nothing is written yet.
+1. **Open:** *Extensions → PLC# → QuickSnapshot* (Visual Studio/XAE) or *Commissioning → QuickSnapshot* (Companion). The target comes from the TwinCAT project of the active file; in the Companion from the first ADS connection, otherwise the local PLC on port 851.
+2. **Load:** *Load* reads symbols and current values (read only). The status line counts found and skipped variables (pointers, references, interfaces, arrays above 10,000 elements).
+3. **Filter:** searches symbol, type, value and comment.
+4. **Export:** *CSV* saves the table (semicolon, UTF-8 with BOM, opens in Excel) with header lines `# Target`, `# Date`, `# Project`. Values as IEC literals (`T#1s500ms`, `TRUE`).
+5. **Import:** *Import…* reads a snapshot file and the current PLC values and opens the comparison. Nothing is written yet.
 
 ## What is saved
 
-- The **Values** list in the toolbar chooses what is saved:
-  - TwinCAT: **All values** (every elementary variable of the global variable lists, without system lists), **Persistent** (default), **Retain** or **Persistent + Retain**. PLC# reads RETAIN variables from the source files of the PLC project (`VAR_GLOBAL RETAIN`, `VAR RETAIN`) and the instances from the PLC. The project must be known for this (VS/XAE: active file, Companion: selected project).
-  - Siemens: **All values** (every element of the selected data blocks), **Retentive** (default), **Setpoints** (variables with the "Setpoint" attribute) or **Retentive + Setpoints**.
-- The *Kind* column shows what a variable belongs to. A variable with both kinds appears only once in the table.
-- **Separate files:** With this check box set (not for *All values*), *CSV* writes one file per kind (`<Name>_Retain.csv`, `<Name>_SetPoint.csv` and so on). Existing files are only overwritten after a confirmation.
-- On import PLC# compares the kinds stored in the file, regardless of the current selection.
+- **TwinCAT:** *All values*, *Persistent* (default), *Retain* or *Persistent + Retain*. RETAIN variables are taken from the source files of the PLC project, which must be known (VS/XAE: active file, Companion: selected project).
+- **Siemens:** *All values* of the selected data blocks, *Retentive* (default), *Setpoints* or *Retentive + Setpoints*.
+- *Separate files* writes one CSV per kind (`<Name>_Retain.csv`, …).
+- The import compares the kinds stored in the file, regardless of the current selection.
 
 ## Siemens S7-1200/1500 (Companion)
 
-- **Choose the project:** The list shows all open projects of the solution, TwinCAT and TIA mixed. For a TIA project you also choose the PLC and the OPC UA connection to the CPU (created under *PLC connections*).
-- **Connect:** If the TIA project is not connected, PLC# asks first. With *Yes* it becomes the active project, is connected via Openness, and the snapshot runs afterwards.
-- **Without connection:** If all selected data blocks are in the cache of the last connection, the snapshot runs without TIA Portal (values via OPC UA). With **All values**, data blocks missing from the cache are browsed via OPC UA (every element reachable there; the type comes from the value). Otherwise, if only part is cached, PLC# asks: *Yes* connects, *No* takes the snapshot from the cache only and skips the missing data blocks (listed in the log).
-- **Data blocks:** On the left a list shows all data blocks of the PLC with their folders as in the TIA project tree, each with a check box. A folder check box selects all data blocks in it. Filter, *All* and *None* are above the list; the button at the very left of the toolbar shows or hides it. Only the selected data blocks are read. The list comes from the project tree without exports; the selection is kept per project and PLC while the Companion runs (first time: all).
-- **From TIA Portal:** With the PLC# add-in, *Back up DB values* in the context menu of data blocks or folders opens the QuickSnapshot with exactly these data blocks selected, reads all values and offers *Save as*.
-- **Where the values come from:** PLC# reads which variables are retentive from the TIA project, namely all DB members with retentivity *Retain*. It reads the values via OPC UA. The CPU needs its OPC UA server enabled, and the members must be "Accessible from HMI/OPC UA"; others are skipped and counted.
-- **File:** The CSV additionally contains `# Platform`, `# Plc` and `# Kinds` as well as the `Kind` column. A Siemens file can only be compared with a TIA project, a TwinCAT file only with a TwinCAT project.
-- Retentive bit memory is not included yet, only data blocks.
+- **Project:** choose the TIA project, the PLC and the OPC UA connection to the CPU (*PLC connections*). If the project is not connected, PLC# offers to connect via Openness.
+- **Data blocks:** the list on the left shows all DBs in their folders; only ticked DBs are read.
+- **Without TIA Portal:** if all selected DBs are in the cache of the last connection, values are read via OPC UA alone. With *All values*, missing DBs are browsed via OPC UA.
+- **From TIA Portal:** with the PLC# add-in, *Back up DB values* in the context menu of DBs or folders opens QuickSnapshot with exactly these DBs.
+- **Requirements:** CPU with OPC UA server enabled; members must be "Accessible from HMI/OPC UA" (others are skipped and counted). Retentive bit memory is not included yet.
+- Siemens files compare only with TIA projects, TwinCAT files only with TwinCAT projects.
 
 ## Comparison
 
-- Columns: tick, symbol, type, **actual** (PLC), **target** (file), status and the result of the last write.
-- Status: *Equal*, *Different*, *Symbol missing* (not persistent or no longer in the PLC), *Type changed*, *Invalid value* (the file value does not fit the type). Values are compared as values, not as text (`16#FF` equals `255`); REAL/LREAL with a relative tolerance of 1e-6.
-- *Differences only* is the default; *All* also shows equal rows. Different rows are pre-selected, other rows cannot be selected.
-- **Write selected** asks first (number of values, target, safety note) and then writes the file values once into the PLC. Afterwards the PLC is read again and compared; the result per row stays visible.
+- Columns: actual (PLC), target (file), status and result of the last write.
+- Status: *Equal*, *Different*, *Symbol missing*, *Type changed*, *Invalid value*. Values are compared as values (`16#FF` = `255`), REAL with a relative tolerance of 1e-6.
+- Different rows are pre-selected. **Write selected** asks for confirmation, writes the file values once, then reads and compares again.
 
-## Comparing snapshots
+## Comparing two snapshots
 
-- **Compare** in the toolbar compares two snapshots without the PLC: left the loaded snapshot (or a file chosen with the folder button), right a CSV file. The button between the sides swaps them.
-- The table shows status, symbol, type, the value on the left and on the right, and the comment. Status: *Different*, *Missing* (only left), *Additional* (only right), *Type changed* and *Equal*.
-- Chips with the count per status filter the table (*Equal* is off by default), plus a text filter. *Ctrl+C* copies the selected rows.
+**Compare** in the toolbar compares two CSV files without a PLC. Status: *Different*, *Missing*, *Additional*, *Type changed*, *Equal*; chips filter by status. `Ctrl+C` copies the selected rows.
 
 ## Good to know
 
-- Nothing is written without the confirmation. Only continue if the machine is in a safe state.
-- Date types (DT, DATE, TOD) are compared as text and are not written.
-- Comments of nested elements are not read; the comment column shows the comment of the symbol itself.
+- Nothing is written without confirmation. Only write when the machine is in a safe state.
+- Date types (DT, DATE, TOD) are compared as text and not written.
+- Only the symbol's own comment is shown, not those of nested elements.
 
 ---
 

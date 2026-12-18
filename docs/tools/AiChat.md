@@ -9,67 +9,55 @@
 <!-- edition: Pro | Plus the Pro tools and their results, e.g. step chains with measured step times -->
 <!-- edition: Ultimate | Plus recording and analysing signals (QuickScope) and all diagnostic data -->
 
-A simple chat with your **own** AI account: Claude, ChatGPT, Gemini or a local model. The AI gets tools from PLC#. With them it can find variables, read values, record signals and create QuickDashboards. The chat is meant for project preparation and commissioning when there is internet. With a local model it also works offline.
-
-You can also simply ask the AI how PLC# works ("How do I record with QuickScope?"). It answers from the built-in tool guides.
+A chat with your **own** AI account – Claude, ChatGPT, Gemini or a local model – that uses the PLC# tools: find variables, read values, record signals, create dashboards. It also answers questions about PLC# itself from the built-in guides ("How do I record with QuickScope?").
 
 > Edition: all (including the trial; each tool only if your edition includes the PLC# tool behind it, in the chat and over MCP) · Environment: Beckhoff TwinCAT, Siemens TIA Portal
 
 ## Requirements
 
-- An **API key** from the provider. A chat subscription (Claude Pro, ChatGPT Plus) is not enough. The provider bills the usage to your account.
-- Or a local server with an OpenAI-compatible API (Ollama, LM Studio).
+- An **API key** from the provider (a chat subscription such as Claude Pro or ChatGPT Plus is not enough; usage is billed to your account) – or a local server with an OpenAI-compatible API (Ollama, LM Studio).
+- For PLC values: the TwinCAT project of the active file (Visual Studio/XAE) or a saved ADS or OPC UA connection (Companion).
 
-## Start for free
+## Free options
 
-- **Gemini Flash:** Google AI Studio gives you a free key with a Google account and no payment method. The Flash models run in a free tier with a daily limit. In the free tier, Google may use your input to improve its products, so do not send confidential project data.
-- **Local model:** With Ollama or LM Studio, the model runs on your computer, without an account and without internet. Quality depends on the model and the computer.
-- Claude (including Haiku) and ChatGPT have no free API tier.
-- An empty chat offers both free options with one click.
-- For PLC values, a connection as in QuickDashboard:
-  - Visual Studio/XAE: the TwinCAT project of the active file.
-  - Companion: a saved ADS or OPC UA connection.
-
-## Fully offline
-
-With a local model, the AI Chat works without internet: in the plant network, on the commissioning laptop, behind the firewall. All tools, the stored data and the help run locally; nothing leaves the computer. The input then shows the green *Offline* pill.
-
-1. Install **Ollama** (ollama.com) or **LM Studio** (lmstudio.ai) while you still have internet, and load a model that can use tools, for example `ollama pull qwen2.5` (or `qwen3`, `llama3.1`, `gpt-oss`). In LM Studio, turn on the local server.
-2. In an empty chat click *Local model (offline)*, or click *Detect* in the settings. PLC# finds the server (the URL entered, Ollama on port 11434, LM Studio on port 1234), takes over its models and chooses one with tools.
-3. If a model cannot use tools, the chat says so and names suitable models. If the server does not answer, it tells you to start it.
-
-Tip: small models (7–8 B) also run without a graphics card, but they are slower and less accurate than cloud models. For long tool lists, set a larger context in Ollama (`OLLAMA_CONTEXT_LENGTH=16384`). Local agents with MCP support (such as LM Studio) can also use the PLC# tools through the MCP server.
+- **Gemini Flash:** Google AI Studio issues a free key with a daily limit. In the free tier Google may use your input, so do not send confidential project data.
+- **Local model:** Ollama or LM Studio run the model on your PC, without account or internet. Quality depends on model and hardware.
+- Claude and ChatGPT have no free API tier. An empty chat offers both free options with one click.
 
 ## How to
 
-1. **Open:** In Visual Studio/XAE, use *Extensions* → *PLC#* → *AI Chat*. In the Companion, use *Commissioning* → *AI Chat*.
-2. **Enter a key:** The gear icon opens the settings. Enter the API key for each provider you want to use. Keys are stored encrypted and only your Windows user can read them. For a local server, enter its URL, e.g. `http://localhost:11434/v1`.
-3. **Pick a model:** Choose the provider and model at the bottom of the input. They apply to the chat you are viewing and are the default for new chats. The circular arrow loads the models your key may use. You can also type a model name.
-4. **Chat:** Type your message at the bottom.
-   - `Enter` sends it; `Shift+Enter` starts a new line.
-   - Each AI tool call appears as a small line. Hover over it to see the result in the tooltip.
-   - *Stop* cancels a running answer.
-5. **Organize chats (as in CodeSnippets):**
-   - `+` creates a chat in the selected folder, or in the folder of the open chat. The trash can deletes the chat you are viewing.
-   - The folder button creates a folder with a name and a color. Right-click for subfolders, editing and deleting. When you delete a folder, its contents move up one level.
-   - Drag chats and folders onto a folder to move them. You can also reorder folders. Without dragging, use right-click › *Move to*.
-   - In each folder, the newest chat is at the top.
-   - Edit the title in the toolbar, by double-clicking, or with `F2` in the list.
-   - The box above the list filters by title, folder and text.
-   - The list button on the far left collapses and expands the list.
-6. **As a narrow side window:** Below about 560 pixels wide, the window switches layout. The list then opens over the chat when you need it and closes after you pick a chat. Provider and model are always at the bottom of the input and show short names in a narrow window.
-7. **Attach files:** Use the paperclip on the left of the input, or drag files onto the chat, to attach text files (code, TcPOU/XML, CSV, JSON, logs, up to 4 MB). The AI analyzes CSV files with numbers like a recording.
-8. **Follow-up questions:** If the AI needs more information, it asks above the input, with answers to click and/or a text field. *Skip* lets it continue without an answer.
-9. **Take over code:** Code blocks appear as a card with the language and a copy button. ST and SCL are colored like in the editor.
-10. **Quick prompt:** `Ctrl+Shift+Alt+A` opens a small speech bubble at the cursor, without the big window. Type (or speak) your prompt, `Enter` sends, and the answer appears in the bubble. At the top, *Main chat* opens the chat in the AI Chat window, the pin keeps the bubble on top, and `X` or `Esc` closes it. In the Companion you can change or turn off the shortcut under QuickCommand.
-11. **Voice input:** The microphone next to the paperclip starts dictation with Windows speech recognition (offline). Recognized sentences go into the input; check them, then send. Click again to stop. If speech recognition is missing, add the language pack with speech recognition in the Windows settings (or use `Win+H`).
-12. **Writing to the PLC:** When the AI wants to write a value, a yellow notice with the variable and value appears above the input. Only the lightning bolt writes the value. *Reject* discards it.
-13. **Connect Claude Code (MCP):**
-   1. In the settings, turn on *MCP server on*.
-   2. Click *Copy command* and run the copied command in a terminal (`claude mcp add … plcsharp …`).
-   3. Claude Code then uses the same tools while the AI Chat window is open.
+1. **Open:** *Extensions → PLC# → AI Chat* (Visual Studio/XAE) or *Commissioning → AI Chat* (Companion).
+2. **Enter a key:** the gear opens the settings. Keys are stored encrypted for your Windows user. For a local server enter its URL, e.g. `http://localhost:11434/v1`.
+3. **Pick a model:** provider and model at the bottom of the input; the circular arrow loads the available models.
+4. **Chat:** `Enter` sends, `Shift+Enter` adds a line, *Stop* cancels. Each tool call appears as a small line with its result in the tooltip.
+5. **Attach files:** paperclip or drag and drop – text files up to 4 MB (code, TcPOU/XML, CSV, JSON, logs). CSV files with numbers are analysed like recordings.
+6. **Write to the PLC:** when the AI wants to write, a yellow notice shows variable and value. Only the lightning button writes; *Reject* discards.
 
-   The server listens on `127.0.0.1` only and requires a token. *New token* revokes the old access.
+## Working with the chat
+
+- **Chats and folders:** as in CodeSnippets – `+` new chat, folders with colour, drag to move, `F2` renames, the box above the list filters. The newest chat is at the top.
+- **Follow-up questions:** the AI can ask with answers to click; *Skip* continues without.
+- **Code:** code blocks with copy button; ST and SCL are highlighted.
+- **Quick prompt:** `Ctrl+Shift+Alt+A` opens a speech bubble at the cursor; *Main chat* moves the conversation to the window.
+- **Voice input:** the microphone dictates with Windows speech recognition (offline). If it is missing, add the speech pack in the Windows settings or use `Win+H`.
+- **Narrow window:** below about 560 px the list opens on demand over the chat.
+
+## Fully offline
+
+With a local model nothing leaves your PC; the input shows a green *Offline* pill.
+
+1. Install **Ollama** or **LM Studio** and load a model with tool support, e.g. `ollama pull qwen2.5` (or `qwen3`, `llama3.1`, `gpt-oss`). In LM Studio, start the local server.
+2. Click *Local model (offline)* in an empty chat or *Detect* in the settings. PLC# finds the server (Ollama port 11434, LM Studio port 1234) and picks a model with tools.
+
+Small models (7–8 B) run without a graphics card but are slower and less accurate. For long tool lists, raise the context in Ollama (`OLLAMA_CONTEXT_LENGTH=16384`).
+
+## Claude Code (MCP)
+
+1. Turn on *MCP server on* in the settings.
+2. *Copy command* and run it in a terminal (`claude mcp add … plcsharp …`).
+3. Claude Code uses the same tools while the AI Chat window is open.
+
+The server listens on `127.0.0.1` only and requires a token; *New token* revokes the old one.
 
 ## AI tools
 
@@ -79,23 +67,23 @@ Tip: small models (7–8 B) also run without a graphics card, but they are slowe
 | `plc_find_symbols` | Search variables |
 | `plc_read` | Read current values |
 | `plc_write` | Write one value; needs your confirmation |
-| `plc_record` | Record for up to 60 s and analyse the result (min, max, mean, edges); needs Ultimate (QuickScope) |
-| `dashboard_list` / `dashboard_create` | List or create QuickDashboards; a new dashboard appears in QuickDashboard right away |
-| `plcsharp_help_list` / `_read` / `_search` | List, read and search the guides of the PLC# tools (for questions about PLC#) |
-| `plcsharp_status` | Edition, available tools, open tools and existing data |
-| `plcsharp_data_list` / `_read` / `_analyze` | Read existing results of the tools and analyze recordings |
+| `plc_record` | Record up to 60 s and analyse (min, max, mean, edges); needs Ultimate (QuickScope) |
+| `dashboard_list` / `dashboard_create` | List or create QuickDashboards |
+| `plcsharp_help_list` / `_read` / `_search` | Read and search the PLC# guides |
+| `plcsharp_status` | Edition, available and open tools, existing data |
+| `plcsharp_data_list` / `_read` / `_analyze` | Use existing tool results and analyse recordings |
 | `plcsharp_actions` / `plcsharp_run` | Start functions of open tools |
-| `ask_user` | Ask you a question, chat only |
+| `ask_user` | Ask you a question (chat only) |
 
-## Use existing data and tools
+## Existing data and tools
 
-The AI works like an assistant: it first checks what PLC# already knows and uses the functions of the tools instead of working everything out again. This saves time and cost.
+The AI first checks what PLC# already knows instead of working it out again – this saves time and cost.
 
-- **Stored results:** the EtherCAT topology read in with its online diagnosis, the last PROFINET scan (TIA Hardware), step chains with measured step times, recordings from QuickScope and from the AI, and attached files. They are kept after a restart (the latest 40).
-- **Functions of open tools:** while a tool is open, the AI can start something there, for example read the EtherCAT topology and diagnose it online briefly, start a PROFINET scan, watch step chains online for a few seconds or take over the recordings of the QuickScope project. Afterwards everything is as before (online only as long as needed).
-- **Edition:** the AI only uses what your edition includes. In the trial, the daily limits of the tools apply.
+- **Stored results** (latest 40, kept after restart): EtherCAT topology with diagnosis, last PROFINET scan, step chains with step times, QuickScope and AI recordings, attached files.
+- **Open tools:** the AI can start functions there, e.g. read the EtherCAT topology, run a PROFINET scan or watch step chains for a few seconds – online only as long as needed.
+- **Edition:** only what your edition includes; in the trial the daily limits apply.
 
 ## Notes
 
-- Whatever you share, such as variable names and values, goes to the chosen provider. With a local model, everything stays on your computer.
+- Whatever you share (e.g. variable names and values) goes to the chosen provider; with a local model everything stays on your PC.
 - Chats are stored in `%AppData%\PlcSharp\AiChat`.

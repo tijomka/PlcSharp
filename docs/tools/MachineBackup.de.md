@@ -5,7 +5,7 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](MachineBackup.md)
 <!-- summary: Bootordner einer TwinCAT-Steuerung mit einem Klick samt Prüfsummen sichern und bei Bedarf zurückspielen. -->
 
-Sichert den Stand einer TwinCAT-Steuerung mit einem Klick: das komplette Boot-Verzeichnis (Boot-Projekt, Persistent-Daten `*.bootdata`, Konfiguration) wird per ADS gelesen und mit einer Prüfsumme (SHA-256) je Datei abgelegt. Backups lassen sich vergleichen und nach Bestätigung zurückspielen.
+Sichert eine TwinCAT-Steuerung mit einem Klick: Das komplette Boot-Verzeichnis (Boot-Projekt, Persistent-Daten, Konfiguration) wird per ADS gelesen und mit einer SHA-256-Prüfsumme je Datei abgelegt. Backups lassen sich vergleichen und nach Bestätigung zurückspielen.
 
 ## So geht's (Companion)
 

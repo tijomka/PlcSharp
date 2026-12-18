@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](LibraryInventory.de.md)
 <!-- summary: Which libraries the TwinCAT PLC projects use in which version – compared across projects and with the local repository. -->
 
-Shows which libraries the TwinCAT PLC projects reference in which version, whether these versions are installed on this computer and where projects differ – for example before handing over, archiving or updating a machine. PLC# only reads the project files; nothing is changed in the projects.
+Shows which libraries the TwinCAT PLC projects use in which version, whether these versions are installed locally and where projects differ – e.g. before handing over, archiving or updating a machine. Read-only.
 
 ## How to
 

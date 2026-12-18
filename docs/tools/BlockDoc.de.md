@@ -5,7 +5,7 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](BlockDoc.md)
 <!-- summary: Lesbare Doku von Bausteinen aus dem Code erzeugen: Schnittstellentabellen, Regionen, Schrittketten und Aufrufe, als Markdown oder HTML. -->
 
-Erstellt eine Dokumentation von Funktionsbausteinen, Funktionen, Datenbausteinen und Datentypen direkt aus dem Code. Das geht für TwinCAT (POUs, DUTs, GVLs) und Siemens TIA Portal (SCL-Quellen von FB, FC, OB, DB und UDT). Am Projekt wird nichts geändert.
+Erstellt eine Dokumentation von Bausteinen und Datentypen direkt aus dem Code – TwinCAT-POUs, -DUTs und -GVLs sowie TIA-SCL-Quellen (FB, FC, OB, DB, UDT). Am Projekt wird nichts geändert.
 
 ## So geht's
 

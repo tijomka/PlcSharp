@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deklarationen &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal</title>
+<title>Deklarationen &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
 <meta name="description" content="Variablen von Baustein, GVL oder DUT als &#252;bersichtliche Tabelle bearbeiten statt im Text zu scrollen.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/DeclarationEditor.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/DeclarationEditor.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/DeclarationEditor.de.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Deklarationen &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal">
+<meta property="og:title" content="Deklarationen &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
 <meta property="og:description" content="Variablen von Baustein, GVL oder DUT als &#252;bersichtliche Tabelle bearbeiten statt im Text zu scrollen.">
 <meta property="og:url" content="https://plcsharp.dev/tools/DeclarationEditor.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
@@ -57,7 +57,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
     <article class="guide reveal">
-<p>Zeigt die Variablen des ge&#246;ffneten Bausteins (POU, Methode, GVL oder DUT) als Tabelle mit Bereichen – Eing&#228;nge, Ausg&#228;nge, Ein-/Ausg&#228;nge, Statisch, Persistent, Tempor&#228;r, Konstanten bzw. Global oder Strukturelemente. &#196;nderungen gehen sofort in den Deklarationsteil zur&#252;ck; Kommentare, Pragmas und Formatierung der anderen Zeilen bleiben unver&#228;ndert.</p>
+<p>Zeigt die Variablen des ge&#246;ffneten Bausteins, der Methode, GVL oder DUT als Tabelle nach Bereichen (Eing&#228;nge, Ausg&#228;nge, Statisch, Konstanten …). &#196;nderungen gehen sofort in die Deklaration zur&#252;ck; Kommentare, Pragmas und Formatierung der &#252;brigen Zeilen bleiben unver&#228;ndert.</p>
 <h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>&#214;ffnen:</strong> In Visual Studio bzw. der XAE Shell <em>PLC# → Beckhoff → Deklarationen</em>, in der Companion das Tool <em>Deklarationen</em>. Die Tabelle folgt dem Baustein im Editor (in der Companion dem gew&#228;hlten Abschnitt).</li><li><strong>Bearbeiten:</strong> Name, Typ, Initialwert, Adresse (<code>%I*</code>, <code>I*</code> oder <code>AT %QX0.1</code>) und Kommentar direkt in der Zelle &#228;ndern; Enter &#252;bernimmt, Esc verwirft.</li><li><strong>Hinzuf&#252;gen:</strong> <em>Variable</em> (oder Einfg) f&#252;gt im Bereich der Auswahl <code>newVar1 : BOOL</code> ein und markiert den Namen; das „+“ am Bereichskopf f&#252;gt in genau diesem Bereich ein. Fehlt der Bereich im Code (z. B. <code>VAR_IN_OUT</code>), wird er an der passenden Stelle angelegt.</li><li><strong>Verschieben:</strong> Am Griff links neben dem Namen in einen anderen Bereich oder vor eine andere Variable ziehen – Pragmas und Kommentarzeilen dar&#252;ber wandern mit. Alternativ Rechtsklick → <em>Verschieben nach</em>.</li><li><strong>L&#246;schen:</strong> Entf oder Papierkorb. Jede &#196;nderung ist ein R&#252;ckg&#228;ngig-Schritt (Kn&#246;pfe oder Strg+Z/Strg+Y au&#223;erhalb der Textfelder) und im Editor ein Einf&#252;geschritt.</li><li><strong>OPC UA:</strong> Das H&#228;kchen setzt <code>{attribute &#39;OPC.UA.DA&#39; := &#39;1&#39;}</code> &#252;ber die Variable, Abw&#228;hlen entfernt es.</li><li><strong>In den Code ziehen:</strong> Variable am Griff in einen Editor ziehen f&#252;gt den Namen ein – bei einer GVL mit <code>qualified_only</code> als <code>GVL.Variable</code>.</li><li><strong>Online (Companion):</strong> <em>Online</em> zeigt Aktualwert und eine Spalte f&#252;r vorbereitete Werte. Bei Funktionsbausteinen und Strukturen die Instanz eingeben (z. B. <code>MAIN.fbAxis</code>). <em>Einmal schreiben</em> schreibt alle vorbereiteten Werte genau einmal in die Steuerung – erst nach einer R&#252;ckfrage mit der Liste der Werte.</li><li><strong>Eingabezeile:</strong> Unten in der Tabelle <em>Variable hinzuf&#252;gen …</em> eine Zeile eintippen, z. B. <code>Lampe AT %Q0.1 : BOOL // Kontrolllampe</code>, und Enter dr&#252;cken. Eing&#228;nge (<code>%I…</code>) sind links gold markiert, Ausg&#228;nge (<code>%Q…</code>) lachsrot. Der Knopf in der Typ-Zelle erscheint beim &#220;berfahren und schl&#228;gt Typen vor.</li><li><strong>TIA Portal (Companion):</strong> Doppelklick auf einen PLC-Datentyp, einen globalen DB oder eine PLC-Variablentabelle im Projektbaum &#246;ffnet sie hier. Variablentabellen erscheinen als <code>VAR_GLOBAL</code> (Variablen mit Adresse) und <code>VAR_GLOBAL CONSTANT</code> (Anwenderkonstanten). Der gelbe Blitz speichert in TIA Portal – bei Variablentabellen erst nach einer R&#252;ckfrage mit der Liste der &#196;nderungen. <em>Online-Tabelle</em> zeigt die Aktualwerte.</li></ol>
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
@@ -73,7 +73,7 @@
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>
-      <p>7 Tage kostenlos mit allen Tools. Alle Tools laufen offline &ndash; im Anlagennetz, auf dem Service-Laptop, hinter der Firewall.</p>
+      <p>Jedes Tool 7 Tage kostenlos. Alle Tools laufen offline.</p>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
   </div>
@@ -82,7 +82,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, Inbetriebnahme, Diagnose und Instandhaltung f&uuml;r Beckhoff TwinCAT 3 und Siemens TIA Portal.</p></div>
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, Inbetriebnahme, Diagnose und Instandhaltung f&uuml;r Siemens TIA Portal und Beckhoff TwinCAT 3.</p></div>
       <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
       <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
       <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>

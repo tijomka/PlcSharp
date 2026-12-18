@@ -7,36 +7,71 @@
 <!-- edition: Free | Design dashboards and use the widget mode; online 20 × 10 s a day -->
 <!-- edition: Ultimate | Online without limit -->
 
-A small operator interface for commissioning and testing, without an HMI project. Controls such as push buttons, displays, sliders and charts are dragged from the toolbox onto a canvas, linked to PLC variables and operated online. Each dashboard can be opened as a widget in its own freely scalable window, optionally always on top.
+A small operator interface for commissioning and testing, without an HMI project: drag buttons, displays, sliders and charts onto a canvas, link them to PLC variables and operate them online – also as a scalable widget window.
 
 ## Requirements
 
-- TwinCAT via ADS (Visual Studio/XAE: the TwinCAT project of the active file; Companion: a saved ADS connection) or Siemens S7-1200/1500 via OPC UA (Companion, saved connection).
+- TwinCAT via ADS (Visual Studio/XAE: the project of the active file; Companion: a saved ADS connection) or Siemens S7-1200/1500 via OPC UA (Companion).
 
-## How it works
+## Quick start
 
-1. **Open:** In Visual Studio/XAE under *Extensions* → *PLC#* → *QuickDashboard*, in the Companion under *Commissioning* → *QuickDashboard*.
-2. **Edit:** The pencil (orange while active) switches edit mode on. The toolbox with icons, grouped into layout, display, input and charts, appears on the left, the properties on the right. Without the pencil, elements can neither be moved nor changed.
-3. **Add elements:** Drag an element from the toolbox onto the canvas or double-click it. Elements can also be dropped into a canvas or flow panel to group them.
-4. **Move and size:** Drag an element with the mouse; snaplines show edges and centres of neighbouring elements (hold Alt to move freely). While dragging, the margin becomes visible: your own tinted, the neighbours' dashed; elements snap at "own + neighbour margin" to a neighbour and at "own margin" to the edge. Eight grips (corners and sides) resize, a side only in its own direction, also with snaplines and margin distances; with nothing selected, drag the right or bottom edge of the main canvas to resize it. The arrow keys move by 1 (with Shift by 10), in a flow panel they change the order. Right-click: cut, copy, paste (`Ctrl+X`, `Ctrl+C`, `Ctrl+V`; on a free area at the mouse position), duplicate (`Ctrl+D`), *Bring to top*, *Bring forward*, *Send backward*, *Send to bottom* (`Ctrl+PgUp/PgDn`, with Shift all the way), delete (`Del`). Ctrl+click adds an element to the selection or removes it; holding Ctrl while dragging duplicates the selected elements, releasing Ctrl during the drag cancels the duplicate. Pasted elements go into the selected container or next to the selected element, offset by 12, with free names; if they stick out of the container they are moved inside. An element dragged onto a canvas or flow panel moves into it (a dashed frame shows the target), dragged onto the free area it moves out again. In VS/XAE, `Ctrl+C/X/V`, `Ctrl+Z/Y`, `Del` and `Ctrl+A` work just like in the Companion. Undo and redo with the arrow buttons in the toolbar or `Ctrl+Z` / `Ctrl+Y` (up to 100 steps per dashboard while the tool is open).
-5. **Multi-selection:** `Ctrl`- or `Shift`-click adds or removes elements, a rectangle dragged on free space selects every element it touches, `Ctrl+A` selects all. Dragging, arrow keys, duplicate and delete act on all selected elements. The properties show only the shared properties; equal values are filled in, differing ones stay empty with the hint *different*. A change applies to all selected elements.
-6. **Tabs on the right:** *Toolbox*, *Properties* and *Elements*. Drag the left edge of the side panel to make it wider or narrower; the menu button in the toolbar hides and shows it (width and state are saved). The element list shows every element with icon and name, the frontmost on top, children indented; a click selects the element and scrolls it into view, a double-click opens the properties, dragging a row above or below another changes the layer. Every element has a unique *name* (e.g. `Button1`, editable). The properties are grouped into collapsible categories *Common*, *Value*, *Appearance*, *Layout* (position X | Y and size W | H in one row each, margin and padding like WPF `4`, `4,2` or `1,2,3,4`, empty = default; like Visual Studio the arrow next to it expands *Left*, *Top*, *Right*, *Bottom*) and *Animation*. Collapsed categories stay collapsed. *Appearance* holds font size (empty = *Auto*; for gauges, tank and value display it sets the value, for charts the title), text alignment (labels, text boxes, buttons, gauges, chart and group titles), border colour, border (empty = none) and corner radius (e.g. `12` or `8,8,0,0`); for buttons and text boxes the radius also applies to their surface. With nothing selected: name, size and corner radius of the dashboard. *Animation* also holds *Enabled* and *Visible*: expressions like the animation, empty = always; they only apply online.
-7. **Controls:** besides canvas, flow panel, label, circle, gauges, charts, text box, button, slider, check box, radio button and drop-down there are *Rectangle* (area with text and `{Variable}`), *State text* (lines `condition;text`, e.g. `0;Off`, `1;Manual`, `>80;High`), *Value display* (title and large value with unit), *Tank* (level between min and max), *Numeric up/down* (step, limits) and *Toggle switch* (BOOL). Buttons and circles show a *Pictogram*: without text it sits large in the middle, with text small in front of it. The picker shows the built-in pictograms by group (control, status and alarm, plant and process, electrical, IT, general); its search box also searches the whole icon set of about 7000 symbols (e.g. `pump`, `valve`, `alarm`), `Enter` takes the result. The *Pictogram* element shows just a symbol: colour rules and the animation colour the symbol itself, e.g. a lamp green on `TRUE` and grey on `FALSE`.
-8. **Link:** Type or choose the variable in the properties, or drag a variable from an editor, the declaration, the WatchTable or TIA Portal onto the element. Limits (min/max) have a small selection on the left: *=* for a fixed value (number) or *Var* for a PLC variable from the same drop-down list; switching clears the value. Once the symbol list is loaded, known variables are tinted light green, unknown ones red (the tooltip says why). Numbers always use a point: a comma becomes a point, a second point is ignored. In a label, `{Variable}` is replaced by the actual value. Text boxes, gauges, tank and value display preview the value 0 with unit and decimals in the designer and offline (e.g. `0.00 %`, `0.0 rpm`). Charts list their variables in a table (`+` adds a row, variables can be dropped onto it). The tooltip of an element lists all linked variables, online with their actual value (`MAIN.fTemp = 61.2`).
-9. **Online:** The online switch fills all elements with actual values and ends editing. How often values are read and shown is set per dashboard under *Refresh (ms)* in the properties of the main canvas (no element selected; 50 to 10000, default 200), widgets included. Elements themselves only change colour through fixed colours, colour rules and the animation; the tooltip lists every variable used (including limits and expressions such as "Visible = {MAIN.bRun}") with actual value, result or error. Only the variable fields in the properties are tinted green or red (in the symbol list or already read online, otherwise unknown). Over OPC UA, variables are written without quotes (`DB_1.bit_1` instead of `"DB_1".bit_1`); only names with special characters keep them. Controls write immediately: a button sets a value, inverts a BOOL or acts as a push button (TRUE while pressed); a circle can do the same (function *Display only* by default); slider, check box, radio button and drop-down write when operated, the text box with `Enter` (limits are checked). The drop-down entries are a table with *Text* and *Value*: the value of the chosen entry is written (number or TRUE/FALSE as is, otherwise as text; empty = index of the entry); `+` adds an entry, `Del` on the row number or the context menu deletes it. Radio buttons with the same *Group* exclude each other, also within one canvas; selecting one makes the others of the group with their own BOOL variable and value TRUE write FALSE. **Without Ultimate** (trial, Basic, Pro) going online works 20 times a day for 10 seconds each; the connection is closed first, then a message appears.
-10. **Colours:** Background and text colour via the colour picker (palette, hex value or *Automatic*). Colour rules, one row each with condition and colour picker, e.g. `TRUE` green, `>80` red, `10..20` orange; `+` adds a rule. The circle changes its fill, the pictogram element the colour of its symbol, other elements their background or pointer.
-11. **Animation:** The *Animation* category holds a table with expression, colour and blink (steady, 250 ms, 500 ms, 1 s); `+` in the header adds a condition, `Del` on the row number or the context menu deletes it. PLC variables go without or in curly braces (needed for special characters or quotes), e.g. `MAIN.bRun AND NOT MAIN.bJog`, `{i_input_switch_on}`, `{axis_1.ActualPosition} >= 1000.0`, `{axis_1.ActualPosition} == {axis_1.HomePosition}` or `{i_switch_1} AND {i_switch_2} OR {i_switch_3}`. Allowed are `= == <> != < <= > >=`, `+ - * / MOD`, `NOT AND XOR OR`, brackets, `TRUE`/`FALSE` and quoted text. The first true row colours the background (before colour rules and the fixed colour); all blinking elements blink in step. Invalid expressions are marked red, a variable dropped on the field is inserted as `{path}`. A fixed value such as `TRUE` or `FALSE` alone is allowed too. Inside every expression field (animation, *Enabled*, *Visible*), `⋯` on the right opens the expression editor: a large field, a variable selection with *Insert*, operator buttons and a live check; the online switch in the editor reads the variables of the expression over its own connection and shows the result (TRUE/FALSE) and the actual values.
-12. **Widget mode:** The button on the right opens the dashboard as a widget: its own window containing only the canvas, shown in the taskbar. The pin at the top left toggles *Always on top*, the online switch and the X sit at the top right, flat like the MiniScope without a title bar. Drag the free background to move the window (not groups or elements), drag the border to resize it; the content scales with it (at least 100 x 100). The widget has its own connection, goes online right away with Ultimate and picks up changes from the main view immediately. The *Widget* group in the properties of the main canvas sets this per dashboard: hide the online switch or the X (then close the widget from the taskbar or with Alt+F4), and choose the pin: *Pin button* (toggle), *Always on top* or *Window* (both without a button). In the Companion, *Autostart* opens the dashboard as a widget when Windows starts, and the Companion then starts in the notification area. Widgets reopen where they were last closed.
-13. **Dashboard picker:** `Ctrl+Alt+Shift+D` lists all dashboards at the mouse pointer (like the snippet picker `Ctrl+Alt+Shift+#`); click or `Enter` opens the chosen one as a widget. In the Companion the hotkey is global and can be changed or turned off in the hotkey list.
-14. **Several dashboards and folders:** The dashboard list on the left shows all dashboards in folders (like CodeSnippets: arrow to expand and collapse, folder colour, count). A click shows the dashboard, a double-click or `F2` renames it in place (`Enter` applies, `Esc` cancels). The button at the far left of the toolbar hides and shows the list, its right edge changes the width (both are saved). Next to it: `+` new dashboard (in the selected folder), folder with plus new folder (name and colour), *Duplicate* creates a copy of the shown dashboard right behind it (`Ctrl+D` in the list), the bin deletes the dashboard or the selected folder (its content moves up one level). Dragging in the list sorts: a dashboard dropped on the upper or lower half of another goes before or after it, on a folder into it; a folder dropped on the edge of another folder goes before or after it, on its middle as a subfolder. The context menu also offers *New subfolder*, *Edit folder* (`F2`) and *Open as widget*. With no element selected, the properties show the dashboard's name and size.
-15. **Share:** *Export* saves the dashboard as a `.plcdash` file, *Import* adds such files. All dashboards are saved automatically.
+1. **Open:** *Extensions → PLC# → QuickDashboard* (Visual Studio/XAE) or *Commissioning → QuickDashboard* (Companion).
+2. **Edit:** the pencil switches edit mode on. Toolbox on the left, *Properties* and *Elements* on the right.
+3. **Add:** drag an element from the toolbox onto the canvas or double-click it.
+4. **Link:** enter a variable in the properties or drag it from an editor, the declaration, the WatchTable or TIA Portal onto the element.
+5. **Online:** the online switch shows actual values and ends editing.
+
+## Editing
+
+- **Move and size:** drag with the mouse; snaplines align to neighbours and margins (Alt moves freely). Eight grips resize. Arrow keys move by 1 (Shift: 10), in a flow panel they change the order.
+- **Select:** Ctrl/Shift+click, a rectangle on free space or `Ctrl+A`. With several elements selected, the properties show shared values; a change applies to all.
+- **Commands:** `Ctrl+X/C/V`, duplicate `Ctrl+D`, delete `Del`, layer `Ctrl+PgUp/PgDn` (with Shift: to top/bottom), undo/redo `Ctrl+Z/Y` (100 steps). Ctrl while dragging duplicates.
+- **Group:** drop an element onto a canvas or flow panel to move it inside, onto free space to move it out.
+- **Elements tab:** all elements by layer; click selects, dragging a row changes the layer.
+- **Properties:** categories *Common*, *Value*, *Appearance*, *Layout* and *Animation*. Margin and padding as in WPF (`4`, `4,2`, `1,2,3,4`), corner radius e.g. `12` or `8,8,0,0`. *Enabled* and *Visible* take expressions (online only). With nothing selected: name, size and refresh rate of the dashboard.
+
+## Elements
+
+Canvas, flow panel, label, rectangle, circle, pictogram, button, text box, check box, radio button, drop-down, slider, numeric up/down, toggle switch, gauges, tank, value display, state text (`0;Off`, `1;Manual`, `>80;High`) and charts. Under *Devices*: **web page** (Companion only) and **VNC view** (camera, scanner; view only).
+
+- Buttons and circles show a pictogram – the picker searches about 7000 symbols (e.g. `pump`, `valve`).
+- `{Variable}` in a label or rectangle is replaced by the actual value.
+- Charts list their variables in a table; variables can be dropped onto it.
+- Limits (min/max) take a fixed number (*=*) or a PLC variable (*Var*).
+
+## Online
+
+- **Refresh** per dashboard 50–10000 ms (default 200), widgets included.
+- **Writing:** a button sets a value, inverts a BOOL or acts as push button (TRUE while pressed). Slider, check box, radio button and drop-down write when operated, the text box on `Enter` (limits are checked). Drop-down entries have *Text* and *Value*.
+- Known variables are tinted green, unknown red; the tooltip shows every variable with its actual value.
+- OPC UA names are written without quotes (`DB_1.bit_1`), except names with special characters.
+- **Without Ultimate:** 20 times a day for 10 seconds each.
+
+## Colours and animation
+
+- **Colour rules:** one row per condition, e.g. `TRUE` green, `>80` red, `10..20` orange.
+- **Animation:** expression, colour and blink rate (steady, 250 ms, 500 ms, 1 s). The first true row wins. Variables plain or in braces: `MAIN.bRun AND NOT MAIN.bJog`, `{axis_1.ActualPosition} >= 1000.0`.
+- Operators: `= == <> != < <= > >=`, `+ - * / MOD`, `NOT AND XOR OR`, brackets, `TRUE`/`FALSE`, quoted text.
+- `⋯` opens the expression editor with variable selection, operators and a live online check.
+
+## Widget
+
+The widget button opens the dashboard in its own window without title bar: pin for *Always on top*, online switch and X at the top right. Drag the background to move, the border to resize – the content scales.
+
+- Per dashboard (*Widget* group): hide online switch or X, pin mode, *Autostart* with Windows (Companion).
+- `Ctrl+Alt+Shift+D` lists all dashboards at the mouse pointer and opens the chosen one as a widget.
+
+## Managing dashboards
+
+- The list on the left holds dashboards in folders: `+` new, *Duplicate* (`Ctrl+D`), `F2` rename, bin deletes. Drag to sort or move into a folder.
+- *Export* / *Import* as `.plcdash`. Everything is saved automatically.
 
 ## Notes
 
-- Push buttons are released safely (FALSE) on mouse up, when switching to another window and when going offline.
-- The dashboard is not a safety HMI: emergency stop and safety-related functions do not belong here.
-- Visual Studio/XAE supports TwinCAT via ADS only; Siemens via OPC UA in the Companion.
-- **Web page** and **VNC view** (group *Devices*) show the web interface of a device or the live screen of a VNC server (camera, scanner; view only). They connect only while the dashboard is online and end the session when it goes offline, so the device is free for other connections. The VNC password is stored encrypted for your Windows user only. Web pages are shown in the Companion only.
+- Push buttons release (FALSE) on mouse up, on window change and when going offline.
+- Not a safety HMI: emergency stop and safety functions do not belong here.
+- Visual Studio/XAE: TwinCAT via ADS only; Siemens via OPC UA in the Companion.
+- Web page and VNC view connect only while online. The VNC password is stored encrypted for your Windows user.
 
 ---
 

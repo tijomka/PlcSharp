@@ -7,7 +7,7 @@
 <!-- edition: Basic | Text snippets in VS/XAE and the Companion: folders, keys, search, insert by key in VS/XAE -->
 <!-- edition: Pro | Hotkeys directly in TIA Portal, LAD/FBD and DB snippets from TIA -->
 
-Your own library of reusable ST/SCL code blocks, sorted into coloured folders. A double-click copies a snippet to the clipboard.
+Your own library of reusable ST/SCL code blocks in coloured folders – insert by key, drag and drop or double-click.
 
 ## How to
 
@@ -16,22 +16,22 @@ Your own library of reusable ST/SCL code blocks, sorted into coloured folders. A
    - select code in the editor and drag it into the window, or
    - copy code and press `Ctrl+V` in the window, or
    - use *New snippet* in the toolbar.
-3. **Organize:** *New folder* creates a folder with a colour, *New subfolder* (context menu of a folder) creates one inside it – at any depth. Sort snippets and folders by dragging or with *Move to folder*; `Alt+↑/↓` changes the order. Dropping a folder on the middle of another folder's header moves it inside, the upper/lower edge places it before/after.
-4. **Key:** In the snippet dialog you can give a snippet a **key**, e.g. `step` (letters, digits, `_`, `-`, unique). It is shown as a `#step` badge in the list.
-5. **Copy:** Double-click or `Ctrl+C` copies the snippet to the clipboard – the entry briefly flashes green. Then paste it in the editor with `Ctrl+V`. `Enter` or the context menu insert it directly.
-6. **Search:** The search box filters by name, key and code across all folder levels. Several words must all match.
+3. **Organize:** *New folder* and *New subfolder* (any depth) with colour. Sort by dragging, with *Move to folder* or `Alt+↑/↓`.
+4. **Key:** give a snippet a unique **key**, e.g. `step` – shown as `#step` in the list.
+5. **Copy:** double-click or `Ctrl+C` copies the snippet, `Enter` inserts it directly.
+6. **Search:** filters by name, key and code across all folders; several words must all match.
 
 ## Insert by key
 
-- **Visual Studio text editor:** type `#` – the list of all snippets appears, more characters (e.g. `#st`) filter it, `Enter`/`Tab` replaces `#st` with the code (following lines get the line's indentation), `Esc` closes it. In TIA SCL files (`.scl`) and other code files use `##st`, because `#` is already taken there.
-- **In any editor in VS/XAE, including the TwinCAT ST editor:** `Ctrl+Alt+Shift+#` (*Insert Snippet by Key*; `Ctrl+Alt+Shift+/` on a US keyboard; also in the editor's context menu) opens a small picker at the cursor. Typing filters by key and name, `↑/↓` selects, `Enter` inserts, `Esc` closes. In the TwinCAT editor the snippet is pasted through the clipboard; its content is kept. `Ctrl+#` stays *Toggle Line Comment*.
-- **TwinCAT ST editor with `#`:** with the option for TwinCAT/TIA editors turned on under *Tools → Options → PLC# → Editor*, typing `#` (after a short pause) opens the same picker; the chosen snippet replaces the `#`, `Esc` keeps it. Literals like `T#5S` or `16#FF` do not trigger it.
-- **TIA Portal (Pro):** with the Companion running, `Ctrl+#` in the SCL editor opens the same picker and inserts the snippet. The hotkey is only active while TIA Portal is in the foreground and can be changed in the *QuickCommand* tool. Without Pro, copy a snippet in the Companion window and paste it in TIA with `Ctrl+V`.
+- **TIA Portal (Pro):** with the Companion running, `Ctrl+#` in the SCL editor opens a picker at the cursor and inserts the snippet (changeable in *QuickCommand*). Without Pro, copy the snippet in the Companion and paste it with `Ctrl+V`.
+- **Any editor in VS/XAE:** `Ctrl+Alt+Shift+#` (*Insert Snippet by Key*; US keyboard `Ctrl+Alt+Shift+/`) opens the picker. Type to filter, `Enter` inserts, `Esc` closes. The clipboard content is kept.
+- **Visual Studio text editor:** type `#` and the list appears; `#st` filters, `Enter`/`Tab` inserts with matching indentation. In `.scl` and other code files use `##st`.
+- **TwinCAT ST editor:** with the option under *Tools → Options → PLC# → Editor*, typing `#` opens the picker too. Literals like `T#5S` or `16#FF` do not trigger it.
 
 ## LAD, FBD and DB from TIA (Pro)
 
-- **Store:** drag selected LAD/FBD elements, whole networks or rows of a DB or interface table from TIA Portal into the Companion's snippet window – or copy them in TIA with `Ctrl+C` and press `Ctrl+V` in the window. Then give it a name, key, folder and description. Quicker: select them in TIA and press `Ctrl+Alt+Shift+C` (tool *QuickCommand*). The tree shows a *LAD/FBD*, *Network* or *DB* label; its tooltip lists the stored TIA formats.
-- **Insert:** drag the snippet from the window straight into the TIA editor. Or double-click / `Ctrl+C` and press `Ctrl+V` in TIA.
+- **Store:** drag LAD/FBD elements, networks or DB/interface rows from TIA Portal into the snippet window, or copy them with `Ctrl+C` and press `Ctrl+V` there. Faster: `Ctrl+Alt+Shift+C` in TIA (*QuickCommand*). The list marks them *LAD/FBD*, *Network* or *DB*.
+- **Insert:** drag the snippet into the TIA editor, or copy it and press `Ctrl+V` in TIA.
 - Tags, instance DBs and data types used must exist in the target project. The key picker (`#`, `Ctrl+#`) only lists text snippets.
 
 ## Keys in the window

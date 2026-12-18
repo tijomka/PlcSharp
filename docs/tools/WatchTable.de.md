@@ -5,7 +5,7 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](WatchTable.md)
 <!-- summary: Beobachtungstabelle mit Aktualwert, Min/Max, Ordnern, Kommentaren und vorbereiteten Werten – für TwinCAT und TIA. -->
 
-Eine Beobachtungstabelle für Variablen der Steuerung, in Visual Studio/XAE und in der Companion. Sie zeigt den Aktualwert mit Vorwert und Trend, Min und Max seit dem Start, Typ, Adresse und Kommentar und schreibt vorbereitete Werte auf Knopfdruck. Ordner und Kommentarzeilen gliedern lange Listen.
+Eine Beobachtungstabelle für SPS-Variablen: Aktualwert mit Vorwert und Trend, Min/Max, Typ, Adresse und Kommentar. Vorbereitete Werte werden auf Knopfdruck geschrieben; Ordner und Kommentarzeilen gliedern lange Listen.
 
 ## Voraussetzungen
 

@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](EtherCatDiagnostics.de.md)
 <!-- summary: Draws the EtherCAT line with live state and CRC errors per port, so the faulty cable is found in seconds. -->
 
-Shows the EtherCAT line of the TwinCAT project as a graphic (master → couplers → terminals, branches on port C/D, redundancy) and below it as a table. Online, every device is coloured by its state and the CRC errors per port are shown, so the faulty cable or device is found quickly.
+Shows the EtherCAT line of the TwinCAT project as a graphic (master → couplers → terminals, branches, redundancy) and as a table. Online, every device is coloured by its state and CRC errors are shown per port – so the faulty cable or device is found quickly.
 
 ## How to
 

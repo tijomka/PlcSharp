@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Declarations &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<title>Declarations &ndash; PLC# for TIA Portal and TwinCAT 3</title>
 <meta name="description" content="Edit the variables of a POU, GVL or DUT as a clear table instead of scrolling through text.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/DeclarationEditor.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/DeclarationEditor.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/DeclarationEditor.de.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Declarations &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:title" content="Declarations &ndash; PLC# for TIA Portal and TwinCAT 3">
 <meta property="og:description" content="Edit the variables of a POU, GVL or DUT as a clear table instead of scrolling through text.">
 <meta property="og:url" content="https://plcsharp.dev/tools/DeclarationEditor.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
@@ -47,7 +47,7 @@
 </section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
-    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Each edition includes everything in the editions below it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
     <div class="tiers" data-stagger>
 <div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Full feature set</p></div>
     </div>
@@ -57,7 +57,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#good-to-know">Good to know</a></nav>
     <article class="guide reveal">
-<p>Shows the variables of the open POU, method, GVL or DUT as a table with sections – inputs, outputs, in-outs, static, persistent, temporary, constants or global and structure members. Changes go straight back into the declaration; comments, pragmas and formatting of all other lines stay untouched.</p>
+<p>Shows the variables of the open POU, method, GVL or DUT as a table grouped by section (inputs, outputs, static, constants …). Changes go straight back into the declaration; comments, pragmas and formatting of other lines stay untouched.</p>
 <h2 id="how-to">How to</h2>
 <ol><li><strong>Open:</strong> In Visual Studio or the XAE Shell <em>PLC# → Beckhoff → Declarations</em>, in the Companion the <em>Declarations</em> tool. The table follows the POU in the editor (in the Companion the selected section).</li><li><strong>Edit:</strong> Change name, type, initial value, address (<code>%I*</code>, <code>I*</code> or <code>AT %QX0.1</code>) and comment directly in the cell; Enter applies, Esc discards.</li><li><strong>Add:</strong> <em>Variable</em> (or Ins) adds <code>newVar1 : BOOL</code> to the section of the selection and selects the name; the “+” on a section header adds to exactly that section. If the section is missing in the code (e.g. <code>VAR_IN_OUT</code>), it is created at the right place.</li><li><strong>Move:</strong> Drag the grip left of the name into another section or in front of another variable – pragmas and comment lines above move along. Or right-click → <em>Move to</em>.</li><li><strong>Delete:</strong> Del or the bin. Every change is one undo step (buttons or Ctrl+Z/Ctrl+Y outside the text boxes) and one paste step in the editor.</li><li><strong>OPC UA:</strong> The checkbox sets <code>{attribute &#39;OPC.UA.DA&#39; := &#39;1&#39;}</code> above the variable, unchecking removes it.</li><li><strong>Drag into code:</strong> Dragging a variable by its grip into an editor inserts the name – for a GVL with <code>qualified_only</code> as <code>GVL.Variable</code>.</li><li><strong>Online (Companion):</strong> <em>Online</em> shows the actual value and a column for prepared values. For function blocks and structures enter the instance (e.g. <code>MAIN.fbAxis</code>). <em>Write once</em> writes all prepared values exactly once into the PLC – only after a confirmation listing the values.</li><li><strong>Add row:</strong> Type a line into <em>Add variable …</em> at the bottom of the table, e.g. <code>Lamp AT %Q0.1 : BOOL // indicator</code>, and press Enter. Inputs (<code>%I…</code>) are marked gold at the left, outputs (<code>%Q…</code>) salmon. The button in the type cell appears on hover and suggests types.</li><li><strong>TIA Portal (Companion):</strong> Double-click a PLC data type, a global DB or a PLC tag table in the project tree to open it here. Tag tables appear as <code>VAR_GLOBAL</code> (tags with address) and <code>VAR_GLOBAL CONSTANT</code> (user constants). The yellow lightning button saves to TIA Portal – for tag tables only after a confirmation listing the changes. <em>Online table</em> shows the actual values.</li></ol>
 <h2 id="good-to-know">Good to know</h2>
@@ -73,7 +73,7 @@
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>
-      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the service laptop, behind the firewall.</p>
+      <p>Every tool free for 7 days. All tools work offline.</p>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
   </div>
@@ -82,7 +82,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, commissioning, diagnostics and maintenance for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, commissioning, diagnostics and maintenance for Siemens TIA Portal and Beckhoff TwinCAT 3.</p></div>
       <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
       <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
       <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>

@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](MachineBackup.de.md)
 <!-- summary: Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed. -->
 
-Backs up the state of a TwinCAT controller with one click: the complete boot folder (boot project, persistent data `*.bootdata`, configuration) is read via ADS and stored with a checksum (SHA-256) per file. Backups can be compared and, after confirmation, restored.
+Backs up a TwinCAT controller with one click: the complete boot folder (boot project, persistent data, configuration) is read via ADS and stored with a SHA-256 checksum per file. Backups can be compared and restored after confirmation.
 
 ## How to (Companion)
 

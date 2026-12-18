@@ -7,7 +7,7 @@
 <!-- edition: Free | Devices as table and topology, PROFINET scan and compare, flash, assign name and IP – also without a license -->
 <!-- edition: Pro | Create scanned devices in TIA and apply addresses -->
 
-Shows all devices and modules of the connected TIA project as a compact table: PROFINET name, IP address, inputs, outputs, article number, firmware, subnet mask, subnet, IO system, device number, slot and comment. Devices with an installed GSDML show their symbol. Only what you explicitly apply is written to the project (start addresses, scanned devices).
+All devices and modules of the connected TIA project as a compact table and topology – PROFINET name, IP address, IO addresses, article number, firmware and more – plus a PROFINET scan against the project. Only what you explicitly apply is written to the project.
 
 ## Requirements
 
@@ -15,19 +15,16 @@ Shows all devices and modules of the connected TIA project as a compact table: P
 
 ## How to
 
-1. **Open:** In the Companion under *TIA* → *TIA Hardware*.
-2. **Load:** As soon as a connection exists, the hardware is read once automatically. *Load* reads it again, e.g. after changes in TIA.
-3. **Filter:** The search box filters by device, name, IP address, PROFINET name, article number, subnet, IO system and comment. *Network only* shows only rows with an IP address. Click a column header to sort (ascending, descending, off); the funnel in the header filters just that column.
-4. **Check:** A yellow warning icon marks IP addresses and PROFINET names used by more than one device.
-5. **Topology:** The graphic shows each subnet as a bus: IO controllers and stations on top, IO devices below by device number. Click a card to select its row and vice versa. *Side view* places the graphic left of or above the table, `Ctrl`+wheel zooms.
-6. **Online:** *Online* pings all IP addresses every 3 seconds: green reachable, red not reachable, yellow duplicate IP. States are only shown while *Online* is on. The PC must be in the plant network and ICMP must not be blocked.
-7. **Share:** *CSV* exports the filtered rows (opens directly in Excel), `Ctrl+C` or the context menu copies the selected rows.
-8. **Details:** Right of the table (below it in side view) you see everything about the selected row, including the PROFINET name as converted by TIA. Drag the splitter to resize.
-9. **Context menu:** Right-click a row or card: flash the LED on/off (the device must have been found in the PROFINET scan), expand/collapse modules, copy name or IP, open the web server in the browser.
-10. **Edit addresses:** Double-click *Inputs* or *Outputs* (or press `F2`) and enter only the start byte; the end follows from the length. The hint below shows whether the range is free, who uses it and the next free byte. `Enter` stages the change (warning colour), `Esc` cancels. *Apply* pulses while changes are staged and writes them all to TIA; the arrow next to it discards them.
-11. **Expand/collapse:** The two arrow buttons expand or collapse all devices.
-12. **PROFINET scan:** The scan finds the devices in the network and then reads their plugged modules (slot, article number, state against the project); devices can be expanded. *no GSD* marks third-party devices whose device description is not installed in TIA.
-13. **Create in TIA** (Pro): In the *PROFINET scan*, select devices that are missing in the project and click *Add to TIA*; a preview shows what will be created. Scanning, comparing, flashing and assigning name/IP are free.
+1. **Open:** in the Companion under *TIA → TIA Hardware*. The hardware is read automatically once connected; *Load* reads it again.
+2. **Filter:** the search box covers device, name, IP, PROFINET name, article number, subnet and comment; *Network only* shows rows with an IP. Column headers sort and filter.
+3. **Check:** a yellow icon marks duplicate IP addresses and PROFINET names.
+4. **Topology:** each subnet as a bus, IO controllers on top, IO devices below. Card and row selection follow each other; *Side view* changes the layout, `Ctrl`+wheel zooms.
+5. **Online:** pings all IP addresses every 3 s – green reachable, red not, yellow duplicate (PC in the plant network, ICMP allowed).
+6. **Context menu:** flash LED (device found in the scan), copy name or IP, open the web server.
+7. **Edit addresses:** double-click *Inputs* or *Outputs* (or `F2`) and enter the start byte. The hint shows whether the range is free and the next free byte. *Apply* writes all staged changes to TIA.
+8. **PROFINET scan:** finds the devices in the network and reads their modules (slot, article number, state against the project). *no GSD* marks devices whose description is not installed in TIA.
+9. **Create in TIA** (Pro): select devices missing in the project and click *Add to TIA*; a preview shows what will be created.
+10. **Share:** *CSV* exports the filtered rows, `Ctrl+C` copies the selection.
 
 ## Notes
 

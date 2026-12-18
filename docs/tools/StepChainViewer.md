@@ -7,66 +7,55 @@
 <!-- edition: Pro | Step chains as a tree, dead steps, follow the active step online -->
 <!-- edition: Ultimate | Track and record several blocks at once -->
 
-Checks and shows the step chains (`CASE … OF` with step numbers) of a POU as a tree: every step with its jumps and the conditions under which they happen. Even in large POUs you quickly see how the chain flows.
+Shows the step chains (`CASE … OF` with step numbers) of a POU as a tree – every step with its jumps and their conditions – and checks them for errors. Online it follows the active step and measures the time per step.
 
 ## How to (Visual Studio, XAE Shell)
 
-1. **Open:** *PLC# → StepChain Diagnostics* (in the XAE Shell under *Tools → PLC#*).
-2. **Choose a POU:** Just open the POU in the editor – the viewer follows the active editor and updates while you type.
-3. **Read:** chain → steps → transitions `→ 20   [bStart]`. Step names come from the comment after the label, otherwise from the first condition. Resting the mouse on a step shows its whole code block.
-4. **Jump:** Click (or `Enter`) on a chain, step or transition to go to that place in the editor.
+1. **Open:** *PLC# → StepChain Diagnostics* (XAE Shell: *Tools → PLC#*).
+2. **Choose a POU:** open it in the editor – the view follows the active editor and updates while you type.
+3. **Read:** chain → steps → transitions `→ 20   [bStart]`. Step names come from the comment after the label, otherwise from the first condition; the tooltip shows the step's code.
+4. **Jump:** click or `Enter` goes to that place in the editor.
 
 ## How to (Companion)
 
-- **Just like Visual Studio:** If a POU editor is open (e.g. from the solution), the diagnostics show the step chains of the selected section – including unsaved changes. A click jumps into the editor; moving and renumbering go into the editor (`Ctrl+Z`).
-- **Without an open editor:** *Browse* selects a `.TcPOU`, `.st` or `.scl` file. For TcPOU all ST parts (methods, actions) are read; the view is rebuilt when the file is saved.
+- With an open POU editor it works as in Visual Studio, including unsaved changes.
+- Without an editor: *Browse* opens a `.TcPOU`, `.st` or `.scl` file (all ST parts of a TcPOU, refreshed on save).
+- Without a project: **`</>`** shows a code field – paste ST/SCL, e.g. a block copied from TIA Portal, and the chains appear at once.
 
-## Reorder and renumber steps
+## Reorder and renumber
 
-- **Multi-select:** `Ctrl`/`Shift` + click selects several steps.
-- **Move:** drag the selected steps to another place (a blue line shows the target) or use `Alt+↑`/`Alt+↓` or the arrow buttons. Numbers stay as they are, comment lines directly above a label move along, `ELSE` stays at the end.
-- **Case-Of Refresh** (button with the numbers): renumbers the selected steps in their order – starting at the smallest selected number, with the chain's usual increment (e.g. 10). If the chain itself is selected, the whole chain is renumbered. Jumps to these steps are updated; if a new number is already used, nothing changes.
-- **Change a number:** Click the step number (or press `F2`), type the new number, `Enter`. Jumps to the step are updated. A number that is already used is allowed; the step is then reported as duplicate. `Esc` cancels.
-- After every change, **Undo** appears at the bottom right. In Visual Studio the change goes into the editor, in the Companion directly into the file (for TcPOU only the affected ST part).
-
-## Paste code (no connection)
-
-- The **`</>`** button shows a code field below the list. Paste ST/SCL code there, e.g. an SCL block copied from TIA Portal – the step chains appear at once, without an Openness connection or an open project.
-- Clicking a step or transition marks the line in the code field; moving and renumbering change the code in the field. Clicking `</>` again hides the field and shows the active block again.
-- Recognised formats: fixed numbers (often in steps of 10), relative jumps such as `nStep := nStep + 10;` (the target is calculated) – renumbering adapts the distance and a separate variable for the next step (`nNext := 20;` … `nStep := nNext;`).
+- **Select:** `Ctrl`/`Shift`+click for several steps.
+- **Move:** drag (a blue line shows the target), `Alt+↑`/`Alt+↓` or the arrow buttons. Numbers stay; comment lines above a label move along; `ELSE` stays last.
+- **Case-Of Refresh:** renumbers the selected steps (or the whole chain) from the smallest number with the chain's usual increment, jumps included. If a new number is taken, nothing changes.
+- **Change a number:** click it or `F2`, type, `Enter`. Jumps follow.
+- **Undo** appears after every change. Changes go into the editor (Visual Studio) or directly into the file (Companion).
+- Supported: fixed numbers, relative jumps (`nStep := nStep + 10;`) and a separate next-step variable (`nNext := 20;` … `nStep := nNext;`).
 
 ## Online: active step and time per step
 
-1. Switch on **Online** (network icon) in the toolbar. PLC# only reads, it never writes.
-2. **Connection:** In Visual Studio the target of the TwinCAT project is used (ADS). In the Companion the saved PLC connections are offered (ADS or OPC UA).
-3. **Instance:** For Beckhoff, PLC# finds the instances of the POU in the symbol table, e.g. `MAIN` for a program or `MAIN.fbStation1` for a function block. If none is found, type the instance as text, e.g. `station_1` (`step` becomes `station_1.step`). For Siemens, type the instance DB, e.g. `station_1_DB` (`#step` becomes `"station_1_DB".step`), and press `Enter`. Global variables such as `"DB_Global".step` need no instance; the path read is shown in the tooltip of the chain row.
-4. The **active step** is highlighted in pastel green, also in nested chains. The chain row shows the current step number and how long it has been active (`▶ 20 · 3.2 s`).
-5. Each step shows the running or the last measured **time in step**. The tooltip shows the last, shortest, average and longest time and the number of runs. The step that was already active when going online counts from the next change on. The circular arrow button resets the times.
+1. Switch on **Online**. PLC# only reads.
+2. **Connection:** Visual Studio uses the target of the TwinCAT project (ADS); the Companion offers the saved connections (ADS or OPC UA).
+3. **Instance:** Beckhoff instances are found in the symbol table (e.g. `MAIN.fbStation1`); otherwise type it. For Siemens enter the instance DB, e.g. `station_1_DB`. Global variables need no instance.
+4. The **active step** is highlighted green; the chain row shows step and duration (`▶ 20 · 3.2 s`).
+5. Each step shows its **time in step**; the tooltip adds shortest, average, longest and number of runs. The circular arrow resets the times.
 
-## Track and record several blocks (Ultimate)
+## Several blocks at once (Ultimate)
 
-1. Switch on **Blocks** (tree icon) in the toolbar. The block overview of the project appears below the chain list; drag the divider to resize it. In Visual Studio the project is the PLC project of the active file, in the Companion the active project.
-2. Tick the **checkbox** on the left of single blocks or whole folders. The filter searches by name. The selection is saved per project.
-3. Switch on **Online**: the list now shows the step chains of all selected blocks, one group per instance (`FB_Station · MAIN.fbStation1`). For Beckhoff all instances from the symbol table are read, for Siemens all instance DBs of the FB; global step variables apply to all.
-4. Every **step change** is recorded (time, block, instance, variable, from, to, duration of the previous step). The count is shown at the bottom; the CSV icon saves the recording, the eraser clears it. After going offline the recording is kept so you can still save it.
-5. **Code:** Beckhoff blocks are always read fresh from the project when going online. For TIA the block is exported if the project is connected; otherwise the last exported state (cache) is used. Only SCL blocks can be selected.
-6. While several blocks are shown, editing is locked. Offline the list shows the block from the editor again. At most 100 step variables are read.
+1. **Blocks** shows the block overview of the project below the list.
+2. Tick blocks or whole folders (saved per project).
+3. **Online** then shows the chains of all selected blocks, one group per instance.
+4. Every **step change** is recorded (time, block, instance, from, to, duration); the CSV icon saves the recording.
+5. TIA blocks are exported if the project is connected, otherwise the last exported state is used (SCL only). At most 100 step variables; editing is locked meanwhile.
 
-## Jump colours
+## Colours and hints
 
-- Green ↓ **forward**, blue ↑ **back** (loop), grey **stays in step**, red **target missing**, yellow **relative or computed**.
-
-## Hints (yellow symbol)
-
-- **Jump to a step that does not exist** – transition shown in red.
-- **No jump leads to this step** – step shown grey and italic (the first step and jumps outside the chain, e.g. initialisation, are taken into account).
-- **Relative or computed jump** (`Step := Step + 10;`) – the target is not checked, and reachability is then not judged for the whole chain.
-- **Duplicate step number** and **missing END_CASE**.
+- Jumps: green ↓ forward, blue ↑ back, grey stays, red target missing, yellow relative or computed.
+- Hints: jump to a missing step, step no jump leads to (grey, italic), relative jump (not checked), duplicate step number, missing `END_CASE`.
 
 ## Rules
 
-- Only CASE with numeric steps (`10:`, `10, 20:`, `ELSE`) counts as a step chain. ENUM-based CASE is not shown.
-- Nested CASE appears as a child of its step (*Nested CASE* can be switched off, the choice is remembered) and never changes the outer chain.
-- Conditions are shortened; the full text is in the tooltip. For `ELSE` the negated condition is shown, e.g. `NOT (bA)`.
+- Only CASE with numeric steps (`10:`, `10, 20:`, `ELSE`) counts as a step chain; ENUM-based CASE is not shown.
+- Nested CASE appears under its step (can be switched off) and never changes the outer chain.
+- Long conditions are shortened (full text in the tooltip); `ELSE` shows the negated condition.
 
 > Edition: Pro · Environment: Beckhoff TwinCAT (ST) and Siemens TIA Portal (SCL, Companion). Online over ADS (Beckhoff) and OPC UA (Siemens, Companion).

@@ -5,7 +5,7 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](LibraryInventory.md)
 <!-- summary: Welche Bibliotheken die TwinCAT-SPS-Projekte in welcher Version verwenden – mit Abgleich über Projekte und mit dem lokalen Repository. -->
 
-Zeigt, welche Bibliotheken die TwinCAT-SPS-Projekte in welcher Version einbinden, ob diese Versionen auf diesem Rechner installiert sind und wo Projekte voneinander abweichen – zum Beispiel vor dem Übergeben, Archivieren oder Aktualisieren einer Anlage. PLC# liest nur die Projektdateien; an den Projekten wird nichts geändert.
+Zeigt, welche Bibliotheken die TwinCAT-SPS-Projekte in welcher Version einbinden, ob diese Versionen lokal installiert sind und wo Projekte abweichen – z. B. vor Übergabe, Archivierung oder Update einer Anlage. Nur lesend.
 
 ## So geht's
 

@@ -5,36 +5,36 @@
 
 ## One toolset to rule them all
 
-**Engineering, Inbetriebnahme, Diagnose und Instandhaltung für Beckhoff TwinCAT 3 und Siemens TIA Portal – in deiner IDE, neben dem TIA Portal oder eigenständig.**
+**Engineering, Inbetriebnahme, Diagnose und Instandhaltung für Siemens TIA Portal und Beckhoff TwinCAT 3.**
 
 [![Neuestes Release](https://img.shields.io/github/v/release/tijomka/PlcSharp?label=release&color=56748F)](https://github.com/tijomka/PlcSharp/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/tijomka/PlcSharp/total?color=56748F)](https://github.com/tijomka/PlcSharp/releases)
 [![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/tijomka.PlcSharp?label=VS%20Marketplace&color=56748F)](https://marketplace.visualstudio.com/items?itemName=tijomka.PlcSharp)
 [![Lizenz: EULA](https://img.shields.io/badge/Lizenz-EULA-788C9F)](EULA.md)
 
-`Offline nach Aktivierung` · `Alle Tools offline` · `Nativ und schnell` · `TwinCAT 3 + TIA Portal`
+`TIA Portal + TwinCAT 3` · `Alle Tools offline` · `Nativ und schnell`
 
 [English](README.md) · **Deutsch**
 
 </div>
 
-PLC# ist der Booster für deinen SPS-Workflow: Engineering, Inbetriebnahme, Diagnose und Instandhaltung für Beckhoff TwinCAT 3 und Siemens TIA Portal. Es ersetzt deine Engineering-Werkzeuge nicht, es ergänzt, was ihnen fehlt – integriert in **Visual Studio 2022/2026** und die **TwinCAT XAE Shell**, neben dem **TIA Portal** oder eigenständig in der **PLC# Companion**.
+PLC# ergänzt, was deinen Engineering-Werkzeugen fehlt. Die Tools funktionieren mit dem **TIA Portal** und stehen ebenso direkt in **Visual Studio 2022/2026** und der **TwinCAT XAE Shell** oder als eigenständige **PLC# Companion**-App zur Verfügung.
 
 ## Warum PLC#
 
 | | |
 |---|---|
-| 🧩 **Drei Wege, ein Toolset** | Integriert in Visual Studio und die TwinCAT XAE Shell, neben dem TIA Portal mit Tastenkürzeln und Kontextmenü oder eigenständig in der Companion auf dem Service-Laptop. Eine Lizenz für alles; den nicht genutzten Hersteller blendest du aus. |
-| ⏱️ **Routine in Sekunden erledigt** | Schrittketten neu nummerieren, IO-Verknüpfungen nachverfolgen, Anlagenzustände vergleichen, Bausteine dokumentieren: Was früher einen Nachmittag gefüllt hat, erledigen jetzt ein paar Klicks – und es bleibt mehr Zeit für die Maschine selbst. |
-| 🩺 **Diagnose direkt an der Anlage** | EtherCAT-Stränge, ADS-Routen, Zielsysteme, Schrittketten und Live-Signale direkt an der Steuerung prüfen – schnell und ohne erst das komplette Engineering-Projekt zu öffnen. |
-| 🛠️ **Auch für die Instandhaltung** | Instandhalter bauen sich eigene Dashboards und Werkzeuge für jede Anlage und behalten sie als Widget auf dem Desktop: die Werte, auf die es ankommt, auf einen Blick. |
-| 📴 **Läuft offline** | Einmal aktivieren, danach ohne Internet arbeiten – im Anlagennetz, auf dem Service-Laptop, hinter der Firewall. Jedes Tool läuft offline. Mit Verbindung wird die Lizenz im Hintergrund abgeglichen (spätestens alle 30 Tage). |
-| 🧠 **AI-Chat für tiefgehende Arbeit** | Der AI-Chat steuert alle PLC#-Tools und Analysen automatisiert – mit Zugriff auf SPS-Code und Aktualwerte – für tiefgehende Entwicklung und Diagnose. Mit deinem eigenen KI-Konto oder einem lokalen Modell (Ollama, LM Studio), immer im Rahmen deiner Edition; geschrieben wird nur nach deiner Bestätigung. |
-| 🔒 **Dein Projekt bleibt deins** | Alles läuft lokal und schnell auf deinem Rechner, auch in großen Projekten. Nur Lizenz- und Update-Prüfung gehen ins Netz (und der AI-Chat, wenn du einen Cloud-Anbieter wählst). PLC# schreibt nie ohne Rückfrage auf eine SPS. |
+| 🧩 **Eine Lizenz, beide Plattformen** | Dieselben Tools für TIA Portal und TwinCAT 3 – in der Engineering-Umgebung oder eigenständig auf dem Service-Laptop. Den nicht genutzten Hersteller blendest du aus. |
+| ⏱️ **Routine in Sekunden erledigt** | Schrittketten neu nummerieren, IO-Verknüpfungen nachverfolgen, Anlagenzustände vergleichen, Bausteine dokumentieren – mit wenigen Klicks statt in einem Nachmittag. |
+| 🩺 **Diagnose direkt an der Anlage** | EtherCAT-Stränge, ADS-Routen, Zielsysteme, Schrittketten und Live-Signale direkt an der Steuerung prüfen – ohne das Engineering-Projekt zu öffnen. |
+| 🛠️ **Auch für die Instandhaltung** | Dashboards für jede Anlage bauen und als Widget auf dem Desktop behalten – die wichtigsten Werte auf einen Blick. |
+| 📴 **Läuft offline** | Einmal aktivieren, danach ohne Internet arbeiten – im Anlagennetz oder hinter der Firewall. Mit Verbindung wird die Lizenz im Hintergrund abgeglichen (spätestens alle 30 Tage). |
+| 🧠 **AI-Chat** | Steuert alle Tools und Analysen automatisiert, mit Zugriff auf SPS-Code und Aktualwerte. Mit deinem eigenen KI-Konto oder einem lokalen Modell (Ollama, LM Studio); geschrieben wird nur nach deiner Bestätigung. |
+| 🔒 **Dein Projekt bleibt deins** | Alles läuft lokal und bleibt auch in großen Projekten schnell. Nur Lizenz- und Update-Prüfung gehen ins Netz (und der AI-Chat mit einem Cloud-Anbieter). PLC# schreibt nie ohne Bestätigung auf eine SPS. |
 
 ## Tools
 
-Drei Gruppen, je ein Satz pro Tool – jeder Name führt zu einer kurzen Anleitung.
+Jeder Name führt zu einer kurzen Anleitung.
 
 <!-- tools:start -->
 <!-- Erzeugt von tools/Update-PublicDocs.ps1 aus docs/tools - hier nicht bearbeiten. -->
@@ -81,7 +81,7 @@ Drei Gruppen, je ein Satz pro Tool – jeder Name führt zu einer kurzen Anleitu
 | [**StepChain-Diagnose**](docs/tools/StepChainViewer.de.md) | Zeigt jede Schrittkette als Baum mit Sprüngen und Bedingungen, meldet tote Schritte und zeigt online den aktiven Schritt. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**Target Inspector**](docs/tools/TargetInspector.de.md) | TwinCAT-Version, Zustand, Bootprojekt und Bibliotheksstände einer Steuerung lesen – ohne Engineering-Projekt. | ✔ |  |  | ✔ | Pro |
 | [**EtherCAT-Diagnose**](docs/tools/EtherCatDiagnostics.de.md) | Zeichnet den EtherCAT-Strang mit Live-Zustand und CRC-Fehlern je Port – das defekte Kabel ist in Sekunden gefunden. | ✔ |  | ✔ | ✔ | Ultimate |
-| [**MiniScope**](docs/tools/MiniScope.de.md) | Ein paar Variablen in ein kleines Fenster ziehen und live verfolgen – ohne Scope-Projekt. | ✔ | ✔ | ✔ | ✔ | Ultimate |
+| [**MiniScope**](docs/tools/MiniScope.de.md) | Ein paar Variablen in ein kleines Fenster im Vordergrund ziehen und live verfolgen – ohne Scope-Projekt. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**QuickScope**](docs/tools/QuickScope.de.md) | SPS-Signale über ADS oder OPC UA mit Trigger und Cursorn aufzeichnen und auswerten – direkt an der Steuerung. | ✔ | ✔ |  | ✔ | Ultimate |
 | [**Performance-Analysis**](docs/tools/PerformanceAnalysis.de.md) | Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 
@@ -99,10 +99,10 @@ Dir fehlt ein Tool? Ideen und Pläne sammeln wir in [Discussions → Ideas](http
 </div>
 
 1. `PlcSharp-Setup-X.Y.Z.exe` aus dem [neuesten Release](https://github.com/tijomka/PlcSharp/releases/latest) herunterladen und starten.
-2. Auswählen, wohin PLC# kommt (Visual Studio 2022/2026, TwinCAT XAE Shell, Companion) und welche Steuerungen du nutzt.
+2. Steuerungen und Installationsziele auswählen.
 3. Fertig. Updates erscheinen in Visual Studio und der Companion – **Jetzt aktualisieren** installiert sie in allen Umgebungen auf einmal.
 
-Das Setup ist noch nicht signiert. Zögert Windows SmartScreen, *Weitere Informationen* → *Trotzdem ausführen* wählen.
+Das Setup ist noch nicht signiert. Erscheint Windows SmartScreen, *Weitere Informationen* → *Trotzdem ausführen* wählen.
 
 **Weitere Wege zur Installation**
 
@@ -113,9 +113,9 @@ Das Setup ist noch nicht signiert. Zögert Windows SmartScreen, *Weitere Informa
 | `PlcSharp.XaeShell-X.Y.Z.zip` | TwinCAT XAE Shell | Installationsskript für gesperrte Rechner. |
 | `PlcSharp.Companion-X.Y.Z.zip` | Companion | Portabel, ohne Installation. |
 
-Alle Dateien hängen an jedem Release. Das Setup enthält alles und funktioniert auch ohne Internet – praktisch im Anlagennetz.
+Alle Dateien hängen an jedem Release. Das Setup enthält alles und installiert offline.
 
-**Voraussetzungen:** Windows 10/11 (64 Bit), .NET Framework 4.7.2 oder neuer. Visual Studio 2022 oder 2026 (Community, Professional oder Enterprise) und/oder TwinCAT 3 XAE Shell 64 Bit; für die TIA-Tools TIA Portal V20 mit Openness.
+**Voraussetzungen:** Windows 10/11 (64 Bit) mit .NET Framework 4.7.2 oder neuer. TIA-Tools: TIA Portal V20 mit Openness. Erweiterung: Visual Studio 2022/2026 (Community, Professional oder Enterprise) oder TwinCAT 3 XAE Shell (64 Bit).
 
 ## Editionen und Preise
 
@@ -125,7 +125,7 @@ Alle Dateien hängen an jedem Release. Das Setup enthält alles und funktioniert
 | Geräte | 2 | 2 | 2 |
 | Tools | Basic-Tools | Alles aus Basic, dazu die Pro-Tools | Alles aus Pro, dazu die Ultimate-Tools |
 
-Die Edition jedes Tools steht in der Tabelle oben. PLC# 7 Tage kostenlos testen – in der Testversion ist jedes Tool pro Tag begrenzt nutzbar. Abos lassen sich jederzeit im Kundenportal kündigen. Zahlung, Rechnung und Umsatzsteuer übernimmt [Dodo Payments](https://dodopayments.com) als Händler (Merchant of Record).
+Die Edition jedes Tools steht in der Tabelle oben. PLC# 7 Tage kostenlos testen, mit einem Tageslimit je Tool. Abos lassen sich jederzeit im Kundenportal kündigen. Zahlung, Rechnung und Umsatzsteuer übernimmt [Dodo Payments](https://dodopayments.com) als Händler (Merchant of Record).
 
 <div align="center">
 

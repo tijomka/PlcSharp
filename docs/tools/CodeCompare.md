@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](CodeCompare.de.md)
 <!-- summary: Compare two TwinCAT projects POU by POU, e.g. the machine on site against the office state. -->
 
-Compares two TwinCAT projects POU by POU – e.g. the state on site against the office or two series machines. The code is compared (declaration and implementation of all methods, actions and properties), not the XML: LineIds and Ids do not get in the way.
+Compares two TwinCAT projects POU by POU – e.g. the machine on site against the office state, or two series machines. It compares the code of all methods, actions and properties, not the XML, so LineIds and Ids do not get in the way.
 
 ## How to
 

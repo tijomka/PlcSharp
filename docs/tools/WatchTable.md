@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](WatchTable.de.md)
 <!-- summary: Watch table with actual value, min/max, folders, comments and prepared values – for TwinCAT and TIA. -->
 
-A watch table for PLC variables, in Visual Studio/XAE and in the Companion. It shows the actual value with its previous value and trend, min and max since the start, type, address and comment, and writes prepared values at the push of a button. Folders and comment lines structure long lists.
+A watch table for PLC variables: actual value with previous value and trend, min/max, type, address and comment. Prepared values are written at the push of a button; folders and comment lines structure long lists.
 
 ## Requirements
 

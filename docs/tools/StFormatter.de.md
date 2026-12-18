@@ -5,7 +5,7 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](StFormatter.md)
 <!-- summary: Formatiert ST und SCL einheitlich per Tastenkürzel – Einrückung, Abstände, Schreibweise, ausgerichtete Deklarationen. -->
 
-Formatiert ST-Code (TwinCAT) und SCL-Code (TIA Portal) einheitlich: Einrückung nach Blockstruktur, Leerzeichen um `:=` und Operatoren, Schlüsselwörter in einheitlicher Schreibweise und ausgerichtete Deklarationen und Zuweisungen. Geändert werden nur Leerraum und die Schreibweise von Schlüsselwörtern – Kommentare, Strings und Namen bleiben unverändert, der Code bleibt also gleich.
+Formatiert ST (TwinCAT) und SCL (TIA Portal) einheitlich: Einrückung, Leerzeichen um `:=` und Operatoren, Schreibweise der Schlüsselwörter, ausgerichtete Deklarationen und Zuweisungen. Geändert werden nur Leerraum und Schlüsselwort-Schreibweise – Kommentare, Strings und Namen bleiben unverändert.
 
 ## So geht's (Visual Studio, XAE Shell)
 

@@ -5,7 +5,7 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](CommissioningReport.md)
 <!-- summary: Maschinendaten, Checklisten und Notizen für FAT/SAT in einer Datei – und der PDF-Bericht für den Kunden mit einem Klick. -->
 
-Maschinenakte für Inbetriebnahme und Abnahme (FAT/SAT): Kopfdaten der Maschine, Checklisten aus Vorlagen und Notizen an einer Stelle – und daraus mit einem Klick ein Protokoll als PDF für den Kunden.
+Maschinenakte für Inbetriebnahme und Abnahme (FAT/SAT): Maschinendaten, Checklisten aus Vorlagen und Notizen an einer Stelle – und daraus mit einem Klick ein PDF-Protokoll für den Kunden.
 
 ## So geht's (Companion)
 

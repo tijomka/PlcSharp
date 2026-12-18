@@ -5,39 +5,50 @@
 [← Back to PLC#](../../README.md) · [Deutsch](PerformanceAnalysis.de.md)
 <!-- summary: Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart. -->
 
-An extended watch table for step chains, in Visual Studio/XAE and in the Companion. It records any number of step chains ("sequences") at the same time, measures the time of every step and the cycle time and shows the cycles per minute. The funnel chart to the right of the sequences shows the bottleneck of the machine: the narrower the channel, the fewer cycles the station manages.
+Measures any number of step chains ("sequences") at the same time: time per step, cycle time and cycles per minute. A funnel chart next to the list shows the bottleneck of the machine – the narrower the channel, the fewer cycles the station manages.
 
 ## Requirements
 
-- TwinCAT via ADS (Visual Studio/XAE: the TwinCAT project of the active file; Companion: a saved ADS connection) or Siemens S7-1200/1500 via OPC UA (Companion, saved connection).
-- One variable with the step number (whole number) per step chain. No code in the PLC is needed.
+- TwinCAT via ADS (Visual Studio/XAE: the project of the active file; Companion: a saved ADS connection) or Siemens S7-1200/1500 via OPC UA (Companion).
+- One variable with the step number per step chain. No PLC code is needed.
 
 ## How to
 
-1. **Open:** In Visual Studio/XAE under *Extensions* → *PLC#* → *Performance Analysis*, in the Companion under *Commissioning* → *Performance Analysis*.
-2. **Create an analysis:** In the list on the left (toggle at the start of the toolbar) `+` creates an analysis. The properties on the right hold name, target PLC, description, the sample time (default 50 ms) and the shift length for the projection (default 480 min). Analyses can be sorted into folders and moved with the mouse.
-3. **Add sequences:** *Sequence* adds a step chain; or drag a variable from an editor, the declaration or the TIA Portal onto the list. Enter the **step variable** in the properties of the sequence.
-4. **Set triggers:** A trigger marks a cycle, e.g. "part done". Expressions as in the QuickDashboard with variables in curly brackets, e.g. `{MAIN.fbStation.nStep} = 100` or `{MAIN.bPartDone} AND {MAIN.bAuto}`. Each rising edge of an active trigger ends a cycle. Several triggers count as OR, each counts its own edges. The check box on the left switches a trigger off. `…` at the right of the expression field opens the expression editor with variable selection and online test.
-5. **Init trigger (optional):** While it is true (e.g. `{MAIN.fbStation.nStep} = 0` or the home position), the running cycle is discarded. Faults and homing runs do not distort the cycle time. The statistics so far are kept.
-6. **Active and pauses (optional):** The *Active* expression above the init trigger switches the measurement of the sequence, e.g. `{MAIN.bMachineRunning}`: while the machine stands, the times stand still and triggers do not count; the current step is still shown. *Pauses* below the init trigger hold step and cycle time while they are true, e.g. a step waiting for another station `{MAIN.fbStation.nStep} = 40`. The time is only frozen, not reset. The check box in front of *Active* or *Init* switches the expression off without deleting it: the sequence is then always active, or a new cycle starts only with a trigger.
-7. **Online:** The online toggle reads all variables in the sample time. Every step number seen appears as a child row of the sequence with count, last and average step time and its share of the cycle. The active step is green. The sequence row shows the current step, the running cycle, the average cycle time (seconds) and the **cycles per minute** (60 s / cycle time), and *Inactive*, *Paused* or *Init* when it applies. In the properties a lamp in front of every expression shows its state (green = true, grey = false); online the settings are locked (*Locked* pill next to the title).
-8. **Average:** *Average over* in the properties of the sequence sets how many of the last cycles are averaged (default 10). Ø, cycles/min and the funnel use this value.
-9. **Find the bottleneck:** The funnel chart scrolls with the list. Its width is the rate of each sequence relative to the fastest one; the slowest is marked red, and so is its area, and it is named in the status bar with the parts per shift. The funnel toggle hides the chart.
-10. **Separate waiting from work:** In a linked line all stations run at the same rate because they wait for each other. Right-click a step row → *Step type* → *Waiting for a part* (starved) or *Waiting for removal* (blocked) marks wait steps (also online). The *Work* column then shows the shares of work, starved and blocked as a bar. Funnel and bottleneck use the **net rate** (rate without waiting): the bottleneck is the station that works the most.
-11. **Standstill:** *Standstill after* in the properties of the sequence (e.g. 30 s, 0 = off). If a work step hangs longer, it counts as a standstill: the cycle is discarded, the step time is not counted, and the row shows the *Standstill* pill. The result shows the number and duration of standstills and the availability. Wait steps never cause a standstill.
-12. **Spread and trend:** The *P95* and *σ* columns show how much cycle and step times vary (last 100 values); an outlier (above mean + 3σ) colours *Current*. *Trend* draws the course of the last values. The chart icon in the toolbar hides these columns.
-13. **Show cycles:** Right-click a sequence or step → *Show cycles…* (or the button in the result) shows the last 50 cycles with their steps. The slowest is selected; the right side shows which step made it slow.
-14. **Throughput:** The tooltip of the rate and the result show parts per hour and the projection per shift (shift length × availability).
-15. **Areas:** *Area* (folder icon) groups sequences, e.g. by plant section, also nested. Drag sequences onto the area row; the area row shows the rate of its slowest sequence. `Del` dissolves an area, the sequences are kept. `Ctrl+C`/`Ctrl+V` copies whole areas with their sequences; the copy appears right below the selected area.
-16. **Sort, rename and copy:** Reorder sequences with the mouse. `F2` or a second, slow click on the selected row renames areas, sequences, analyses and folders directly in the list (`Enter` applies, `Esc` cancels). `Ctrl+C`/`Ctrl+V` copies sequences, also into another analysis. In the list `Ctrl+D` duplicates an analysis, `Ctrl+C`/`Ctrl+V` copies it. Copies start without a measurement but keep the step types.
-17. **Share:** *Export* saves an analysis or a whole folder including the measurement as a `.plcperf` file; *Import* or dragging such a file adds it. The CSV icon saves the measurement as a table for Excel (with P95, σ, outliers, standstills and step type).
+1. **Open:** *Extensions → PLC# → Performance Analysis* (Visual Studio/XAE) or *Commissioning → Performance Analysis* (Companion).
+2. **Create an analysis:** `+` in the list on the left. Properties: name, PLC, sample time (default 50 ms) and shift length for the projection (default 480 min).
+3. **Add sequences:** *Sequence* or drag a variable onto the list, then enter the **step variable**.
+4. **Set triggers:** a trigger marks a finished cycle, e.g. `{MAIN.fbStation.nStep} = 100` or `{MAIN.bPartDone} AND {MAIN.bAuto}`. Each rising edge ends a cycle; several triggers count as OR. `…` opens the expression editor with online test.
+5. **Go online:** every step seen appears below its sequence with count, last and average time and share of the cycle; the active step is green. The sequence row shows current step, cycle time and **cycles per minute**.
+
+## Optional conditions
+
+- **Init trigger:** while true (e.g. home position), the running cycle is discarded – faults and homing do not distort the cycle time.
+- **Active:** measures only while true, e.g. `{MAIN.bMachineRunning}`.
+- **Pauses:** freeze step and cycle time while true, e.g. waiting for another station.
+- **Standstill after:** a work step hanging longer (e.g. 30 s) counts as standstill; the cycle is discarded and availability is reported.
+- The check box in front of an expression switches it off without deleting it.
+
+## Evaluating
+
+- **Average over:** number of cycles averaged (default 10) for Ø, cycles/min and funnel.
+- **Bottleneck:** the funnel shows each sequence's rate relative to the fastest; the slowest is marked red and named in the status bar with parts per shift.
+- **Waiting vs. work:** in a linked line all stations run at the same rate. Mark wait steps via right-click → *Step type* (*Waiting for a part* / *Waiting for removal*). The *Work* column then splits work, starved and blocked; the funnel uses the **net rate** without waiting.
+- **Spread:** *P95*, *σ* and *Trend* over the last 100 values; outliers (above mean + 3σ) are coloured.
+- **Show cycles…:** the last 50 cycles with their steps; the slowest is selected.
+- **Throughput:** parts per hour and per shift (shift length × availability) in the tooltip and result.
+
+## Organizing
+
+- **Areas** group sequences, also nested; the area row shows its slowest sequence.
+- `F2` renames, `Ctrl+C`/`Ctrl+V` copies sequences and areas (also into another analysis), `Ctrl+D` duplicates an analysis. Copies keep step types but no measurement.
+- *Export* / *Import* as `.plcperf` (including measurement); the CSV icon exports the table for Excel.
 
 ## Notes
 
-- The measurement is kept when going offline and when closing and is saved automatically (every 5 s while online). *Reset* clears the measurement of the analysis, the context menu that of one sequence.
-- Times are accurate to about one sample time. For very short steps reduce the sample time (from 20 ms).
-- A red warning icon on a sequence shows a missing step variable, invalid expressions, missing triggers or variables that cannot be read (tooltip).
-- It only reads, it never writes.
+- The measurement is kept offline and saved automatically (every 5 s while online). *Reset* clears it.
+- Times are accurate to about one sample time; for very short steps lower it (from 20 ms).
+- A red icon on a sequence names missing variables, invalid expressions or missing triggers.
+- Read-only: nothing is written to the PLC.
 
 ---
 

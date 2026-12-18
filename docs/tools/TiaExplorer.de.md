@@ -5,7 +5,7 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](TiaExplorer.md)
 <!-- summary: Bausteine, Datentypen und Variablen eines laufenden TIA Portals durchsuchen und SCL im schnellen Editor bearbeiten. -->
 
-Verbindet sich über TIA Openness mit einem laufenden TIA Portal und zeigt Bausteine, PLC-Datentypen und Variablen. SCL-Bausteine lassen sich im schnellen Editor bearbeiten und zurück nach TIA übertragen – inklusive Übersetzen.
+Verbindet sich über Openness mit dem TIA Portal und zeigt Bausteine, PLC-Datentypen und Variablen. SCL-Bausteine werden im schnellen Editor bearbeitet und samt Übersetzen zurück nach TIA übertragen.
 
 ## Voraussetzungen
 

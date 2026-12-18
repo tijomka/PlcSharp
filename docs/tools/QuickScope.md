@@ -5,53 +5,44 @@
 [← Back to PLC#](../../README.md) · [Deutsch](QuickScope.de.md)
 <!-- summary: Record and analyse PLC signals over ADS or OPC UA with triggers and cursors – straight from the controller. -->
 
-Record and analyse PLC variables straight from the controller, without opening the engineering project: Beckhoff over ADS, Siemens S7-1200/1500 over OPC UA.
+Records and analyses PLC variables directly from the controller, without the engineering project: Beckhoff over ADS, Siemens S7-1200/1500 over OPC UA.
 
 ## How it works
 
-1. **Open:** in the Companion under *Commissioning* → *QuickScope*. The last used project is loaded on opening.
-2. **Project and scopes:** the left side shows the project with its scopes and their recordings. *+* adds a scope; the context menu duplicates, renames (F2) and deletes (Del). Double-click the project name to rename the project.
-3. **Settings:** below the project on the left are the settings of the selected scope: PLC, sample time (ms), recording length (s), visible window while recording (s) and trigger. Another scope or an opened project shows its values. ADS below 20 ms uses notifications with PLC timestamps; OPC UA needs at least 50 ms.
-4. **Variables:** type a name into the last table row *Add variable …*: suggestions from the PLC appear like IntelliSense (OPC UA loads on the first click into the row). Arrow keys select, Enter or Tab adds to the active chart, Esc closes the list. Variables can also be dragged onto a chart, e.g. from TIA Portal, the Declaration Editor or an editor. Up to 20 variables per scope.
-5. **Charts:** the toolbar is compact: ☰ opens the project menu, next to it Record, *YT/XY*, the arrangement and *+* for another chart. The arrangement buttons arrange them stacked or side by side. *YT* shows values over time, *XY* values over an X signal (chosen in each chart's header). In the table, pick the chart and the Y axis (Y1 … Y4) per series; BOOL variables go to Y4 automatically.
-6. **Record:** *Record* starts, *Stop* ends and stores the recording in the tree. Without trigger, the last *Length* seconds are kept on a rolling basis.
-7. **Trigger:** switch on *Trigger* in the settings on the left, then choose the variable (choose a series or drag a variable onto it), condition (rises above / falls below threshold, BOOL becomes TRUE/FALSE), threshold, pre-trigger in % and mode. *Single* ends the recording after the post-trigger time; *Repeat* stores another recording on every trigger until *Stop*.
-8. **Analyse:** the *Zoom / Pan* switch sets the left mouse button: in zoom mode drag a rectangle (flat = time only, narrow = Y only), in pan mode drag the time axis (Ctrl also Y). The wheel zooms the time, Ctrl+wheel the Y axes, the right mouse button always pans, a double-click fits everything. The **timeline** below the charts shows the whole recording, the highlighted range is the visible part: drag to scroll, drag its edges to zoom, click beside it to jump. *X cursors* and *Y cursors* show two measuring cursors each (drag with the mouse); the line below the charts shows times, Δt, 1/Δt and Δy, the table the values at both cursors, Δ and min/max/mean of the visible range.
-   *Zoom back* (arrow next to Zoom/Pan) undoes the last zoom or pan step, *Reset zoom* fits everything.
-9. **Colors:** every series automatically gets a free color; click the color dot to choose another one or *Automatic* again.
-10. **Save and export:** changes and recordings are saved automatically. *Save as* exports the whole project with configuration and recordings as `*.plcscope`; *Open* loads it again. A recording can be exported as CSV (semicolon, time relative to trigger or start), and the charts copied to the clipboard as an image.
-11. **Titles and clock time:** double-click the name of a chart (*D1* …) to give it a title. The clock button next to *YT/XY* shows the time axis as date and time instead of seconds from start. *Chart* adds another chart, the red X removes one.
+1. **Open:** in the Companion under *Commissioning → QuickScope*. The last project is loaded.
+2. **Scopes:** the left side lists the project's scopes and recordings. *+* adds a scope; the context menu duplicates, renames (`F2`) and deletes.
+3. **Settings:** per scope PLC, sample time (ms), recording length (s), visible window (s) and trigger. ADS below 20 ms uses notifications with PLC timestamps; OPC UA needs at least 50 ms.
+4. **Variables:** type into the row *Add variable …* – suggestions come from the PLC; `Enter` or `Tab` adds. Or drag variables from TIA Portal, the Declaration Editor or an editor onto a chart. Up to 20 variables per scope.
+5. **Charts:** *YT* (over time) or *XY* (over an X signal), stacked or side by side, Y axes Y1–Y4 per series (BOOL goes to Y4). Double-click a chart name to give it a title; the clock button shows clock time instead of seconds.
+6. **Record:** *Record* starts, *Stop* stores the recording in the tree. Without trigger the last *Length* seconds are kept.
+7. **Trigger:** variable, condition (above/below threshold, BOOL TRUE/FALSE), threshold, pre-trigger in % and mode – *Single* stops after the post-trigger time, *Repeat* stores a recording per trigger.
+8. **Analyse:** wheel zooms time, Ctrl+wheel the Y axes, right mouse pans, double-click fits all. *Zoom/Pan* sets the left mouse button. The timeline below shows the whole recording. X and Y cursors show Δt, 1/Δt, Δy and min/max/mean of the visible range.
+9. **Save and export:** everything is saved automatically. *Save as* exports the project as `*.plcscope`; recordings export as CSV, charts copy as image.
 
 ## Computed channels
 
-Type a formula into the row *Add variable …*, e.g. `fDiff := MAIN.fActual - MAIN.fSet` or `= DERIV(MAIN.fPosition)`. The series appears as *ƒ fDiff* and is calculated from the recorded variables, live and for existing recordings.
+Type a formula into *Add variable …*, e.g. `fDiff := MAIN.fActual - MAIN.fSet` or `= DERIV(MAIN.fPosition)`. It is calculated live and for existing recordings.
 
-- Operators `+ - * / ^`, parentheses, comparisons `= <> < <= > >=` (result 1 or 0), `AND OR NOT`, numbers with a dot (`0.5`).
-- Functions: `ABS`, `SQRT`, `SIN`, `COS`, `MIN(a, b)`, `MAX(a, b)`, `DERIV(x)` (change per second), `INTEG(x)` (integral over seconds), `AVG(x, n)` (mean of the last n values), `EDGES(x)` (number of rising edges).
-- The formula's variables are recorded as well and count towards the 20 variables. Computed series do not fire the trigger and cannot be used in other formulas.
+- Operators `+ - * / ^`, comparisons `= <> < <= > >=`, `AND OR NOT`, brackets.
+- Functions: `ABS`, `SQRT`, `SIN`, `COS`, `MIN(a, b)`, `MAX(a, b)`, `DERIV(x)`, `INTEG(x)`, `AVG(x, n)`, `EDGES(x)`.
+- The formula's variables count towards the 20. Computed series cannot trigger or be used in other formulas.
 
-## Reference curve and tolerance band
+## Reference and tolerance band
 
-Right-click a good recording in the tree → *Set as reference*. Every other recording of the scope, including the running one, then shows the reference curve dashed with a tolerance band for each series. Values outside the band are marked red; the table's *Reference* column shows ✓ or ✗ with the time of the first deviation.
-
-- Recordings are aligned at the trigger, without a trigger at their start.
-- The tolerance is set in the settings on the left: ± absolute plus a percentage of the reference series' span (default 5 %).
+Right-click a good recording → *Set as reference*. Other recordings of the scope then show it dashed with a tolerance band (± absolute plus % of span, default 5 %); values outside are red, and the *Reference* column shows ✓ or ✗ with the time of the first deviation.
 
 ## Flight recorder
 
-For rare faults: switch the trigger on, choose mode *Repeat* and set under *Keep* how many recordings should stay (older ones of the run are removed). Then start *Record* and close the Companion window: it keeps running in the notification area.
-
-- The status bar shows with a red dot that the trigger is armed and how often it fired; clicking it opens QuickScope.
-- While recording, a separate tray icon with a red dot appears. With the window hidden, a balloon reports each trigger; right-click stops the recording.
+For rare faults: trigger on, mode *Repeat*, set how many recordings to *Keep*, start *Record* and close the window. QuickScope keeps recording in the notification area and reports each trigger.
 
 ## Import CSV
 
-*File › Import CSV …* reads time series from a CSV or text file as a recording: the own CSV export, an export from TwinCAT Scope View (time/value pairs per channel) or tables with a time or date column. Delimiter (`;`, tab, `,`), decimal comma and the unit of the time column (`[s]`, `[ms]` …) are detected. The recording can be shown, compared and set as reference like any other; missing channels are added to the first chart.
+*File › Import CSV …* reads the own CSV export, TwinCAT Scope View exports or any table with a time column. Delimiter, decimal comma and time unit are detected.
 
 ## Good to know
 
 - At most 1,000,000 values per variable and recording (1000 s at 1 ms).
-- While recording, connection, sampling and variables cannot be changed.
+- Connection, sampling and variables cannot be changed while recording.
 - QuickScope only reads; it never writes to the PLC.
 
 ---

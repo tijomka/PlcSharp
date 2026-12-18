@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](StFormatter.de.md)
 <!-- summary: Formats ST and SCL consistently with one hotkey – indentation, spacing, keyword case, aligned declarations. -->
 
-Formats ST code (TwinCAT) and SCL code (TIA Portal) consistently: indentation by block structure, spaces around `:=` and operators, keywords in one case, aligned declarations and assignments. Only whitespace and the case of keywords are changed – comments, strings and names stay as they are, so the code itself does not change.
+Formats ST (TwinCAT) and SCL (TIA Portal) consistently: indentation, spaces around `:=` and operators, keyword case, aligned declarations and assignments. Only whitespace and keyword case change – comments, strings and names stay as they are.
 
 ## How to (Visual Studio, XAE Shell)
 

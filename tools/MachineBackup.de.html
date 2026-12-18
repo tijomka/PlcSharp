@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Machine Backup &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal</title>
+<title>Machine Backup &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
 <meta name="description" content="Bootordner einer TwinCAT-Steuerung mit einem Klick samt Pr&#252;fsummen sichern und bei Bedarf zur&#252;ckspielen.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/MachineBackup.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/MachineBackup.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/MachineBackup.de.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Machine Backup &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal">
+<meta property="og:title" content="Machine Backup &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
 <meta property="og:description" content="Bootordner einer TwinCAT-Steuerung mit einem Klick samt Pr&#252;fsummen sichern und bei Bedarf zur&#252;ckspielen.">
 <meta property="og:url" content="https://plcsharp.dev/tools/MachineBackup.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
@@ -57,7 +57,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#zurueckspielen">Zur&#252;ckspielen</a><a href="#hinweise">Hinweise</a></nav>
     <article class="guide reveal">
-<p>Sichert den Stand einer TwinCAT-Steuerung mit einem Klick: das komplette Boot-Verzeichnis (Boot-Projekt, Persistent-Daten <code>*.bootdata</code>, Konfiguration) wird per ADS gelesen und mit einer Pr&#252;fsumme (SHA-256) je Datei abgelegt. Backups lassen sich vergleichen und nach Best&#228;tigung zur&#252;ckspielen.</p>
+<p>Sichert eine TwinCAT-Steuerung mit einem Klick: Das komplette Boot-Verzeichnis (Boot-Projekt, Persistent-Daten, Konfiguration) wird per ADS gelesen und mit einer SHA-256-Pr&#252;fsumme je Datei abgelegt. Backups lassen sich vergleichen und nach Best&#228;tigung zur&#252;ckspielen.</p>
 <h2 id="so-geht-s-companion">So geht&#39;s (Companion)</h2>
 <ol><li><strong>Steuerung:</strong> AMS Net ID eintragen (leer = lokales System) und <em>Verbinden</em> – angezeigt werden Ger&#228;t, TwinCAT-Version und Zustand. F&#252;r entfernte Steuerungen muss eine ADS-Route bestehen.</li><li><strong>Ablage w&#228;hlen:</strong> Ordner f&#252;r alle Backups, z. B. auf dem Netzlaufwerk oder in einem Git-Repository.</li><li><strong>Sichern:</strong> Optional einen Kommentar eingeben (z. B. „nach FAT“) und <em>Backup erstellen</em>. Es entsteht ein Ordner <code>JJJJ-MM-TT_HHMMSS_&lt;NetId&gt;</code> mit <code>backup.json</code> und dem Unterordner <code>Boot</code>.</li><li><strong>Vergleichen:</strong> Zwei Backups markieren (Strg+Klick) und <em>Vergleichen</em> – ge&#228;nderte, hinzugekommene und entfernte Dateien.</li><li><strong>Pr&#252;fen:</strong> Pr&#252;ft, ob die Dateien eines Backups noch zu den gespeicherten Pr&#252;fsummen passen.</li></ol>
 <h2 id="zurueckspielen">Zur&#252;ckspielen</h2>
@@ -76,7 +76,7 @@
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>
-      <p>7 Tage kostenlos mit allen Tools. Alle Tools laufen offline &ndash; im Anlagennetz, auf dem Service-Laptop, hinter der Firewall.</p>
+      <p>Jedes Tool 7 Tage kostenlos. Alle Tools laufen offline.</p>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
   </div>
@@ -85,7 +85,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, Inbetriebnahme, Diagnose und Instandhaltung f&uuml;r Beckhoff TwinCAT 3 und Siemens TIA Portal.</p></div>
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, Inbetriebnahme, Diagnose und Instandhaltung f&uuml;r Siemens TIA Portal und Beckhoff TwinCAT 3.</p></div>
       <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
       <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
       <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>

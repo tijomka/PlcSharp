@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](DeclarationEditor.de.md)
 <!-- summary: Edit the variables of a POU, GVL or DUT as a clear table instead of scrolling through text. -->
 
-Shows the variables of the open POU, method, GVL or DUT as a table with sections – inputs, outputs, in-outs, static, persistent, temporary, constants or global and structure members. Changes go straight back into the declaration; comments, pragmas and formatting of all other lines stay untouched.
+Shows the variables of the open POU, method, GVL or DUT as a table grouped by section (inputs, outputs, static, constants …). Changes go straight back into the declaration; comments, pragmas and formatting of other lines stay untouched.
 
 ## How to
 

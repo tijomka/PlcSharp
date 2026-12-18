@@ -7,7 +7,7 @@
 <!-- edition: Free | One TwinCAT or TIA project for all tools -->
 <!-- edition: Pro | Solutions with several projects, open POUs directly -->
 
-Central project selection of the Companion for Beckhoff and Siemens. The tools use the selected project directly – QuickSearch, LineId Cleaner, Target Inspector and TIA Explorer no longer ask for a folder. Remembered projects get you back in with one click the next day.
+Central project selection of the Companion for Beckhoff and Siemens. The tools work with the selected project directly – no more folder dialogs. Remembered projects are one click away the next day.
 
 ## How to (Companion)
 

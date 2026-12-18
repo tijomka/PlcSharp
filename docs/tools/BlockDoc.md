@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](BlockDoc.de.md)
 <!-- summary: Generate a readable documentation of blocks from the code: interface tables, regions, step chains and calls, as Markdown or HTML. -->
 
-Creates a documentation of function blocks, functions, data blocks and data types directly from the code. It works for TwinCAT (POUs, DUTs, GVLs) and Siemens TIA Portal (SCL sources of FB, FC, OB, DB and UDT). Nothing in the project is changed.
+Generates documentation of blocks and data types directly from the code – TwinCAT POUs, DUTs and GVLs as well as TIA SCL sources (FB, FC, OB, DB, UDT). The project is not changed.
 
 ## How to
 

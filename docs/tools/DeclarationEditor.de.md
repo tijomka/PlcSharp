@@ -5,7 +5,7 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](DeclarationEditor.md)
 <!-- summary: Variablen von Baustein, GVL oder DUT als übersichtliche Tabelle bearbeiten statt im Text zu scrollen. -->
 
-Zeigt die Variablen des geöffneten Bausteins (POU, Methode, GVL oder DUT) als Tabelle mit Bereichen – Eingänge, Ausgänge, Ein-/Ausgänge, Statisch, Persistent, Temporär, Konstanten bzw. Global oder Strukturelemente. Änderungen gehen sofort in den Deklarationsteil zurück; Kommentare, Pragmas und Formatierung der anderen Zeilen bleiben unverändert.
+Zeigt die Variablen des geöffneten Bausteins, der Methode, GVL oder DUT als Tabelle nach Bereichen (Eingänge, Ausgänge, Statisch, Konstanten …). Änderungen gehen sofort in die Deklaration zurück; Kommentare, Pragmas und Formatierung der übrigen Zeilen bleiben unverändert.
 
 ## So geht's
 

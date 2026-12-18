@@ -5,7 +5,7 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](EtherCatDiagnostics.md)
 <!-- summary: Zeichnet den EtherCAT-Strang mit Live-Zustand und CRC-Fehlern je Port – das defekte Kabel ist in Sekunden gefunden. -->
 
-Zeigt den EtherCAT-Strang des TwinCAT-Projekts als Grafik (Master → Koppler → Klemmen, Abzweige an Port C/D, Redundanz) und darunter als Tabelle. Online färbt das Tool jeden Teilnehmer nach seinem Zustand und zeigt die CRC-Fehler je Port, damit das defekte Kabel bzw. der defekte Teilnehmer schnell gefunden ist.
+Zeigt den EtherCAT-Strang des TwinCAT-Projekts als Grafik (Master → Koppler → Klemmen, Abzweige, Redundanz) und als Tabelle. Online wird jeder Teilnehmer nach Zustand gefärbt und die CRC-Fehler je Port angezeigt – so ist das defekte Kabel oder Gerät schnell gefunden.
 
 ## So geht's
 

@@ -7,7 +7,7 @@
 <!-- edition: Free | Geräte als Tabelle und Topologie, PROFINET-Scan und Abgleich, Blinken, Name und IP zuweisen – auch ohne Lizenz -->
 <!-- edition: Pro | Gescannte Geräte in TIA anlegen und Adressen übernehmen -->
 
-Zeigt alle Geräte und Baugruppen des verbundenen TIA-Projekts als kompakte Tabelle: PROFINET-Name, IP-Adresse, Eingänge, Ausgänge, Artikelnummer, Firmware, Subnetzmaske, Subnetz, IO-System, Gerätenummer, Steckplatz und Kommentar. Geräte mit installierter GSDML zeigen ihr Symbol. Ins Projekt geschrieben wird nur, was Sie ausdrücklich übernehmen (Startadressen, gescannte Geräte).
+Alle Geräte und Baugruppen des verbundenen TIA-Projekts als kompakte Tabelle und Topologie – PROFINET-Name, IP-Adresse, E/A-Adressen, Artikelnummer, Firmware und mehr – dazu ein PROFINET-Scan gegen das Projekt. Ins Projekt geschrieben wird nur, was du ausdrücklich übernimmst.
 
 ## Voraussetzungen
 
@@ -15,19 +15,16 @@ Zeigt alle Geräte und Baugruppen des verbundenen TIA-Projekts als kompakte Tabe
 
 ## So geht's
 
-1. **Öffnen:** In der Companion unter *TIA* → *TIA Hardware*.
-2. **Laden:** Sobald eine Verbindung besteht, wird die Hardware einmal automatisch gelesen. *Laden* liest sie erneut, z. B. nach Änderungen in TIA.
-3. **Filtern:** Das Suchfeld filtert nach Gerät, Name, IP-Adresse, PROFINET-Name, Artikelnummer, Subnetz, IO-System und Kommentar. *Nur Netzwerk* zeigt nur Zeilen mit IP-Adresse. Ein Klick auf einen Spaltenkopf sortiert (auf-, absteigend, aus), der Trichter im Spaltenkopf filtert nur diese Spalte.
-4. **Prüfen:** Ein gelbes Warnsymbol markiert IP-Adressen und PROFINET-Namen, die mehrere Geräte verwenden.
-5. **Topologie:** Die Grafik zeigt jedes Subnetz als Bus: IO-Controller und Stationen oben, IO-Devices darunter nach Gerätenummer. Ein Klick auf eine Karte wählt die Zeile und umgekehrt. *Seitenansicht* setzt die Grafik links neben oder über die Tabelle, `Strg`+Mausrad zoomt.
-6. **Online:** *Online* pingt alle IP-Adressen alle 3 Sekunden an: grün erreichbar, rot nicht erreichbar, gelb doppelte IP. Die Zustände erscheinen nur, solange *Online* an ist. Der PC muss im Anlagennetz sein, ICMP darf nicht gesperrt sein.
-7. **Weitergeben:** *CSV* exportiert die gefilterten Zeilen (öffnet direkt in Excel), `Strg+C` bzw. das Kontextmenü kopiert die markierten Zeilen.
-8. **Details:** Rechts neben der Tabelle (in der Seitenansicht darunter) stehen alle Angaben zur gewählten Zeile, auch der von TIA konvertierte PROFINET-Name. Der Trenner ändert die Größe.
-9. **Kontextmenü:** Rechtsklick auf eine Zeile oder Karte: LED blinken an/aus (Gerät muss im PROFINET-Scan gefunden sein), Baugruppen auf-/zuklappen, Name oder IP kopieren, Webserver im Browser öffnen.
-10. **Adressen bearbeiten:** Doppelklick in *Eingänge* oder *Ausgänge* (oder `F2`) und nur das Startbyte eingeben, das Ende ergibt sich aus der Länge. Der Hinweis darunter zeigt, ob der Bereich frei ist, wer ihn belegt und das nächste freie Byte. `Enter` merkt die Änderung vor (Warnfarbe), `Esc` bricht ab. *Übernehmen* pulsiert, solange etwas vorgemerkt ist, und schreibt alle Änderungen in TIA; der Pfeil daneben verwirft sie.
-11. **Auf-/zuklappen:** Die beiden Pfeilknöpfe klappen alle Geräte auf bzw. zu.
-12. **PROFINET-Scan:** Der Scan findet die Geräte im Netz und liest danach ihre gesteckten Baugruppen (Steckplatz, Artikelnummer, Zustand gegenüber dem Projekt); die Geräte lassen sich aufklappen. *ohne GSD* markiert Fremdgeräte, deren Gerätebeschreibung in TIA nicht installiert ist.
-13. **In TIA anlegen** (Pro): Im *PROFINET-Scan* Geräte wählen, die im Projekt fehlen, und *In TIA anlegen* klicken; eine Vorschau zeigt, was angelegt wird. Scannen, Abgleichen, Blinken und Name/IP vergeben sind kostenlos.
+1. **Öffnen:** in der Companion unter *TIA → TIA Hardware*. Die Hardware wird nach dem Verbinden automatisch gelesen; *Laden* liest sie erneut.
+2. **Filtern:** Das Suchfeld durchsucht Gerät, Name, IP, PROFINET-Name, Artikelnummer, Subnetz und Kommentar; *Nur Netzwerk* zeigt Zeilen mit IP. Spaltenköpfe sortieren und filtern.
+3. **Prüfen:** Ein gelbes Symbol markiert doppelte IP-Adressen und PROFINET-Namen.
+4. **Topologie:** jedes Subnetz als Bus, IO-Controller oben, IO-Devices darunter. Karten- und Zeilenauswahl folgen einander; *Seitenansicht* ändert die Anordnung, `Strg`+Mausrad zoomt.
+5. **Online:** pingt alle IP-Adressen alle 3 s an – grün erreichbar, rot nicht, gelb doppelt (PC im Anlagennetz, ICMP erlaubt).
+6. **Kontextmenü:** LED blinken (Gerät im Scan gefunden), Name oder IP kopieren, Webserver öffnen.
+7. **Adressen bearbeiten:** Doppelklick in *Eingänge* oder *Ausgänge* (oder `F2`) und das Startbyte eingeben. Der Hinweis zeigt, ob der Bereich frei ist, und das nächste freie Byte. *Übernehmen* schreibt alle vorgemerkten Änderungen in TIA.
+8. **PROFINET-Scan:** findet die Geräte im Netz und liest ihre Baugruppen (Steckplatz, Artikelnummer, Zustand gegenüber dem Projekt). *ohne GSD* markiert Geräte, deren Beschreibung in TIA nicht installiert ist.
+9. **In TIA anlegen** (Pro): im Projekt fehlende Geräte wählen und *In TIA anlegen* klicken; eine Vorschau zeigt, was angelegt wird.
+10. **Weitergeben:** *CSV* exportiert die gefilterten Zeilen, `Strg+C` kopiert die Auswahl.
 
 ## Hinweise
 

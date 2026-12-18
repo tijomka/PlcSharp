@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](CommissioningReport.de.md)
 <!-- summary: Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click. -->
 
-Machine file for commissioning and acceptance (FAT/SAT): machine data, checklists from templates and notes in one place – and from it, with one click, a report as PDF for the customer.
+Machine file for commissioning and acceptance (FAT/SAT): machine data, checklists from templates and notes in one place – and a PDF report for the customer in one click.
 
 ## How to (Companion)
 

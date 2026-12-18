@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EtherCAT-Diagnose &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal</title>
+<title>EtherCAT-Diagnose &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
 <meta name="description" content="Zeichnet den EtherCAT-Strang mit Live-Zustand und CRC-Fehlern je Port – das defekte Kabel ist in Sekunden gefunden.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/EtherCatDiagnostics.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/EtherCatDiagnostics.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/EtherCatDiagnostics.de.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="EtherCAT-Diagnose &ndash; PLC# f&uuml;r TwinCAT 3 und TIA Portal">
+<meta property="og:title" content="EtherCAT-Diagnose &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
 <meta property="og:description" content="Zeichnet den EtherCAT-Strang mit Live-Zustand und CRC-Fehlern je Port – das defekte Kabel ist in Sekunden gefunden.">
 <meta property="og:url" content="https://plcsharp.dev/tools/EtherCatDiagnostics.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
@@ -57,7 +57,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
     <article class="guide reveal">
-<p>Zeigt den EtherCAT-Strang des TwinCAT-Projekts als Grafik (Master → Koppler → Klemmen, Abzweige an Port C/D, Redundanz) und darunter als Tabelle. Online f&#228;rbt das Tool jeden Teilnehmer nach seinem Zustand und zeigt die CRC-Fehler je Port, damit das defekte Kabel bzw. der defekte Teilnehmer schnell gefunden ist.</p>
+<p>Zeigt den EtherCAT-Strang des TwinCAT-Projekts als Grafik (Master → Koppler → Klemmen, Abzweige, Redundanz) und als Tabelle. Online wird jeder Teilnehmer nach Zustand gef&#228;rbt und die CRC-Fehler je Port angezeigt – so ist das defekte Kabel oder Ger&#228;t schnell gefunden.</p>
 <h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>&#214;ffnen:</strong> In Visual Studio/XAE unter <em>Erweiterungen</em> → <em>PLC#</em> → <em>EtherCAT-Diagnose</em>, in der Companion unter <em>TwinCAT</em> → <em>EtherCAT-Diagnose</em>. Das Tool folgt der ge&#246;ffneten Projektmappe bzw. dem gew&#228;hlten TwinCAT-Projekt; sonst &#252;ber <em>Durchsuchen</em> eine <code>.tsproj</code> oder <code>.sln</code> w&#228;hlen.</li><li><strong>Topologie:</strong> Die Grafik entsteht aus der Projektkonfiguration (<code>.tsproj</code>/<code>.xti</code>). Was an Port B weitergeht (E-Bus), steht in derselben Zeile, Abzweige (X2 OUT, Junction) beginnen eine Zeile darunter. Zu lange Zeilen brechen nach der Breite der Ansicht um. Mehrere EtherCAT-Master: Auswahl in der Werkzeugzeile.</li><li><strong>Bedienen:</strong> Mausrad scrollt, <code>Strg</code>+Mausrad zoomt. Ein Klick auf eine Karte w&#228;hlt die Zeile in der Tabelle, ein Klick in der Tabelle markiert die Karte. Der Layout-Knopf setzt die Grafik links neben oder &#252;ber die Tabelle.</li><li><strong>Online (Companion):</strong> Die NetId des EtherCAT-Ger&#228;ts ist aus dem Projekt vorbelegt. <em>Online</em> liest jede Sekunde Zustand, Linkstatus und CRC-Z&#228;hler &#252;ber ADS (Port 0xFFFF). Farben: gr&#252;n OP, gelb SAFEOP, rot PREOP/INIT/Fehler, grau nicht vorhanden.</li><li><strong>Fehler suchen:</strong> CRC-Z&#228;hler z&#228;hlen an dem Port, an dem ein gest&#246;rter Rahmen ankommt. Steigt ein Z&#228;hler, wird die Verbindung zu diesem Port in der Grafik rot hervorgehoben; ein fehlender Link erscheint rot gestrichelt.</li><li><strong>Zur&#252;cksetzen:</strong> <em>Z&#228;hler zur&#252;cksetzen</em> fragt nach und setzt die Anzeige auf null (Bezugsstand) sowie die Lost-Frame-Z&#228;hler des Masters zur&#252;ck. Die Register der Teilnehmer bleiben unver&#228;ndert.</li><li><strong>Weitergeben:</strong> <em>CSV</em> speichert die Tabelle mit Zustand und Z&#228;hlern.</li><li><strong>LED blinken (Konfig-Modus):</strong> Teilnehmer w&#228;hlen, <em>LED blinken</em> einschalten und die Nachfrage best&#228;tigen. Der Teilnehmer wechselt mit 1 Hz zwischen BOOT und INIT, seine LEDs blinken, an der Karte blinkt ein Kreis. Ausschalten fordert den Zustand von vorher wieder an. Au&#223;erhalb des Konfig-Modus wird nichts umgeschaltet.</li></ol>
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
@@ -73,7 +73,7 @@
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>
-      <p>7 Tage kostenlos mit allen Tools. Alle Tools laufen offline &ndash; im Anlagennetz, auf dem Service-Laptop, hinter der Firewall.</p>
+      <p>Jedes Tool 7 Tage kostenlos. Alle Tools laufen offline.</p>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
   </div>
@@ -82,7 +82,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, Inbetriebnahme, Diagnose und Instandhaltung f&uuml;r Beckhoff TwinCAT 3 und Siemens TIA Portal.</p></div>
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, Inbetriebnahme, Diagnose und Instandhaltung f&uuml;r Siemens TIA Portal und Beckhoff TwinCAT 3.</p></div>
       <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
       <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
       <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>

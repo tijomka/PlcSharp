@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CodeSnippets &ndash; PLC# for TwinCAT 3 and TIA Portal</title>
+<title>CodeSnippets &ndash; PLC# for TIA Portal and TwinCAT 3</title>
 <meta name="description" content="Your own library of reusable ST/SCL blocks – insert by drag and drop, copy or hotkey.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/CodeSnippets.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CodeSnippets.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CodeSnippets.de.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CodeSnippets &ndash; PLC# for TwinCAT 3 and TIA Portal">
+<meta property="og:title" content="CodeSnippets &ndash; PLC# for TIA Portal and TwinCAT 3">
 <meta property="og:description" content="Your own library of reusable ST/SCL blocks – insert by drag and drop, copy or hotkey.">
 <meta property="og:url" content="https://plcsharp.dev/tools/CodeSnippets.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
@@ -47,7 +47,7 @@
 </section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
-    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Every edition includes everything of the editions before it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
+    <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Each edition includes everything in the editions below it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
     <div class="tiers" data-stagger>
 <div class="tier reveal"><span class="ed ed-basic">Basic</span><p>Text snippets in VS/XAE and the Companion: folders, keys, search, insert by key in VS/XAE</p></div>
 <div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Hotkeys directly in TIA Portal, LAD/FBD and DB snippets from TIA</p></div>
@@ -58,13 +58,13 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#insert-by-key">Insert by key</a><a href="#lad-fbd-and-db-from-tia-pro">LAD, FBD and DB from TIA (Pro)</a><a href="#keys-in-the-window">Keys in the window</a><a href="#good-to-know">Good to know</a></nav>
     <article class="guide reveal">
-<p>Your own library of reusable ST/SCL code blocks, sorted into coloured folders. A double-click copies a snippet to the clipboard.</p>
+<p>Your own library of reusable ST/SCL code blocks in coloured folders – insert by key, drag and drop or double-click.</p>
 <h2 id="how-to">How to</h2>
-<ol><li><strong>Open:</strong> <em>PLC# → CodeSnippets</em> (Visual Studio, XAE Shell) or in the Companion.</li><li><strong>Create:</strong></li><li>select code in the editor and drag it into the window, or</li><li>copy code and press <code>Ctrl+V</code> in the window, or</li><li>use <em>New snippet</em> in the toolbar.</li><li><strong>Organize:</strong> <em>New folder</em> creates a folder with a colour, <em>New subfolder</em> (context menu of a folder) creates one inside it – at any depth. Sort snippets and folders by dragging or with <em>Move to folder</em>; <code>Alt+↑/↓</code> changes the order. Dropping a folder on the middle of another folder&#39;s header moves it inside, the upper/lower edge places it before/after.</li><li><strong>Key:</strong> In the snippet dialog you can give a snippet a <strong>key</strong>, e.g. <code>step</code> (letters, digits, <code>_</code>, <code>-</code>, unique). It is shown as a <code>#step</code> badge in the list.</li><li><strong>Copy:</strong> Double-click or <code>Ctrl+C</code> copies the snippet to the clipboard – the entry briefly flashes green. Then paste it in the editor with <code>Ctrl+V</code>. <code>Enter</code> or the context menu insert it directly.</li><li><strong>Search:</strong> The search box filters by name, key and code across all folder levels. Several words must all match.</li></ol>
+<ol><li><strong>Open:</strong> <em>PLC# → CodeSnippets</em> (Visual Studio, XAE Shell) or in the Companion.</li><li><strong>Create:</strong></li><li>select code in the editor and drag it into the window, or</li><li>copy code and press <code>Ctrl+V</code> in the window, or</li><li>use <em>New snippet</em> in the toolbar.</li><li><strong>Organize:</strong> <em>New folder</em> and <em>New subfolder</em> (any depth) with colour. Sort by dragging, with <em>Move to folder</em> or <code>Alt+↑/↓</code>.</li><li><strong>Key:</strong> give a snippet a unique <strong>key</strong>, e.g. <code>step</code> – shown as <code>#step</code> in the list.</li><li><strong>Copy:</strong> double-click or <code>Ctrl+C</code> copies the snippet, <code>Enter</code> inserts it directly.</li><li><strong>Search:</strong> filters by name, key and code across all folders; several words must all match.</li></ol>
 <h2 id="insert-by-key">Insert by key</h2>
-<ul><li><strong>Visual Studio text editor:</strong> type <code>#</code> – the list of all snippets appears, more characters (e.g. <code>#st</code>) filter it, <code>Enter</code>/<code>Tab</code> replaces <code>#st</code> with the code (following lines get the line&#39;s indentation), <code>Esc</code> closes it. In TIA SCL files (<code>.scl</code>) and other code files use <code>##st</code>, because <code>#</code> is already taken there.</li><li><strong>In any editor in VS/XAE, including the TwinCAT ST editor:</strong> <code>Ctrl+Alt+Shift+#</code> (<em>Insert Snippet by Key</em>; <code>Ctrl+Alt+Shift+/</code> on a US keyboard; also in the editor&#39;s context menu) opens a small picker at the cursor. Typing filters by key and name, <code>↑/↓</code> selects, <code>Enter</code> inserts, <code>Esc</code> closes. In the TwinCAT editor the snippet is pasted through the clipboard; its content is kept. <code>Ctrl+#</code> stays <em>Toggle Line Comment</em>.</li><li><strong>TwinCAT ST editor with <code>#</code>:</strong> with the option for TwinCAT/TIA editors turned on under <em>Tools → Options → PLC# → Editor</em>, typing <code>#</code> (after a short pause) opens the same picker; the chosen snippet replaces the <code>#</code>, <code>Esc</code> keeps it. Literals like <code>T#5S</code> or <code>16#FF</code> do not trigger it.</li><li><strong>TIA Portal (Pro):</strong> with the Companion running, <code>Ctrl+#</code> in the SCL editor opens the same picker and inserts the snippet. The hotkey is only active while TIA Portal is in the foreground and can be changed in the <em>QuickCommand</em> tool. Without Pro, copy a snippet in the Companion window and paste it in TIA with <code>Ctrl+V</code>.</li></ul>
+<ul><li><strong>TIA Portal (Pro):</strong> with the Companion running, <code>Ctrl+#</code> in the SCL editor opens a picker at the cursor and inserts the snippet (changeable in <em>QuickCommand</em>). Without Pro, copy the snippet in the Companion and paste it with <code>Ctrl+V</code>.</li><li><strong>Any editor in VS/XAE:</strong> <code>Ctrl+Alt+Shift+#</code> (<em>Insert Snippet by Key</em>; US keyboard <code>Ctrl+Alt+Shift+/</code>) opens the picker. Type to filter, <code>Enter</code> inserts, <code>Esc</code> closes. The clipboard content is kept.</li><li><strong>Visual Studio text editor:</strong> type <code>#</code> and the list appears; <code>#st</code> filters, <code>Enter</code>/<code>Tab</code> inserts with matching indentation. In <code>.scl</code> and other code files use <code>##st</code>.</li><li><strong>TwinCAT ST editor:</strong> with the option under <em>Tools → Options → PLC# → Editor</em>, typing <code>#</code> opens the picker too. Literals like <code>T#5S</code> or <code>16#FF</code> do not trigger it.</li></ul>
 <h2 id="lad-fbd-and-db-from-tia-pro">LAD, FBD and DB from TIA (Pro)</h2>
-<ul><li><strong>Store:</strong> drag selected LAD/FBD elements, whole networks or rows of a DB or interface table from TIA Portal into the Companion&#39;s snippet window – or copy them in TIA with <code>Ctrl+C</code> and press <code>Ctrl+V</code> in the window. Then give it a name, key, folder and description. Quicker: select them in TIA and press <code>Ctrl+Alt+Shift+C</code> (tool <em>QuickCommand</em>). The tree shows a <em>LAD/FBD</em>, <em>Network</em> or <em>DB</em> label; its tooltip lists the stored TIA formats.</li><li><strong>Insert:</strong> drag the snippet from the window straight into the TIA editor. Or double-click / <code>Ctrl+C</code> and press <code>Ctrl+V</code> in TIA.</li><li>Tags, instance DBs and data types used must exist in the target project. The key picker (<code>#</code>, <code>Ctrl+#</code>) only lists text snippets.</li></ul>
+<ul><li><strong>Store:</strong> drag LAD/FBD elements, networks or DB/interface rows from TIA Portal into the snippet window, or copy them with <code>Ctrl+C</code> and press <code>Ctrl+V</code> there. Faster: <code>Ctrl+Alt+Shift+C</code> in TIA (<em>QuickCommand</em>). The list marks them <em>LAD/FBD</em>, <em>Network</em> or <em>DB</em>.</li><li><strong>Insert:</strong> drag the snippet into the TIA editor, or copy it and press <code>Ctrl+V</code> in TIA.</li><li>Tags, instance DBs and data types used must exist in the target project. The key picker (<code>#</code>, <code>Ctrl+#</code>) only lists text snippets.</li></ul>
 <h2 id="keys-in-the-window">Keys in the window</h2>
 <div class="table-wrap"><table><tr><th>Key</th><th>Action</th></tr><tr><td><code>Enter</code></td><td>Insert</td></tr><tr><td><code>Ctrl+C</code></td><td>Copy</td></tr><tr><td><code>F2</code></td><td>Edit</td></tr><tr><td><code>Del</code></td><td>Delete</td></tr><tr><td><code>Alt+↑</code> / <code>Alt+↓</code></td><td>Move up / down</td></tr><tr><td><code>Ctrl+V</code></td><td>New snippet from the clipboard</td></tr></table></div>
 <h2 id="good-to-know">Good to know</h2>
@@ -80,7 +80,7 @@
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>
-      <p>7 days free with every tool. All tools work offline &ndash; in the plant network, on the service laptop, behind the firewall.</p>
+      <p>Every tool free for 7 days. All tools work offline.</p>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
   </div>
@@ -89,7 +89,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
-      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, commissioning, diagnostics and maintenance for Beckhoff TwinCAT 3 and Siemens TIA Portal.</p></div>
+      <div><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, commissioning, diagnostics and maintenance for Siemens TIA Portal and Beckhoff TwinCAT 3.</p></div>
       <div><h4>Product</h4><a href="../index.html#tools">All tools</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">Changelog</a></div>
       <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
       <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
