@@ -3,11 +3,13 @@
 # CodeSnippets
 
 [← Back to PLC#](../../README.md) · [Deutsch](CodeSnippets.de.md)
-<!-- summary: Your own library of reusable ST/SCL blocks – insert by drag and drop, copy or hotkey. -->
+<!-- summary: Your own library of reusable code blocks for SCL (ST), FBD and LAD – insert by drag and drop, copy or hotkey. -->
 <!-- edition: Basic | Text snippets in VS/XAE and the Companion: folders, keys, search, insert by key in VS/XAE -->
 <!-- edition: Pro | Hotkeys directly in TIA Portal, LAD/FBD and DB snippets from TIA -->
 
-Your own library of reusable ST/SCL code blocks in coloured folders – insert by key, drag and drop or double-click.
+Your own library of reusable code blocks for any programming language in coloured folders – insert by key, drag and drop or double-click.
+
+**Languages:** SCL, ST, FBD, LAD, IL, C#, C++, XML, JSON and many more.
 
 ## How to
 
@@ -44,10 +46,5 @@ Your own library of reusable ST/SCL code blocks in coloured folders – insert b
 | `Del` | Delete |
 | `Alt+↑` / `Alt+↓` | Move up / down |
 | `Ctrl+V` | New snippet from the clipboard |
-
-## Good to know
-
-- Snippets are stored in `%AppData%\PlcSharp\Snippets.xml`. Use *Export*/*Import* to share them.
-- Snippets from VsPkmTools are offered for import on first start.
 
 > Edition: Basic (hotkeys directly in TIA Portal and LAD/FBD/DB snippets: Pro) · Environment: Beckhoff TwinCAT and Siemens TIA Portal

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projektmappen-Explorer &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
-<meta name="description" content="Projekt einmal w&#228;hlen – alle Tools arbeiten damit, ohne erneute Ordnerauswahl.">
+<meta name="description" content="Projekt einmal w&#228;hlen – alle Tools arbeiten damit, ohne erneute Auswahl.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/ProjectExplorer.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/ProjectExplorer.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/ProjectExplorer.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projektmappen-Explorer &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
-<meta property="og:description" content="Projekt einmal w&#228;hlen – alle Tools arbeiten damit, ohne erneute Ordnerauswahl.">
+<meta property="og:description" content="Projekt einmal w&#228;hlen – alle Tools arbeiten damit, ohne erneute Auswahl.">
 <meta property="og:url" content="https://plcsharp.dev/tools/ProjectExplorer.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programmieren</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="PerformanceAnalysis.de.html" title="Vorheriges Tool: Performance-Analysis"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Performance-Analysis</span></a><a href="CaseOfRefresh.de.html" title="N&auml;chstes Tool: Case-Of Refresh"><span>Case-Of Refresh</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="LineIdCleaner.de.html" title="Vorheriges Tool: LineId Cleaner"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>LineId Cleaner</span></a><a href="CrossReference.de.html" title="N&auml;chstes Tool: Querverweise"><span>Querverweise</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.FolderOpen"/></svg></span><h1>Projektmappen-Explorer</h1></div>
-      <p class="lead">Projekt einmal w&#228;hlen – alle Tools arbeiten damit, ohne erneute Ordnerauswahl.</p>
+      <p class="lead">Projekt einmal w&#228;hlen – alle Tools arbeiten damit, ohne erneute Auswahl.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-free">Kostenlos+</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
@@ -58,19 +58,19 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#hinweise">Hinweise</a></nav>
     <article class="guide reveal">
-<p>Zentrale Projektauswahl der Companion f&#252;r Beckhoff und Siemens. Die Tools arbeiten direkt mit dem gew&#228;hlten Projekt – ohne Ordnerdialoge. Gemerkte Projekte sind am n&#228;chsten Tag einen Klick entfernt.</p>
+<p>Zentrale Projektauswahl der Companion f&#252;r Beckhoff und Siemens. Die Tools arbeiten direkt mit dem gew&#228;hlten Projekt und den ge&#246;ffneten Bausteinen – in der Companion auch ohne Siemens TIA Portal oder Beckhoff TwinCAT XAE.</p>
 <h2 id="so-geht-s-companion">So geht&#39;s (Companion)</h2>
 <ol><li><strong>Projekt w&#228;hlen:</strong> <em>Projekt &#246;ffnen…</em> (<code>.sln</code>, <code>.tsproj</code>, <code>.plcproj</code>, TIA <code>.ap20</code> …) oder <em>Ordner…</em>. Alternativ unter <em>Laufende TIA-Instanzen</em> auf <em>&#220;bernehmen</em> klicken.</li><li><strong>Projektbaum:</strong> TwinCAT-Projekte erscheinen wie in XAE: Projektmappe → TwinCAT-Projekt → SPS-Projekt → Ordner, POUs, DUTs, GVLs, Tasks; unter einem POU seine Methoden, Aktionen und Properties. &#220;ber <em>Filtern…</em> findest du Objekte schnell; Doppelklick zeigt die Datei im Explorer.</li><li><strong>Men&#252; Projekt:</strong> &#214;ffnen, Ordner, <em>Zuletzt verwendet</em> (Rechtsklick: anheften oder aus der Liste entfernen – am Projekt wird nichts gel&#246;scht), Projekt hinzuf&#252;gen, Mappe speichern, Neu laden und Schlie&#223;en. Mappen mit mehreren Projekten gibt es ab Pro.</li><li><strong>Tools:</strong> Ge&#246;ffnete Tools folgen dem Projektwechsel sofort. Die Statusleiste zeigt das aktuelle Projekt.</li></ol>
 <h2 id="hinweise">Hinweise</h2>
-<ul><li>Der Explorer liest nur und &#228;ndert keine Projektdateien.</li><li>Bei TIA-Projekten zeigt der TIA Explorer den Inhalt (Openness); die passende TIA-Instanz und Version werden dort automatisch gew&#228;hlt.</li><li>Schreibgesch&#252;tzte TIA-Projekte &#246;ffnet TIA Portal nur mit Oberfl&#228;che: Projekt zuerst in TIA &#246;ffnen, dann <em>Verbinden</em>.</li><li>Gemerkt werden bis zu 15 Projekte, angeheftete zus&#228;tzlich.</li></ul>
+<ul><li>Der Explorer liest nur und &#228;ndert keine Projektdateien.</li><li>Bei TIA-Projekten zeigt der TIA Explorer den Inhalt – die passende TIA-Instanz und Version werden dort automatisch gew&#228;hlt.</li><li>Schreibgesch&#252;tzte TIA-Projekte &#246;ffnet TIA Portal nur mit Oberfl&#228;che: Projekt zuerst in TIA &#246;ffnen, dann <em>Verbinden</em>.</li><li>Gemerkt werden bis zu 15 Projekte, angeheftete zus&#228;tzlich.</li></ul>
     </article>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="PerformanceAnalysis.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Performance-Analysis</b></a>
-      <a class="card next" href="CaseOfRefresh.de.html"><small>N&auml;chstes Tool</small><b>Case-Of Refresh<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="LineIdCleaner.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>LineId Cleaner</b></a>
+      <a class="card next" href="CrossReference.de.html"><small>N&auml;chstes Tool</small><b>Querverweise<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>

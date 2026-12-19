@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IO Resolver &ndash; PLC# for TIA Portal and TwinCAT 3</title>
-<meta name="description" content="Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links.">
+<meta name="description" content="Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links. Link variables easily, also by byte address.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/IoResolver.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/IoResolver.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/IoResolver.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="IO Resolver &ndash; PLC# for TIA Portal and TwinCAT 3">
-<meta property="og:description" content="Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links.">
+<meta property="og:description" content="Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links. Link variables easily, also by byte address.">
 <meta property="og:url" content="https://plcsharp.dev/tools/IoResolver.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Commissioning</span></nav>
-      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="WriteJournal.html" title="Previous tool: Write Journal"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Write Journal</span></a><a href="CommissioningReport.html" title="Next tool: Commissioning Report"><span>Commissioning Report</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="CommissioningReport.html" title="Previous tool: Commissioning Report"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Commissioning Report</span></a><a href="MachineBackup.html" title="Next tool: Machine Backup"><span>Machine Backup</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Ethernet"/></svg></span><h1>IO Resolver</h1></div>
-      <p class="lead">Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links.</p>
+      <p class="lead">Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links. Link variables easily, also by byte address.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
@@ -57,7 +57,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#link">Link</a><a href="#findings">Findings</a><a href="#good-to-know">Good to know</a></nav>
     <article class="guide reveal">
-<p>Shows which terminal and channel every variable with an AT address is wired to – also when terminals are linked bit by bit to a byte array (<code>aIn AT %IB0 : ARRAY[…] OF BYTE</code>, variables at <code>AT %IX135.4</code>, addresses as in EPLAN). TwinCAT shows this nowhere as a column.</p>
+<p>Shows which terminal and channel every variable with an AT address is wired to – also when terminals are linked bit by bit to a byte array (<code>aIn AT %IB0 : ARRAY[…] OF BYTE</code>, variables at <code>AT %IX135.4</code>, addresses as in EPLAN). Terminals can be linked by a simple byte assignment, single channels as well.</p>
 <h2 id="how-to">How to</h2>
 <ol><li><strong>Project:</strong> In the Companion the tool follows the selected TwinCAT project, in Visual Studio the open solution. Otherwise click <em>Browse</em> and choose a <code>.tsproj</code>, <code>.sln</code> or <code>.plcproj</code>.</li><li><strong>Read:</strong> Reads the links from the <code>.tsproj</code> and the declarations of all GVLs and POUs. The project is not changed.</li><li><strong>Table:</strong> Variable &#183; Address &#183; Terminal &#183; Channel &#183; Comment &#183; <em>Linked to</em> (e.g. <code>.aIn[135].4</code>). The terminal tooltip shows the full device path.</li><li><strong>Filter:</strong> search for variable, address, terminal, channel or comment (several terms, e.g. <code>EL1008 s05</code>); chips for <em>All</em>, <em>Inputs</em>, <em>Outputs</em>. Click a figure (linked, not linked, duplicate, free) to show only that category.</li><li><strong>Group:</strong> <em>Byte</em> per byte of the process image, <em>Terminal</em> per terminal.</li><li><strong>Jump:</strong> Double-click or Enter opens the declaration of the variable.</li><li><strong>Export:</strong> <em>CSV</em> saves the filtered table (semicolon, for Excel).</li></ol>
 <h2 id="link">Link</h2>
@@ -73,8 +73,8 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="WriteJournal.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Write Journal</b></a>
-      <a class="card next" href="CommissioningReport.html"><small>Next tool</small><b>Commissioning Report<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="CommissioningReport.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Commissioning Report</b></a>
+      <a class="card next" href="MachineBackup.html"><small>Next tool</small><b>Machine Backup<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>

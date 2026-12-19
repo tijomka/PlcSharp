@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuickCommand &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
-<meta name="description" content="Tastenk&#252;rzel im SCL-Editor des TIA Portals: Schrittketten nummerieren, Snippets ablegen – ohne Openness.">
+<meta name="description" content="Tastenk&#252;rzel im SCL-Editor des TIA Portals, in VS und XAE: Schrittketten nummerieren, Snippets ablegen, MiniScope &#246;ffnen, Code formatieren.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/TextTransform.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TextTransform.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TextTransform.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="QuickCommand &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
-<meta property="og:description" content="Tastenk&#252;rzel im SCL-Editor des TIA Portals: Schrittketten nummerieren, Snippets ablegen – ohne Openness.">
+<meta property="og:description" content="Tastenk&#252;rzel im SCL-Editor des TIA Portals, in VS und XAE: Schrittketten nummerieren, Snippets ablegen, MiniScope &#246;ffnen, Code formatieren.">
 <meta property="og:url" content="https://plcsharp.dev/tools/TextTransform.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programmieren</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="RegionExplorer.de.html" title="Vorheriges Tool: RegionExplorer"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>RegionExplorer</span></a><a href="PouEditor.de.html" title="N&auml;chstes Tool: Baustein-Editor"><span>Baustein-Editor</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="CrossReference.de.html" title="Vorheriges Tool: Querverweise"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Querverweise</span></a><a href="QuickSearch.de.html" title="N&auml;chstes Tool: QuickSearch"><span>QuickSearch</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.LetterCase"/></svg></span><h1>QuickCommand</h1></div>
-      <p class="lead">Tastenk&#252;rzel im SCL-Editor des TIA Portals: Schrittketten nummerieren, Snippets ablegen – ohne Openness.</p>
+      <p class="lead">Tastenk&#252;rzel im SCL-Editor des TIA Portals, in VS und XAE: Schrittketten nummerieren, Snippets ablegen, MiniScope &#246;ffnen, Code formatieren.</p>
       <div class="tags"><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-basic">Basic</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
@@ -55,23 +55,25 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#alle-tastenkuerzel">Alle Tastenk&#252;rzel</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
     <article class="guide reveal">
-<p>Tastenk&#252;rzel direkt im SCL-Editor von TIA Portal – ohne Openness. Die Companion l&#228;uft daf&#252;r im Infobereich mit.</p>
+<p>Tastenk&#252;rzel direkt im TIA Portal, in TwinCAT XAE und Visual Studio. Jedes K&#252;rzel l&#228;sst sich &#228;ndern oder abschalten. F&#252;r TIA l&#228;uft die Companion im Infobereich mit; Openness ist nicht n&#246;tig.</p>
 <h2 id="so-geht-s">So geht&#39;s</h2>
-<ol><li><strong>Companion starten</strong> und <em>QuickCommand</em> &#246;ffnen. <em>Tastenk&#252;rzel aktiv</em> einschalten; jedes K&#252;rzel l&#228;sst sich zus&#228;tzlich einzeln (H&#228;kchen vor der Zeile) aus- und einschalten und &#228;ndern.</li><li>Im TIA-SCL-Editor Code markieren.</li><li>Tastenk&#252;rzel dr&#252;cken – die Markierung wird ersetzt:</li></ol>
-<div class="table-wrap"><table><tr><th>Tastenk&#252;rzel</th><th>Aktion</th></tr><tr><td><code>Strg+Alt+Umschalt+R</code></td><td>CASE-Schritte neu nummerieren (wie <em>Case-Of Refresh</em>)</td></tr><tr><td><code>Strg+Alt+Umschalt+K</code></td><td>Zeilen aus- bzw. einkommentieren (<code>//</code>)</td></tr><tr><td><code>Strg+Alt+Umschalt+C</code></td><td>Markierung als Snippet anlegen (auch FUP/KOP-Elemente und DB-Zeilen, siehe <em>CodeSnippets</em>)</td></tr></table></div>
+<ol><li><strong>Companion starten</strong> und <em>QuickCommand</em> &#246;ffnen. <em>Tastenk&#252;rzel aktiv</em> einschalten; jedes K&#252;rzel l&#228;sst sich einzeln (H&#228;kchen vor der Zeile) aus- und einschalten und &#228;ndern.</li><li>Im Editor Code markieren.</li><li>Tastenk&#252;rzel dr&#252;cken – die Markierung wird ersetzt bzw. die Aktion ausgef&#252;hrt.</li></ol>
+<h2 id="alle-tastenkuerzel">Alle Tastenk&#252;rzel</h2>
+<div class="table-wrap"><table><tr><th>Tastenk&#252;rzel</th><th>Aktion</th><th>Wo</th></tr><tr><td><code>Strg+Alt+Umschalt+R</code></td><td>CASE-Schritte neu nummerieren (<em>Case-Of Refresh</em>)</td><td>TIA (Pro), VS/XAE, Baustein-Editor</td></tr><tr><td><code>Strg+Alt+Umschalt+F</code></td><td>Markierten Code formatieren (<em>ST/SCL-Formatter</em>)</td><td>TIA, VS/XAE</td></tr><tr><td><code>Strg+Alt+Umschalt+K</code></td><td>Zeilen aus- bzw. einkommentieren (<code>//</code>)</td><td>TIA</td></tr><tr><td><code>Strg+Alt+Umschalt+C</code></td><td>Markierung als Snippet anlegen (auch FUP/KOP-Elemente und DB-Zeilen, siehe <em>CodeSnippets</em>)</td><td>TIA, VS/XAE</td></tr><tr><td><code>Strg+Alt+Umschalt+#</code></td><td>Snippet aus der Auswahl einf&#252;gen</td><td>TIA (Pro), VS/XAE, jedes Programm</td></tr><tr><td><code>Strg+Alt+Umschalt+X</code></td><td>Querverweise der Markierung (Pro, siehe unten)</td><td>TIA</td></tr><tr><td><code>Strg+Umschalt+X</code></td><td>Zeile ausschneiden</td><td>TIA (Pro)</td></tr><tr><td><code>Strg+Umschalt+V</code></td><td>Zwischenablage als Zeile oberhalb einf&#252;gen</td><td>TIA (Pro)</td></tr><tr><td><code>Strg+Alt+Umschalt+M</code></td><td>Neues <em>MiniScope</em>-Fenster &#246;ffnen</td><td>&#252;berall, VS/XAE</td></tr><tr><td><code>Strg+Alt+Umschalt+D</code></td><td><em>QuickDashboard</em>-Auswahl am Mauszeiger, &#246;ffnet das gew&#228;hlte als Widget</td><td>&#252;berall, VS/XAE</td></tr><tr><td><code>Strg+Alt+Umschalt+A</code></td><td>Schnell-Prompt des <em>AI-Chats</em> am Cursor</td><td>&#252;berall, VS/XAE</td></tr><tr><td><code>Strg+Alt+Umschalt+Q</code></td><td><em>QuickSearch</em> &#246;ffnen</td><td>VS/XAE</td></tr></table></div>
+<p>In VS/XAE lassen sich die K&#252;rzel unter <em>Extras → Optionen → Umgebung → Tastatur</em> (Befehle <code>PLC#.…</code>) &#228;ndern, in der Companion in der Liste von <em>QuickCommand</em>.</p>
 <p><strong>Querverweise (<code>Strg+Alt+Umschalt+X</code>, ab Pro):</strong> Einen Baustein, eine PLC-Variable, ein DB-Element (z. B. <code>&quot;DB_Main&quot;.Speed</code>) oder eine Adresse (<code>%I0.0</code>) markieren und das K&#252;rzel dr&#252;cken. Ein kleines Fenster am Cursor zeigt alle Verwendungsstellen mit Baustein, Stelle und Zugriff (Lesen, Schreiben, Aufruf); die Chips <em>Alle</em>, <em>Lesen</em>, <em>Schreiben</em> filtern. Enter oder Doppelklick &#246;ffnet den verwendenden Baustein in TIA (die Stelle selbst kann TIA nicht anspringen), Esc schlie&#223;t. Die Markierung bleibt unver&#228;ndert. Daf&#252;r muss die Companion mit dem TIA-Projekt verbunden sein (Rechtsklick auf das TIA-Projekt → <em>Verbinden</em>); lokale Variablen (<code>#name</code>) haben keine projektweiten Querverweise.</p>
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
-<ul><li>Die Markierung wird &#252;ber die Zwischenablage gelesen und eingef&#252;gt; der vorherige Inhalt der Zwischenablage wird danach wiederhergestellt.</li><li>Mit <code>Strg+Z</code> in TIA l&#228;sst sich die &#196;nderung r&#252;ckg&#228;ngig machen.</li><li>Beim Schlie&#223;en des Companion-Fensters l&#228;uft die App im Infobereich weiter, damit die Tastenk&#252;rzel aktiv bleiben.</li></ul>
+<ul><li>Im TIA Portal wird die Markierung &#252;ber die Zwischenablage gelesen und eingef&#252;gt; der vorherige Inhalt der Zwischenablage wird danach wiederhergestellt.</li><li>Mit <code>Strg+Z</code> in TIA l&#228;sst sich die &#196;nderung r&#252;ckg&#228;ngig machen.</li><li>Beim Schlie&#223;en des Companion-Fensters l&#228;uft die App im Infobereich weiter, damit die Tastenk&#252;rzel aktiv bleiben.</li></ul>
     </article>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="RegionExplorer.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>RegionExplorer</b></a>
-      <a class="card next" href="PouEditor.de.html"><small>N&auml;chstes Tool</small><b>Baustein-Editor<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="CrossReference.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Querverweise</b></a>
+      <a class="card next" href="QuickSearch.de.html"><small>N&auml;chstes Tool</small><b>QuickSearch<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>

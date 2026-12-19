@@ -3,9 +3,9 @@
 # IO-Resolver
 
 [← Zurück zu PLC#](../../README.de.md) · [English](IoResolver.md)
-<!-- summary: Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable hängt – auch über Byte-Arrays – und findet doppelte und fehlende Verknüpfungen. -->
+<!-- summary: Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable hängt – auch über Byte-Arrays – und findet doppelte und fehlende Verknüpfungen. Variablen einfach verknüpfen, auch per Byte-Adresse. -->
 
-Zeigt, an welcher Klemme und welchem Kanal jede Variable mit AT-Adresse hängt – auch wenn Klemmen bitweise auf ein Byte-Array verknüpft sind (`aIn AT %IB0 : ARRAY[…] OF BYTE`, Variablen auf `AT %IX135.4`, Adressen wie im EPLAN). TwinCAT zeigt das nirgends als Spalte.
+Zeigt, an welcher Klemme und welchem Kanal jede Variable mit AT-Adresse hängt – auch wenn Klemmen bitweise auf ein Byte-Array verknüpft sind (`aIn AT %IB0 : ARRAY[…] OF BYTE`, Variablen auf `AT %IX135.4`, Adressen wie im EPLAN). Klemmen lassen sich per einfacher Byte-Zuweisung verknüpfen, einzelne Kanäle ebenso.
 
 ## So geht's
 

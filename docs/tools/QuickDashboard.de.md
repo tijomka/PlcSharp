@@ -7,7 +7,7 @@
 <!-- edition: Free | Dashboards gestalten und Widget-Mode nutzen; online 20 × 10 s am Tag -->
 <!-- edition: Ultimate | Online ohne Begrenzung -->
 
-Eine kleine Bedienoberfläche für Inbetriebnahme und Test, ohne HMI-Projekt: Taster, Anzeigen, Slider und Diagramme auf eine Fläche ziehen, mit SPS-Variablen verknüpfen und online bedienen – auch als skalierbares Widget-Fenster.
+Eine kleine Bedienoberfläche für Inbetriebnahme und Test, ohne HMI-Projekt: Taster, Anzeigen, Slider und Diagramme auf eine Fläche ziehen, mit SPS-Variablen verknüpfen und online bedienen – auch als skalierbares Widget-Fenster. Ausgewählte Widgets öffnen sich auf Wunsch beim Windows-Start und verbinden sich automatisch.
 
 ## Voraussetzungen
 

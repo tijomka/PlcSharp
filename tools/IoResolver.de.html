@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IO-Resolver &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
-<meta name="description" content="Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable h&#228;ngt – auch &#252;ber Byte-Arrays – und findet doppelte und fehlende Verkn&#252;pfungen.">
+<meta name="description" content="Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable h&#228;ngt – auch &#252;ber Byte-Arrays – und findet doppelte und fehlende Verkn&#252;pfungen. Variablen einfach verkn&#252;pfen, auch per Byte-Adresse.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/IoResolver.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/IoResolver.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/IoResolver.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="IO-Resolver &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
-<meta property="og:description" content="Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable h&#228;ngt – auch &#252;ber Byte-Arrays – und findet doppelte und fehlende Verkn&#252;pfungen.">
+<meta property="og:description" content="Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable h&#228;ngt – auch &#252;ber Byte-Arrays – und findet doppelte und fehlende Verkn&#252;pfungen. Variablen einfach verkn&#252;pfen, auch per Byte-Adresse.">
 <meta property="og:url" content="https://plcsharp.dev/tools/IoResolver.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Inbetriebnahme</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="WriteJournal.de.html" title="Vorheriges Tool: Schreibprotokoll"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Schreibprotokoll</span></a><a href="CommissioningReport.de.html" title="N&auml;chstes Tool: IBN-Protokoll"><span>IBN-Protokoll</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="CommissioningReport.de.html" title="Vorheriges Tool: IBN-Protokoll"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>IBN-Protokoll</span></a><a href="MachineBackup.de.html" title="N&auml;chstes Tool: Machine Backup"><span>Machine Backup</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Ethernet"/></svg></span><h1>IO-Resolver</h1></div>
-      <p class="lead">Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable h&#228;ngt – auch &#252;ber Byte-Arrays – und findet doppelte und fehlende Verkn&#252;pfungen.</p>
+      <p class="lead">Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable h&#228;ngt – auch &#252;ber Byte-Arrays – und findet doppelte und fehlende Verkn&#252;pfungen. Variablen einfach verkn&#252;pfen, auch per Byte-Adresse.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
@@ -57,7 +57,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#verknuepfen">Verkn&#252;pfen</a><a href="#befunde">Befunde</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
     <article class="guide reveal">
-<p>Zeigt, an welcher Klemme und welchem Kanal jede Variable mit AT-Adresse h&#228;ngt – auch wenn Klemmen bitweise auf ein Byte-Array verkn&#252;pft sind (<code>aIn AT %IB0 : ARRAY[…] OF BYTE</code>, Variablen auf <code>AT %IX135.4</code>, Adressen wie im EPLAN). TwinCAT zeigt das nirgends als Spalte.</p>
+<p>Zeigt, an welcher Klemme und welchem Kanal jede Variable mit AT-Adresse h&#228;ngt – auch wenn Klemmen bitweise auf ein Byte-Array verkn&#252;pft sind (<code>aIn AT %IB0 : ARRAY[…] OF BYTE</code>, Variablen auf <code>AT %IX135.4</code>, Adressen wie im EPLAN). Klemmen lassen sich per einfacher Byte-Zuweisung verkn&#252;pfen, einzelne Kan&#228;le ebenso.</p>
 <h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>Projekt:</strong> In der Companion folgt das Tool dem gew&#228;hlten TwinCAT-Projekt, in Visual Studio der ge&#246;ffneten Projektmappe. Sonst <em>Durchsuchen</em> und eine <code>.tsproj</code>, <code>.sln</code> oder <code>.plcproj</code> w&#228;hlen.</li><li><strong>Einlesen:</strong> Liest die Verkn&#252;pfungen aus der <code>.tsproj</code> und die Deklarationen aller GVLs und POUs. Das Projekt wird nicht ver&#228;ndert.</li><li><strong>Tabelle:</strong> Variable &#183; Adresse &#183; Klemme &#183; Kanal &#183; Kommentar &#183; <em>Verkn&#252;pft mit</em> (z. B. <code>.aIn[135].4</code>). Der Tooltip der Klemme zeigt den ganzen Ger&#228;tepfad.</li><li><strong>Filtern:</strong> Suche nach Variable, Adresse, Klemme, Kanal oder Kommentar (mehrere Begriffe, z. B. <code>EL1008 s05</code>); Chips f&#252;r <em>Alle</em>, <em>Eing&#228;nge</em>, <em>Ausg&#228;nge</em>. Klick auf eine Kennzahl (verkn&#252;pft, nicht verkn&#252;pft, doppelt, frei) zeigt nur diese Kategorie.</li><li><strong>Gruppieren:</strong> <em>Byte</em> je Byte im Prozessabbild, <em>Klemme</em> je Klemme.</li><li><strong>Springen:</strong> Doppelklick oder Enter &#246;ffnet die Deklaration der Variable.</li><li><strong>Export:</strong> <em>CSV</em> speichert die gefilterte Tabelle (Semikolon, f&#252;r Excel).</li></ol>
 <h2 id="verknuepfen">Verkn&#252;pfen</h2>
@@ -73,8 +73,8 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="WriteJournal.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Schreibprotokoll</b></a>
-      <a class="card next" href="CommissioningReport.de.html"><small>N&auml;chstes Tool</small><b>IBN-Protokoll<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="CommissioningReport.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>IBN-Protokoll</b></a>
+      <a class="card next" href="MachineBackup.de.html"><small>N&auml;chstes Tool</small><b>Machine Backup<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>

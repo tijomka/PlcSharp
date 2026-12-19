@@ -3,7 +3,7 @@
 # StepChain Diagnostics
 
 [← Back to PLC#](../../README.md) · [Deutsch](StepChainViewer.de.md)
-<!-- summary: Shows every step chain as a tree with jumps and conditions, flags dead steps and follows the active step online. -->
+<!-- summary: Shows every step chain as a tree with jumps and conditions, flags dead steps and follows the active step online with timing. -->
 <!-- edition: Pro | Step chains as a tree, dead steps, follow the active step online -->
 <!-- edition: Ultimate | Track and record several blocks at once -->
 

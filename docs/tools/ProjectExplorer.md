@@ -3,11 +3,11 @@
 # Solution Explorer
 
 [← Back to PLC#](../../README.md) · [Deutsch](ProjectExplorer.de.md)
-<!-- summary: Pick a TwinCAT or TIA project once – every tool works with it, no more folder dialogs. -->
+<!-- summary: Pick a project once – every tool works with it, no need to choose again. -->
 <!-- edition: Free | One TwinCAT or TIA project for all tools -->
 <!-- edition: Pro | Solutions with several projects, open POUs directly -->
 
-Central project selection of the Companion for Beckhoff and Siemens. The tools work with the selected project directly – no more folder dialogs. Remembered projects are one click away the next day.
+Central project selection of the Companion for Beckhoff and Siemens. The tools work directly with the selected project and the open POUs – in the Companion even without Siemens TIA Portal or Beckhoff TwinCAT XAE.
 
 ## How to (Companion)
 
@@ -19,7 +19,7 @@ Central project selection of the Companion for Beckhoff and Siemens. The tools w
 ## Notes
 
 - The explorer only reads and never changes project files.
-- For TIA projects the TIA Explorer shows the content (Openness); the matching TIA instance and version are chosen there automatically.
+- For TIA projects the TIA Explorer shows the content – the matching TIA instance and version are chosen there automatically.
 - TIA Portal opens write-protected projects only with its user interface: open the project in TIA first, then *Connect*.
 - Up to 15 projects are remembered, pinned ones in addition.
 

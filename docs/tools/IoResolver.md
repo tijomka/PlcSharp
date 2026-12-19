@@ -3,9 +3,9 @@
 # IO Resolver
 
 [← Back to PLC#](../../README.md) · [Deutsch](IoResolver.de.md)
-<!-- summary: Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links. -->
+<!-- summary: Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links. Link variables easily, also by byte address. -->
 
-Shows which terminal and channel every variable with an AT address is wired to – also when terminals are linked bit by bit to a byte array (`aIn AT %IB0 : ARRAY[…] OF BYTE`, variables at `AT %IX135.4`, addresses as in EPLAN). TwinCAT shows this nowhere as a column.
+Shows which terminal and channel every variable with an AT address is wired to – also when terminals are linked bit by bit to a byte array (`aIn AT %IB0 : ARRAY[…] OF BYTE`, variables at `AT %IX135.4`, addresses as in EPLAN). Terminals can be linked by a simple byte assignment, single channels as well.
 
 ## How to
 

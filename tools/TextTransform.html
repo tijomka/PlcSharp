@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuickCommand &ndash; PLC# for TIA Portal and TwinCAT 3</title>
-<meta name="description" content="Hotkeys in the TIA Portal SCL editor: renumber step chains, store snippets – no Openness needed.">
+<meta name="description" content="Hotkeys in the TIA Portal SCL editor, VS and XAE: renumber step chains, store snippets, open MiniScope, format code.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/TextTransform.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TextTransform.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TextTransform.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="QuickCommand &ndash; PLC# for TIA Portal and TwinCAT 3">
-<meta property="og:description" content="Hotkeys in the TIA Portal SCL editor: renumber step chains, store snippets – no Openness needed.">
+<meta property="og:description" content="Hotkeys in the TIA Portal SCL editor, VS and XAE: renumber step chains, store snippets, open MiniScope, format code.">
 <meta property="og:url" content="https://plcsharp.dev/tools/TextTransform.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
-      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="RegionExplorer.html" title="Previous tool: RegionExplorer"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>RegionExplorer</span></a><a href="PouEditor.html" title="Next tool: POU Editor"><span>POU Editor</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="PouEditor.html" title="Previous tool: POU Editor"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>POU Editor</span></a><a href="QuickSearch.html" title="Next tool: QuickSearch"><span>QuickSearch</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.LetterCase"/></svg></span><h1>QuickCommand</h1></div>
-      <p class="lead">Hotkeys in the TIA Portal SCL editor: renumber step chains, store snippets – no Openness needed.</p>
+      <p class="lead">Hotkeys in the TIA Portal SCL editor, VS and XAE: renumber step chains, store snippets, open MiniScope, format code.</p>
       <div class="tags"><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-basic">Basic</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
@@ -55,23 +55,25 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#good-to-know">Good to know</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#all-hotkeys">All hotkeys</a><a href="#good-to-know">Good to know</a></nav>
     <article class="guide reveal">
-<p>Hotkeys directly in the TIA Portal SCL editor – no Openness needed. The Companion keeps running in the notification area for this.</p>
+<p>Hotkeys directly in TIA Portal, TwinCAT XAE and Visual Studio. Every hotkey can be changed or turned off. For TIA, the Companion keeps running in the notification area; Openness is not needed.</p>
 <h2 id="how-to">How to</h2>
-<ol><li><strong>Start the Companion</strong> and open <em>QuickCommand</em>. Turn on <em>Hotkeys active</em>; each hotkey can also be turned off and on individually (check box in front of the row) and changed.</li><li>Select code in the TIA SCL editor.</li><li>Press a hotkey – the selection is replaced:</li></ol>
-<div class="table-wrap"><table><tr><th>Hotkey</th><th>Action</th></tr><tr><td><code>Ctrl+Alt+Shift+R</code></td><td>Renumber CASE steps (like <em>Case-Of Refresh</em>)</td></tr><tr><td><code>Ctrl+Alt+Shift+K</code></td><td>Comment / uncomment lines (<code>//</code>)</td></tr><tr><td><code>Ctrl+Alt+Shift+C</code></td><td>Add the selection as a snippet (also LAD/FBD elements and DB rows, see <em>CodeSnippets</em>)</td></tr></table></div>
+<ol><li><strong>Start the Companion</strong> and open <em>QuickCommand</em>. Turn on <em>Hotkeys active</em>; each hotkey can be turned off and on individually (check box in front of the row) and changed.</li><li>Select code in the editor.</li><li>Press a hotkey – the selection is replaced or the action runs.</li></ol>
+<h2 id="all-hotkeys">All hotkeys</h2>
+<div class="table-wrap"><table><tr><th>Hotkey</th><th>Action</th><th>Where</th></tr><tr><td><code>Ctrl+Alt+Shift+R</code></td><td>Renumber CASE steps (<em>Case-Of Refresh</em>)</td><td>TIA (Pro), VS/XAE, POU editor</td></tr><tr><td><code>Ctrl+Alt+Shift+F</code></td><td>Format the selected code (<em>ST/SCL Formatter</em>)</td><td>TIA, VS/XAE</td></tr><tr><td><code>Ctrl+Alt+Shift+K</code></td><td>Comment / uncomment lines (<code>//</code>)</td><td>TIA</td></tr><tr><td><code>Ctrl+Alt+Shift+C</code></td><td>Add the selection as a snippet (also LAD/FBD elements and DB rows, see <em>CodeSnippets</em>)</td><td>TIA, VS/XAE</td></tr><tr><td><code>Ctrl+Alt+Shift+#</code></td><td>Insert a snippet from the picker (US keyboard: <code>Ctrl+Alt+Shift+/</code>)</td><td>TIA (Pro), VS/XAE, any program</td></tr><tr><td><code>Ctrl+Alt+Shift+X</code></td><td>Cross references of the selection (Pro, see below)</td><td>TIA</td></tr><tr><td><code>Ctrl+Shift+X</code></td><td>Cut line</td><td>TIA (Pro)</td></tr><tr><td><code>Ctrl+Shift+V</code></td><td>Paste the clipboard as a line above</td><td>TIA (Pro)</td></tr><tr><td><code>Ctrl+Alt+Shift+M</code></td><td>Open a new <em>MiniScope</em> window</td><td>anywhere, VS/XAE</td></tr><tr><td><code>Ctrl+Alt+Shift+D</code></td><td><em>QuickDashboard</em> picker at the mouse pointer, opens the chosen one as a widget</td><td>anywhere, VS/XAE</td></tr><tr><td><code>Ctrl+Alt+Shift+A</code></td><td><em>AI Chat</em> quick prompt at the cursor</td><td>anywhere, VS/XAE</td></tr><tr><td><code>Ctrl+Alt+Shift+Q</code></td><td>Open <em>QuickSearch</em></td><td>VS/XAE</td></tr></table></div>
+<p>In VS/XAE, change the hotkeys under <em>Tools → Options → Environment → Keyboard</em> (commands <code>PLC#.…</code>); in the Companion, in the <em>QuickCommand</em> list.</p>
 <p><strong>Cross references (<code>Ctrl+Alt+Shift+X</code>, Pro and up):</strong> select a block, a PLC tag, a DB element (e.g. <code>&quot;DB_Main&quot;.Speed</code>) or an address (<code>%I0.0</code>) and press the hotkey. A small window at the cursor lists all usages with block, location and access (read, write, call); the chips <em>All</em>, <em>Read</em>, <em>Write</em> filter. Enter or a double-click opens the using block in TIA (TIA cannot jump to the location itself), Esc closes. The selection stays unchanged. The Companion must be connected to the TIA project (right-click the TIA project → <em>Connect</em>); local variables (<code>#name</code>) have no project-wide cross references.</p>
 <h2 id="good-to-know">Good to know</h2>
-<ul><li>The selection is read and pasted via the clipboard; the previous clipboard content is restored afterwards.</li><li><code>Ctrl+Z</code> in TIA undoes the change.</li><li>Closing the Companion window keeps the app running in the notification area so the hotkeys stay active.</li></ul>
+<ul><li>In TIA Portal, the selection is read and pasted via the clipboard; the previous clipboard content is restored afterwards.</li><li><code>Ctrl+Z</code> in TIA undoes the change.</li><li>Closing the Companion window keeps the app running in the notification area so the hotkeys stay active.</li></ul>
     </article>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="RegionExplorer.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>RegionExplorer</b></a>
-      <a class="card next" href="PouEditor.html"><small>Next tool</small><b>POU Editor<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="PouEditor.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>POU Editor</b></a>
+      <a class="card next" href="QuickSearch.html"><small>Next tool</small><b>QuickSearch<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>

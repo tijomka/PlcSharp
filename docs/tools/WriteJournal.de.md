@@ -3,7 +3,7 @@
 # Schreibprotokoll
 
 [← Zurück zu PLC#](../../README.de.md) · [English](WriteJournal.md)
-<!-- summary: Jeder Wert, den PLC# in eine Steuerung schreibt – mit Zeit, Tool, altem und neuem Wert; alten Wert per Klick zurückschreiben. -->
+<!-- summary: Jeder Wert, den PLC# in eine Steuerung schreibt – mit Zeit, Tool, altem und neuem Wert; der alte Wert lässt sich per Klick wiederherstellen. -->
 <!-- edition: Basic | Protokoll der Sitzung, alten Wert mit einem Klick zurücksetzen -->
 <!-- edition: Pro | Verlauf über 30 Tage und CSV-Export -->
 

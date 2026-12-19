@@ -115,6 +115,9 @@ h3 { font-size: 19px; }
 .hero .lead { font-size: 19px; color: var(--muted); max-width: 580px; margin: 0 0 30px; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
 .hero .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero .pills.soon { margin-top: 10px; align-items: center; }
+.pills.soon .soon-label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.pill.soon { background: transparent; border-style: dashed; font-size: 12.5px; padding: 4px 11px; }
 .hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; border-radius: 99px; background: rgba(60, 140, 230, .10); border: 1px solid rgba(60, 140, 230, .28); font-size: 13.5px; color: #cfe3ff; }
 .hero-badge b { padding: 2px 9px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 12px; }
 .hero-badge:hover { color: #fff; }
@@ -342,6 +345,8 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .guide pre { margin: 0 0 16px; padding: 16px 18px; border-radius: 12px; background: #11151c; border: 1px solid var(--border); overflow-x: auto; font: 14px/1.55 var(--mono); }
 .guide pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 .guide table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; }
+.guide { min-width: 0; }
+@media (max-width: 640px) { .guide table { display: block; overflow-x: auto; } }
 .guide th, .guide td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .guide th { color: var(--steel2); font-weight: 600; background: rgba(255, 255, 255, .03); }
 .guide hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }

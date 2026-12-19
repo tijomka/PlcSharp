@@ -3,13 +3,13 @@
 # AI-Chat
 
 [← Zurück zu PLC#](../../README.de.md) · [English](AiChat.md)
-<!-- summary: Chat mit dem eigenen KI-Konto, das PLC# steuert: Variablen suchen, Werte lesen, Signale aufzeichnen, Dashboards anlegen, Diagnosedaten auswerten; mit lokalem Modell komplett offline, Claude Code über MCP. -->
+<!-- summary: Chat mit dem eigenen KI-Konto, das PLC# steuert: Variablen suchen, Werte lesen, Signale aufzeichnen, Dashboards anlegen, Diagnosedaten auswerten; mit lokalem Modell komplett offline, Claude Code einfach über den MCP-Server. -->
 <!-- edition: Free | Chat mit dem eigenen KI-Konto oder komplett offline mit einem lokalen Modell, Antworten aus den PLC#-Anleitungen, Claude Code über MCP -->
 <!-- edition: Basic | Nutzt die PLC#-Tools deiner Edition: Variablen suchen, Werte lesen, nach deiner Bestätigung schreiben -->
 <!-- edition: Pro | Dazu die Pro-Tools und ihre Ergebnisse, z. B. Schrittketten mit gemessenen Schrittzeiten -->
 <!-- edition: Ultimate | Dazu Signale aufzeichnen und auswerten (QuickScope) und alle Diagnosedaten -->
 
-Ein Chat mit deinem **eigenen** KI-Konto – Claude, ChatGPT, Gemini oder ein lokales Modell –, der die PLC#-Tools nutzt: Variablen suchen, Werte lesen, Signale aufzeichnen, Dashboards anlegen. Fragen zu PLC# selbst beantwortet er aus den mitgelieferten Anleitungen („Wie zeichne ich mit QuickScope auf?“).
+Ein Chat mit deinem **eigenen** KI-Konto – Claude, ChatGPT, Gemini oder ein lokales Modell –, der die PLC#-Tools nutzt: Variablen suchen, Werte lesen, Signale aufzeichnen, Dashboards anlegen. Auch parallel mit Claude Code über den PLC#-MCP-Server nutzbar. Fragen zu PLC# selbst beantwortet er aus den mitgelieferten Anleitungen („Wie zeichne ich mit QuickScope auf?“).
 
 > Edition: alle (auch die Testversion; jedes Werkzeug nur, wenn deine Edition das Tool dahinter enthält, im Chat wie über MCP) · Umgebung: Beckhoff TwinCAT, Siemens TIA Portal
 

@@ -11,9 +11,9 @@ Nummeriert die Schritte einer CASE-Schrittkette neu und passt alle Sprünge (`Sc
 
 ## So geht's (Visual Studio, XAE Shell)
 
-1. **Markieren:** Im ST- oder SCL-Editor die Schritte markieren – am besten vom `CASE` bis `END_CASE`.
+1. **Markieren:** Im ST- oder SCL-Editor die Schritte markieren – am besten inklusive der `CASE`-Variable.
 2. **Ausführen:** `Strg+Alt+Umschalt+R`, Kontextmenü oder *PLC# → Case-Of Refresh*.
-3. **Prüfen:** Die Vorschau zeigt jede Zeile „alt → neu“. Die Schrittweite lässt sich dort ändern (Standard 1, wird gemerkt).
+3. **Prüfen:** Die optionale Vorschau zeigt jede Zeile „alt → neu“. Die Schrittweite lässt sich dort ändern (Standard 1, wird gemerkt).
 4. **Übernehmen:** Der markierte Code wird in einem Schritt ersetzt – `Strg+Z` macht alles rückgängig.
 
 ## So geht's (Companion, TIA Portal)

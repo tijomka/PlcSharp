@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RegionExplorer &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
-<meta name="description" content="Gliederung des offenen Bausteins mit Regionen und Schrittketten – ein Klick springt zur Zeile.">
+<meta name="description" content="Gliederung des offenen Bausteins mit benutzerdefinierten Regionen und Schrittketten – ein Klick springt zur Zeile. F&#252;r alle Bausteine und Sprachen: ST, C#, XML …">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/RegionExplorer.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RegionExplorer.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RegionExplorer.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RegionExplorer &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
-<meta property="og:description" content="Gliederung des offenen Bausteins mit Regionen und Schrittketten – ein Klick springt zur Zeile.">
+<meta property="og:description" content="Gliederung des offenen Bausteins mit benutzerdefinierten Regionen und Schrittketten – ein Klick springt zur Zeile. F&#252;r alle Bausteine und Sprachen: ST, C#, XML …">
 <meta property="og:url" content="https://plcsharp.dev/tools/RegionExplorer.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programmieren</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="CodeSnippets.de.html" title="Vorheriges Tool: CodeSnippets"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>CodeSnippets</span></a><a href="TextTransform.de.html" title="N&auml;chstes Tool: QuickCommand"><span>QuickCommand</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="QuickSearch.de.html" title="Vorheriges Tool: QuickSearch"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>QuickSearch</span></a><a href="StFormatter.de.html" title="N&auml;chstes Tool: ST/SCL-Formatter"><span>ST/SCL-Formatter</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ListTree"/></svg></span><h1>RegionExplorer</h1></div>
-      <p class="lead">Gliederung des offenen Bausteins mit Regionen und Schrittketten – ein Klick springt zur Zeile.</p>
+      <p class="lead">Gliederung des offenen Bausteins mit benutzerdefinierten Regionen und Schrittketten – ein Klick springt zur Zeile. F&#252;r alle Bausteine und Sprachen: ST, C#, XML …</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-basic">Basic+</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
@@ -58,7 +58,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#in-der-companion">In der Companion</a><a href="#schrittketten-pro">Schrittketten (Pro)</a><a href="#eigene-regeln-pro">Eigene Regeln (Pro)</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
     <article class="guide reveal">
-<p>Zeigt die Gliederung des ge&#246;ffneten SPS-Bausteins als Baum: Regionen, Schrittketten und eigene Regeln. Ein Klick springt an die Stelle im ST-Editor. In der Companion zeigt der RegionExplorer die Gliederung einer Datei samt Code-Vorschau.</p>
+<p>Zeigt die Gliederung des ge&#246;ffneten SPS-Bausteins als Baum: Regionen, Schrittketten und benutzerdefinierte Regeln. Ein Klick springt an die Stelle im ST-Editor. In der Companion zeigt der RegionExplorer die Gliederung einer Datei samt Code-Vorschau.</p>
 <h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>&#214;ffnen:</strong> <em>PLC# → RegionExplorer</em>. Das Fenster folgt immer dem aktiven Editor.</li><li><strong>Regionen anlegen:</strong> Im ST-Code <code>{region &quot;Name&quot;}</code> … <code>{endregion}</code>, in SCL <code>REGION Name</code> … <code>END_REGION</code>.</li><li><strong>Springen:</strong> Knoten anklicken – der Editor springt zur Zeile.</li><li><strong>Aufklappen:</strong> Die Kn&#246;pfe im Kopf klappen alle Knoten auf oder zu.</li><li><strong>Filtern:</strong> Das Suchfeld zeigt nur Regionen und Schritte, deren Name den Text enth&#228;lt, samt ihren Eltern. <em>Esc</em> leert die Suche.</li></ol>
 <h2 id="in-der-companion">In der Companion</h2>
@@ -76,8 +76,8 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="CodeSnippets.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>CodeSnippets</b></a>
-      <a class="card next" href="TextTransform.de.html"><small>N&auml;chstes Tool</small><b>QuickCommand<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="QuickSearch.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>QuickSearch</b></a>
+      <a class="card next" href="StFormatter.de.html"><small>N&auml;chstes Tool</small><b>ST/SCL-Formatter<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>

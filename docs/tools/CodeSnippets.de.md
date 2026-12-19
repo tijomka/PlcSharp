@@ -3,11 +3,13 @@
 # CodeSnippets
 
 [← Zurück zu PLC#](../../README.de.md) · [English](CodeSnippets.md)
-<!-- summary: Eigene Bibliothek wiederverwendbarer ST/SCL-Bausteine – einfügen per Drag & Drop, Kopieren oder Tastenkürzel. -->
+<!-- summary: Eigene Bibliothek wiederverwendbarer Codeblöcke für SCL (ST), FUP (FBD) und KOP (LD) – einfügen per Drag & Drop, Kopieren oder Tastenkürzel. -->
 <!-- edition: Basic | Text-Snippets in VS/XAE und Companion: Ordner, Kürzel, Suche, Einfügen per Kürzel in VS/XAE -->
 <!-- edition: Pro | Tastenkürzel direkt im TIA Portal, FUP/KOP- und DB-Snippets aus TIA -->
 
-Eigene Bibliothek wiederverwendbarer ST/SCL-Codeblöcke in farbigen Ordnern – einfügen per Kürzel, Drag & Drop oder Doppelklick.
+Eigene Bibliothek wiederverwendbarer Codeblöcke für jede Programmiersprache in farbigen Ordnern – einfügen per Kürzel, Drag & Drop oder Doppelklick.
+
+**Sprachen:** SCL, ST, FUP, KOP, FBD, LD, AWL, C#, C++, XML, JSON und viele mehr.
 
 ## So geht's
 
@@ -44,10 +46,5 @@ Eigene Bibliothek wiederverwendbarer ST/SCL-Codeblöcke in farbigen Ordnern – 
 | `Entf` | Löschen |
 | `Alt+↑` / `Alt+↓` | Nach oben / unten |
 | `Strg+V` | Neues Snippet aus der Zwischenablage |
-
-## Gut zu wissen
-
-- Gespeichert wird in `%AppData%\PlcSharp\Snippets.xml`. Über *Exportieren*/*Importieren* lassen sich Snippets weitergeben.
-- Snippets aus VsPkmTools werden beim ersten Start zur Übernahme angeboten.
 
 > Edition: Basic (Tastenkürzel direkt im TIA Portal sowie FUP/KOP- und DB-Snippets: Pro) · Umgebung: Beckhoff TwinCAT und Siemens TIA Portal

@@ -3,9 +3,9 @@
 # Code Compare
 
 [← Back to PLC#](../../README.md) · [Deutsch](CodeCompare.de.md)
-<!-- summary: Compare two TwinCAT projects POU by POU, e.g. the machine on site against the office state. -->
+<!-- summary: Detailed comparison of complete projects with a clear view of the differences. -->
 
-Compares two TwinCAT projects POU by POU – e.g. the machine on site against the office state, or two series machines. It compares the code of all methods, actions and properties, not the XML, so LineIds and Ids do not get in the way.
+Compares two TwinCAT projects in detail, POU by POU. It compares the code of all POUs, actions and properties and detects changed, added and deleted lines.
 
 ## How to
 
@@ -16,7 +16,7 @@ Compares two TwinCAT projects POU by POU – e.g. the machine on site against th
 
 ## Good to know
 
-- POUs are paired by name, not by folder – reorganised projects can still be compared.
+- POUs are matched by name, not by folder – reorganised projects can still be compared.
 - In a changed line the changed words are highlighted more strongly: red on the left (removed), green on the right (added).
 - *Ignore whitespace* hides pure indentation and spacing changes.
 

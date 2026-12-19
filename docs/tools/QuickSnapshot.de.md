@@ -3,9 +3,9 @@
 # QuickSnapshot
 
 [← Zurück zu PLC#](../../README.de.md) · [English](QuickSnapshot.md)
-<!-- summary: Persistente Werte oder gewählte Datenbausteine einer SPS als CSV sichern und vor dem Zurückschreiben vergleichen. -->
+<!-- summary: Persistente Werte oder gewählte Datenbausteine einer SPS als CSV sichern – und wiederherstellen, mit Vergleich gegen die Aktualwerte. -->
 
-Sichert die persistenten Werte einer Steuerung als CSV-Datei und vergleicht eine solche Datei mit der Steuerung, bevor etwas zurückgeschrieben wird. Strukturen, FB-Instanzen und Arrays werden in einzelne Elemente aufgelöst (z. B. `GVL.stRecipe.rSpeed`, `GVL.aOffsets[3]`).
+Sichert die persistenten Werte einer Steuerung (Siemens, Beckhoff) als CSV-Datei und vergleicht eine solche Datei mit der Steuerung, bevor etwas zurückgeschrieben wird. Strukturen, FB-Instanzen und Arrays werden in einzelne Elemente aufgelöst (z. B. `GVL.stRecipe.rSpeed`, `GVL.aOffsets[3]`).
 
 ## So geht's
 

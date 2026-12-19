@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solution Explorer &ndash; PLC# for TIA Portal and TwinCAT 3</title>
-<meta name="description" content="Pick a TwinCAT or TIA project once – every tool works with it, no more folder dialogs.">
+<meta name="description" content="Pick a project once – every tool works with it, no need to choose again.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/ProjectExplorer.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/ProjectExplorer.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/ProjectExplorer.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Solution Explorer &ndash; PLC# for TIA Portal and TwinCAT 3">
-<meta property="og:description" content="Pick a TwinCAT or TIA project once – every tool works with it, no more folder dialogs.">
+<meta property="og:description" content="Pick a project once – every tool works with it, no need to choose again.">
 <meta property="og:url" content="https://plcsharp.dev/tools/ProjectExplorer.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
-      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="PerformanceAnalysis.html" title="Previous tool: Performance Analysis"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Performance Analysis</span></a><a href="CaseOfRefresh.html" title="Next tool: Case-Of Refresh"><span>Case-Of Refresh</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="RegionExplorer.html" title="Previous tool: RegionExplorer"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>RegionExplorer</span></a><a href="StFormatter.html" title="Next tool: ST/SCL Formatter"><span>ST/SCL Formatter</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.FolderOpen"/></svg></span><h1>Solution Explorer</h1></div>
-      <p class="lead">Pick a TwinCAT or TIA project once – every tool works with it, no more folder dialogs.</p>
+      <p class="lead">Pick a project once – every tool works with it, no need to choose again.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-free">Free+</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
@@ -58,19 +58,19 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to-companion">How to (Companion)</a><a href="#notes">Notes</a></nav>
     <article class="guide reveal">
-<p>Central project selection of the Companion for Beckhoff and Siemens. The tools work with the selected project directly – no more folder dialogs. Remembered projects are one click away the next day.</p>
+<p>Central project selection of the Companion for Beckhoff and Siemens. The tools work directly with the selected project and the open POUs – in the Companion even without Siemens TIA Portal or Beckhoff TwinCAT XAE.</p>
 <h2 id="how-to-companion">How to (Companion)</h2>
 <ol><li><strong>Choose a project:</strong> <em>Open project…</em> (<code>.sln</code>, <code>.tsproj</code>, <code>.plcproj</code>, TIA <code>.ap20</code> …) or <em>Folder…</em>. Alternatively click <em>Use</em> under <em>Running TIA instances</em>.</li><li><strong>Project tree:</strong> TwinCAT projects appear like in XAE: solution → TwinCAT project → PLC project → folders, POUs, DUTs, GVLs, tasks; below a POU its methods, actions and properties. <em>Filter…</em> finds objects quickly; a double-click shows the file in Explorer.</li><li><strong>Project menu:</strong> open, folder, <em>Recent</em> (right-click: pin or remove from the list – nothing is deleted in the project), add project, save solution, reload and close. Solutions with several projects need Pro.</li><li><strong>Tools:</strong> Open tools follow a project change immediately. The status bar shows the current project.</li></ol>
 <h2 id="notes">Notes</h2>
-<ul><li>The explorer only reads and never changes project files.</li><li>For TIA projects the TIA Explorer shows the content (Openness); the matching TIA instance and version are chosen there automatically.</li><li>TIA Portal opens write-protected projects only with its user interface: open the project in TIA first, then <em>Connect</em>.</li><li>Up to 15 projects are remembered, pinned ones in addition.</li></ul>
+<ul><li>The explorer only reads and never changes project files.</li><li>For TIA projects the TIA Explorer shows the content – the matching TIA instance and version are chosen there automatically.</li><li>TIA Portal opens write-protected projects only with its user interface: open the project in TIA first, then <em>Connect</em>.</li><li>Up to 15 projects are remembered, pinned ones in addition.</li></ul>
     </article>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="PerformanceAnalysis.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Performance Analysis</b></a>
-      <a class="card next" href="CaseOfRefresh.html"><small>Next tool</small><b>Case-Of Refresh<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="RegionExplorer.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>RegionExplorer</b></a>
+      <a class="card next" href="StFormatter.html"><small>Next tool</small><b>ST/SCL Formatter<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>

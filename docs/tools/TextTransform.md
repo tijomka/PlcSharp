@@ -3,28 +3,41 @@
 # QuickCommand
 
 [← Back to PLC#](../../README.md) · [Deutsch](TextTransform.de.md)
-<!-- summary: Hotkeys in the TIA Portal SCL editor: renumber step chains, store snippets – no Openness needed. -->
+<!-- summary: Hotkeys in the TIA Portal SCL editor, VS and XAE: renumber step chains, store snippets, open MiniScope, format code. -->
 
-Hotkeys directly in the TIA Portal SCL editor – no Openness needed. The Companion keeps running in the notification area for this.
+Hotkeys directly in TIA Portal, TwinCAT XAE and Visual Studio. Every hotkey can be changed or turned off. For TIA, the Companion keeps running in the notification area; Openness is not needed.
 
 ## How to
 
-1. **Start the Companion** and open *QuickCommand*. Turn on *Hotkeys active*; each hotkey can also be turned off and on individually (check box in front of the row) and changed.
-2. Select code in the TIA SCL editor.
-3. Press a hotkey – the selection is replaced:
+1. **Start the Companion** and open *QuickCommand*. Turn on *Hotkeys active*; each hotkey can be turned off and on individually (check box in front of the row) and changed.
+2. Select code in the editor.
+3. Press a hotkey – the selection is replaced or the action runs.
 
-| Hotkey | Action |
-|---|---|
-| `Ctrl+Alt+Shift+R` | Renumber CASE steps (like *Case-Of Refresh*) |
-| `Ctrl+Alt+Shift+K` | Comment / uncomment lines (`//`) |
-| `Ctrl+Alt+Shift+C` | Add the selection as a snippet (also LAD/FBD elements and DB rows, see *CodeSnippets*) |
+## All hotkeys
+
+| Hotkey | Action | Where |
+|---|---|---|
+| `Ctrl+Alt+Shift+R` | Renumber CASE steps (*Case-Of Refresh*) | TIA (Pro), VS/XAE, POU editor |
+| `Ctrl+Alt+Shift+F` | Format the selected code (*ST/SCL Formatter*) | TIA, VS/XAE |
+| `Ctrl+Alt+Shift+K` | Comment / uncomment lines (`//`) | TIA |
+| `Ctrl+Alt+Shift+C` | Add the selection as a snippet (also LAD/FBD elements and DB rows, see *CodeSnippets*) | TIA, VS/XAE |
+| `Ctrl+Alt+Shift+#` | Insert a snippet from the picker (US keyboard: `Ctrl+Alt+Shift+/`) | TIA (Pro), VS/XAE, any program |
+| `Ctrl+Alt+Shift+X` | Cross references of the selection (Pro, see below) | TIA |
+| `Ctrl+Shift+X` | Cut line | TIA (Pro) |
+| `Ctrl+Shift+V` | Paste the clipboard as a line above | TIA (Pro) |
+| `Ctrl+Alt+Shift+M` | Open a new *MiniScope* window | anywhere, VS/XAE |
+| `Ctrl+Alt+Shift+D` | *QuickDashboard* picker at the mouse pointer, opens the chosen one as a widget | anywhere, VS/XAE |
+| `Ctrl+Alt+Shift+A` | *AI Chat* quick prompt at the cursor | anywhere, VS/XAE |
+| `Ctrl+Alt+Shift+Q` | Open *QuickSearch* | VS/XAE |
+
+In VS/XAE, change the hotkeys under *Tools → Options → Environment → Keyboard* (commands `PLC#.…`); in the Companion, in the *QuickCommand* list.
 
 **Cross references (`Ctrl+Alt+Shift+X`, Pro and up):** select a block, a PLC tag, a DB element (e.g. `"DB_Main".Speed`) or an address (`%I0.0`) and press the hotkey. A small window at the cursor lists all usages with block, location and access (read, write, call); the chips *All*, *Read*, *Write* filter. Enter or a double-click opens the using block in TIA (TIA cannot jump to the location itself), Esc closes. The selection stays unchanged. The Companion must be connected to the TIA project (right-click the TIA project → *Connect*); local variables (`#name`) have no project-wide cross references.
 
 ## Good to know
 
-- The selection is read and pasted via the clipboard; the previous clipboard content is restored afterwards.
+- In TIA Portal, the selection is read and pasted via the clipboard; the previous clipboard content is restored afterwards.
 - `Ctrl+Z` in TIA undoes the change.
 - Closing the Companion window keeps the app running in the notification area so the hotkeys stay active.
 
-> Edition: Basic · Environment: Siemens TIA Portal
+> Edition: Basic · Environment: Siemens TIA Portal, Beckhoff TwinCAT

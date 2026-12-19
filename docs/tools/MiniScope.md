@@ -3,7 +3,7 @@
 # MiniScope
 
 [← Back to PLC#](../../README.md) · [Deutsch](MiniScope.de.md)
-<!-- summary: Drag a few variables into a small always-on-top window and watch them live – no scope project needed. -->
+<!-- summary: Drag any variables into a small always-on-top window and watch them live – no scope project needed. -->
 
 A small always-on-top window: drag a few variables into it and watch their curves live – without a scope project and without giving up space in your layout. Each call opens another MiniScope.
 

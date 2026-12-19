@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code-Vergleich &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
-<meta name="description" content="Zwei TwinCAT-Projekte Baustein f&#252;r Baustein vergleichen, z. B. Stand an der Maschine gegen B&#252;ro.">
+<meta name="description" content="Detaillierter Vergleich kompletter Projekte mit &#252;bersichtlicher Darstellung der Unterschiede.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/CodeCompare.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CodeCompare.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CodeCompare.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Code-Vergleich &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
-<meta property="og:description" content="Zwei TwinCAT-Projekte Baustein f&#252;r Baustein vergleichen, z. B. Stand an der Maschine gegen B&#252;ro.">
+<meta property="og:description" content="Detaillierter Vergleich kompletter Projekte mit &#252;bersichtlicher Darstellung der Unterschiede.">
 <meta property="og:url" content="https://plcsharp.dev/tools/CodeCompare.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programmieren</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="CrossReference.de.html" title="Vorheriges Tool: Querverweise"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Querverweise</span></a><a href="LibraryInventory.de.html" title="N&auml;chstes Tool: Bibliotheks-Inventar"><span>Bibliotheks-Inventar</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="CaseOfRefresh.de.html" title="Vorheriges Tool: Case-Of Refresh"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Case-Of Refresh</span></a><a href="CodeSnippets.de.html" title="N&auml;chstes Tool: CodeSnippets"><span>CodeSnippets</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Exchange"/></svg></span><h1>Code-Vergleich</h1></div>
-      <p class="lead">Zwei TwinCAT-Projekte Baustein f&#252;r Baustein vergleichen, z. B. Stand an der Maschine gegen B&#252;ro.</p>
+      <p class="lead">Detaillierter Vergleich kompletter Projekte mit &#252;bersichtlicher Darstellung der Unterschiede.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
@@ -57,19 +57,19 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
     <article class="guide reveal">
-<p>Vergleicht zwei TwinCAT-Projekte Baustein f&#252;r Baustein – z. B. Baustelle gegen B&#252;ro oder zwei Serienmaschinen. Verglichen wird der Code aller Methoden, Aktionen und Properties, nicht das XML; LineIds und Ids st&#246;ren also nicht.</p>
+<p>Vergleicht zwei TwinCAT-Projekte detailliert Baustein f&#252;r Baustein. Verglichen wird der Code aller Bausteine, Aktionen und Properties – ge&#228;nderte, hinzugef&#252;gte und gel&#246;schte Codezeilen werden erkannt.</p>
 <h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>Ordner w&#228;hlen:</strong> links ist das aktuelle Projekt vorbelegt, rechts das Vergleichsprojekt.</li><li><strong>Vergleichen</strong> klicken. Links erscheinen die Bausteine mit Status: ge&#228;ndert (gelb), nur links (rot), nur rechts (gr&#252;n), gleich. <em>Nur Unterschiede</em> blendet gleiche aus.</li><li><strong>Baustein w&#228;hlen:</strong> rechts stehen beide St&#228;nde nebeneinander. Ge&#228;nderte Zeilen sind gelb, entfernte rot, hinzugef&#252;gte gr&#252;n; fehlende Zeilen bleiben grau, damit gleiche Stellen nebeneinander stehen.</li><li><strong>Navigieren:</strong> Beide Seiten scrollen gemeinsam, die aktuelle Zeile ist auf beiden Seiten markiert. <code>F8</code> springt zur n&#228;chsten, <code>Umschalt+F8</code> zur vorigen &#196;nderung.</li></ol>
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
-<ul><li>Bausteine werden &#252;ber ihren Namen gepaart, nicht &#252;ber den Ordner – umsortierte Projekte lassen sich trotzdem vergleichen.</li><li>In einer ge&#228;nderten Zeile sind die ge&#228;nderten W&#246;rter kr&#228;ftiger hinterlegt: links rot (entfernt), rechts gr&#252;n (hinzugef&#252;gt).</li><li><em>Leerraum ignorieren</em> blendet reine Einr&#252;ckungs- und Leerzeichen&#228;nderungen aus.</li></ul>
+<ul><li>Bausteine werden &#252;ber ihren Namen zugeordnet, nicht &#252;ber den Ordner – umsortierte Projekte lassen sich trotzdem vergleichen.</li><li>In einer ge&#228;nderten Zeile sind die ge&#228;nderten W&#246;rter kr&#228;ftiger hinterlegt: links rot (entfernt), rechts gr&#252;n (hinzugef&#252;gt).</li><li><em>Leerraum ignorieren</em> blendet reine Einr&#252;ckungs- und Leerzeichen&#228;nderungen aus.</li></ul>
     </article>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="CrossReference.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Querverweise</b></a>
-      <a class="card next" href="LibraryInventory.de.html"><small>N&auml;chstes Tool</small><b>Bibliotheks-Inventar<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="CaseOfRefresh.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Case-Of Refresh</b></a>
+      <a class="card next" href="CodeSnippets.de.html"><small>N&auml;chstes Tool</small><b>CodeSnippets<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>

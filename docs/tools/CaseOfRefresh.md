@@ -11,9 +11,9 @@ Renumbers the steps of a CASE step chain and updates all jumps (`Step := 30;`). 
 
 ## How to (Visual Studio, XAE Shell)
 
-1. **Select:** Select the steps in the ST or SCL editor – ideally from `CASE` to `END_CASE`.
+1. **Select:** Select the steps in the ST or SCL editor – ideally including the `CASE` variable.
 2. **Run:** `Ctrl+Alt+Shift+R`, the context menu or *PLC# → Case-Of Refresh*.
-3. **Review:** The preview shows every line "old → new". You can change the increment there (default 1, remembered).
+3. **Review:** The optional preview shows every line "old → new". You can change the increment there (default 1, remembered).
 4. **Apply:** The selection is replaced in one step – `Ctrl+Z` undoes everything.
 
 ## How to (Companion, TIA Portal)

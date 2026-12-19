@@ -3,13 +3,13 @@
 # AI Chat
 
 [← Back to PLC#](../../README.md) · [Deutsch](AiChat.de.md)
-<!-- summary: Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code via MCP. -->
+<!-- summary: Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code simply via the MCP server. -->
 <!-- edition: Free | Chat with your own AI account or fully offline with a local model, answers from the PLC# guides, Claude Code over MCP -->
 <!-- edition: Basic | Uses the PLC# tools of your edition: find variables, read values, write after your confirmation -->
 <!-- edition: Pro | Plus the Pro tools and their results, e.g. step chains with measured step times -->
 <!-- edition: Ultimate | Plus recording and analysing signals (QuickScope) and all diagnostic data -->
 
-A chat with your **own** AI account – Claude, ChatGPT, Gemini or a local model – that uses the PLC# tools: find variables, read values, record signals, create dashboards. It also answers questions about PLC# itself from the built-in guides ("How do I record with QuickScope?").
+A chat with your **own** AI account – Claude, ChatGPT, Gemini or a local model – that uses the PLC# tools: find variables, read values, record signals, create dashboards. Can also be used alongside Claude Code via the PLC# MCP server. It also answers questions about PLC# itself from the built-in guides ("How do I record with QuickScope?").
 
 > Edition: all (including the trial; each tool only if your edition includes the PLC# tool behind it, in the chat and over MCP) · Environment: Beckhoff TwinCAT, Siemens TIA Portal
 

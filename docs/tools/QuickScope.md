@@ -3,7 +3,7 @@
 # QuickScope
 
 [← Back to PLC#](../../README.md) · [Deutsch](QuickScope.de.md)
-<!-- summary: Record and analyse PLC signals over ADS or OPC UA with triggers and cursors – straight from the controller. -->
+<!-- summary: High-performance scope for PLC signals over ADS or OPC UA: record by drag and drop, analyse with triggers, cursors and calculated values. -->
 
 Records and analyses PLC variables directly from the controller, without the engineering project: Beckhoff over ADS, Siemens S7-1200/1500 over OPC UA.
 
@@ -42,7 +42,6 @@ For rare faults: trigger on, mode *Repeat*, set how many recordings to *Keep*, s
 ## Good to know
 
 - At most 1,000,000 values per variable and recording (1000 s at 1 ms).
-- Connection, sampling and variables cannot be changed while recording.
 - QuickScope only reads; it never writes to the PLC.
 
 ---

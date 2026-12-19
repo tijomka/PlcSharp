@@ -22,8 +22,6 @@ Shows the variables of the open POU, method, GVL or DUT as a table grouped by se
 
 ## Good to know
 
-- Variables sharing a line with other code (`a : INT; b : INT;`) can be edited but not moved or deleted.
-- An existing `{attribute 'OPC.UA.DA' := '0'}` (explicitly blocked) stays when unchecking; checking turns it into `'1'`.
 - Online, the Companion connects via ADS to the first ADS connection in *PLC connections*, otherwise to the local PLC (port 851). Constants, `VAR_TEMP` and `VAR_IN_OUT` are not written.
 - Writing changes the machine state: only use it when the machine is in a safe state.
 

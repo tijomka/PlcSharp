@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CodeSnippets &ndash; PLC# for TIA Portal and TwinCAT 3</title>
-<meta name="description" content="Your own library of reusable ST/SCL blocks – insert by drag and drop, copy or hotkey.">
+<meta name="description" content="Your own library of reusable code blocks for SCL (ST), FBD and LAD – insert by drag and drop, copy or hotkey.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/CodeSnippets.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CodeSnippets.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CodeSnippets.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CodeSnippets &ndash; PLC# for TIA Portal and TwinCAT 3">
-<meta property="og:description" content="Your own library of reusable ST/SCL blocks – insert by drag and drop, copy or hotkey.">
+<meta property="og:description" content="Your own library of reusable code blocks for SCL (ST), FBD and LAD – insert by drag and drop, copy or hotkey.">
 <meta property="og:url" content="https://plcsharp.dev/tools/CodeSnippets.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
-      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="CaseOfRefresh.html" title="Previous tool: Case-Of Refresh"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Case-Of Refresh</span></a><a href="RegionExplorer.html" title="Next tool: RegionExplorer"><span>RegionExplorer</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="CodeCompare.html" title="Previous tool: Code Compare"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Code Compare</span></a><a href="BlockDoc.html" title="Next tool: Create documentation"><span>Create documentation</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Code"/></svg></span><h1>CodeSnippets</h1></div>
-      <p class="lead">Your own library of reusable ST/SCL blocks – insert by drag and drop, copy or hotkey.</p>
+      <p class="lead">Your own library of reusable code blocks for SCL (ST), FBD and LAD – insert by drag and drop, copy or hotkey.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-basic">Basic+</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
@@ -56,9 +56,10 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#insert-by-key">Insert by key</a><a href="#lad-fbd-and-db-from-tia-pro">LAD, FBD and DB from TIA (Pro)</a><a href="#keys-in-the-window">Keys in the window</a><a href="#good-to-know">Good to know</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#insert-by-key">Insert by key</a><a href="#lad-fbd-and-db-from-tia-pro">LAD, FBD and DB from TIA (Pro)</a><a href="#keys-in-the-window">Keys in the window</a></nav>
     <article class="guide reveal">
-<p>Your own library of reusable ST/SCL code blocks in coloured folders – insert by key, drag and drop or double-click.</p>
+<p>Your own library of reusable code blocks for any programming language in coloured folders – insert by key, drag and drop or double-click.</p>
+<p><strong>Languages:</strong> SCL, ST, FBD, LAD, IL, C#, C++, XML, JSON and many more.</p>
 <h2 id="how-to">How to</h2>
 <ol><li><strong>Open:</strong> <em>PLC# → CodeSnippets</em> (Visual Studio, XAE Shell) or in the Companion.</li><li><strong>Create:</strong></li><li>select code in the editor and drag it into the window, or</li><li>copy code and press <code>Ctrl+V</code> in the window, or</li><li>use <em>New snippet</em> in the toolbar.</li><li><strong>Organize:</strong> <em>New folder</em> and <em>New subfolder</em> (any depth) with colour. Sort by dragging, with <em>Move to folder</em> or <code>Alt+↑/↓</code>.</li><li><strong>Key:</strong> give a snippet a unique <strong>key</strong>, e.g. <code>step</code> – shown as <code>#step</code> in the list.</li><li><strong>Copy:</strong> double-click or <code>Ctrl+C</code> copies the snippet, <code>Enter</code> inserts it directly.</li><li><strong>Search:</strong> filters by name, key and code across all folders; several words must all match.</li></ol>
 <h2 id="insert-by-key">Insert by key</h2>
@@ -67,16 +68,14 @@
 <ul><li><strong>Store:</strong> drag LAD/FBD elements, networks or DB/interface rows from TIA Portal into the snippet window, or copy them with <code>Ctrl+C</code> and press <code>Ctrl+V</code> there. Faster: <code>Ctrl+Alt+Shift+C</code> in TIA (<em>QuickCommand</em>). The list marks them <em>LAD/FBD</em>, <em>Network</em> or <em>DB</em>.</li><li><strong>Insert:</strong> drag the snippet into the TIA editor, or copy it and press <code>Ctrl+V</code> in TIA.</li><li>Tags, instance DBs and data types used must exist in the target project. The key picker (<code>#</code>, <code>Ctrl+#</code>) only lists text snippets.</li></ul>
 <h2 id="keys-in-the-window">Keys in the window</h2>
 <div class="table-wrap"><table><tr><th>Key</th><th>Action</th></tr><tr><td><code>Enter</code></td><td>Insert</td></tr><tr><td><code>Ctrl+C</code></td><td>Copy</td></tr><tr><td><code>F2</code></td><td>Edit</td></tr><tr><td><code>Del</code></td><td>Delete</td></tr><tr><td><code>Alt+↑</code> / <code>Alt+↓</code></td><td>Move up / down</td></tr><tr><td><code>Ctrl+V</code></td><td>New snippet from the clipboard</td></tr></table></div>
-<h2 id="good-to-know">Good to know</h2>
-<ul><li>Snippets are stored in <code>%AppData%\PlcSharp\Snippets.xml</code>. Use <em>Export</em>/<em>Import</em> to share them.</li><li>Snippets from VsPkmTools are offered for import on first start.</li></ul>
     </article>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="CaseOfRefresh.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Case-Of Refresh</b></a>
-      <a class="card next" href="RegionExplorer.html"><small>Next tool</small><b>RegionExplorer<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="CodeCompare.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Code Compare</b></a>
+      <a class="card next" href="BlockDoc.html"><small>Next tool</small><b>Create documentation<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>

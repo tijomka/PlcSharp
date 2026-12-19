@@ -7,7 +7,7 @@
 <!-- edition: Free | Design dashboards and use the widget mode; online 20 × 10 s a day -->
 <!-- edition: Ultimate | Online without limit -->
 
-A small operator interface for commissioning and testing, without an HMI project: drag buttons, displays, sliders and charts onto a canvas, link them to PLC variables and operate them online – also as a scalable widget window.
+A small operator interface for commissioning and testing, without an HMI project: drag buttons, displays, sliders and charts onto a canvas, link them to PLC variables and operate them online – also as a scalable widget window. Selected widgets can open at Windows startup and connect automatically.
 
 ## Requirements
 

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CodeSnippets &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
-<meta name="description" content="Eigene Bibliothek wiederverwendbarer ST/SCL-Bausteine – einf&#252;gen per Drag &amp; Drop, Kopieren oder Tastenk&#252;rzel.">
+<meta name="description" content="Eigene Bibliothek wiederverwendbarer Codebl&#246;cke f&#252;r SCL (ST), FUP (FBD) und KOP (LD) – einf&#252;gen per Drag &amp; Drop, Kopieren oder Tastenk&#252;rzel.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/CodeSnippets.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CodeSnippets.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CodeSnippets.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CodeSnippets &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
-<meta property="og:description" content="Eigene Bibliothek wiederverwendbarer ST/SCL-Bausteine – einf&#252;gen per Drag &amp; Drop, Kopieren oder Tastenk&#252;rzel.">
+<meta property="og:description" content="Eigene Bibliothek wiederverwendbarer Codebl&#246;cke f&#252;r SCL (ST), FUP (FBD) und KOP (LD) – einf&#252;gen per Drag &amp; Drop, Kopieren oder Tastenk&#252;rzel.">
 <meta property="og:url" content="https://plcsharp.dev/tools/CodeSnippets.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programmieren</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="CaseOfRefresh.de.html" title="Vorheriges Tool: Case-Of Refresh"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Case-Of Refresh</span></a><a href="RegionExplorer.de.html" title="N&auml;chstes Tool: RegionExplorer"><span>RegionExplorer</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="CodeCompare.de.html" title="Vorheriges Tool: Code-Vergleich"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Code-Vergleich</span></a><a href="DeclarationEditor.de.html" title="N&auml;chstes Tool: Deklarationen"><span>Deklarationen</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Code"/></svg></span><h1>CodeSnippets</h1></div>
-      <p class="lead">Eigene Bibliothek wiederverwendbarer ST/SCL-Bausteine – einf&#252;gen per Drag &amp; Drop, Kopieren oder Tastenk&#252;rzel.</p>
+      <p class="lead">Eigene Bibliothek wiederverwendbarer Codebl&#246;cke f&#252;r SCL (ST), FUP (FBD) und KOP (LD) – einf&#252;gen per Drag &amp; Drop, Kopieren oder Tastenk&#252;rzel.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-basic">Basic+</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
@@ -56,9 +56,10 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#einfuegen-per-kuerzel">Einf&#252;gen per K&#252;rzel</a><a href="#fup-kop-und-db-aus-tia-pro">FUP, KOP und DB aus TIA (Pro)</a><a href="#tastenkuerzel-im-fenster">Tastenk&#252;rzel im Fenster</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#einfuegen-per-kuerzel">Einf&#252;gen per K&#252;rzel</a><a href="#fup-kop-und-db-aus-tia-pro">FUP, KOP und DB aus TIA (Pro)</a><a href="#tastenkuerzel-im-fenster">Tastenk&#252;rzel im Fenster</a></nav>
     <article class="guide reveal">
-<p>Eigene Bibliothek wiederverwendbarer ST/SCL-Codebl&#246;cke in farbigen Ordnern – einf&#252;gen per K&#252;rzel, Drag &amp; Drop oder Doppelklick.</p>
+<p>Eigene Bibliothek wiederverwendbarer Codebl&#246;cke f&#252;r jede Programmiersprache in farbigen Ordnern – einf&#252;gen per K&#252;rzel, Drag &amp; Drop oder Doppelklick.</p>
+<p><strong>Sprachen:</strong> SCL, ST, FUP, KOP, FBD, LD, AWL, C#, C++, XML, JSON und viele mehr.</p>
 <h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>&#214;ffnen:</strong> <em>PLC# → CodeSnippets</em> (Visual Studio, XAE Shell) oder in der Companion.</li><li><strong>Anlegen:</strong></li><li>Code im Editor markieren und ins Fenster ziehen, oder</li><li>Code kopieren und im Fenster <code>Strg+V</code> dr&#252;cken, oder</li><li>Symbolleiste <em>Neues Snippet</em>.</li><li><strong>Ordnen:</strong> <em>Neuer Ordner</em> und <em>Neuer Unterordner</em> (beliebig tief) mit Farbe. Sortieren per Ziehen, <em>In Ordner verschieben</em> oder <code>Alt+↑/↓</code>.</li><li><strong>K&#252;rzel:</strong> einem Snippet ein eindeutiges <strong>K&#252;rzel</strong> geben, z. B. <code>step</code> – in der Liste als <code>#step</code>.</li><li><strong>Kopieren:</strong> Doppelklick oder <code>Strg+C</code> kopiert das Snippet, <code>Enter</code> f&#252;gt es direkt ein.</li><li><strong>Suchen:</strong> filtert nach Name, K&#252;rzel und Code in allen Ordnern; mehrere W&#246;rter m&#252;ssen alle vorkommen.</li></ol>
 <h2 id="einfuegen-per-kuerzel">Einf&#252;gen per K&#252;rzel</h2>
@@ -67,16 +68,14 @@
 <ul><li><strong>Ablegen:</strong> FUP/KOP-Elemente, Netzwerke oder DB-/Schnittstellenzeilen aus dem TIA Portal ins Snippet-Fenster ziehen oder mit <code>Strg+C</code> kopieren und dort <code>Strg+V</code> dr&#252;cken. Schneller: <code>Strg+Alt+Umschalt+C</code> in TIA (<em>QuickCommand</em>). Die Liste kennzeichnet sie als <em>FUP/KOP</em>, <em>Netzwerk</em> oder <em>DB</em>.</li><li><strong>Einf&#252;gen:</strong> Snippet in den TIA-Editor ziehen oder kopieren und in TIA <code>Strg+V</code> dr&#252;cken.</li><li>Verwendete Variablen, Instanz-DBs und Datentypen m&#252;ssen im Zielprojekt vorhanden sein. In der Auswahl per K&#252;rzel (<code>#</code>, <code>Strg+#</code>) erscheinen nur Text-Snippets.</li></ul>
 <h2 id="tastenkuerzel-im-fenster">Tastenk&#252;rzel im Fenster</h2>
 <div class="table-wrap"><table><tr><th>Taste</th><th>Aktion</th></tr><tr><td><code>Enter</code></td><td>Einf&#252;gen</td></tr><tr><td><code>Strg+C</code></td><td>Kopieren</td></tr><tr><td><code>F2</code></td><td>Bearbeiten</td></tr><tr><td><code>Entf</code></td><td>L&#246;schen</td></tr><tr><td><code>Alt+↑</code> / <code>Alt+↓</code></td><td>Nach oben / unten</td></tr><tr><td><code>Strg+V</code></td><td>Neues Snippet aus der Zwischenablage</td></tr></table></div>
-<h2 id="gut-zu-wissen">Gut zu wissen</h2>
-<ul><li>Gespeichert wird in <code>%AppData%\PlcSharp\Snippets.xml</code>. &#220;ber <em>Exportieren</em>/<em>Importieren</em> lassen sich Snippets weitergeben.</li><li>Snippets aus VsPkmTools werden beim ersten Start zur &#220;bernahme angeboten.</li></ul>
     </article>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="CaseOfRefresh.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Case-Of Refresh</b></a>
-      <a class="card next" href="RegionExplorer.de.html"><small>N&auml;chstes Tool</small><b>RegionExplorer<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="CodeCompare.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Code-Vergleich</b></a>
+      <a class="card next" href="DeclarationEditor.de.html"><small>N&auml;chstes Tool</small><b>Deklarationen<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>

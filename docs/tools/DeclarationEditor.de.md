@@ -22,8 +22,6 @@ Zeigt die Variablen des geöffneten Bausteins, der Methode, GVL oder DUT als Tab
 
 ## Gut zu wissen
 
-- Variablen, die sich eine Zeile mit anderem Code teilen (`a : INT; b : INT;`), lassen sich bearbeiten, aber nicht verschieben oder löschen.
-- Ein vorhandenes `{attribute 'OPC.UA.DA' := '0'}` (ausdrücklich gesperrt) bleibt beim Abwählen stehen; Anhaken macht `'1'` daraus.
 - Online verbindet die Companion über ADS mit der ersten ADS-Verbindung aus *SPS-Verbindungen*, sonst mit der lokalen PLC (Port 851). Konstanten, `VAR_TEMP` und `VAR_IN_OUT` werden nicht geschrieben.
 - Schreiben verändert den Zustand der Maschine: nur in einem sicheren Zustand verwenden.
 

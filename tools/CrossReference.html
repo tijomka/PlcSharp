@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cross references &ndash; PLC# for TIA Portal and TwinCAT 3</title>
-<meta name="description" content="See where a variable is declared, read, written or called – without opening XAE.">
+<meta name="description" content="See where a variable is declared, read, written or called – in the Companion even without XAE.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/CrossReference.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CrossReference.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CrossReference.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cross references &ndash; PLC# for TIA Portal and TwinCAT 3">
-<meta property="og:description" content="See where a variable is declared, read, written or called – without opening XAE.">
+<meta property="og:description" content="See where a variable is declared, read, written or called – in the Companion even without XAE.">
 <meta property="og:url" content="https://plcsharp.dev/tools/CrossReference.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
-      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="DeclarationEditor.html" title="Previous tool: Declarations"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Declarations</span></a><a href="CodeCompare.html" title="Next tool: Code Compare"><span>Code Compare</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="BlockDoc.html" title="Previous tool: Create documentation"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Create documentation</span></a><a href="DeclarationEditor.html" title="Next tool: Declarations"><span>Declarations</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Link"/></svg></span><h1>Cross references</h1></div>
-      <p class="lead">See where a variable is declared, read, written or called – without opening XAE.</p>
+      <p class="lead">See where a variable is declared, read, written or called – in the Companion even without XAE.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
@@ -57,7 +57,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to-companion">How to (Companion)</a><a href="#check-project">Check project</a><a href="#access-kinds">Access kinds</a><a href="#rules">Rules</a></nav>
     <article class="guide reveal">
-<p>Shows where a variable is declared, read, written or called – like the cross reference list in TwinCAT, but without XAE.</p>
+<p>Shows where a variable is declared, read, written or called – even without TwinCAT XAE.</p>
 <h2 id="how-to-companion">How to (Companion)</h2>
 <ol><li><strong>Choose a variable:</strong> Click a variable in the POU editor. <code>Shift+F12</code> or <em>Find all references</em> in the context menu opens the window at the bottom below the editor.</li><li><strong>Read:</strong> The references are grouped by section (POU, methods, actions). Each row shows the access, the line number and the code line with the name highlighted.</li><li><strong>Filter:</strong> <em>All</em>, <em>Read</em>, <em>Write</em> or <em>Calls</em>.</li><li><strong>Jump:</strong> A click (or <code>Enter</code>) on a reference opens it in the POU editor.</li></ol>
 <h2 id="check-project">Check project</h2>
@@ -73,8 +73,8 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="DeclarationEditor.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Declarations</b></a>
-      <a class="card next" href="CodeCompare.html"><small>Next tool</small><b>Code Compare<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="BlockDoc.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Create documentation</b></a>
+      <a class="card next" href="DeclarationEditor.html"><small>Next tool</small><b>Declarations<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>

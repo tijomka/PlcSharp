@@ -5,7 +5,7 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](QuickSearch.md)
 <!-- summary: Jeden Text in einem TwinCAT-Projekt schon beim Tippen finden und direkt zur Zeile springen. -->
 
-Volltextsuche über alle Bausteine eines TwinCAT-Projekts – POUs, DUTs, GVLs, Methoden, Aktionen und Properties. Ergebnisse erscheinen beim Tippen, ein Doppelklick springt an die Stelle im ST-Editor.
+Volltextsuche über alle Bausteine eines TwinCAT-Projekts – POUs, DUTs, GVLs, Methoden, Aktionen und Properties. Ergebnisse erscheinen beim Tippen, ein Doppelklick springt an die Stelle im bevorzugten ST-Editor.
 
 ## So geht's
 

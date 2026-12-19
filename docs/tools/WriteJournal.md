@@ -3,7 +3,7 @@
 # Write Journal
 
 [← Back to PLC#](../../README.md) · [Deutsch](WriteJournal.de.md)
-<!-- summary: Every value PLC# writes to a PLC – with time, tool, old and new value; restore the old value with one click. -->
+<!-- summary: Every value PLC# writes to a PLC – with time, tool, old and new value; the old value can be restored with one click. -->
 <!-- edition: Basic | Journal of the session, restore the old value with one click -->
 <!-- edition: Pro | History of 30 days and CSV export -->
 

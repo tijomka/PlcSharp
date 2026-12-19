@@ -5,7 +5,7 @@
 [← Back to PLC#](../../README.md) · [Deutsch](PerformanceAnalysis.de.md)
 <!-- summary: Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart. -->
 
-Measures any number of step chains ("sequences") at the same time: time per step, cycle time and cycles per minute. A funnel chart next to the list shows the bottleneck of the machine – the narrower the channel, the fewer cycles the station manages.
+Measures any number of step chains ("sequences") at the same time: time per step, cycle time and cycles per minute. A funnel chart next to the list shows the bottleneck of the machine – the narrower the channel, the fewer cycles the sequence of this station manages.
 
 ## Requirements
 

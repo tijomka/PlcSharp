@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TIA Hardware &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
-<meta name="description" content="Alle Ger&#228;te und Module eines TIA-Projekts als Tabelle und Topologie, dazu ein PROFINET-Scan gegen das Projekt.">
+<meta name="description" content="Alle Ger&#228;te und Module eines TIA-Projekts als Tabelle und Topologie. Instant-PROFINET-Scan auch f&#252;r gro&#223;e Netze – mit LED-Blinken, &#196;ndern von PROFINET-Name und IP-Adresse und direktem Import ins TIA Portal.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/TiaHardware.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TiaHardware.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TiaHardware.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TIA Hardware &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
-<meta property="og:description" content="Alle Ger&#228;te und Module eines TIA-Projekts als Tabelle und Topologie, dazu ein PROFINET-Scan gegen das Projekt.">
+<meta property="og:description" content="Alle Ger&#228;te und Module eines TIA-Projekts als Tabelle und Topologie. Instant-PROFINET-Scan auch f&#252;r gro&#223;e Netze – mit LED-Blinken, &#196;ndern von PROFINET-Name und IP-Adresse und direktem Import ins TIA Portal.">
 <meta property="og:url" content="https://plcsharp.dev/tools/TiaHardware.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Inbetriebnahme</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="AiChat.de.html" title="Vorheriges Tool: AI-Chat"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>AI-Chat</span></a><a href="WatchTable.de.html" title="N&auml;chstes Tool: WatchTable"><span>WatchTable</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="WriteJournal.de.html" title="Vorheriges Tool: Schreibprotokoll"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Schreibprotokoll</span></a><a href="WatchTable.de.html" title="N&auml;chstes Tool: WatchTable"><span>WatchTable</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Monitor"/></svg></span><h1>TIA Hardware</h1></div>
-      <p class="lead">Alle Ger&#228;te und Module eines TIA-Projekts als Tabelle und Topologie, dazu ein PROFINET-Scan gegen das Projekt.</p>
+      <p class="lead">Alle Ger&#228;te und Module eines TIA-Projekts als Tabelle und Topologie. Instant-PROFINET-Scan auch f&#252;r gro&#223;e Netze – mit LED-Blinken, &#196;ndern von PROFINET-Name und IP-Adresse und direktem Import ins TIA Portal.</p>
       <div class="tags"><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-free">Kostenlos+</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
@@ -58,9 +58,9 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#voraussetzungen">Voraussetzungen</a><a href="#so-geht-s">So geht&#39;s</a><a href="#hinweise">Hinweise</a></nav>
     <article class="guide reveal">
-<p>Alle Ger&#228;te und Baugruppen des verbundenen TIA-Projekts als kompakte Tabelle und Topologie – PROFINET-Name, IP-Adresse, E/A-Adressen, Artikelnummer, Firmware und mehr – dazu ein PROFINET-Scan gegen das Projekt. Ins Projekt geschrieben wird nur, was du ausdr&#252;cklich &#252;bernimmst.</p>
+<p>Alle Ger&#228;te und Baugruppen des verbundenen TIA-Projekts als kompakte Tabelle und Topologie – PROFINET-Name, IP-Adresse, E/A-Adressen, Artikelnummer, Firmware und mehr. PROFINET wird sofort gescannt und optional mit dem gew&#228;hlten Projekt verglichen. Ins Projekt geschrieben wird nur, was du ausdr&#252;cklich &#252;bernimmst; der direkte Import ins TIA-Projekt ist m&#246;glich.</p>
 <h2 id="voraussetzungen">Voraussetzungen</h2>
-<ul><li>Im <strong>TIA Portal Explorer</strong> ist eine TIA-Instanz oder Projektdatei verbunden (TIA Portal V20 mit Openness).</li></ul>
+<ul><li>Im <strong>TIA Portal Explorer</strong> ist eine TIA-Instanz oder Projektdatei verbunden (TIA Portal V20 mit Openness).</li><li>F&#252;r den PROFINET-Scan ist die gew&#228;hlte Netzwerkschnittstelle mit dem Anlagennetz verbunden.</li></ul>
 <h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>&#214;ffnen:</strong> in der Companion unter <em>TIA → TIA Hardware</em>. Die Hardware wird nach dem Verbinden automatisch gelesen; <em>Laden</em> liest sie erneut.</li><li><strong>Filtern:</strong> Das Suchfeld durchsucht Ger&#228;t, Name, IP, PROFINET-Name, Artikelnummer, Subnetz und Kommentar; <em>Nur Netzwerk</em> zeigt Zeilen mit IP. Spaltenk&#246;pfe sortieren und filtern.</li><li><strong>Pr&#252;fen:</strong> Ein gelbes Symbol markiert doppelte IP-Adressen und PROFINET-Namen.</li><li><strong>Topologie:</strong> jedes Subnetz als Bus, IO-Controller oben, IO-Devices darunter. Karten- und Zeilenauswahl folgen einander; <em>Seitenansicht</em> &#228;ndert die Anordnung, <code>Strg</code>+Mausrad zoomt.</li><li><strong>Online:</strong> pingt alle IP-Adressen alle 3 s an – gr&#252;n erreichbar, rot nicht, gelb doppelt (PC im Anlagennetz, ICMP erlaubt).</li><li><strong>Kontextmen&#252;:</strong> LED blinken (Ger&#228;t im Scan gefunden), Name oder IP kopieren, Webserver &#246;ffnen.</li><li><strong>Adressen bearbeiten:</strong> Doppelklick in <em>Eing&#228;nge</em> oder <em>Ausg&#228;nge</em> (oder <code>F2</code>) und das Startbyte eingeben. Der Hinweis zeigt, ob der Bereich frei ist, und das n&#228;chste freie Byte. <em>&#220;bernehmen</em> schreibt alle vorgemerkten &#196;nderungen in TIA.</li><li><strong>PROFINET-Scan:</strong> findet die Ger&#228;te im Netz und liest ihre Baugruppen (Steckplatz, Artikelnummer, Zustand gegen&#252;ber dem Projekt). <em>ohne GSD</em> markiert Ger&#228;te, deren Beschreibung in TIA nicht installiert ist.</li><li><strong>In TIA anlegen</strong> (Pro): im Projekt fehlende Ger&#228;te w&#228;hlen und <em>In TIA anlegen</em> klicken; eine Vorschau zeigt, was angelegt wird.</li><li><strong>Weitergeben:</strong> <em>CSV</em> exportiert die gefilterten Zeilen, <code>Strg+C</code> kopiert die Auswahl.</li></ol>
 <h2 id="hinweise">Hinweise</h2>
@@ -71,7 +71,7 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="AiChat.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>AI-Chat</b></a>
+      <a class="card prev" href="WriteJournal.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Schreibprotokoll</b></a>
       <a class="card next" href="WatchTable.de.html"><small>N&auml;chstes Tool</small><b>WatchTable<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">

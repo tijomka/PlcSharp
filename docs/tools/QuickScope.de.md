@@ -3,7 +3,7 @@
 # QuickScope
 
 [← Zurück zu PLC#](../../README.de.md) · [English](QuickScope.md)
-<!-- summary: SPS-Signale über ADS oder OPC UA mit Trigger und Cursorn aufzeichnen und auswerten – direkt an der Steuerung. -->
+<!-- summary: Hochperformanter Scope für SPS-Signale über ADS oder OPC UA: per Drag & Drop aufzeichnen, mit Trigger, Cursorn und berechneten Werten auswerten. -->
 
 Zeichnet SPS-Variablen direkt an der Steuerung auf und wertet sie aus, ohne Engineering-Projekt: Beckhoff über ADS, Siemens S7-1200/1500 über OPC UA.
 
@@ -42,7 +42,6 @@ Für seltene Fehler: Trigger an, Modus *Wiederholt*, unter *Behalten* die Anzahl
 ## Gut zu wissen
 
 - Höchstens 1.000.000 Werte je Variable und Aufnahme (1000 s bei 1 ms).
-- Während einer Aufnahme lassen sich Verbindung, Abtastung und Variablen nicht ändern.
 - QuickScope liest nur; es schreibt nie in die Steuerung.
 
 ---

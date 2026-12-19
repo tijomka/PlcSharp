@@ -3,9 +3,9 @@
 # Code-Vergleich
 
 [← Zurück zu PLC#](../../README.de.md) · [English](CodeCompare.md)
-<!-- summary: Zwei TwinCAT-Projekte Baustein für Baustein vergleichen, z. B. Stand an der Maschine gegen Büro. -->
+<!-- summary: Detaillierter Vergleich kompletter Projekte mit übersichtlicher Darstellung der Unterschiede. -->
 
-Vergleicht zwei TwinCAT-Projekte Baustein für Baustein – z. B. Baustelle gegen Büro oder zwei Serienmaschinen. Verglichen wird der Code aller Methoden, Aktionen und Properties, nicht das XML; LineIds und Ids stören also nicht.
+Vergleicht zwei TwinCAT-Projekte detailliert Baustein für Baustein. Verglichen wird der Code aller Bausteine, Aktionen und Properties – geänderte, hinzugefügte und gelöschte Codezeilen werden erkannt.
 
 ## So geht's
 
@@ -16,7 +16,7 @@ Vergleicht zwei TwinCAT-Projekte Baustein für Baustein – z. B. Baustelle gege
 
 ## Gut zu wissen
 
-- Bausteine werden über ihren Namen gepaart, nicht über den Ordner – umsortierte Projekte lassen sich trotzdem vergleichen.
+- Bausteine werden über ihren Namen zugeordnet, nicht über den Ordner – umsortierte Projekte lassen sich trotzdem vergleichen.
 - In einer geänderten Zeile sind die geänderten Wörter kräftiger hinterlegt: links rot (entfernt), rechts grün (hinzugefügt).
 - *Leerraum ignorieren* blendet reine Einrückungs- und Leerzeichenänderungen aus.
 

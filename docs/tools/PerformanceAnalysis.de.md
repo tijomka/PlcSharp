@@ -5,7 +5,7 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](PerformanceAnalysis.md)
 <!-- summary: Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart. -->
 
-Misst beliebig viele Schrittketten („Abläufe“) gleichzeitig: Zeit je Schritt, Zykluszeit und Takte pro Minute. Ein Funnel-Chart neben der Liste zeigt den Engpass der Anlage – je enger der Kanal, desto weniger Takte schafft die Station.
+Misst beliebig viele Schrittketten („Abläufe“) gleichzeitig: Zeit je Schritt, Zykluszeit und Takte pro Minute. Ein Funnel-Chart neben der Liste zeigt den Engpass der Anlage – je enger der Kanal, desto weniger Takte schafft der Ablauf dieser Station.
 
 ## Voraussetzungen
 

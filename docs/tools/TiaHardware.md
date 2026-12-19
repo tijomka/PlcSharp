@@ -3,15 +3,16 @@
 # TIA Hardware
 
 [← Back to PLC#](../../README.md) · [Deutsch](TiaHardware.de.md)
-<!-- summary: All devices and modules of a TIA project as table and topology, plus a PROFINET scan against the project. -->
+<!-- summary: All devices and modules of a TIA project as table and topology. Instant PROFINET scan even of large networks – with LED blinking, changing PROFINET name and IP address and direct import into TIA Portal. -->
 <!-- edition: Free | Devices as table and topology, PROFINET scan and compare, flash, assign name and IP – also without a license -->
 <!-- edition: Pro | Create scanned devices in TIA and apply addresses -->
 
-All devices and modules of the connected TIA project as a compact table and topology – PROFINET name, IP address, IO addresses, article number, firmware and more – plus a PROFINET scan against the project. Only what you explicitly apply is written to the project.
+All devices and modules of the connected TIA project as a compact table and topology – PROFINET name, IP address, IO addresses, article number, firmware and more. PROFINET is scanned instantly and optionally compared with the selected project. Only what you explicitly apply is written to the project; direct import into the TIA project is possible.
 
 ## Requirements
 
 - A TIA instance or project file is connected in the **TIA Portal Explorer** (TIA Portal V20 with Openness).
+- For the PROFINET scan, the selected network interface is connected to the machine network.
 
 ## How to
 

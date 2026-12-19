@@ -3,9 +3,9 @@
 # POU Editor
 
 [← Back to PLC#](../../README.md) · [Deutsch](PouEditor.de.md)
-<!-- summary: Read and change a POU on the commissioning laptop without starting TwinCAT XAE or Visual Studio. -->
+<!-- summary: Fast editor for programming and monitoring – in the Companion even without an engineering environment (TIA Portal, TwinCAT XAE, Visual Studio). -->
 
-Opens a POU directly in the Companion – for quick reading and changes on the commissioning laptop without TwinCAT XAE or Visual Studio.
+Opens a POU directly in the Companion – for quick reading and changes on the commissioning laptop without TwinCAT XAE or Visual Studio. In Visual Studio and TwinCAT XAE, the editor can also be used as the default editor for POUs.
 
 ## How to
 

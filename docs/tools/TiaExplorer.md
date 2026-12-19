@@ -5,19 +5,19 @@
 [← Back to PLC#](../../README.md) · [Deutsch](TiaExplorer.de.md)
 <!-- summary: Browse blocks, data types and tags of a running TIA Portal and edit SCL in a fast editor. -->
 
-Connects to TIA Portal via Openness and shows blocks, PLC data types and tags. SCL blocks are edited in a fast editor and transferred back to TIA, including compilation.
+Connects to open TIA Portal instances and shows blocks, PLC data types and tags. SCL blocks are edited in a fast editor and transferred back to TIA, including compilation. Projects can also be opened directly from the project file, without an open TIA Portal.
 
 ## Requirements
 
-- TIA Portal (V20) with Openness is installed.
-- The Windows user is a member of the group **Siemens TIA Openness** (log off and on again afterwards).
+- TIA Portal is installed.
+- The Windows user is a member of the group **Siemens TIA Openness** (if newly set up, log off and on again afterwards).
 - TIA Portal is running with a project open – or you open the project file directly (see below).
 
 ## How to
 
 1. **Open:** *PLC# → TIA Portal Explorer* (Visual Studio) or in the Companion.
 2. **Connect:** Choose the TIA version and instance, click *Connect* and confirm the Openness access in TIA.
-3. **Open a block:** Double-click an SCL block, DB or data type. It is exported to the workspace `%LocalAppData%\PlcSharp\Tia\…` and opened in the editor.
+3. **Open a block:** Double-click an SCL block, DB or data type (UDT).
 4. **Edit:** In Visual Studio with highlighting, IntelliSense (`#` local variables, `"` global symbols, `.` members) and checks while typing.
 5. **Save = transfer:** `Ctrl+S` checks the code, imports it into TIA and compiles it. Messages appear in the Error List and in the output pane *PLC# TIA Portal*. In the Companion: *Import into TIA*.
 6. **New block:** *New block* asks for the type (FB, FC, DB, UDT) and name, creates a template and opens it. The block is created in TIA on the first save.
@@ -25,23 +25,23 @@ Connects to TIA Portal via Openness and shows blocks, PLC data types and tags. S
 
 ## Without the TIA user interface: open a project file
 
-The folder button next to *Refresh* picks a project file (`.ap20` …). PLC# starts TIA Portal invisibly in the background and opens the project – this takes 20–60 seconds the first time, but saves the full TIA user interface afterwards. Recently used project files are listed with the instances (“TIA V20 · Line3 · project file”); in the Companion the file of the selected TIA project is suggested.
+The folder button next to *Refresh* picks a project file (e.g. `*.ap20` …). PLC# starts TIA Portal invisibly in the background and opens the project – due to the TIA interface this takes 20–60 seconds the first time, but saves the full TIA user interface afterwards. Recently used project files are listed with the instances (“TIA V20 · Line3 · project file”); in the Companion the file of the selected TIA project is suggested.
 
-- **Saved automatically** after each import, new block and compile – without a user interface nobody else can.
+- **Saved automatically** after each import, new block and compile – even without the TIA user interface.
 - *Disconnect* closes the project and stops the invisible TIA.
 - If the project is already open in a running TIA, PLC# connects to it.
-- Not supported: projects with user management (UMAC), archives (`.zap20`) and projects of older TIA versions (upgrade them in TIA first).
+- Projects with user management (UMAC) and archives (`.zap20`) can only be used once they have been fully opened in TIA Portal.
 
 ## Safety
 
 - If the block was changed in TIA in the meantime, PLC# asks before overwriting it.
 - If the PLC is online, PLC# asks whether to disconnect first – TIA does not allow the import otherwise.
 - Nothing is imported while the local check reports syntax errors (can be turned off under *Tools → Options → PLC# → General → TIA Portal*).
-- Know-how protected blocks and LAD/FBD cannot be opened.
+- Know-how protected blocks cannot be opened.
 
 ## Good to know
 
-- Openness runs in a separate helper process. If it crashes, Visual Studio and the Companion stay open; simply connect again.
+- LAD and FBD will also be supported in the fast editor in future.
 - TIA comes to the front during an import. PLC# brings the editor back afterwards (can be turned off in VS: option *Return focus after import*).
 
 > Edition: Ultimate · Environment: Siemens TIA Portal

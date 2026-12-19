@@ -3,7 +3,7 @@
 # MiniScope
 
 [← Zurück zu PLC#](../../README.de.md) · [English](MiniScope.md)
-<!-- summary: Ein paar Variablen in ein kleines Fenster im Vordergrund ziehen und live verfolgen – ohne Scope-Projekt. -->
+<!-- summary: Beliebige Variablen in ein kleines Fenster im Vordergrund ziehen und live verfolgen – ohne Scope-Projekt. -->
 
 Ein kleines Fenster, das immer im Vordergrund bleibt: Variablen hineinziehen und den Verlauf live sehen – ohne Scope-Projekt und ohne Platz im Layout zu verlieren. Jeder Aufruf öffnet ein weiteres MiniScope.
 

@@ -3,11 +3,11 @@
 # Projektmappen-Explorer
 
 [← Zurück zu PLC#](../../README.de.md) · [English](ProjectExplorer.md)
-<!-- summary: Projekt einmal wählen – alle Tools arbeiten damit, ohne erneute Ordnerauswahl. -->
+<!-- summary: Projekt einmal wählen – alle Tools arbeiten damit, ohne erneute Auswahl. -->
 <!-- edition: Free | Ein TwinCAT- oder TIA-Projekt für alle Tools -->
 <!-- edition: Pro | Mappen mit mehreren Projekten, Bausteine direkt öffnen -->
 
-Zentrale Projektauswahl der Companion für Beckhoff und Siemens. Die Tools arbeiten direkt mit dem gewählten Projekt – ohne Ordnerdialoge. Gemerkte Projekte sind am nächsten Tag einen Klick entfernt.
+Zentrale Projektauswahl der Companion für Beckhoff und Siemens. Die Tools arbeiten direkt mit dem gewählten Projekt und den geöffneten Bausteinen – in der Companion auch ohne Siemens TIA Portal oder Beckhoff TwinCAT XAE.
 
 ## So geht's (Companion)
 
@@ -19,7 +19,7 @@ Zentrale Projektauswahl der Companion für Beckhoff und Siemens. Die Tools arbei
 ## Hinweise
 
 - Der Explorer liest nur und ändert keine Projektdateien.
-- Bei TIA-Projekten zeigt der TIA Explorer den Inhalt (Openness); die passende TIA-Instanz und Version werden dort automatisch gewählt.
+- Bei TIA-Projekten zeigt der TIA Explorer den Inhalt – die passende TIA-Instanz und Version werden dort automatisch gewählt.
 - Schreibgeschützte TIA-Projekte öffnet TIA Portal nur mit Oberfläche: Projekt zuerst in TIA öffnen, dann *Verbinden*.
 - Gemerkt werden bis zu 15 Projekte, angeheftete zusätzlich.
 

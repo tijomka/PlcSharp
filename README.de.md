@@ -18,18 +18,18 @@
 
 </div>
 
-PLC# ergänzt, was deinen Engineering-Werkzeugen fehlt. Die Tools funktionieren mit dem **TIA Portal** und stehen ebenso direkt in **Visual Studio 2022/2026** und der **TwinCAT XAE Shell** oder als eigenständige **PLC# Companion**-App zur Verfügung.
+Der Booster für jeden Workflow und für Standardisierung. Die Tools arbeiten mit dem **TIA Portal**, lassen sich direkt in **Visual Studio 2022/2026** und die **TwinCAT XAE Shell** integrieren oder stehen als eigenständige **PLC# Companion**-App zur Verfügung.
 
 ## Warum PLC#
 
 | | |
 |---|---|
-| 🧩 **Eine Lizenz, beide Plattformen** | Dieselben Tools für TIA Portal und TwinCAT 3 – in der Engineering-Umgebung oder eigenständig auf dem Service-Laptop. Den nicht genutzten Hersteller blendest du aus. |
-| ⏱️ **Routine in Sekunden erledigt** | Schrittketten neu nummerieren, IO-Verknüpfungen nachverfolgen, Anlagenzustände vergleichen, Bausteine dokumentieren – mit wenigen Klicks statt in einem Nachmittag. |
-| 🩺 **Diagnose direkt an der Anlage** | EtherCAT-Stränge, ADS-Routen, Zielsysteme, Schrittketten und Live-Signale direkt an der Steuerung prüfen – ohne das Engineering-Projekt zu öffnen. |
-| 🛠️ **Auch für die Instandhaltung** | Dashboards für jede Anlage bauen und als Widget auf dem Desktop behalten – die wichtigsten Werte auf einen Blick. |
-| 📴 **Läuft offline** | Einmal aktivieren, danach ohne Internet arbeiten – im Anlagennetz oder hinter der Firewall. Mit Verbindung wird die Lizenz im Hintergrund abgeglichen (spätestens alle 30 Tage). |
-| 🧠 **AI-Chat** | Steuert alle Tools und Analysen automatisiert, mit Zugriff auf SPS-Code und Aktualwerte. Mit deinem eigenen KI-Konto oder einem lokalen Modell (Ollama, LM Studio); geschrieben wird nur nach deiner Bestätigung. |
+| 🧩 **Eine Lizenz, alle Plattformen** | Dieselben Tools für TIA Portal und TwinCAT 3 – in der Engineering-Umgebung oder komplett offline auf einem IPC deiner Anlage. Eine Lizenz pro Nutzer für bis zu zwei Geräte, Offline-Aktivierung möglich. |
+| ⏱️ **Routine in Sekunden erledigt** | Präzise Code-Operationen, Inbetriebnahme und Diagnose der Anlage, Dokumentation – mit wenigen Klicks. |
+| 🩺 **Diagnose direkt an der Anlage** | Instant-PROFINET-Scan, EtherCAT-Stränge, ADS-Routen, Zielsysteme, Schrittketten und Live-Signale direkt an der Steuerung prüfen – ohne das Engineering-Projekt zu öffnen. |
+| 🛠️ **Auch für die Instandhaltung** | Dashboards für jede Art von Anlage bauen und als Widget auf dem Desktop behalten – die wichtigsten Werte auf einen Blick. |
+| 📴 **Läuft offline** | Einmal aktivieren, danach ohne Internet arbeiten – kein Account nötig, Offline-Aktivierung möglich. |
+| 🧠 **AI-Chat** | Steuert selbstständig alle Tools und Analysen, mit Zugriff auf SPS-Code und Aktualwerte. Mit deinem eigenen KI-Konto oder einem lokalen Modell (Ollama, LM Studio); geschrieben wird nur nach deiner Bestätigung. |
 | 🔒 **Dein Projekt bleibt deins** | Alles läuft lokal und bleibt auch in großen Projekten schnell. Nur Lizenz- und Update-Prüfung gehen ins Netz (und der AI-Chat mit einem Cloud-Anbieter). PLC# schreibt nie ohne Bestätigung auf eine SPS. |
 
 ## Tools
@@ -43,47 +43,47 @@ Jeder Name führt zu einer kurzen Anleitung.
 
 | Tool | Was es macht | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
-| [**Projektmappen-Explorer**](docs/tools/ProjectExplorer.de.md) | Projekt einmal wählen – alle Tools arbeiten damit, ohne erneute Ordnerauswahl. | ✔ | ✔ |  | ✔ | Frei* |
-| [**Case-Of Refresh**](docs/tools/CaseOfRefresh.de.md) | CASE-Schrittkette per Tastenkürzel neu nummerieren – alle Sprünge ziehen automatisch mit. | ✔ | ✔ | ✔ | ✔ | Basic* |
-| [**CodeSnippets**](docs/tools/CodeSnippets.de.md) | Eigene Bibliothek wiederverwendbarer ST/SCL-Bausteine – einfügen per Drag & Drop, Kopieren oder Tastenkürzel. | ✔ | ✔ | ✔ | ✔ | Basic* |
-| [**RegionExplorer**](docs/tools/RegionExplorer.de.md) | Gliederung des offenen Bausteins mit Regionen und Schrittketten – ein Klick springt zur Zeile. | ✔ | ✔ | ✔ | ✔ | Basic* |
-| [**QuickCommand**](docs/tools/TextTransform.de.md) | Tastenkürzel im SCL-Editor des TIA Portals: Schrittketten nummerieren, Snippets ablegen – ohne Openness. |  | ✔ |  | ✔ | Basic |
-| [**Baustein-Editor**](docs/tools/PouEditor.de.md) | Bausteine auf dem IBN-Laptop lesen und ändern, ohne TwinCAT XAE oder Visual Studio zu starten. | ✔ | ✔ |  | ✔ | Pro |
-| [**Deklarationen**](docs/tools/DeclarationEditor.de.md) | Variablen von Baustein, GVL oder DUT als übersichtliche Tabelle bearbeiten statt im Text zu scrollen. | ✔ |  | ✔ | ✔ | Pro |
-| [**Querverweise**](docs/tools/CrossReference.de.md) | Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – ohne XAE. | ✔ |  |  | ✔ | Pro* |
-| [**Code-Vergleich**](docs/tools/CodeCompare.de.md) | Zwei TwinCAT-Projekte Baustein für Baustein vergleichen, z. B. Stand an der Maschine gegen Büro. | ✔ |  |  | ✔ | Pro |
+| [**Baustein-Editor**](docs/tools/PouEditor.de.md) | Schneller Editor zum Programmieren und Beobachten – in der Companion auch ohne Entwicklungsumgebung (TIA Portal, TwinCAT XAE, Visual Studio). | ✔ | ✔ |  | ✔ | Pro |
 | [**Bibliotheks-Inventar**](docs/tools/LibraryInventory.de.md) | Welche Bibliotheken die TwinCAT-SPS-Projekte in welcher Version verwenden – mit Abgleich über Projekte und mit dem lokalen Repository. | ✔ |  | ✔ | ✔ | Pro |
-| [**ST/SCL-Formatter**](docs/tools/StFormatter.de.md) | Formatiert ST und SCL einheitlich per Tastenkürzel – Einrückung, Abstände, Schreibweise, ausgerichtete Deklarationen. | ✔ | ✔ | ✔ | ✔ | Pro |
+| [**Case-Of Refresh**](docs/tools/CaseOfRefresh.de.md) | CASE-Schrittkette per Tastenkürzel neu nummerieren – alle Sprünge ziehen automatisch mit. | ✔ | ✔ | ✔ | ✔ | Basic* |
+| [**Code-Vergleich**](docs/tools/CodeCompare.de.md) | Detaillierter Vergleich kompletter Projekte mit übersichtlicher Darstellung der Unterschiede. | ✔ |  |  | ✔ | Pro |
+| [**CodeSnippets**](docs/tools/CodeSnippets.de.md) | Eigene Bibliothek wiederverwendbarer Codeblöcke für SCL (ST), FUP (FBD) und KOP (LD) – einfügen per Drag & Drop, Kopieren oder Tastenkürzel. | ✔ | ✔ | ✔ | ✔ | Basic* |
+| [**Deklarationen**](docs/tools/DeclarationEditor.de.md) | Variablen von Baustein, GVL oder DUT als übersichtliche Tabelle bearbeiten statt im Text zu scrollen. | ✔ |  | ✔ | ✔ | Pro |
 | [**Doku erstellen**](docs/tools/BlockDoc.de.md) | Lesbare Doku von Bausteinen aus dem Code erzeugen: Schnittstellentabellen, Regionen, Schrittketten und Aufrufe, als Markdown oder HTML. | ✔ | ✔ |  | ✔ | Pro |
-| [**QuickSearch**](docs/tools/QuickSearch.de.md) | Jeden Text in einem TwinCAT-Projekt schon beim Tippen finden und direkt zur Zeile springen. | ✔ |  | ✔ | ✔ | Pro |
 | [**LineId Cleaner**](docs/tools/LineIdCleaner.de.md) | Entfernt die LineIds-Blöcke, die TwinCAT bei jedem Übersetzen schreibt – Git-Diffs zeigen nur echte Änderungen. | ✔ |  | ✔ | ✔ | Pro |
+| [**Projektmappen-Explorer**](docs/tools/ProjectExplorer.de.md) | Projekt einmal wählen – alle Tools arbeiten damit, ohne erneute Auswahl. | ✔ | ✔ |  | ✔ | Frei* |
+| [**Querverweise**](docs/tools/CrossReference.de.md) | Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – in der Companion auch ohne XAE. | ✔ |  |  | ✔ | Pro* |
+| [**QuickCommand**](docs/tools/TextTransform.de.md) | Tastenkürzel im SCL-Editor des TIA Portals, in VS und XAE: Schrittketten nummerieren, Snippets ablegen, MiniScope öffnen, Code formatieren. |  | ✔ |  | ✔ | Basic |
+| [**QuickSearch**](docs/tools/QuickSearch.de.md) | Jeden Text in einem TwinCAT-Projekt schon beim Tippen finden und direkt zur Zeile springen. | ✔ |  | ✔ | ✔ | Pro |
+| [**RegionExplorer**](docs/tools/RegionExplorer.de.md) | Gliederung des offenen Bausteins mit benutzerdefinierten Regionen und Schrittketten – ein Klick springt zur Zeile. Für alle Bausteine und Sprachen: ST, C#, XML … | ✔ | ✔ | ✔ | ✔ | Basic* |
+| [**ST/SCL-Formatter**](docs/tools/StFormatter.de.md) | Formatiert ST und SCL einheitlich per Tastenkürzel – Einrückung, Abstände, Schreibweise, ausgerichtete Deklarationen. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**TIA Portal Explorer**](docs/tools/TiaExplorer.de.md) | Bausteine, Datentypen und Variablen eines laufenden TIA Portals durchsuchen und SCL im schnellen Editor bearbeiten. |  | ✔ | ✔ |  | Ultimate |
 
 ### Inbetriebnahme
 
 | Tool | Was es macht | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
-| [**AI-Chat**](docs/tools/AiChat.de.md) | Chat mit dem eigenen KI-Konto, das PLC# steuert: Variablen suchen, Werte lesen, Signale aufzeichnen, Dashboards anlegen, Diagnosedaten auswerten; mit lokalem Modell komplett offline, Claude Code über MCP. | ✔ | ✔ | ✔ | ✔ | Frei* |
-| [**TIA Hardware**](docs/tools/TiaHardware.de.md) | Alle Geräte und Module eines TIA-Projekts als Tabelle und Topologie, dazu ein PROFINET-Scan gegen das Projekt. |  | ✔ | ✔ | ✔ | Frei* |
-| [**WatchTable**](docs/tools/WatchTable.de.md) | Beobachtungstabelle mit Aktualwert, Min/Max, Ordnern, Kommentaren und vorbereiteten Werten – für TwinCAT und TIA. | ✔ | ✔ | ✔ | ✔ | Basic |
-| [**Schreibprotokoll**](docs/tools/WriteJournal.de.md) | Jeder Wert, den PLC# in eine Steuerung schreibt – mit Zeit, Tool, altem und neuem Wert; alten Wert per Klick zurückschreiben. | ✔ | ✔ | ✔ | ✔ | Basic* |
-| [**IO-Resolver**](docs/tools/IoResolver.de.md) | Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable hängt – auch über Byte-Arrays – und findet doppelte und fehlende Verknüpfungen. | ✔ |  | ✔ | ✔ | Pro |
+| [**AI-Chat**](docs/tools/AiChat.de.md) | Chat mit dem eigenen KI-Konto, das PLC# steuert: Variablen suchen, Werte lesen, Signale aufzeichnen, Dashboards anlegen, Diagnosedaten auswerten; mit lokalem Modell komplett offline, Claude Code einfach über den MCP-Server. | ✔ | ✔ | ✔ | ✔ | Frei* |
 | [**IBN-Protokoll**](docs/tools/CommissioningReport.de.md) | Maschinendaten, Checklisten und Notizen für FAT/SAT in einer Datei – und der PDF-Bericht für den Kunden mit einem Klick. | ✔ | ✔ |  | ✔ | Ultimate |
-| [**QuickDashboard**](docs/tools/QuickDashboard.de.md) | Mini-HMI: Steuerelemente per Drag & Drop auf eine Fläche legen, mit SPS-Variablen verknüpfen und online bedienen. | ✔ | ✔ | ✔ | ✔ | Ultimate* |
+| [**IO-Resolver**](docs/tools/IoResolver.de.md) | Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable hängt – auch über Byte-Arrays – und findet doppelte und fehlende Verknüpfungen. Variablen einfach verknüpfen, auch per Byte-Adresse. | ✔ |  | ✔ | ✔ | Pro |
 | [**Machine Backup**](docs/tools/MachineBackup.de.md) | Bootordner einer TwinCAT-Steuerung mit einem Klick samt Prüfsummen sichern und bei Bedarf zurückspielen. | ✔ |  |  | ✔ | Ultimate |
-| [**QuickSnapshot**](docs/tools/QuickSnapshot.de.md) | Persistente Werte oder gewählte Datenbausteine einer SPS als CSV sichern und vor dem Zurückschreiben vergleichen. | ✔ | ✔ | ✔ | ✔ | Ultimate |
+| [**QuickDashboard**](docs/tools/QuickDashboard.de.md) | Mini-HMI: Steuerelemente per Drag & Drop auf eine Fläche legen, mit SPS-Variablen verknüpfen und online bedienen. | ✔ | ✔ | ✔ | ✔ | Ultimate* |
+| [**QuickSnapshot**](docs/tools/QuickSnapshot.de.md) | Persistente Werte oder gewählte Datenbausteine einer SPS als CSV sichern – und wiederherstellen, mit Vergleich gegen die Aktualwerte. | ✔ | ✔ | ✔ | ✔ | Ultimate |
+| [**Schreibprotokoll**](docs/tools/WriteJournal.de.md) | Jeder Wert, den PLC# in eine Steuerung schreibt – mit Zeit, Tool, altem und neuem Wert; der alte Wert lässt sich per Klick wiederherstellen. | ✔ | ✔ | ✔ | ✔ | Basic* |
+| [**TIA Hardware**](docs/tools/TiaHardware.de.md) | Alle Geräte und Module eines TIA-Projekts als Tabelle und Topologie. Instant-PROFINET-Scan auch für große Netze – mit LED-Blinken, Ändern von PROFINET-Name und IP-Adresse und direktem Import ins TIA Portal. |  | ✔ | ✔ | ✔ | Frei* |
+| [**WatchTable**](docs/tools/WatchTable.de.md) | Beobachtungstabelle mit Aktualwert, Min/Max, Ordnern, Kommentaren und vorbereiteten Werten – für TwinCAT und TIA. | ✔ | ✔ | ✔ | ✔ | Basic |
 
 ### Diagnose
 
 | Tool | Was es macht | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
 | [**ADS Route Doctor**](docs/tools/RouteDoctor.de.md) | Findet heraus, warum eine ADS-Verbindung scheitert, und nennt die Lösung in klaren Worten. | ✔ |  |  | ✔ | Basic |
-| [**StepChain-Diagnose**](docs/tools/StepChainViewer.de.md) | Zeigt jede Schrittkette als Baum mit Sprüngen und Bedingungen, meldet tote Schritte und zeigt online den aktiven Schritt. | ✔ | ✔ | ✔ | ✔ | Pro |
-| [**Target Inspector**](docs/tools/TargetInspector.de.md) | TwinCAT-Version, Zustand, Bootprojekt und Bibliotheksstände einer Steuerung lesen – ohne Engineering-Projekt. | ✔ |  |  | ✔ | Pro |
-| [**EtherCAT-Diagnose**](docs/tools/EtherCatDiagnostics.de.md) | Zeichnet den EtherCAT-Strang mit Live-Zustand und CRC-Fehlern je Port – das defekte Kabel ist in Sekunden gefunden. | ✔ |  | ✔ | ✔ | Ultimate |
-| [**MiniScope**](docs/tools/MiniScope.de.md) | Ein paar Variablen in ein kleines Fenster im Vordergrund ziehen und live verfolgen – ohne Scope-Projekt. | ✔ | ✔ | ✔ | ✔ | Ultimate |
-| [**QuickScope**](docs/tools/QuickScope.de.md) | SPS-Signale über ADS oder OPC UA mit Trigger und Cursorn aufzeichnen und auswerten – direkt an der Steuerung. | ✔ | ✔ |  | ✔ | Ultimate |
+| [**EtherCAT-Diagnose**](docs/tools/EtherCatDiagnostics.de.md) | Zeichnet den EtherCAT-Strang mit Live-Zustand, CRC-Fehlern und sporadischen Link-Lost-Zählern je Port – das defekte Kabel oder Gerät ist in Sekunden gefunden. | ✔ |  | ✔ | ✔ | Ultimate |
+| [**MiniScope**](docs/tools/MiniScope.de.md) | Beliebige Variablen in ein kleines Fenster im Vordergrund ziehen und live verfolgen – ohne Scope-Projekt. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**Performance-Analysis**](docs/tools/PerformanceAnalysis.de.md) | Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart. | ✔ | ✔ | ✔ | ✔ | Ultimate |
+| [**QuickScope**](docs/tools/QuickScope.de.md) | Hochperformanter Scope für SPS-Signale über ADS oder OPC UA: per Drag & Drop aufzeichnen, mit Trigger, Cursorn und berechneten Werten auswerten. | ✔ | ✔ |  | ✔ | Ultimate |
+| [**StepChain-Diagnose**](docs/tools/StepChainViewer.de.md) | Zeigt jede Schrittkette als Baum mit Sprüngen und Bedingungen, meldet tote Schritte und zeigt online den aktiven Schritt mit Zeitmessung. | ✔ | ✔ | ✔ | ✔ | Pro |
+| [**Target Inspector**](docs/tools/TargetInspector.de.md) | TwinCAT-Version, Zustand, Bootprojekt und Bibliotheksstände einer Steuerung lesen – ohne Engineering-Projekt. | ✔ |  |  | ✔ | Pro |
 
 <sub>* Weitere Funktionen in einer höheren Edition – siehe Tool-Seite. VS / XAE: Visual Studio 2022/2026 und TwinCAT XAE Shell.</sub>
 <!-- tools:end -->

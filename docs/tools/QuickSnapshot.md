@@ -3,9 +3,9 @@
 # QuickSnapshot
 
 [← Back to PLC#](../../README.md) · [Deutsch](QuickSnapshot.de.md)
-<!-- summary: Save persistent values or selected data blocks of a PLC as CSV and compare them before anything is written back. -->
+<!-- summary: Save persistent values or selected data blocks of a PLC as CSV – and restore them, compared against the actual values. -->
 
-Saves the persistent values of a PLC as a CSV file and compares such a file with the PLC before anything is written back. Structures, FB instances and arrays are resolved to single elements (e.g. `GVL.stRecipe.rSpeed`, `GVL.aOffsets[3]`).
+Saves the persistent values of a PLC (Siemens, Beckhoff) as a CSV file and compares such a file with the PLC before anything is written back. Structures, FB instances and arrays are resolved to single elements (e.g. `GVL.stRecipe.rSpeed`, `GVL.aOffsets[3]`).
 
 ## How to
 

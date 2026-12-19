@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Querverweise &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
-<meta name="description" content="Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – ohne XAE.">
+<meta name="description" content="Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – in der Companion auch ohne XAE.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/CrossReference.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CrossReference.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CrossReference.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Querverweise &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
-<meta property="og:description" content="Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – ohne XAE.">
+<meta property="og:description" content="Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – in der Companion auch ohne XAE.">
 <meta property="og:url" content="https://plcsharp.dev/tools/CrossReference.de.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programmieren</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="DeclarationEditor.de.html" title="Vorheriges Tool: Deklarationen"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Deklarationen</span></a><a href="CodeCompare.de.html" title="N&auml;chstes Tool: Code-Vergleich"><span>Code-Vergleich</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="ProjectExplorer.de.html" title="Vorheriges Tool: Projektmappen-Explorer"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Projektmappen-Explorer</span></a><a href="TextTransform.de.html" title="N&auml;chstes Tool: QuickCommand"><span>QuickCommand</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Link"/></svg></span><h1>Querverweise</h1></div>
-      <p class="lead">Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – ohne XAE.</p>
+      <p class="lead">Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – in der Companion auch ohne XAE.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
@@ -57,7 +57,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#projekt-pruefen">Projekt pr&#252;fen</a><a href="#zugriffsarten">Zugriffsarten</a><a href="#regeln">Regeln</a></nav>
     <article class="guide reveal">
-<p>Zeigt, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – wie die Querverweisliste in TwinCAT, aber ohne XAE.</p>
+<p>Zeigt, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – auch ohne TwinCAT XAE.</p>
 <h2 id="so-geht-s-companion">So geht&#39;s (Companion)</h2>
 <ol><li><strong>Variable w&#228;hlen:</strong> Im Baustein-Editor auf eine Variable klicken. Mit <code>Umschalt+F12</code> oder <em>Querverweise anzeigen</em> im Kontextmen&#252; &#246;ffnet sich das Fenster unten unter dem Editor.</li><li><strong>Lesen:</strong> Die Fundstellen stehen nach Abschnitt gruppiert (Baustein, Methoden, Aktionen). Jede Zeile zeigt die Zugriffsart, die Zeilennummer und die Codezeile mit dem hervorgehobenen Namen.</li><li><strong>Filtern:</strong> <em>Alle</em>, <em>Lesen</em>, <em>Schreiben</em> oder <em>Aufrufe</em>.</li><li><strong>Springen:</strong> Ein Klick (oder <code>Enter</code>) auf eine Fundstelle &#246;ffnet sie im Baustein-Editor.</li></ol>
 <h2 id="projekt-pruefen">Projekt pr&#252;fen</h2>
@@ -73,8 +73,8 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="DeclarationEditor.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Deklarationen</b></a>
-      <a class="card next" href="CodeCompare.de.html"><small>N&auml;chstes Tool</small><b>Code-Vergleich<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="ProjectExplorer.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Projektmappen-Explorer</b></a>
+      <a class="card next" href="TextTransform.de.html"><small>N&auml;chstes Tool</small><b>QuickCommand<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>

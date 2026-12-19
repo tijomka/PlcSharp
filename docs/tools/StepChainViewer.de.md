@@ -3,7 +3,7 @@
 # StepChain-Diagnose
 
 [← Zurück zu PLC#](../../README.de.md) · [English](StepChainViewer.md)
-<!-- summary: Zeigt jede Schrittkette als Baum mit Sprüngen und Bedingungen, meldet tote Schritte und zeigt online den aktiven Schritt. -->
+<!-- summary: Zeigt jede Schrittkette als Baum mit Sprüngen und Bedingungen, meldet tote Schritte und zeigt online den aktiven Schritt mit Zeitmessung. -->
 <!-- edition: Pro | Schrittketten als Baum, tote Schritte, aktiven Schritt online verfolgen -->
 <!-- edition: Ultimate | Mehrere Bausteine gleichzeitig verfolgen und aufzeichnen -->
 

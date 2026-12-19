@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>POU Editor &ndash; PLC# for TIA Portal and TwinCAT 3</title>
-<meta name="description" content="Read and change a POU on the commissioning laptop without starting TwinCAT XAE or Visual Studio.">
+<meta name="description" content="Fast editor for programming and monitoring – in the Companion even without an engineering environment (TIA Portal, TwinCAT XAE, Visual Studio).">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/PouEditor.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/PouEditor.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/PouEditor.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="POU Editor &ndash; PLC# for TIA Portal and TwinCAT 3">
-<meta property="og:description" content="Read and change a POU on the commissioning laptop without starting TwinCAT XAE or Visual Studio.">
+<meta property="og:description" content="Fast editor for programming and monitoring – in the Companion even without an engineering environment (TIA Portal, TwinCAT XAE, Visual Studio).">
 <meta property="og:url" content="https://plcsharp.dev/tools/PouEditor.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
-      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="TextTransform.html" title="Previous tool: QuickCommand"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>QuickCommand</span></a><a href="DeclarationEditor.html" title="Next tool: Declarations"><span>Declarations</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="LineIdCleaner.html" title="Previous tool: LineId Cleaner"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>LineId Cleaner</span></a><a href="TextTransform.html" title="Next tool: QuickCommand"><span>QuickCommand</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Edit"/></svg></span><h1>POU Editor</h1></div>
-      <p class="lead">Read and change a POU on the commissioning laptop without starting TwinCAT XAE or Visual Studio.</p>
+      <p class="lead">Fast editor for programming and monitoring – in the Companion even without an engineering environment (TIA Portal, TwinCAT XAE, Visual Studio).</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
@@ -57,7 +57,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#variables-tooltip-completion-cross-references">Variables: tooltip, completion, cross references</a><a href="#online-values">Online values</a><a href="#ai-translate-comments-and-explain-block">AI: translate comments and explain block</a><a href="#in-visual-studio-and-the-xae-shell">In Visual Studio and the XAE Shell</a><a href="#good-to-know">Good to know</a></nav>
     <article class="guide reveal">
-<p>Opens a POU directly in the Companion – for quick reading and changes on the commissioning laptop without TwinCAT XAE or Visual Studio.</p>
+<p>Opens a POU directly in the Companion – for quick reading and changes on the commissioning laptop without TwinCAT XAE or Visual Studio. In Visual Studio and TwinCAT XAE, the editor can also be used as the default editor for POUs.</p>
 <h2 id="how-to">How to</h2>
 <ol><li><strong>Open:</strong> In the <em>Solution Explorer</em>, double-click a POU, DUT or GVL or choose <em>Open in editor</em> in the context menu. <code>.st</code> and <code>.scl</code> files work too.</li><li><strong>Choose a section:</strong> Methods, actions and properties are in the picker at the top right and in the project tree below the POU (double-click opens the section directly). The declaration is on top, the implementation below – as in TwinCAT. Actions show the variables of their POU on top; changes there apply to the POU.</li><li><strong>Edit:</strong> Coloured syntax, line numbers, <code>Ctrl+Z</code>/<code>Ctrl+Y</code>, <code>Ctrl+F</code> (find), <code>Ctrl+H</code> (find and replace, &quot;All sections&quot; covers the whole POU), <code>Alt</code>+drag for rectangular selection.</li><li><strong>Split:</strong> The <em>top/bottom</em> and <em>side by side</em> buttons show a second view of the same code for each part – see and edit two places at once.</li><li><strong>Format:</strong> Button or <code>Ctrl+Shift+K</code> formats the part with the focus (settings of the ST/SCL Formatter).</li><li><strong>Save:</strong> <code>Ctrl+S</code>. For TwinCAT files only the code is replaced, the rest of the XML stays unchanged.</li></ol>
 <h2 id="variables-tooltip-completion-cross-references">Variables: tooltip, completion, cross references</h2>
@@ -77,8 +77,8 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="TextTransform.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>QuickCommand</b></a>
-      <a class="card next" href="DeclarationEditor.html"><small>Next tool</small><b>Declarations<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="LineIdCleaner.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>LineId Cleaner</b></a>
+      <a class="card next" href="TextTransform.html"><small>Next tool</small><b>QuickCommand<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>

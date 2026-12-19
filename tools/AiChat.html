@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Chat &ndash; PLC# for TIA Portal and TwinCAT 3</title>
-<meta name="description" content="Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code via MCP.">
+<meta name="description" content="Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code simply via the MCP server.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/AiChat.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/AiChat.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/AiChat.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Chat &ndash; PLC# for TIA Portal and TwinCAT 3">
-<meta property="og:description" content="Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code via MCP.">
+<meta property="og:description" content="Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code simply via the MCP server.">
 <meta property="og:url" content="https://plcsharp.dev/tools/AiChat.html">
 <meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -32,13 +32,13 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Commissioning</span></nav>
-      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="TiaExplorer.html" title="Previous tool: TIA Portal Explorer"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>TIA Portal Explorer</span></a><a href="TiaHardware.html" title="Next tool: TIA Hardware"><span>TIA Hardware</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="TiaExplorer.html" title="Previous tool: TIA Portal Explorer"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>TIA Portal Explorer</span></a><a href="CommissioningReport.html" title="Next tool: Commissioning Report"><span>Commissioning Report</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Message"/></svg></span><h1>AI Chat</h1></div>
-      <p class="lead">Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code via MCP.</p>
+      <p class="lead">Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code simply via the MCP server.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-free">Free+</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
@@ -60,7 +60,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#requirements">Requirements</a><a href="#free-options">Free options</a><a href="#how-to">How to</a><a href="#working-with-the-chat">Working with the chat</a><a href="#fully-offline">Fully offline</a><a href="#claude-code-mcp">Claude Code (MCP)</a><a href="#ai-tools">AI tools</a><a href="#existing-data-and-tools">Existing data and tools</a><a href="#notes">Notes</a></nav>
     <article class="guide reveal">
-<p>A chat with your <strong>own</strong> AI account – Claude, ChatGPT, Gemini or a local model – that uses the PLC# tools: find variables, read values, record signals, create dashboards. It also answers questions about PLC# itself from the built-in guides (&quot;How do I record with QuickScope?&quot;).</p>
+<p>A chat with your <strong>own</strong> AI account – Claude, ChatGPT, Gemini or a local model – that uses the PLC# tools: find variables, read values, record signals, create dashboards. Can also be used alongside Claude Code via the PLC# MCP server. It also answers questions about PLC# itself from the built-in guides (&quot;How do I record with QuickScope?&quot;).</p>
 <h2 id="requirements">Requirements</h2>
 <ul><li>An <strong>API key</strong> from the provider (a chat subscription such as Claude Pro or ChatGPT Plus is not enough; usage is billed to your account) – or a local server with an OpenAI-compatible API (Ollama, LM Studio).</li><li>For PLC values: the TwinCAT project of the active file (Visual Studio/XAE) or a saved ADS or OPC UA connection (Companion).</li></ul>
 <h2 id="free-options">Free options</h2>
@@ -90,7 +90,7 @@
   <div class="wrap">
     <div class="pager">
       <a class="card prev" href="TiaExplorer.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>TIA Portal Explorer</b></a>
-      <a class="card next" href="TiaHardware.html"><small>Next tool</small><b>TIA Hardware<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card next" href="CommissioningReport.html"><small>Next tool</small><b>Commissioning Report<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>

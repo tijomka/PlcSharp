@@ -3,7 +3,7 @@
 # RegionExplorer
 
 [← Back to PLC#](../../README.md) · [Deutsch](RegionExplorer.de.md)
-<!-- summary: Outline of the open POU with regions and step chains – one click jumps to the line. -->
+<!-- summary: Outline of the open POU with custom regions and step chains – one click jumps to the line. For any POU and language: ST, C#, XML … -->
 <!-- edition: Basic | Outline with regions, one click jumps to the line -->
 <!-- edition: Pro | Step chains in the outline and custom rules -->
 
