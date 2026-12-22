@@ -10,7 +10,7 @@ Key facts:
 - Editions and prices: Basic 59 EUR, Pro 99 EUR, Ultimate 129 EUR per user and year (net, excl. VAT), up to 2 devices; some tools are free. Each edition includes the editions below it.
 - Trial: 7 days free with a daily limit per tool, no account or credit card needed. Payment via Dodo Payments (merchant of record).
 - Download: a single offline setup (PlcSharp-Setup-X.Y.Z.exe) from GitHub releases; the extension is also on the Visual Studio Marketplace.
-- Current version: 1.1.0
+- Current version: 1.2.0
 - Languages: English and German (website, apps and guides).
 
 ## Tools
