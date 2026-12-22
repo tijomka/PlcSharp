@@ -21,6 +21,7 @@ Shows the step chains (`CASE … OF` with step numbers) of a POU as a tree – e
 - With an open POU editor it works as in Visual Studio, including unsaved changes.
 - Without an editor: *Browse* opens a `.TcPOU`, `.st` or `.scl` file (all ST parts of a TcPOU, refreshed on save).
 - Without a project: **`</>`** shows a code field – paste ST/SCL, e.g. a block copied from TIA Portal, and the chains appear at once.
+- **S7-GRAPH:** *Browse* also opens the SimaticML export (`.xml`) of a GRAPH FB. Steps appear with their names, transitions with the transition name; online, `S_NO` of the instance DB is read. GRAPH chains are display only (no moving or renumbering).
 
 ## Reorder and renumber
 
@@ -45,7 +46,7 @@ Shows the step chains (`CASE … OF` with step numbers) of a POU as a tree – e
 2. Tick blocks or whole folders (saved per project).
 3. **Online** then shows the chains of all selected blocks, one group per instance.
 4. Every **step change** is recorded (time, block, instance, from, to, duration); the CSV icon saves the recording.
-5. TIA blocks are exported if the project is connected, otherwise the last exported state is used (SCL only). At most 100 step variables; editing is locked meanwhile.
+5. TIA blocks are exported if the project is connected, otherwise the last exported state is used (SCL, GRAPH display only). At most 100 step variables; editing is locked meanwhile.
 
 ## Colours and hints
 

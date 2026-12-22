@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Erzeugt von tools/New-LandingPage.ps1 - hier nicht bearbeiten. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://plcsharp.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/CaseOfRefresh.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CaseOfRefresh.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CaseOfRefresh.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CaseOfRefresh.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/CaseOfRefresh.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CaseOfRefresh.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CaseOfRefresh.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CaseOfRefresh.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/CodeCompare.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CodeCompare.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CodeCompare.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CodeCompare.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/CodeCompare.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CodeCompare.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CodeCompare.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CodeCompare.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/CodeSnippets.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CodeSnippets.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CodeSnippets.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CodeSnippets.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/CodeSnippets.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CodeSnippets.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CodeSnippets.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CodeSnippets.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/BlockDoc.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/BlockDoc.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/BlockDoc.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/BlockDoc.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/BlockDoc.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/BlockDoc.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/BlockDoc.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/BlockDoc.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/CrossReference.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CrossReference.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CrossReference.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CrossReference.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/CrossReference.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CrossReference.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CrossReference.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CrossReference.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/DeclarationEditor.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/DeclarationEditor.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/DeclarationEditor.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/DeclarationEditor.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/DeclarationEditor.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/DeclarationEditor.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/DeclarationEditor.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/DeclarationEditor.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/LibraryInventory.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/LibraryInventory.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/LibraryInventory.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/LibraryInventory.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/LibraryInventory.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/LibraryInventory.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/LibraryInventory.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/LibraryInventory.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/LineIdCleaner.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/LineIdCleaner.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/LineIdCleaner.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/LineIdCleaner.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/LineIdCleaner.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/LineIdCleaner.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/LineIdCleaner.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/LineIdCleaner.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/PouEditor.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/PouEditor.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/PouEditor.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/PouEditor.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/PouEditor.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/PouEditor.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/PouEditor.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/PouEditor.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TextTransform.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TextTransform.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TextTransform.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TextTransform.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TextTransform.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TextTransform.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TextTransform.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TextTransform.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/QuickSearch.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/QuickSearch.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/QuickSearch.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/QuickSearch.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/QuickSearch.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/QuickSearch.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/QuickSearch.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/QuickSearch.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/RegionExplorer.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RegionExplorer.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RegionExplorer.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/RegionExplorer.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/RegionExplorer.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RegionExplorer.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RegionExplorer.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/RegionExplorer.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/ProjectExplorer.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/ProjectExplorer.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/ProjectExplorer.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/ProjectExplorer.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/ProjectExplorer.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/ProjectExplorer.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/ProjectExplorer.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/ProjectExplorer.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/StFormatter.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/StFormatter.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/StFormatter.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/StFormatter.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/StFormatter.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/StFormatter.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/StFormatter.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/StFormatter.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TiaExplorer.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TiaExplorer.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TiaExplorer.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TiaExplorer.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TiaExplorer.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TiaExplorer.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TiaExplorer.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TiaExplorer.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/AiChat.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/AiChat.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/AiChat.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/AiChat.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/AiChat.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/AiChat.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/AiChat.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/AiChat.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/CommissioningReport.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CommissioningReport.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CommissioningReport.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CommissioningReport.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/CommissioningReport.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CommissioningReport.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CommissioningReport.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CommissioningReport.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/IoResolver.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/IoResolver.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/IoResolver.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/IoResolver.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/IoResolver.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/IoResolver.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/IoResolver.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/IoResolver.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/MachineBackup.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/MachineBackup.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/MachineBackup.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/MachineBackup.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/MachineBackup.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/MachineBackup.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/MachineBackup.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/MachineBackup.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/MotionPilot.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/MotionPilot.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/MotionPilot.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/MotionPilot.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/MotionPilot.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/MotionPilot.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/MotionPilot.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/MotionPilot.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/QuickDashboard.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/QuickDashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/QuickDashboard.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/QuickDashboard.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/QuickDashboard.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/QuickDashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/QuickDashboard.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/QuickDashboard.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/QuickSnapshot.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/QuickSnapshot.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/QuickSnapshot.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/QuickSnapshot.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/QuickSnapshot.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/QuickSnapshot.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/QuickSnapshot.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/QuickSnapshot.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TcpChat.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TcpChat.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TcpChat.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TcpChat.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TcpChat.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TcpChat.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TcpChat.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TcpChat.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TiaHardware.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TiaHardware.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TiaHardware.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TiaHardware.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TiaHardware.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TiaHardware.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TiaHardware.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TiaHardware.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/WatchTable.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/WatchTable.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/WatchTable.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/WatchTable.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/WatchTable.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/WatchTable.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/WatchTable.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/WatchTable.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/WriteJournal.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/WriteJournal.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/WriteJournal.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/WriteJournal.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/WriteJournal.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/WriteJournal.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/WriteJournal.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/WriteJournal.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/RouteDoctor.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RouteDoctor.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RouteDoctor.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/RouteDoctor.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/RouteDoctor.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RouteDoctor.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RouteDoctor.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/RouteDoctor.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/DiagnosticsReader.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/DiagnosticsReader.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/DiagnosticsReader.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/DiagnosticsReader.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/DiagnosticsReader.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/DiagnosticsReader.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/DiagnosticsReader.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/DiagnosticsReader.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/EtherCatDiagnostics.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/EtherCatDiagnostics.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/EtherCatDiagnostics.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/EtherCatDiagnostics.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/EtherCatDiagnostics.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/EtherCatDiagnostics.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/EtherCatDiagnostics.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/EtherCatDiagnostics.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/MiniScope.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/MiniScope.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/MiniScope.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/MiniScope.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/MiniScope.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/MiniScope.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/MiniScope.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/MiniScope.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/PerformanceAnalysis.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/PerformanceAnalysis.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/PerformanceAnalysis.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/PerformanceAnalysis.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/PerformanceAnalysis.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/PerformanceAnalysis.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/PerformanceAnalysis.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/PerformanceAnalysis.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/QuickScope.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/QuickScope.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/QuickScope.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/QuickScope.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/QuickScope.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/QuickScope.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/QuickScope.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/QuickScope.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/StepChainViewer.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/StepChainViewer.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/StepChainViewer.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/StepChainViewer.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/StepChainViewer.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/StepChainViewer.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/StepChainViewer.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/StepChainViewer.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TargetInspector.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TargetInspector.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TargetInspector.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TargetInspector.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TargetInspector.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TargetInspector.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TargetInspector.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TargetInspector.html"/>
+  </url>
+  <url><loc>https://plcsharp.dev/impressum.html</loc></url>
+  <url><loc>https://plcsharp.dev/privacy.en.html</loc></url>
+  <url><loc>https://plcsharp.dev/datenschutz.html</loc></url>
+  <url><loc>https://plcsharp.dev/eula.en.html</loc></url>
+  <url><loc>https://plcsharp.dev/eula.html</loc></url>
+</urlset>

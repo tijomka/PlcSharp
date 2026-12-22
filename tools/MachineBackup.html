@@ -13,7 +13,18 @@
 <meta property="og:title" content="Machine Backup &ndash; PLC# for TIA Portal and TwinCAT 3">
 <meta property="og:description" content="Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed.">
 <meta property="og:url" content="https://plcsharp.dev/tools/MachineBackup.html">
-<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/MachineBackup.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://plcsharp.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Machine Backup &ndash; PLC# for TIA Portal and TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/#tools"},{"@type":"ListItem","position":3,"name":"Machine Backup","item":"https://plcsharp.dev/tools/MachineBackup.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/MachineBackup.html#article","url":"https://plcsharp.dev/tools/MachineBackup.html","inLanguage":"en","headline":"Machine Backup - PLC# guide","description":"Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed.","image":"https://plcsharp.dev/assets/og-en.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/shots.js" defer></script>
@@ -32,7 +43,7 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Commissioning</span></nav>
-      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="IoResolver.html" title="Previous tool: IO Resolver"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>IO Resolver</span></a><a href="QuickDashboard.html" title="Next tool: QuickDashboard"><span>QuickDashboard</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="IoResolver.html" title="Previous tool: IO Resolver"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>IO Resolver</span></a><a href="MotionPilot.html" title="Next tool: MotionPilot"><span>MotionPilot</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
@@ -55,7 +66,7 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to-companion">How to (Companion)</a><a href="#restore">Restore</a><a href="#notes">Notes</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to-companion">How to (Companion)</a><a href="#restore">Restore</a><a href="#coe-parameters-ethercat">CoE parameters (EtherCAT)</a><a href="#notes">Notes</a></nav>
     <article class="guide reveal">
 <p>Backs up a TwinCAT controller with one click: the complete boot folder (boot project, persistent data, configuration) is read via ADS and stored with a SHA-256 checksum per file. Backups can be compared and restored after confirmation.</p>
 <h2 id="how-to-companion">How to (Companion)</h2>
@@ -63,6 +74,8 @@
 <h2 id="restore">Restore</h2>
 <ol><li>Select a backup and choose <em>Restore…</em>.</li><li>PLC# compares the backup with the controller and shows which files will be <strong>overwritten</strong> or <strong>created</strong>. Files that exist only on the controller stay unchanged – PLC# never deletes files. Hints (yellow triangle) show e.g. such files, a missing Config mode or a different TwinCAT version.</li><li>After confirmation, the current state is first saved as a safety backup (<code>…_before-restore</code>), then the files are written.</li><li>Every run is logged in <code>restore.log</code> in the backup folder.</li><li>Restart TwinCAT afterwards so the restored boot project is loaded.</li></ol>
 <blockquote><p>The controller should be in <strong>Config mode</strong> when restoring – PLC# warns if it is not.</p></blockquote>
+<h2 id="coe-parameters-ethercat">CoE parameters (EtherCAT)</h2>
+<ol><li>Enable <em>CoE parameters</em> when creating a backup. PLC# reads the startup lists of all EtherCAT slaves from the backed-up configuration, reads exactly these CoE objects from the running slaves and stores them as <code>coe.json</code> in the backup.</li><li>Select a backup and choose <em>CoE parameters</em>: each object shows the <strong>startup list</strong>, the <strong>actual</strong> value (state of the backup) and the <strong>last state</strong> (older backup of the same controller) side by side. Objects that differ from the startup list, changed since the last backup or could not be read are marked.</li><li><strong>Write back:</strong> select a row and click the lightning button. If the value differs from the startup list, the startup value is written, otherwise the last backed-up value – only after confirmation and always through the write journal (old and new value, can be undone).</li></ol>
 <h2 id="notes">Notes</h2>
 <ul><li>Core dumps (<code>Plc\CoreDump</code>) are skipped by default.</li><li>A backup is an image of the files, not a TwinCAT project: keep using the project in your repository for editing.</li></ul>
     </article>
@@ -72,7 +85,7 @@
   <div class="wrap">
     <div class="pager">
       <a class="card prev" href="IoResolver.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>IO Resolver</b></a>
-      <a class="card next" href="QuickDashboard.html"><small>Next tool</small><b>QuickDashboard<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card next" href="MotionPilot.html"><small>Next tool</small><b>MotionPilot<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>

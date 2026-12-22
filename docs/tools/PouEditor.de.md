@@ -11,8 +11,8 @@
 
 1. **Öffnen:** Im *Projektmappen-Explorer* doppelt auf einen Baustein (POU, DUT, GVL) klicken oder *Im Editor öffnen* im Kontextmenü wählen. Auch `.st`- und `.scl`-Dateien gehen.
 2. **Abschnitt wählen:** Methoden, Aktionen und Properties stehen in der Auswahl oben rechts und im Projektbaum unter dem Baustein (Doppelklick öffnet direkt den Abschnitt). Oben steht die Deklaration, unten die Implementierung – wie in TwinCAT. Aktionen zeigen oben die Variablen ihres Bausteins; Änderungen dort gelten für den Baustein.
-3. **Bearbeiten:** Farbige Syntax, Zeilennummern, `Strg+Z`/`Strg+Y`, `Strg+F` (Suchen), `Strg+H` (Suchen und Ersetzen, mit „Alle Abschnitte“ im ganzen Baustein), `Alt`+Ziehen für Rechteck-Auswahl.
-4. **Teilen:** Mit den Knöpfen *oben/unten* oder *nebeneinander* zeigt jeder Teil eine zweite Ansicht desselben Codes – zwei Stellen gleichzeitig sehen und bearbeiten.
+3. **Bearbeiten:** Farbige Syntax, Zeilennummern, `Strg+Z`/`Strg+Y`, `Strg+F` (Suchleiste oben rechts mit Groß/Klein, ganzem Wort und Regex), `Strg+H` (Suchen und Ersetzen, mit „Alle Abschnitte“ im ganzen Baustein), `Alt`+Ziehen für Rechteck-Auswahl.
+4. **Teilen:** Mit den Knöpfen *oben/unten* oder *nebeneinander* (oder dem Griff am oberen Rand des Editors) zeigt jeder Teil eine zweite Ansicht desselben Codes – zwei Stellen gleichzeitig sehen und bearbeiten. Lokale SCL-Variablen mit `#` sind leicht abgesetzt gefärbt.
 5. **Formatieren:** Knopf oder `Strg+Umschalt+K` formatiert den Teil mit dem Fokus (Einstellungen des ST/SCL-Formatters).
 6. **Speichern:** `Strg+S`. Bei TwinCAT-Dateien wird nur der Code ersetzt, das übrige XML bleibt unverändert.
 
@@ -26,6 +26,8 @@
 
 - **Online** im Kopf verbindet mit der Steuerung (ADS, nur lesend) und zeigt die aktuellen Werte der sichtbaren Variablen als kleine Badges oben rechts am Namen – `TRUE` grün, `FALSE` grau, Zahlen kompakt (`123k`, `12.5`). Der Code bleibt genau an seiner Stelle: kein eingefügter Text, keine höheren Zeilen.
 - Maus auf einem Badge oder Namen ruhen lassen zeigt vollen Wert, Typ und Symbolpfad.
+- *Seitlich* neben *Online* zeigt die Werte in einer Spalte rechts vom Code statt am Namen.
+- In CASE-Anweisungen ist der Zweig, der zum aktuellen Wert der Variable passt, leicht grün hinterlegt.
 - **Ziel:** aus dem TwinCAT-Projekt (`.tsproj`: AMS Net ID und Port des PLC-Projekts); im Online-Band änderbar, z. B. `5.1.2.3.1.1:851` oder `local:851`.
 - **Instanz:** Programme und GVLs brauchen nichts. Bei einem Funktionsbaustein die Instanz wählen (z. B. `MAIN.fbStation`) – der Editor listet die Instanzen, die er im Projekt findet.
 - Gezeigt werden Variablen des Bausteins, globale Variablen und Programmvariablen mit vollem Pfad. Nicht gezeigt: lokale Variablen von Methoden und Funktionen, `VAR_TEMP`, Konstanten, `VAR_IN_OUT`, Zeiger, Strukturen und ganze Arrays.

@@ -25,6 +25,12 @@ Backs up a TwinCAT controller with one click: the complete boot folder (boot pro
 
 > The controller should be in **Config mode** when restoring – PLC# warns if it is not.
 
+## CoE parameters (EtherCAT)
+
+1. Enable *CoE parameters* when creating a backup. PLC# reads the startup lists of all EtherCAT slaves from the backed-up configuration, reads exactly these CoE objects from the running slaves and stores them as `coe.json` in the backup.
+2. Select a backup and choose *CoE parameters*: each object shows the **startup list**, the **actual** value (state of the backup) and the **last state** (older backup of the same controller) side by side. Objects that differ from the startup list, changed since the last backup or could not be read are marked.
+3. **Write back:** select a row and click the lightning button. If the value differs from the startup list, the startup value is written, otherwise the last backed-up value – only after confirmation and always through the write journal (old and new value, can be undone).
+
 ## Notes
 
 - Core dumps (`Plc\CoreDump`) are skipped by default.

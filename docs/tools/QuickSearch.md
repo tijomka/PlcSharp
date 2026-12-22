@@ -3,9 +3,9 @@
 # QuickSearch
 
 [← Back to PLC#](../../README.md) · [Deutsch](QuickSearch.de.md)
-<!-- summary: Find any text in a TwinCAT project while you type and jump straight to the line. -->
+<!-- summary: Find any text in a TwinCAT or TIA project while you type and jump straight to the line. -->
 
-Full-text search across all POUs, DUTs, GVLs, methods, actions and properties of a TwinCAT project. Results appear while you type; a double-click jumps to the line in the preferred ST editor.
+Full-text search across all POUs, DUTs, GVLs, methods, actions and properties of a TwinCAT project. In the Companion it also covers the SCL blocks (FB, FC, OB) of a TIA project that have been loaded at least once. Results appear while you type; a double-click jumps to the line in the preferred ST editor.
 
 ## How to
 

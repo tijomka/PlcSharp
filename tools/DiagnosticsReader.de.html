@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnose-Leser &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
+<meta name="description" content="S7-Diagnosepuffer und Meldungen sowie TwinCAT-Meldungsprotokoll und Alarme lesen – ohne TIA Portal oder XAE.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/DiagnosticsReader.de.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/DiagnosticsReader.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/DiagnosticsReader.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diagnose-Leser &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta property="og:description" content="S7-Diagnosepuffer und Meldungen sowie TwinCAT-Meldungsprotokoll und Alarme lesen – ohne TIA Portal oder XAE.">
+<meta property="og:url" content="https://plcsharp.dev/tools/DiagnosticsReader.de.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/DiagnosticsReader.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://plcsharp.dev/assets/og-de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Diagnose-Leser &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/de.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/de.html#tools"},{"@type":"ListItem","position":3,"name":"Diagnose-Leser","item":"https://plcsharp.dev/tools/DiagnosticsReader.de.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/DiagnosticsReader.de.html#article","url":"https://plcsharp.dev/tools/DiagnosticsReader.de.html","inLanguage":"de","headline":"Diagnose-Leser - PLC# Anleitung","description":"S7-Diagnosepuffer und Meldungen sowie TwinCAT-Meldungsprotokoll und Alarme lesen – ohne TIA Portal oder XAE.","image":"https://plcsharp.dev/assets/og-de.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/shots.js" defer></script>
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a>
+    <nav class="nav" aria-label="Main"><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="DiagnosticsReader.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Men&uuml;" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap">
+    <div class="tool-top reveal">
+      <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Diagnose</span></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="RouteDoctor.de.html" title="Vorheriges Tool: ADS Route Doctor"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>ADS Route Doctor</span></a><a href="EtherCatDiagnostics.de.html" title="N&auml;chstes Tool: EtherCAT-Diagnose"><span>EtherCAT-Diagnose</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+    </div>
+  </div>
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Bell"/></svg></span><h1>Diagnose-Leser</h1></div>
+      <p class="lead">S7-Diagnosepuffer und Meldungen sowie TwinCAT-Meldungsprotokoll und Alarme lesen – ohne TIA Portal oder XAE.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="DiagnosticsReader" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Diagnose-Leser"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Voller Funktionsumfang</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#hinweise">Hinweise</a></nav>
+    <article class="guide reveal">
+<p>Liest den Diagnosepuffer und die anstehenden Meldungen einer S7-1500 &#252;ber die Web API bzw. das Meldungsprotokoll und die aktiven Alarme des TwinCAT-EventLoggers &#252;ber ADS – ohne TIA Portal oder XAE und ohne Engineering-Projekt. Die Texte kommen von der Steuerung. Nur lesend.</p>
+<h2 id="so-geht-s-companion">So geht&#39;s (Companion)</h2>
+<ol><li><strong>Steuerung:</strong> <em>Lokal</em> (TwinCAT auf diesem PC) oder eine gespeicherte Verbindung w&#228;hlen – TwinCAT &#252;ber ADS, S7-1500 &#252;ber die Web API (anlegen unter <em>SPS-Verbindungen</em>).</li><li><strong>Lesen:</strong> Die Liste zeigt die neuesten Eintr&#228;ge zuerst: Zeit, Art (<em>Verlauf</em> bzw. <em>Anstehend</em>), Schwere (TwinCAT), Zustand (kommend/gehend, ausgel&#246;st, quittiert …), Kennung, Quelle und Text. Langtext und Hilfe stehen im Tooltip.</li><li><strong>Neu seit letztem Lesen:</strong> Eintr&#228;ge, die seit dem letzten Lesen derselben Steuerung dazugekommen sind, tragen einen blauen Punkt; der Chip <em>Neu</em> zeigt nur diese. Beim ersten Lesen ist nichts markiert.</li><li><strong>Filtern:</strong> Suchfeld (Text, Details, Kennung, Quelle, Zustand), Chips <em>Verlauf</em> und <em>Anstehend</em>. <code>Esc</code> leert das Suchfeld, <code>Strg+C</code> kopiert markierte Zeilen.</li><li><strong>Weitergeben:</strong> <em>Exportieren</em> speichert die angezeigten Eintr&#228;ge als CSV oder Markdown; <em>IBN-Protokoll</em> &#252;bernimmt sie als Notiz in die zuletzt ge&#246;ffnete Maschinenakte (Ultimate).</li></ol>
+<h2 id="hinweise">Hinweise</h2>
+<ul><li><strong>S7-1500:</strong> Web API ab Firmware 3.0 (<code>DiagnosticBuffer.Browse</code>, <code>Alarms.Browse</code>), Webserver aktiv, Benutzer mit dem Recht <em>Diagnose lesen</em>. Bietet die CPU eine Methode nicht an oder fehlt das Recht, steht ein Hinweis &#252;ber der Liste. Die Texte kommen in der Projektsprache, die zur Sprache von PLC# passt.</li><li><strong>TwinCAT:</strong> F&#252;r entfernte Steuerungen muss eine ADS-Route bestehen (siehe <em>ADS Route Doctor</em>). Gelesen werden h&#246;chstens 500 Eintr&#228;ge des Protokolls.</li><li>Quittieren und L&#246;schen des Puffers bietet der Diagnose-Leser bewusst nicht an.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="RouteDoctor.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>ADS Route Doctor</b></a>
+      <a class="card next" href="EtherCatDiagnostics.de.html"><small>N&auml;chstes Tool</small><b>EtherCAT-Diagnose<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Probier es an deinem Projekt aus</h2>
+      <p>Jedes Tool 7 Tage kostenlos. Alle Tools laufen offline.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, Inbetriebnahme, Diagnose und Instandhaltung f&uuml;r Siemens TIA Portal und Beckhoff TwinCAT 3.</p></div>
+      <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
+      <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
+    </div>
+    <div class="fine"><p>&copy; 2026 PLC#. Alle Rechte vorbehalten.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -19,5 +19,6 @@ Compares two TwinCAT projects in detail, POU by POU. It compares the code of all
 - POUs are matched by name, not by folder – reorganised projects can still be compared.
 - In a changed line the changed words are highlighted more strongly: red on the left (removed), green on the right (added).
 - *Ignore whitespace* hides pure indentation and spacing changes.
+- **Compare with the controller:** the CPU button next to the right folder fetches the project archive that TwinCAT stores in the boot folder on activation via ADS (empty AMS Net ID = local system) and compares it with the project on the left right away. “Backup automatically to target system” or the target archive with project sources must be enabled in the TwinCAT project. Nothing is written to the controller.
 
 > Edition: Pro · Environment: Beckhoff TwinCAT. Comparing two TIA instances is planned.

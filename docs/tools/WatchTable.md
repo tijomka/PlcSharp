@@ -13,15 +13,15 @@ A watch table for PLC variables: actual value with previous value and trend, min
 
 ## How to
 
-1. **Open:** In Visual Studio/XAE under *Extensions* → *PLC#* → *WatchTable*, in the Companion under *Commissioning* → *WatchTable*.
+1. **Open:** In Visual Studio/XAE under *Extensions* → *PLC#* → *WatchTable*, in the Companion in the project explorer under *Watch tables* (double-click a table) or under *Commissioning* → *WatchTable* (last used table). Each table has its own window that can be docked or floated.
 2. **Add variables:** Type the name into the last row *Add variable …*. Suggestions from the PLC appear like IntelliSense (↑/↓, `Enter` adds). You can also drag variables from editors, the declaration, TIA Portal or the MiniScope into the table.
 3. **Structure:** An entry starting with `//` becomes a comment line. *Folder* creates a folder; selected rows move into it. Folders expand and collapse with their arrow, the arrow buttons in the toolbar expand or collapse all. `F2` renames folders and comments.
 4. **Arrange:** Drag rows with the mouse to another place or into a folder. A line shows where they will land. Click a column header to sort; the funnel filters just that column. The search box filters by name, comment, type and address.
 5. **Online:** The online switch reads all values cyclically (200 ms). BOOL values show a circle (grey = FALSE, green = TRUE). Unknown variables are red, with the error in the tooltip. A changed value flashes briefly; the *Previous* column keeps the value before the last change, and a small arrow shows whether it went up or down (BOOL: rising or falling edge).
 6. **Min/max:** Min and max are tracked since switching online, for numbers only. Hovering a cell shows a button that resets the value. *Reset min/max* applies to all rows.
 7. **Write values:** Clicking the empty *Prepared* column takes the actual value, a double-click inverts BOOL, `Esc` clears the cell. The lightning button in the toolbar blinks while something is prepared. It writes all prepared values once after a confirmation ("old → new"). Errors are shown at the cell.
-8. **Several tables:** The list on the left (toggle at the start of the toolbar) holds any number of tables. `+` creates a new one, `F2` or a double-click renames, the context menu duplicates or deletes. Each table remembers its PLC connection.
-9. **Share:** *Export* saves the shown table as a `.plcwatch` file, e.g. for colleagues or to keep with the project. *Import* or dropping such a file onto the window adds it to the list.
+8. **Several tables:** You can have any number of tables, and each remembers its PLC connection. Companion: in the project explorer, right-click *Watch tables* to create or import, right-click a table to rename, duplicate, export or delete it; the *Project* menu also creates tables and hides the branch. Visual Studio/XAE: the list on the left (toggle at the start of the toolbar); `+` creates a new one, `F2` or a double-click renames, the context menu duplicates or deletes.
+9. **Share:** *Export* saves a table as a `.plcwatch` file, e.g. for colleagues or to keep with the project. *Import* or dropping such a file onto the window adds it as another table.
 10. **Save:** All tables are saved automatically, with folders, comments and prepared values.
 
 ## Notes

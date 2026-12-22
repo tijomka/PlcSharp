@@ -25,6 +25,12 @@ Sichert eine TwinCAT-Steuerung mit einem Klick: Das komplette Boot-Verzeichnis (
 
 > Die Steuerung sollte beim Zurückspielen im **Config-Modus** sein – PLC# warnt, wenn nicht.
 
+## CoE-Parameter (EtherCAT)
+
+1. Beim Sichern *CoE-Parameter* einschalten. PLC# liest die Startup-Listen aller EtherCAT-Teilnehmer aus der gesicherten Konfiguration, liest genau diese CoE-Objekte von den laufenden Teilnehmern und legt sie als `coe.json` ins Backup.
+2. Ein Backup markieren und *CoE-Parameter* wählen: Je Objekt stehen **Startup-Liste**, **Ist** (Stand des Backups) und **letzter Stand** (älteres Backup derselben Steuerung) nebeneinander. Markiert wird, was von der Startup-Liste abweicht, sich seit dem letzten Backup geändert hat oder nicht gelesen werden konnte.
+3. **Zurückschreiben:** Zeile wählen und den Blitz-Knopf drücken. Geschrieben wird bei Abweichung der Startup-Wert, sonst der zuletzt gesicherte Wert – erst nach Bestätigung und immer über das Schreibprotokoll (alter und neuer Wert, zurücksetzbar).
+
 ## Hinweise
 
 - Core-Dumps (`Plc\CoreDump`) werden standardmäßig ausgelassen.

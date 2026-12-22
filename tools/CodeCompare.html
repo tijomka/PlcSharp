@@ -13,7 +13,18 @@
 <meta property="og:title" content="Code Compare &ndash; PLC# for TIA Portal and TwinCAT 3">
 <meta property="og:description" content="Detailed comparison of complete projects with a clear view of the differences.">
 <meta property="og:url" content="https://plcsharp.dev/tools/CodeCompare.html">
-<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CodeCompare.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://plcsharp.dev/media/CodeCompare/en-1.png">
+<meta property="og:image:width" content="1960">
+<meta property="og:image:height" content="1120">
+<meta property="og:image:alt" content="Code Compare &ndash; PLC# for TIA Portal and TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/#tools"},{"@type":"ListItem","position":3,"name":"Code Compare","item":"https://plcsharp.dev/tools/CodeCompare.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/CodeCompare.html#article","url":"https://plcsharp.dev/tools/CodeCompare.html","inLanguage":"en","headline":"Code Compare - PLC# guide","description":"Detailed comparison of complete projects with a clear view of the differences.","image":"https://plcsharp.dev/media/CodeCompare/en-1.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/shots.js" defer></script>
@@ -61,7 +72,7 @@
 <h2 id="how-to">How to</h2>
 <ol><li><strong>Choose folders:</strong> the current project is preset on the left, the project to compare on the right.</li><li>Click <strong>Compare</strong>. The POUs are listed with their status: changed (yellow), left only (red), right only (green), equal. <em>Differences only</em> hides equal ones.</li><li><strong>Choose a POU:</strong> both states are shown side by side. Changed lines are yellow, removed red, added green; missing lines stay grey so that equal places line up.</li><li><strong>Navigate:</strong> both sides scroll together, the current line is marked on both sides. <code>F8</code> jumps to the next change, <code>Shift+F8</code> to the previous one.</li></ol>
 <h2 id="good-to-know">Good to know</h2>
-<ul><li>POUs are matched by name, not by folder – reorganised projects can still be compared.</li><li>In a changed line the changed words are highlighted more strongly: red on the left (removed), green on the right (added).</li><li><em>Ignore whitespace</em> hides pure indentation and spacing changes.</li></ul>
+<ul><li>POUs are matched by name, not by folder – reorganised projects can still be compared.</li><li>In a changed line the changed words are highlighted more strongly: red on the left (removed), green on the right (added).</li><li><em>Ignore whitespace</em> hides pure indentation and spacing changes.</li><li><strong>Compare with the controller:</strong> the CPU button next to the right folder fetches the project archive that TwinCAT stores in the boot folder on activation via ADS (empty AMS Net ID = local system) and compares it with the project on the left right away. “Backup automatically to target system” or the target archive with project sources must be enabled in the TwinCAT project. Nothing is written to the controller.</li></ul>
     </article>
   </div>
 </section>

@@ -57,6 +57,8 @@ Small models (7–8 B) run without a graphics card but are slower and less accur
 2. *Copy command* and run it in a terminal (`claude mcp add … plcsharp …`).
 3. Claude Code uses the same tools while the AI Chat window is open.
 
+In the Companion the status bar shows, once the server is enabled, whether it is running (green with port), not started yet (yellow) or could not start (red). A click opens the AI chat.
+
 The server listens on `127.0.0.1` only and requires a token; *New token* revokes the old one.
 
 ## AI tools

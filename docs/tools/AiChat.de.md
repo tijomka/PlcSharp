@@ -57,6 +57,8 @@ Kleine Modelle (7–8 B) laufen ohne Grafikkarte, sind aber langsamer und ungena
 2. *Befehl kopieren* und im Terminal ausführen (`claude mcp add … plcsharp …`).
 3. Claude Code nutzt dieselben Werkzeuge, solange das AI-Chat-Fenster offen ist.
 
+In der Companion zeigt die Statusleiste bei aktiviertem Server, ob er läuft (grün mit Port), noch nicht gestartet ist (gelb) oder nicht starten konnte (rot). Ein Klick öffnet den AI-Chat.
+
 Der Server hört nur auf `127.0.0.1` und verlangt ein Token; *Neues Token* sperrt das alte.
 
 ## Werkzeuge der KI

@@ -21,6 +21,7 @@ Zeigt die Schrittketten (`CASE … OF` mit Schrittnummern) eines Bausteins als B
 - Mit offenem Baustein-Editor wie in Visual Studio, auch mit ungespeicherten Änderungen.
 - Ohne Editor: *Durchsuchen* öffnet eine `.TcPOU`-, `.st`- oder `.scl`-Datei (alle ST-Teile einer TcPOU, beim Speichern aktualisiert).
 - Ohne Projekt: **`</>`** zeigt ein Codefeld – ST/SCL einfügen, z. B. einen aus dem TIA Portal kopierten Baustein, und die Ketten erscheinen sofort.
+- **S7-GRAPH:** *Durchsuchen* öffnet auch den SimaticML-Export (`.xml`) eines GRAPH-FB. Schritte erscheinen mit Namen, Übergänge mit dem Namen der Transition; online wird `S_NO` des Instanz-DBs gelesen. GRAPH-Ketten sind nur Anzeige (kein Verschieben oder Umnummerieren).
 
 ## Schritte ordnen und neu nummerieren
 
@@ -45,7 +46,7 @@ Zeigt die Schrittketten (`CASE … OF` mit Schrittnummern) eines Bausteins als B
 2. Bausteine oder ganze Ordner anhaken (wird je Projekt gespeichert).
 3. **Online** zeigt dann die Ketten aller gewählten Bausteine, je Instanz eine Gruppe.
 4. Jeder **Schrittwechsel** wird aufgezeichnet (Zeit, Baustein, Instanz, von, nach, Dauer); das CSV-Symbol speichert die Aufzeichnung.
-5. TIA-Bausteine werden exportiert, wenn das Projekt verbunden ist, sonst gilt der zuletzt exportierte Stand (nur SCL). Höchstens 100 Schrittvariablen; Bearbeiten ist währenddessen gesperrt.
+5. TIA-Bausteine werden exportiert, wenn das Projekt verbunden ist, sonst gilt der zuletzt exportierte Stand (SCL, GRAPH nur Anzeige). Höchstens 100 Schrittvariablen; Bearbeiten ist währenddessen gesperrt.
 
 ## Farben und Hinweise
 

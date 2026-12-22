@@ -53,9 +53,9 @@ Every name links to a short guide.
 | [**LineId Cleaner**](docs/tools/LineIdCleaner.md) | Removes the LineIds blocks TwinCAT writes on every build, so Git diffs show only real changes. | ✔ |  | ✔ | ✔ | Pro |
 | [**POU Editor**](docs/tools/PouEditor.md) | Fast editor for programming and monitoring – in the Companion even without an engineering environment (TIA Portal, TwinCAT XAE, Visual Studio). | ✔ | ✔ |  | ✔ | Pro |
 | [**QuickCommand**](docs/tools/TextTransform.md) | Hotkeys in the TIA Portal SCL editor, VS and XAE: renumber step chains, store snippets, open MiniScope, format code. |  | ✔ |  | ✔ | Basic |
-| [**QuickSearch**](docs/tools/QuickSearch.md) | Find any text in a TwinCAT project while you type and jump straight to the line. | ✔ |  | ✔ | ✔ | Pro |
+| [**QuickSearch**](docs/tools/QuickSearch.md) | Find any text in a TwinCAT or TIA project while you type and jump straight to the line. | ✔ |  | ✔ | ✔ | Pro |
 | [**RegionExplorer**](docs/tools/RegionExplorer.md) | Outline of the open POU with custom regions and step chains – one click jumps to the line. For any POU and language: ST, C#, XML … | ✔ | ✔ | ✔ | ✔ | Basic* |
-| [**Solution Explorer**](docs/tools/ProjectExplorer.md) | Pick a project once – every tool works with it, no need to choose again. | ✔ | ✔ |  | ✔ | Free* |
+| [**Solution Explorer**](docs/tools/ProjectExplorer.md) | Projects, axes, TCP/IP connections and watch tables in one tree – a double-click opens what you need. | ✔ | ✔ |  | ✔ | Free* |
 | [**ST/SCL Formatter**](docs/tools/StFormatter.md) | Formats ST and SCL consistently with one hotkey – indentation, spacing, keyword case, aligned declarations. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**TIA Portal Explorer**](docs/tools/TiaExplorer.md) | Browse blocks, data types and tags of a running TIA Portal and edit SCL in a fast editor. |  | ✔ | ✔ |  | Ultimate |
 
@@ -67,8 +67,10 @@ Every name links to a short guide.
 | [**Commissioning Report**](docs/tools/CommissioningReport.md) | Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click. | ✔ | ✔ |  | ✔ | Ultimate |
 | [**IO Resolver**](docs/tools/IoResolver.md) | Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links. Link variables easily, also by byte address. | ✔ |  | ✔ | ✔ | Pro |
 | [**Machine Backup**](docs/tools/MachineBackup.md) | Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed. | ✔ |  |  | ✔ | Ultimate |
+| [**MotionPilot**](docs/tools/MotionPilot.md) | Commission and analyse Siemens technology objects over OPC UA: status, online configuration, three scopes with computed values and a control panel via the axis FB. |  | ✔ |  | ✔ | Ultimate |
 | [**QuickDashboard**](docs/tools/QuickDashboard.md) | Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online. | ✔ | ✔ | ✔ | ✔ | Ultimate* |
 | [**QuickSnapshot**](docs/tools/QuickSnapshot.md) | Save persistent values or selected data blocks of a PLC as CSV – and restore them, compared against the actual values. | ✔ | ✔ | ✔ | ✔ | Ultimate |
+| [**TCP/IP Chat**](docs/tools/TcpChat.md) | Test scanners, printers and other devices over TCP or UDP – send messages and see the answers like in a chat. Free with one connection. | ✔ | ✔ |  | ✔ | Free* |
 | [**TIA Hardware**](docs/tools/TiaHardware.md) | All devices and modules of a TIA project as table and topology. Instant PROFINET scan even of large networks – with LED blinking, changing PROFINET name and IP address and direct import into TIA Portal. |  | ✔ | ✔ | ✔ | Free* |
 | [**WatchTable**](docs/tools/WatchTable.md) | Watch table with actual value, min/max, folders, comments and prepared values – for TwinCAT and TIA. | ✔ | ✔ | ✔ | ✔ | Basic |
 | [**Write Journal**](docs/tools/WriteJournal.md) | Every value PLC# writes to a PLC – with time, tool, old and new value; the old value can be restored with one click. | ✔ | ✔ | ✔ | ✔ | Basic* |
@@ -78,6 +80,7 @@ Every name links to a short guide.
 | Tool | What it does | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
 | [**ADS Route Doctor**](docs/tools/RouteDoctor.md) | Finds out why an ADS connection fails and tells you the fix in plain words. | ✔ |  |  | ✔ | Basic |
+| [**Diagnostics Reader**](docs/tools/DiagnosticsReader.md) | Read the S7 diagnostic buffer and alarms and the TwinCAT event log and alarms – without TIA Portal or XAE. | ✔ | ✔ |  | ✔ | Pro |
 | [**EtherCAT Diagnostics**](docs/tools/EtherCatDiagnostics.md) | Draws the EtherCAT line with live state, CRC errors and sporadic link-lost counters per port – the faulty cable or device is found in seconds. | ✔ |  | ✔ | ✔ | Ultimate |
 | [**MiniScope**](docs/tools/MiniScope.md) | Drag any variables into a small always-on-top window and watch them live – no scope project needed. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**Performance Analysis**](docs/tools/PerformanceAnalysis.md) | Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart. | ✔ | ✔ | ✔ | ✔ | Ultimate |

@@ -13,7 +13,18 @@
 <meta property="og:title" content="Code-Vergleich &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
 <meta property="og:description" content="Detaillierter Vergleich kompletter Projekte mit &#252;bersichtlicher Darstellung der Unterschiede.">
 <meta property="og:url" content="https://plcsharp.dev/tools/CodeCompare.de.html">
-<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CodeCompare.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://plcsharp.dev/media/CodeCompare/de-1.png">
+<meta property="og:image:width" content="1960">
+<meta property="og:image:height" content="1120">
+<meta property="og:image:alt" content="Code-Vergleich &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/de.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/de.html#tools"},{"@type":"ListItem","position":3,"name":"Code-Vergleich","item":"https://plcsharp.dev/tools/CodeCompare.de.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/CodeCompare.de.html#article","url":"https://plcsharp.dev/tools/CodeCompare.de.html","inLanguage":"de","headline":"Code-Vergleich - PLC# Anleitung","description":"Detaillierter Vergleich kompletter Projekte mit übersichtlicher Darstellung der Unterschiede.","image":"https://plcsharp.dev/media/CodeCompare/de-1.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/shots.js" defer></script>
@@ -61,7 +72,7 @@
 <h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>Ordner w&#228;hlen:</strong> links ist das aktuelle Projekt vorbelegt, rechts das Vergleichsprojekt.</li><li><strong>Vergleichen</strong> klicken. Links erscheinen die Bausteine mit Status: ge&#228;ndert (gelb), nur links (rot), nur rechts (gr&#252;n), gleich. <em>Nur Unterschiede</em> blendet gleiche aus.</li><li><strong>Baustein w&#228;hlen:</strong> rechts stehen beide St&#228;nde nebeneinander. Ge&#228;nderte Zeilen sind gelb, entfernte rot, hinzugef&#252;gte gr&#252;n; fehlende Zeilen bleiben grau, damit gleiche Stellen nebeneinander stehen.</li><li><strong>Navigieren:</strong> Beide Seiten scrollen gemeinsam, die aktuelle Zeile ist auf beiden Seiten markiert. <code>F8</code> springt zur n&#228;chsten, <code>Umschalt+F8</code> zur vorigen &#196;nderung.</li></ol>
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
-<ul><li>Bausteine werden &#252;ber ihren Namen zugeordnet, nicht &#252;ber den Ordner – umsortierte Projekte lassen sich trotzdem vergleichen.</li><li>In einer ge&#228;nderten Zeile sind die ge&#228;nderten W&#246;rter kr&#228;ftiger hinterlegt: links rot (entfernt), rechts gr&#252;n (hinzugef&#252;gt).</li><li><em>Leerraum ignorieren</em> blendet reine Einr&#252;ckungs- und Leerzeichen&#228;nderungen aus.</li></ul>
+<ul><li>Bausteine werden &#252;ber ihren Namen zugeordnet, nicht &#252;ber den Ordner – umsortierte Projekte lassen sich trotzdem vergleichen.</li><li>In einer ge&#228;nderten Zeile sind die ge&#228;nderten W&#246;rter kr&#228;ftiger hinterlegt: links rot (entfernt), rechts gr&#252;n (hinzugef&#252;gt).</li><li><em>Leerraum ignorieren</em> blendet reine Einr&#252;ckungs- und Leerzeichen&#228;nderungen aus.</li><li><strong>Mit der Steuerung vergleichen:</strong> Der CPU-Knopf neben dem rechten Ordner holt das Projektarchiv, das TwinCAT bei der Aktivierung im Boot-Ordner ablegt, &#252;ber ADS (AMS Net ID leer = lokales System) und vergleicht es sofort mit dem Projekt links. Daf&#252;r muss im TwinCAT-Projekt „Backup automatically to target system“ bzw. das Zielarchiv mit Projektquellen eingeschaltet sein. Auf die Steuerung wird nichts geschrieben.</li></ul>
     </article>
   </div>
 </section>

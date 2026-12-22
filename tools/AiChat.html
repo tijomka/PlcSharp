@@ -13,7 +13,18 @@
 <meta property="og:title" content="AI Chat &ndash; PLC# for TIA Portal and TwinCAT 3">
 <meta property="og:description" content="Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code simply via the MCP server.">
 <meta property="og:url" content="https://plcsharp.dev/tools/AiChat.html">
-<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/AiChat.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://plcsharp.dev/media/AiChat/en-1.png">
+<meta property="og:image:width" content="1520">
+<meta property="og:image:height" content="920">
+<meta property="og:image:alt" content="AI Chat &ndash; PLC# for TIA Portal and TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/#tools"},{"@type":"ListItem","position":3,"name":"AI Chat","item":"https://plcsharp.dev/tools/AiChat.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/AiChat.html#article","url":"https://plcsharp.dev/tools/AiChat.html","inLanguage":"en","headline":"AI Chat - PLC# guide","description":"Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code simply via the MCP server.","image":"https://plcsharp.dev/media/AiChat/en-1.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/shots.js" defer></script>
@@ -75,6 +86,7 @@
 <p>Small models (7–8 B) run without a graphics card but are slower and less accurate. For long tool lists, raise the context in Ollama (<code>OLLAMA_CONTEXT_LENGTH=16384</code>).</p>
 <h2 id="claude-code-mcp">Claude Code (MCP)</h2>
 <ol><li>Turn on <em>MCP server on</em> in the settings.</li><li><em>Copy command</em> and run it in a terminal (<code>claude mcp add … plcsharp …</code>).</li><li>Claude Code uses the same tools while the AI Chat window is open.</li></ol>
+<p>In the Companion the status bar shows, once the server is enabled, whether it is running (green with port), not started yet (yellow) or could not start (red). A click opens the AI chat.</p>
 <p>The server listens on <code>127.0.0.1</code> only and requires a token; <em>New token</em> revokes the old one.</p>
 <h2 id="ai-tools">AI tools</h2>
 <div class="table-wrap"><table><tr><th>Tool</th><th>Purpose</th></tr><tr><td><code>plc_list_connections</code></td><td>List connections</td></tr><tr><td><code>plc_find_symbols</code></td><td>Search variables</td></tr><tr><td><code>plc_read</code></td><td>Read current values</td></tr><tr><td><code>plc_write</code></td><td>Write one value; needs your confirmation</td></tr><tr><td><code>plc_record</code></td><td>Record up to 60 s and analyse (min, max, mean, edges); needs Ultimate (QuickScope)</td></tr><tr><td><code>dashboard_list</code> / <code>dashboard_create</code></td><td>List or create QuickDashboards</td></tr><tr><td><code>plcsharp_help_list</code> / <code>_read</code> / <code>_search</code></td><td>Read and search the PLC# guides</td></tr><tr><td><code>plcsharp_status</code></td><td>Edition, available and open tools, existing data</td></tr><tr><td><code>plcsharp_data_list</code> / <code>_read</code> / <code>_analyze</code></td><td>Use existing tool results and analyse recordings</td></tr><tr><td><code>plcsharp_actions</code> / <code>plcsharp_run</code></td><td>Start functions of open tools</td></tr><tr><td><code>ask_user</code></td><td>Ask you a question (chat only)</td></tr></table></div>

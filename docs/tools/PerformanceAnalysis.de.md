@@ -48,6 +48,7 @@ Misst beliebig viele Schrittketten („Abläufe“) gleichzeitig: Zeit je Schrit
 - Die Messung bleibt offline erhalten und wird automatisch gespeichert (online alle 5 s). *Zurücksetzen* löscht sie.
 - Zeiten sind auf etwa eine Abtastzeit genau; für sehr kurze Schritte verkleinern (ab 20 ms).
 - Ein rotes Symbol am Ablauf nennt fehlende Variablen, ungültige Ausdrücke oder fehlende Trigger.
+- **S7-GRAPH:** Ein gezogenes Glied einer GRAPH-Instanz (z. B. `"DB_Station".OFF_SQ`) wird zur Schrittvariable `"DB_Station".S_NO`. *Schrittnamen* (Ordner-Symbol im Eigenschaftenfeld des Ablaufs) lädt die Namen aus dem SimaticML-Export (`.xml`) des GRAPH-FB; die Schritte zeigen dann z. B. `Schritt 3 · Greifer zu`.
 - Nur lesend: In die SPS wird nichts geschrieben.
 
 ---

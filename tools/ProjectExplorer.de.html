@@ -4,16 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projektmappen-Explorer &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
-<meta name="description" content="Projekt einmal w&#228;hlen – alle Tools arbeiten damit, ohne erneute Auswahl.">
+<meta name="description" content="Projekte, Achsen, TCP/IP-Verbindungen und Beobachtungstabellen in einem Baum – ein Doppelklick &#246;ffnet, was du brauchst.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/ProjectExplorer.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/ProjectExplorer.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/ProjectExplorer.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projektmappen-Explorer &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
-<meta property="og:description" content="Projekt einmal w&#228;hlen – alle Tools arbeiten damit, ohne erneute Auswahl.">
+<meta property="og:description" content="Projekte, Achsen, TCP/IP-Verbindungen und Beobachtungstabellen in einem Baum – ein Doppelklick &#246;ffnet, was du brauchst.">
 <meta property="og:url" content="https://plcsharp.dev/tools/ProjectExplorer.de.html">
-<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/ProjectExplorer.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://plcsharp.dev/media/ProjectExplorer/de-1.png">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1280">
+<meta property="og:image:alt" content="Projektmappen-Explorer &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/de.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/de.html#tools"},{"@type":"ListItem","position":3,"name":"Projektmappen-Explorer","item":"https://plcsharp.dev/tools/ProjectExplorer.de.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/ProjectExplorer.de.html#article","url":"https://plcsharp.dev/tools/ProjectExplorer.de.html","inLanguage":"de","headline":"Projektmappen-Explorer - PLC# Anleitung","description":"Projekte, Achsen, TCP/IP-Verbindungen und Beobachtungstabellen in einem Baum – ein Doppelklick öffnet, was du brauchst.","image":"https://plcsharp.dev/media/ProjectExplorer/de-1.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/shots.js" defer></script>
@@ -38,18 +49,18 @@
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.FolderOpen"/></svg></span><h1>Projektmappen-Explorer</h1></div>
-      <p class="lead">Projekt einmal w&#228;hlen – alle Tools arbeiten damit, ohne erneute Auswahl.</p>
+      <p class="lead">Projekte, Achsen, TCP/IP-Verbindungen und Beobachtungstabellen in einem Baum – ein Doppelklick &#246;ffnet, was du brauchst.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-free">Kostenlos+</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
-    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="ProjectExplorer" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Projektmappen-Explorer"></div></div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="ProjectExplorer" role="img" aria-label="Echte Ansicht mit Beispieldaten (Klick vergr&ouml;&szlig;ert): Projektmappen-Explorer"></div></div>
   </div>
 </section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
     <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
     <div class="tiers" data-stagger>
-<div class="tier reveal"><span class="ed ed-free">Kostenlos</span><p>Ein TwinCAT- oder TIA-Projekt f&#252;r alle Tools</p></div>
+<div class="tier reveal"><span class="ed ed-free">Kostenlos</span><p>Ein TIA- oder TwinCAT-Projekt f&#252;r alle Tools, dazu die Zweige der Tools je nach Edition</p></div>
 <div class="tier reveal"><span class="ed ed-pro">Pro</span><p>Mappen mit mehreren Projekten, Bausteine direkt &#246;ffnen</p></div>
     </div>
   </div>
@@ -58,11 +69,11 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#hinweise">Hinweise</a></nav>
     <article class="guide reveal">
-<p>Zentrale Projektauswahl der Companion f&#252;r Beckhoff und Siemens. Die Tools arbeiten direkt mit dem gew&#228;hlten Projekt und den ge&#246;ffneten Bausteinen – in der Companion auch ohne Siemens TIA Portal oder Beckhoff TwinCAT XAE.</p>
+<p>Der Baum der Companion f&#252;r Siemens und Beckhoff. Oben stehen die Projekte: einmal gew&#228;hlt, arbeiten alle Tools damit. Darunter folgen die Zweige <strong>MotionPilot</strong> (Achsen der Steuerungen), <strong>TCP/IP-Chat</strong> (Ger&#228;te im Netzwerk) und <strong>Beobachtungstabellen</strong>. Ein Doppelklick &#246;ffnet jeden Eintrag in einem eigenen Tab.</p>
 <h2 id="so-geht-s-companion">So geht&#39;s (Companion)</h2>
-<ol><li><strong>Projekt w&#228;hlen:</strong> <em>Projekt &#246;ffnen…</em> (<code>.sln</code>, <code>.tsproj</code>, <code>.plcproj</code>, TIA <code>.ap20</code> …) oder <em>Ordner…</em>. Alternativ unter <em>Laufende TIA-Instanzen</em> auf <em>&#220;bernehmen</em> klicken.</li><li><strong>Projektbaum:</strong> TwinCAT-Projekte erscheinen wie in XAE: Projektmappe → TwinCAT-Projekt → SPS-Projekt → Ordner, POUs, DUTs, GVLs, Tasks; unter einem POU seine Methoden, Aktionen und Properties. &#220;ber <em>Filtern…</em> findest du Objekte schnell; Doppelklick zeigt die Datei im Explorer.</li><li><strong>Men&#252; Projekt:</strong> &#214;ffnen, Ordner, <em>Zuletzt verwendet</em> (Rechtsklick: anheften oder aus der Liste entfernen – am Projekt wird nichts gel&#246;scht), Projekt hinzuf&#252;gen, Mappe speichern, Neu laden und Schlie&#223;en. Mappen mit mehreren Projekten gibt es ab Pro.</li><li><strong>Tools:</strong> Ge&#246;ffnete Tools folgen dem Projektwechsel sofort. Die Statusleiste zeigt das aktuelle Projekt.</li></ol>
+<ol><li><strong>Projekt w&#228;hlen:</strong> <em>Projekt &#246;ffnen…</em> (<code>.sln</code>, <code>.tsproj</code>, <code>.plcproj</code>, TIA <code>.ap20</code> …) oder <em>Ordner…</em>. Alternativ unter <em>Laufende TIA-Instanzen</em> auf <em>&#220;bernehmen</em> klicken.</li><li><strong>Projektbaum:</strong> TIA-Projekte zeigen nach <em>Verbinden</em> Hardware, Bausteine, Datentypen, Variablentabellen und Technologieobjekte. TwinCAT-Projekte erscheinen wie in XAE: Projektmappe → TwinCAT-Projekt → SPS-Projekt → Ordner, POUs, DUTs, GVLs, Tasks; unter einem POU seine Methoden, Aktionen und Properties. Doppelklick &#246;ffnet einen Baustein im Editor (Pro).</li><li><strong>MotionPilot:</strong> Die &#252;ber OPC UA gefundenen Technologieobjekte, je Verbindung mit ihrer Art. Doppelklick &#246;ffnet die Achse und geht online. Rechtsklick → <em>TOs suchen</em> f&#252;llt den Zweig, auch ohne TIA Portal.</li><li><strong>TCP/IP-Chat:</strong> Deine Ger&#228;te wie Scanner oder Drucker. Ein gr&#252;ner Punkt hei&#223;t verbunden, ein gelber wartet auf das Ger&#228;t. Doppelklick &#246;ffnet den Chat; per Rechtsklick verbinden, trennen, <em>Ping</em>, bearbeiten oder eine Verbindung hinzuf&#252;gen.</li><li><strong>Beobachtungstabellen:</strong> Jede Tabelle hat ihr eigenes Fenster und ihre eigene SPS-Verbindung. Per Rechtsklick anlegen, importieren, umbenennen, duplizieren oder exportieren.</li><li><strong>Filtern:</strong> <em>Filtern…</em> durchsucht alle Zweige. <em>X</em> oder <code>Esc</code> l&#246;scht den Filter, der Pfeil zeigt die zuletzt verwendeten.</li><li><strong>Men&#252; Projekt:</strong> &#214;ffnen, Ordner, <em>Zuletzt verwendet</em> (Rechtsklick: anheften oder aus der Liste entfernen – am Projekt wird nichts gel&#246;scht), Projekt hinzuf&#252;gen, Mappe speichern, Neu laden und Schlie&#223;en. Mappen mit mehreren Projekten gibt es ab Pro. Dort blendest du auch die drei Zweige ein und aus. Rechtsklick auf die freie Fl&#228;che unter dem Baum bietet dieselben Befehle wie die Men&#252;leiste.</li><li><strong>Tools:</strong> Ge&#246;ffnete Tools folgen dem Projektwechsel sofort. Die Statusleiste zeigt das aktuelle Projekt.</li></ol>
 <h2 id="hinweise">Hinweise</h2>
-<ul><li>Der Explorer liest nur und &#228;ndert keine Projektdateien.</li><li>Bei TIA-Projekten zeigt der TIA Explorer den Inhalt – die passende TIA-Instanz und Version werden dort automatisch gew&#228;hlt.</li><li>Schreibgesch&#252;tzte TIA-Projekte &#246;ffnet TIA Portal nur mit Oberfl&#228;che: Projekt zuerst in TIA &#246;ffnen, dann <em>Verbinden</em>.</li><li>Gemerkt werden bis zu 15 Projekte, angeheftete zus&#228;tzlich.</li></ul>
+<ul><li>Der Baum selbst liest nur. Ge&#228;ndert wird erst, wenn du es in einem ge&#246;ffneten Tool oder &#252;ber einen Befehl ausl&#246;st.</li><li>TIA-Projekte: Die passende TIA-Instanz und Version werden automatisch gew&#228;hlt. In Ordnern stehen zuerst OBs, dann FBs, FCs, DBs und zuletzt Unterordner, jeweils alphabetisch.</li><li>Ist TIA nicht verbunden, &#246;ffnet ein Doppelklick den zuletzt geladenen Stand des Bausteins (Speichern &#228;ndert dann nur die Datei); gibt es keinen, erscheint ein Hinweis, zuerst zu verbinden.</li><li>Schreibgesch&#252;tzte TIA-Projekte &#246;ffnet TIA Portal nur mit Oberfl&#228;che: Projekt zuerst in TIA &#246;ffnen, dann <em>Verbinden</em>.</li><li>Gemerkt werden bis zu 15 Projekte, angeheftete zus&#228;tzlich.</li></ul>
     </article>
   </div>
 </section>

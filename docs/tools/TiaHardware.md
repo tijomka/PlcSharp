@@ -17,19 +17,20 @@ All devices and modules of the connected TIA project as a compact table and topo
 ## How to
 
 1. **Open:** in the Companion under *TIA → TIA Hardware*. The hardware is read automatically once connected; *Load* reads it again.
-2. **Filter:** the search box covers device, name, IP, PROFINET name, article number, subnet and comment; *Network only* shows rows with an IP. Column headers sort and filter.
+2. **Filter:** the search box covers device, name, IP, PROFINET name, article number, subnet and comment; *Network only* shows rows with an IP. Column headers sort and filter; right-click a column header to hide or show columns.
 3. **Check:** a yellow icon marks duplicate IP addresses and PROFINET names.
-4. **Topology:** each subnet as a bus, IO controllers on top, IO devices below. Card and row selection follow each other; *Side view* changes the layout, `Ctrl`+wheel zooms.
+4. **Topology:** with *Topology* (default) the ports appear as numbered circles at the top right of each card and the cables run from port to port (project: interconnection from TIA, scan: neighbors read from the devices). Hover a cable to see both ends, click it to highlight it. Without *Topology* each subnet is a bus. The tables show a column per used port (*X1 P1* …) with the connected device. Card and row selection follow each other; *Side view* changes the layout, `Ctrl`+wheel zooms.
 5. **Online:** pings all IP addresses every 3 s – green reachable, red not, yellow duplicate (PC in the plant network, ICMP allowed).
 6. **Context menu:** flash LED (device found in the scan), copy name or IP, open the web server.
 7. **Edit addresses:** double-click *Inputs* or *Outputs* (or `F2`) and enter the start byte. The hint shows whether the range is free and the next free byte. *Apply* writes all staged changes to TIA.
-8. **PROFINET scan:** finds the devices in the network and reads their modules (slot, article number, state against the project). *no GSD* marks devices whose description is not installed in TIA.
+8. **PROFINET scan:** finds the devices in the network and reads their modules (slot, article number, state against the project). It runs in stages: the devices appear first, then the port connections, and finally the article numbers and firmware of the modules. The status line shows the progress and, at the end, how long each stage took. *no GSD* marks devices whose description is not installed in TIA.
 9. **Create in TIA** (Pro): select devices missing in the project and click *Add to TIA*; a preview shows what will be created.
 10. **Share:** *CSV* exports the filtered rows, `Ctrl+C` copies the selection.
 
 ## Notes
 
-- Devices, modules with an article number and network interfaces down to the fourth level are shown; racks, ports and internal items are left out.
+- Devices, modules with an article number and network interfaces down to the fourth level are shown; racks and internal items are left out, ports appear only in the topology and the port columns.
+- In the scan, names converted by TIA (for example `plcxb1d0ed`) are shown readable (`plc_1`); *Name in device* shows the name as stored in the device.
 - In large projects the first read takes a few seconds (Openness).
 - Addresses can only be edited for modules with exactly one range per direction. Occupancy is checked per IO system; TIA checks again when applying.
 - Modules in the scan need an IP address on the device (PROFINET RPC). Input and output addresses there come from the project.

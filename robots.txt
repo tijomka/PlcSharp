@@ -1,0 +1,5 @@
+# Erzeugt von tools/New-LandingPage.ps1
+User-agent: *
+Allow: /
+
+Sitemap: https://plcsharp.dev/sitemap.xml

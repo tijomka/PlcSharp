@@ -13,7 +13,18 @@
 <meta property="og:title" content="Performance Analysis &ndash; PLC# for TIA Portal and TwinCAT 3">
 <meta property="og:description" content="Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart.">
 <meta property="og:url" content="https://plcsharp.dev/tools/PerformanceAnalysis.html">
-<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/PerformanceAnalysis.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://plcsharp.dev/media/PerformanceAnalysis/en-1.png">
+<meta property="og:image:width" content="1520">
+<meta property="og:image:height" content="920">
+<meta property="og:image:alt" content="Performance Analysis &ndash; PLC# for TIA Portal and TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/#tools"},{"@type":"ListItem","position":3,"name":"Performance Analysis","item":"https://plcsharp.dev/tools/PerformanceAnalysis.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/PerformanceAnalysis.html#article","url":"https://plcsharp.dev/tools/PerformanceAnalysis.html","inLanguage":"en","headline":"Performance Analysis - PLC# guide","description":"Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart.","image":"https://plcsharp.dev/media/PerformanceAnalysis/en-1.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/shots.js" defer></script>
@@ -69,7 +80,7 @@
 <h2 id="organizing">Organizing</h2>
 <ul><li><strong>Areas</strong> group sequences, also nested; the area row shows its slowest sequence.</li><li><code>F2</code> renames, <code>Ctrl+C</code>/<code>Ctrl+V</code> copies sequences and areas (also into another analysis), <code>Ctrl+D</code> duplicates an analysis. Copies keep step types but no measurement.</li><li><em>Export</em> / <em>Import</em> as <code>.plcperf</code> (including measurement); the CSV icon exports the table for Excel.</li></ul>
 <h2 id="notes">Notes</h2>
-<ul><li>The measurement is kept offline and saved automatically (every 5 s while online). <em>Reset</em> clears it.</li><li>Times are accurate to about one sample time; for very short steps lower it (from 20 ms).</li><li>A red icon on a sequence names missing variables, invalid expressions or missing triggers.</li><li>Read-only: nothing is written to the PLC.</li></ul>
+<ul><li>The measurement is kept offline and saved automatically (every 5 s while online). <em>Reset</em> clears it.</li><li>Times are accurate to about one sample time; for very short steps lower it (from 20 ms).</li><li>A red icon on a sequence names missing variables, invalid expressions or missing triggers.</li><li><strong>S7-GRAPH:</strong> a dragged member of a GRAPH instance (for example <code>&quot;DB_Station&quot;.OFF_SQ</code>) becomes the step variable <code>&quot;DB_Station&quot;.S_NO</code>. <em>Step names</em> (folder icon in the sequence properties) loads the names from the SimaticML export (<code>.xml</code>) of the GRAPH FB; the steps then show for example <code>Step 3 &#183; Gripper closed</code>.</li><li>Read-only: nothing is written to the PLC.</li></ul>
     </article>
   </div>
 </section>

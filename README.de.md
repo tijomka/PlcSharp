@@ -51,10 +51,10 @@ Jeder Name führt zu einer kurzen Anleitung.
 | [**Deklarationen**](docs/tools/DeclarationEditor.de.md) | Variablen von Baustein, GVL oder DUT als übersichtliche Tabelle bearbeiten statt im Text zu scrollen. | ✔ |  | ✔ | ✔ | Pro |
 | [**Doku erstellen**](docs/tools/BlockDoc.de.md) | Lesbare Doku von Bausteinen aus dem Code erzeugen: Schnittstellentabellen, Regionen, Schrittketten und Aufrufe, als Markdown oder HTML. | ✔ | ✔ |  | ✔ | Pro |
 | [**LineId Cleaner**](docs/tools/LineIdCleaner.de.md) | Entfernt die LineIds-Blöcke, die TwinCAT bei jedem Übersetzen schreibt – Git-Diffs zeigen nur echte Änderungen. | ✔ |  | ✔ | ✔ | Pro |
-| [**Projektmappen-Explorer**](docs/tools/ProjectExplorer.de.md) | Projekt einmal wählen – alle Tools arbeiten damit, ohne erneute Auswahl. | ✔ | ✔ |  | ✔ | Frei* |
+| [**Projektmappen-Explorer**](docs/tools/ProjectExplorer.de.md) | Projekte, Achsen, TCP/IP-Verbindungen und Beobachtungstabellen in einem Baum – ein Doppelklick öffnet, was du brauchst. | ✔ | ✔ |  | ✔ | Frei* |
 | [**Querverweise**](docs/tools/CrossReference.de.md) | Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – in der Companion auch ohne XAE. | ✔ |  |  | ✔ | Pro* |
 | [**QuickCommand**](docs/tools/TextTransform.de.md) | Tastenkürzel im SCL-Editor des TIA Portals, in VS und XAE: Schrittketten nummerieren, Snippets ablegen, MiniScope öffnen, Code formatieren. |  | ✔ |  | ✔ | Basic |
-| [**QuickSearch**](docs/tools/QuickSearch.de.md) | Jeden Text in einem TwinCAT-Projekt schon beim Tippen finden und direkt zur Zeile springen. | ✔ |  | ✔ | ✔ | Pro |
+| [**QuickSearch**](docs/tools/QuickSearch.de.md) | Jeden Text in einem TwinCAT- oder TIA-Projekt schon beim Tippen finden und direkt zur Zeile springen. | ✔ |  | ✔ | ✔ | Pro |
 | [**RegionExplorer**](docs/tools/RegionExplorer.de.md) | Gliederung des offenen Bausteins mit benutzerdefinierten Regionen und Schrittketten – ein Klick springt zur Zeile. Für alle Bausteine und Sprachen: ST, C#, XML … | ✔ | ✔ | ✔ | ✔ | Basic* |
 | [**ST/SCL-Formatter**](docs/tools/StFormatter.de.md) | Formatiert ST und SCL einheitlich per Tastenkürzel – Einrückung, Abstände, Schreibweise, ausgerichtete Deklarationen. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**TIA Portal Explorer**](docs/tools/TiaExplorer.de.md) | Bausteine, Datentypen und Variablen eines laufenden TIA Portals durchsuchen und SCL im schnellen Editor bearbeiten. |  | ✔ | ✔ |  | Ultimate |
@@ -67,9 +67,11 @@ Jeder Name führt zu einer kurzen Anleitung.
 | [**IBN-Protokoll**](docs/tools/CommissioningReport.de.md) | Maschinendaten, Checklisten und Notizen für FAT/SAT in einer Datei – und der PDF-Bericht für den Kunden mit einem Klick. | ✔ | ✔ |  | ✔ | Ultimate |
 | [**IO-Resolver**](docs/tools/IoResolver.de.md) | Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable hängt – auch über Byte-Arrays – und findet doppelte und fehlende Verknüpfungen. Variablen einfach verknüpfen, auch per Byte-Adresse. | ✔ |  | ✔ | ✔ | Pro |
 | [**Machine Backup**](docs/tools/MachineBackup.de.md) | Bootordner einer TwinCAT-Steuerung mit einem Klick samt Prüfsummen sichern und bei Bedarf zurückspielen. | ✔ |  |  | ✔ | Ultimate |
+| [**MotionPilot**](docs/tools/MotionPilot.de.md) | Siemens-Technologieobjekte über OPC UA in Betrieb nehmen und analysieren: Status, Online-Konfiguration, drei Scopes mit berechneten Werten und Steuertafel über den Achs-FB. |  | ✔ |  | ✔ | Ultimate |
 | [**QuickDashboard**](docs/tools/QuickDashboard.de.md) | Mini-HMI: Steuerelemente per Drag & Drop auf eine Fläche legen, mit SPS-Variablen verknüpfen und online bedienen. | ✔ | ✔ | ✔ | ✔ | Ultimate* |
 | [**QuickSnapshot**](docs/tools/QuickSnapshot.de.md) | Persistente Werte oder gewählte Datenbausteine einer SPS als CSV sichern – und wiederherstellen, mit Vergleich gegen die Aktualwerte. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**Schreibprotokoll**](docs/tools/WriteJournal.de.md) | Jeder Wert, den PLC# in eine Steuerung schreibt – mit Zeit, Tool, altem und neuem Wert; der alte Wert lässt sich per Klick wiederherstellen. | ✔ | ✔ | ✔ | ✔ | Basic* |
+| [**TCP/IP-Chat**](docs/tools/TcpChat.de.md) | Scanner, Drucker und andere Geräte über TCP oder UDP testen – Nachrichten senden und Antworten sehen wie in einem Chat. Kostenlos mit einer Verbindung. | ✔ | ✔ |  | ✔ | Frei* |
 | [**TIA Hardware**](docs/tools/TiaHardware.de.md) | Alle Geräte und Module eines TIA-Projekts als Tabelle und Topologie. Instant-PROFINET-Scan auch für große Netze – mit LED-Blinken, Ändern von PROFINET-Name und IP-Adresse und direktem Import ins TIA Portal. |  | ✔ | ✔ | ✔ | Frei* |
 | [**WatchTable**](docs/tools/WatchTable.de.md) | Beobachtungstabelle mit Aktualwert, Min/Max, Ordnern, Kommentaren und vorbereiteten Werten – für TwinCAT und TIA. | ✔ | ✔ | ✔ | ✔ | Basic |
 
@@ -78,6 +80,7 @@ Jeder Name führt zu einer kurzen Anleitung.
 | Tool | Was es macht | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
 | [**ADS Route Doctor**](docs/tools/RouteDoctor.de.md) | Findet heraus, warum eine ADS-Verbindung scheitert, und nennt die Lösung in klaren Worten. | ✔ |  |  | ✔ | Basic |
+| [**Diagnose-Leser**](docs/tools/DiagnosticsReader.de.md) | S7-Diagnosepuffer und Meldungen sowie TwinCAT-Meldungsprotokoll und Alarme lesen – ohne TIA Portal oder XAE. | ✔ | ✔ |  | ✔ | Pro |
 | [**EtherCAT-Diagnose**](docs/tools/EtherCatDiagnostics.de.md) | Zeichnet den EtherCAT-Strang mit Live-Zustand, CRC-Fehlern und sporadischen Link-Lost-Zählern je Port – das defekte Kabel oder Gerät ist in Sekunden gefunden. | ✔ |  | ✔ | ✔ | Ultimate |
 | [**MiniScope**](docs/tools/MiniScope.de.md) | Beliebige Variablen in ein kleines Fenster im Vordergrund ziehen und live verfolgen – ohne Scope-Projekt. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**Performance-Analysis**](docs/tools/PerformanceAnalysis.de.md) | Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart. | ✔ | ✔ | ✔ | ✔ | Ultimate |

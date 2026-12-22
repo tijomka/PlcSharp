@@ -48,6 +48,7 @@ Measures any number of step chains ("sequences") at the same time: time per step
 - The measurement is kept offline and saved automatically (every 5 s while online). *Reset* clears it.
 - Times are accurate to about one sample time; for very short steps lower it (from 20 ms).
 - A red icon on a sequence names missing variables, invalid expressions or missing triggers.
+- **S7-GRAPH:** a dragged member of a GRAPH instance (for example `"DB_Station".OFF_SQ`) becomes the step variable `"DB_Station".S_NO`. *Step names* (folder icon in the sequence properties) loads the names from the SimaticML export (`.xml`) of the GRAPH FB; the steps then show for example `Step 3 · Gripper closed`.
 - Read-only: nothing is written to the PLC.
 
 ---

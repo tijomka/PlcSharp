@@ -13,7 +13,18 @@
 <meta property="og:title" content="Performance-Analysis &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
 <meta property="og:description" content="Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart.">
 <meta property="og:url" content="https://plcsharp.dev/tools/PerformanceAnalysis.de.html">
-<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/PerformanceAnalysis.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://plcsharp.dev/media/PerformanceAnalysis/de-1.png">
+<meta property="og:image:width" content="1520">
+<meta property="og:image:height" content="920">
+<meta property="og:image:alt" content="Performance-Analysis &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/de.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/de.html#tools"},{"@type":"ListItem","position":3,"name":"Performance-Analysis","item":"https://plcsharp.dev/tools/PerformanceAnalysis.de.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/PerformanceAnalysis.de.html#article","url":"https://plcsharp.dev/tools/PerformanceAnalysis.de.html","inLanguage":"de","headline":"Performance-Analysis - PLC# Anleitung","description":"Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart.","image":"https://plcsharp.dev/media/PerformanceAnalysis/de-1.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/shots.js" defer></script>
@@ -69,7 +80,7 @@
 <h2 id="ordnen">Ordnen</h2>
 <ul><li><strong>Bereiche</strong> gruppieren Abl&#228;ufe, auch verschachtelt; die Bereichszeile zeigt ihren langsamsten Ablauf.</li><li><code>F2</code> benennt um, <code>Strg+C</code>/<code>Strg+V</code> kopiert Abl&#228;ufe und Bereiche (auch in eine andere Analyse), <code>Strg+D</code> dupliziert eine Analyse. Kopien behalten die Schrittarten, aber keine Messung.</li><li><em>Exportieren</em> / <em>Importieren</em> als <code>.plcperf</code> (mit Messung); das CSV-Symbol exportiert die Tabelle f&#252;r Excel.</li></ul>
 <h2 id="hinweise">Hinweise</h2>
-<ul><li>Die Messung bleibt offline erhalten und wird automatisch gespeichert (online alle 5 s). <em>Zur&#252;cksetzen</em> l&#246;scht sie.</li><li>Zeiten sind auf etwa eine Abtastzeit genau; f&#252;r sehr kurze Schritte verkleinern (ab 20 ms).</li><li>Ein rotes Symbol am Ablauf nennt fehlende Variablen, ung&#252;ltige Ausdr&#252;cke oder fehlende Trigger.</li><li>Nur lesend: In die SPS wird nichts geschrieben.</li></ul>
+<ul><li>Die Messung bleibt offline erhalten und wird automatisch gespeichert (online alle 5 s). <em>Zur&#252;cksetzen</em> l&#246;scht sie.</li><li>Zeiten sind auf etwa eine Abtastzeit genau; f&#252;r sehr kurze Schritte verkleinern (ab 20 ms).</li><li>Ein rotes Symbol am Ablauf nennt fehlende Variablen, ung&#252;ltige Ausdr&#252;cke oder fehlende Trigger.</li><li><strong>S7-GRAPH:</strong> Ein gezogenes Glied einer GRAPH-Instanz (z. B. <code>&quot;DB_Station&quot;.OFF_SQ</code>) wird zur Schrittvariable <code>&quot;DB_Station&quot;.S_NO</code>. <em>Schrittnamen</em> (Ordner-Symbol im Eigenschaftenfeld des Ablaufs) l&#228;dt die Namen aus dem SimaticML-Export (<code>.xml</code>) des GRAPH-FB; die Schritte zeigen dann z. B. <code>Schritt 3 &#183; Greifer zu</code>.</li><li>Nur lesend: In die SPS wird nichts geschrieben.</li></ul>
     </article>
   </div>
 </section>

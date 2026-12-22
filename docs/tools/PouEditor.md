@@ -11,8 +11,8 @@ Opens a POU directly in the Companion – for quick reading and changes on the c
 
 1. **Open:** In the *Solution Explorer*, double-click a POU, DUT or GVL or choose *Open in editor* in the context menu. `.st` and `.scl` files work too.
 2. **Choose a section:** Methods, actions and properties are in the picker at the top right and in the project tree below the POU (double-click opens the section directly). The declaration is on top, the implementation below – as in TwinCAT. Actions show the variables of their POU on top; changes there apply to the POU.
-3. **Edit:** Coloured syntax, line numbers, `Ctrl+Z`/`Ctrl+Y`, `Ctrl+F` (find), `Ctrl+H` (find and replace, "All sections" covers the whole POU), `Alt`+drag for rectangular selection.
-4. **Split:** The *top/bottom* and *side by side* buttons show a second view of the same code for each part – see and edit two places at once.
+3. **Edit:** Coloured syntax, line numbers, `Ctrl+Z`/`Ctrl+Y`, `Ctrl+F` (search bar at the top right with match case, whole word and regex), `Ctrl+H` (find and replace, "All sections" covers the whole POU), `Alt`+drag for rectangular selection.
+4. **Split:** The *top/bottom* and *side by side* buttons (or the grip at the top edge of the editor) show a second view of the same code for each part – see and edit two places at once. Local SCL variables with `#` have a slightly different colour.
 5. **Format:** Button or `Ctrl+Shift+K` formats the part with the focus (settings of the ST/SCL Formatter).
 6. **Save:** `Ctrl+S`. For TwinCAT files only the code is replaced, the rest of the XML stays unchanged.
 
@@ -26,6 +26,8 @@ Opens a POU directly in the Companion – for quick reading and changes on the c
 
 - **Online** in the header connects to the PLC (ADS, read only) and shows the current values of the visible variables as small badges at the top right of each name – green `TRUE`, grey `FALSE`, numbers compact (`123k`, `12.5`). The code stays exactly where it is: no values inserted into the text, no taller lines.
 - Rest the mouse on a badge or name for the full value, type and symbol path.
+- *Side view* next to *Online* shows the values in a column to the right of the code instead of at the names.
+- In CASE statements the branch that matches the current value of the variable has a light green background.
 - **Target:** taken from the TwinCAT project (`.tsproj`: AMS Net ID and port of the PLC project); change it in the online bar, e.g. `5.1.2.3.1.1:851` or `local:851`.
 - **Instance:** programs and GVLs need nothing. For a function block choose the instance (e.g. `MAIN.fbStation`) – the editor lists the instances it finds in the project.
 - Shown are variables of the POU, global variables and program variables with full path. Not shown: locals of methods and functions, `VAR_TEMP`, constants, `VAR_IN_OUT`, pointers, structures and whole arrays.

@@ -486,19 +486,6 @@
     }
     return rows;
   }
-  S.ProjectExplorer = {
-    d: { title: 'Solution Explorer', icon: 'Icon.FolderOpen', host: 'Companion', tools: [{ i: 'Icon.FolderOpen', l: 'Project' }, { i: 'Icon.Refresh' }, '|', { input: 'Filter', i: 'Icon.Filter' }], status: '<span>Line 3 · 2 projects</span><span class="ok">All tools use this project</span>' },
-    nodes: [{ d: 0, i: 'Icon.Books', t: 'Packaging line 3', k: 1 }, { d: 1, i: 'Icon.Cpu', t: 'PLC_Station (TwinCAT 3.1)', k: 1, r: pill('Active', 'acc') }, { d: 2, i: 'Icon.Folder', t: 'POUs', k: 1 }, { d: 3, i: 'Icon.File', t: 'MAIN' }, { d: 3, i: 'Icon.File', t: 'FB_Station' }, { d: 3, i: 'Icon.File', t: 'FB_Conveyor' }, { d: 2, i: 'Icon.Folder', t: 'DUTs' }, { d: 2, i: 'Icon.Folder', t: 'GVLs' }, { d: 1, i: 'Icon.Cpu', t: 'S7-1500 Infeed (TIA V20)', k: 1 }, { d: 2, i: 'Icon.Folder', t: 'Program blocks' }, { d: 2, i: 'Icon.Folder', t: 'PLC tags' }],
-    body: function () { return treeHtml(this.nodes); },
-    run: async function (r) {
-      while (r.alive) {
-        r.q('.mw-body').innerHTML = S.ProjectExplorer.body();
-        var rows = await expandTree(r, 200);
-        await r.moveTo(rows[4]); await r.click(); rows[4].classList.add('sel');
-        await r.wait(2600);
-      }
-    }
-  };
   S.TiaExplorer = {
     d: { title: 'TIA Portal Explorer', icon: 'Icon.Cpu', host: 'Visual Studio', tools: [{ i: 'Icon.Online', l: 'TIA V20', on: true }, { input: 'Filter blocks', i: 'Icon.Search' }, '|', { i: 'Icon.Bolt', l: 'Apply', cls: 'write', id: 'w' }], status: '<span>Line3_Infeed.ap20 · PLC_1</span><span id="ts">Connected</span>' },
     nodes: [{ d: 0, i: 'Icon.Cpu', t: 'PLC_1 [CPU 1516-3 PN/DP]', k: 1 }, { d: 1, i: 'Icon.Folder', t: 'Program blocks', k: 1 }, { d: 2, i: 'Icon.File', t: 'Main [OB1]' }, { d: 2, i: 'Icon.File', t: 'FB_Conveyor [FB10]' }, { d: 2, i: 'Icon.Table', t: 'DB_Settings [DB5]' }, { d: 1, i: 'Icon.Folder', t: 'PLC data types' }, { d: 1, i: 'Icon.Folder', t: 'PLC tags' }],
@@ -1234,6 +1221,24 @@
     { shots: true, from: 4, to: 4, ms: 4200, en: 'Designer', de: 'Designer' },
     { shots: true, from: 5, to: 5, ms: 5400, en: 'Widgets on the desktop', de: 'Widgets auf dem Desktop', d: { title: DE ? 'Desktop – Widgets' : 'Desktop – widgets', icon: 'Icon.Dashboard', host: 'QuickDashboard' } },
     { shots: true, from: 6, to: 6, ms: 5400, en: 'Widgets while programming', de: 'Widgets beim Programmieren', d: { title: DE ? 'Desktop – Editor mit Widgets' : 'Desktop – editor with widgets', icon: 'Icon.Dashboard', host: 'QuickDashboard' } }];
+  // Nutzer 2026-12-22: MotionPilot, TCP/IP-Chat und die Zweige im Projektmappen-Explorer
+  V.MotionPilot = [{ shots: true, from: 1, to: 6, ms: [2800, 1900, 1900, 900, 900, 2200], fade: 0.3, en: 'Control panel: jog', de: 'Steuertafel: Tippen', d: { title: 'MotionPilot – TO_Lift_Z', icon: 'Icon.Gauge', host: 'Companion' },
+    cur: { en: [[35.3, 37.1, 'click', 0.4], [44.6, 19, 'click', 0.2], [22.6, 46.5, 'hover', 0.2], [28.5, 46.5, 'hover', 0.05], [34.4, 46.5, 'hover', 0.05], [40.3, 46.5, 'hover', 0.05]],
+      de: [[35.9, 37.1, 'click', 0.4], [46.2, 19, 'click', 0.2], [22.6, 46.5, 'hover', 0.2], [28.5, 46.5, 'hover', 0.05], [34.4, 46.5, 'hover', 0.05], [40.3, 46.5, 'hover', 0.05]] } },
+    { shots: true, from: 7, to: 9, ms: [2400, 2600, 3000], fade: 0.3, cur: [[38.8, 53.8, 'click', 0.4], [38.8, 53.8, 'hover']], en: 'Move to a position', de: 'Position anfahren' },
+    { shots: true, from: 10, to: 14, ms: [2600, 2000, 2000, 2000, 3800], fade: 0.3, cur: [[7.8, 39.8, 'click', 0.4]], en: 'Sequence with travel times', de: 'Sequenz mit Fahrzeiten' },
+    { shots: true, from: 15, to: 16, ms: [3800, 5200], fade: 0.4, cur: { en: [[6.6, 96.3, 'click', 0.5]], de: [[5.7, 96.3, 'click', 0.5]] }, en: 'Status and load identification', de: 'Status und Lasterkennung' },
+    { shots: true, from: 17, to: 20, ms: [1300, 1900, 2200, 5200], fade: 0.2, cur: [null, [12.3, 73.2, 'click', 0.1], [62.8, 85.1, 'click', 0.1]], en: 'Live scopes', de: 'Live-Scopes' },
+    { shots: true, from: 21, to: 22, ms: [3400, 5600], fade: 0.4, cur: { en: [[33.2, 91.6, 'click', 0.5]], de: [[32.9, 91.6, 'click', 0.5]] }, en: 'XY chart: following error over position', de: 'XY-Diagramm: Schleppabstand über Position' },
+    { shots: true, from: 23, to: 25, ms: [3000, 3800, 4600], fade: 0.35, cur: { en: [[8.9, 36.1, 'click', 0.4], [37.8, 7.9, 'click', 0.5]], de: [[8.9, 36.1, 'click', 0.4], [38.1, 7.9, 'click', 0.5]] }, en: 'Configuration and all values', de: 'Konfiguration und alle Werte' }];
+  V.TcpChat = [{ shots: true, from: 1, to: 5, ms: [2400, 2800, 700, 2800, 4400], fade: 0.25, en: 'Query a scanner', de: 'Scanner abfragen', d: { title: DE ? 'TCP/IP-Chat' : 'TCP/IP Chat', icon: 'Icon.Send', host: 'Companion' },
+    cur: { en: [[2.6, 3.5, 'click', 0.35], [95.3, 96.1, 'click', 0.4]], de: [[2.6, 3.5, 'click', 0.35], [94.4, 96.1, 'click', 0.4]] } },
+    { shots: true, from: 6, to: 8, ms: [2800, 2600, 4800], fade: 0.25, cur: [[2.6, 89.3, 'click', 0.4], [28.1, 89.3, 'click', 0.4]], en: 'Control characters and HEX', de: 'Sonderzeichen und HEX' },
+    { shots: true, from: 9, to: 11, ms: [3000, 3000, 4800], fade: 0.3, cur: { en: [null, [95.3, 96.1, 'click', 0.5]], de: [null, [94.4, 96.1, 'click', 0.5]] }, en: 'TCP server', de: 'TCP-Server' },
+    { shots: true, from: 12, to: 13, ms: [3000, 4000], fade: 0.25, cur: [[71.7, 59.7, 'click', 0.5]], en: 'New connection with ping', de: 'Neue Verbindung mit Ping' }];
+  V.ProjectExplorer = [{ shots: true, from: 1, to: 4, ms: [3000, 3600, 3600, 4000], fade: 0.35, cur: [[11.8, 64.9, 'click', 0.5], [10.1, 71.1, 'click', 0.6], [9.8, 80.5, 'click', 0.6]], en: 'MotionPilot, TCP/IP Chat, watch tables', de: 'MotionPilot, TCP/IP-Chat, Beobachtungstabellen', d: { bare: true } },
+    { shots: true, from: 4, to: 5, ms: [2200, 4600], fade: 0.3, cur: [[15.4, 13.3, 'click', 0.3]], en: 'One filter for all branches', de: 'Ein Filter für alle Zweige' },
+    { shots: true, from: 6, to: 6, ms: 5000, cur: [[10.1, 71.1, 'hover', 0.1]], en: 'Commands by right-click', de: 'Befehle per Rechtsklick' }];
   // ---------- Einhaengen ----------
   var live = new WeakMap();
   // Vergroesserung einer echten Ansicht in voller Aufloesung; Klick, Escape oder Zurueck schliesst
@@ -1382,8 +1387,9 @@
     function show(i) {
       if (!ctl.alive) return;
       i = (i + views.length) % views.length;
-      var view = views[i], prev = views[ctl.index];
+      var view = views[i], prev = views[ctl.index], pending = false;
       ctl.index = i;
+      clearTimeout(ctl.timer);
       // Hoehe nicht springen lassen (Bilder und Szenen sind verschieden hoch)
       if (stage.offsetHeight) stage.style.minHeight = Math.max(stage.offsetHeight, parseFloat(stage.style.minHeight) || 0) + 'px';
       if (view.img) {
@@ -1396,8 +1402,21 @@
         box.style.setProperty('--fade', (view.fade || 0.9) + 's');
         box.querySelector('.mw-title .t').textContent = d.title || '';
         box.querySelector('.mw-title .host').textContent = d.host || '';
-        box.querySelectorAll('.mw-body img').forEach(function (img) { img.classList.toggle('on', img.getAttribute('data-frame') === view.frame); });
-        shotCursor(view);
+        // Noch nicht geladenes Bild (langsames Netz, Handy): das vorige stehen lassen und erst nach dem Laden wechseln
+        var target = box.querySelector('.mw-body img[data-frame="' + view.frame + '"]');
+        var reveal = function () {
+          if (!ctl.alive || ctl.index !== i || !box.isConnected) return;
+          box.querySelectorAll('.mw-body img').forEach(function (img) { img.classList.toggle('on', img === target); });
+          shotCursor(view);
+          if (pending) schedule(view.ms);
+        };
+        if (target.complete) reveal();
+        else {
+          pending = true;
+          target.loading = 'eager';
+          target.addEventListener('load', reveal, { once: true });
+          target.addEventListener('error', reveal, { once: true });
+        }
       } else {
         if (ctl.runner) ctl.runner.alive = false;
         ctl.cur.forEach(clearTimeout); ctl.cur = [];
@@ -1417,7 +1436,7 @@
           if (j === view.chip && !ctl.paused) b.classList.add('run');
         });
       }
-      schedule(view.ms);
+      if (!pending) schedule(view.ms);
     }
     el.querySelectorAll('.mv-chips button').forEach(function (b) {
       b.addEventListener('click', function (e) {

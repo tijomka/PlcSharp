@@ -4,16 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuickSearch &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
-<meta name="description" content="Jeden Text in einem TwinCAT-Projekt schon beim Tippen finden und direkt zur Zeile springen.">
+<meta name="description" content="Jeden Text in einem TwinCAT- oder TIA-Projekt schon beim Tippen finden und direkt zur Zeile springen.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/QuickSearch.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/QuickSearch.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/QuickSearch.de.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="QuickSearch &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
-<meta property="og:description" content="Jeden Text in einem TwinCAT-Projekt schon beim Tippen finden und direkt zur Zeile springen.">
+<meta property="og:description" content="Jeden Text in einem TwinCAT- oder TIA-Projekt schon beim Tippen finden und direkt zur Zeile springen.">
 <meta property="og:url" content="https://plcsharp.dev/tools/QuickSearch.de.html">
-<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/QuickSearch.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://plcsharp.dev/media/QuickSearch/de-1.png">
+<meta property="og:image:width" content="1520">
+<meta property="og:image:height" content="920">
+<meta property="og:image:alt" content="QuickSearch &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/de.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/de.html#tools"},{"@type":"ListItem","position":3,"name":"QuickSearch","item":"https://plcsharp.dev/tools/QuickSearch.de.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/QuickSearch.de.html#article","url":"https://plcsharp.dev/tools/QuickSearch.de.html","inLanguage":"de","headline":"QuickSearch - PLC# Anleitung","description":"Jeden Text in einem TwinCAT- oder TIA-Projekt schon beim Tippen finden und direkt zur Zeile springen.","image":"https://plcsharp.dev/media/QuickSearch/de-1.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/shots.js" defer></script>
@@ -38,7 +49,7 @@
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Search"/></svg></span><h1>QuickSearch</h1></div>
-      <p class="lead">Jeden Text in einem TwinCAT-Projekt schon beim Tippen finden und direkt zur Zeile springen.</p>
+      <p class="lead">Jeden Text in einem TwinCAT- oder TIA-Projekt schon beim Tippen finden und direkt zur Zeile springen.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
@@ -57,7 +68,7 @@
   <div class="wrap guide-layout">
     <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#optionen">Optionen</a><a href="#suchfeld-verlauf-und-filter">Suchfeld, Verlauf und Filter</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
     <article class="guide reveal">
-<p>Volltextsuche &#252;ber alle Bausteine eines TwinCAT-Projekts – POUs, DUTs, GVLs, Methoden, Aktionen und Properties. Ergebnisse erscheinen beim Tippen, ein Doppelklick springt an die Stelle im bevorzugten ST-Editor.</p>
+<p>Volltextsuche &#252;ber alle Bausteine eines TwinCAT-Projekts – POUs, DUTs, GVLs, Methoden, Aktionen und Properties. In der Companion auch &#252;ber die SCL-Bausteine (FB, FC, OB) eines TIA-Projekts, die schon einmal geladen wurden. Ergebnisse erscheinen beim Tippen, ein Doppelklick springt an die Stelle im bevorzugten ST-Editor.</p>
 <h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>&#214;ffnen:</strong> In Visual Studio bzw. der XAE Shell <code>Strg+Alt+Umschalt+Q</code> oder <em>PLC# → QuickSearch</em>. Der Index wird f&#252;r die ge&#246;ffnete Projektmappe aufgebaut. In der Companion zuerst den Projektordner w&#228;hlen.</li><li><strong>Suchen:</strong> Suchbegriff eingeben. Die Liste zeigt Baustein, Teil (Deklaration, Methode …), Zeile und die Fundstelle hervorgehoben.</li><li><strong>Springen:</strong> Doppelklick oder <code>Enter</code> &#246;ffnet den Baustein und markiert die Zeile. In der Companion wird die Datei im Standardeditor ge&#246;ffnet.</li></ol>
 <h2 id="optionen">Optionen</h2>

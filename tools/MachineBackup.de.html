@@ -13,7 +13,18 @@
 <meta property="og:title" content="Machine Backup &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
 <meta property="og:description" content="Bootordner einer TwinCAT-Steuerung mit einem Klick samt Pr&#252;fsummen sichern und bei Bedarf zur&#252;ckspielen.">
 <meta property="og:url" content="https://plcsharp.dev/tools/MachineBackup.de.html">
-<meta property="og:image" content="https://plcsharp.dev/assets/social-preview.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/MachineBackup.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://plcsharp.dev/assets/og-de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Machine Backup &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/de.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/de.html#tools"},{"@type":"ListItem","position":3,"name":"Machine Backup","item":"https://plcsharp.dev/tools/MachineBackup.de.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/MachineBackup.de.html#article","url":"https://plcsharp.dev/tools/MachineBackup.de.html","inLanguage":"de","headline":"Machine Backup - PLC# Anleitung","description":"Bootordner einer TwinCAT-Steuerung mit einem Klick samt Prüfsummen sichern und bei Bedarf zurückspielen.","image":"https://plcsharp.dev/assets/og-de.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/shots.js" defer></script>
@@ -32,7 +43,7 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Inbetriebnahme</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="IoResolver.de.html" title="Vorheriges Tool: IO-Resolver"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>IO-Resolver</span></a><a href="QuickDashboard.de.html" title="N&auml;chstes Tool: QuickDashboard"><span>QuickDashboard</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="IoResolver.de.html" title="Vorheriges Tool: IO-Resolver"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>IO-Resolver</span></a><a href="MotionPilot.de.html" title="N&auml;chstes Tool: MotionPilot"><span>MotionPilot</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
@@ -55,7 +66,7 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#zurueckspielen">Zur&#252;ckspielen</a><a href="#hinweise">Hinweise</a></nav>
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#zurueckspielen">Zur&#252;ckspielen</a><a href="#coe-parameter-ethercat">CoE-Parameter (EtherCAT)</a><a href="#hinweise">Hinweise</a></nav>
     <article class="guide reveal">
 <p>Sichert eine TwinCAT-Steuerung mit einem Klick: Das komplette Boot-Verzeichnis (Boot-Projekt, Persistent-Daten, Konfiguration) wird per ADS gelesen und mit einer SHA-256-Pr&#252;fsumme je Datei abgelegt. Backups lassen sich vergleichen und nach Best&#228;tigung zur&#252;ckspielen.</p>
 <h2 id="so-geht-s-companion">So geht&#39;s (Companion)</h2>
@@ -63,6 +74,8 @@
 <h2 id="zurueckspielen">Zur&#252;ckspielen</h2>
 <ol><li>Ein Backup markieren und <em>Zur&#252;ckspielen…</em> w&#228;hlen.</li><li>PLC# vergleicht das Backup mit der Steuerung und zeigt, welche Dateien <strong>&#252;berschrieben</strong> bzw. <strong>angelegt</strong> werden. Dateien, die nur auf der Steuerung liegen, bleiben unver&#228;ndert – PLC# l&#246;scht nie Dateien. Hinweise (gelbes Dreieck) zeigen z. B. solche Dateien, einen fehlenden Config-Modus oder eine abweichende TwinCAT-Version.</li><li>Nach der Best&#228;tigung wird zuerst der aktuelle Stand als Sicherheitsbackup (<code>…_before-restore</code>) gesichert, dann werden die Dateien geschrieben.</li><li>Jeder Lauf wird in <code>restore.log</code> im Ablageordner protokolliert.</li><li>TwinCAT danach neu starten, damit das zur&#252;ckgespielte Boot-Projekt geladen wird.</li></ol>
 <blockquote><p>Die Steuerung sollte beim Zur&#252;ckspielen im <strong>Config-Modus</strong> sein – PLC# warnt, wenn nicht.</p></blockquote>
+<h2 id="coe-parameter-ethercat">CoE-Parameter (EtherCAT)</h2>
+<ol><li>Beim Sichern <em>CoE-Parameter</em> einschalten. PLC# liest die Startup-Listen aller EtherCAT-Teilnehmer aus der gesicherten Konfiguration, liest genau diese CoE-Objekte von den laufenden Teilnehmern und legt sie als <code>coe.json</code> ins Backup.</li><li>Ein Backup markieren und <em>CoE-Parameter</em> w&#228;hlen: Je Objekt stehen <strong>Startup-Liste</strong>, <strong>Ist</strong> (Stand des Backups) und <strong>letzter Stand</strong> (&#228;lteres Backup derselben Steuerung) nebeneinander. Markiert wird, was von der Startup-Liste abweicht, sich seit dem letzten Backup ge&#228;ndert hat oder nicht gelesen werden konnte.</li><li><strong>Zur&#252;ckschreiben:</strong> Zeile w&#228;hlen und den Blitz-Knopf dr&#252;cken. Geschrieben wird bei Abweichung der Startup-Wert, sonst der zuletzt gesicherte Wert – erst nach Best&#228;tigung und immer &#252;ber das Schreibprotokoll (alter und neuer Wert, zur&#252;cksetzbar).</li></ol>
 <h2 id="hinweise">Hinweise</h2>
 <ul><li>Core-Dumps (<code>Plc\CoreDump</code>) werden standardm&#228;&#223;ig ausgelassen.</li><li>Das Backup ist ein Abbild der Dateien, kein TwinCAT-Projekt: zum Bearbeiten weiterhin das Projekt im Repository verwenden.</li></ul>
     </article>
@@ -72,7 +85,7 @@
   <div class="wrap">
     <div class="pager">
       <a class="card prev" href="IoResolver.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>IO-Resolver</b></a>
-      <a class="card next" href="QuickDashboard.de.html"><small>N&auml;chstes Tool</small><b>QuickDashboard<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card next" href="MotionPilot.de.html"><small>N&auml;chstes Tool</small><b>MotionPilot<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>

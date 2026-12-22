@@ -410,8 +410,10 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .mw.shot .mw-body { height: auto; background: #1f1f1f; }
 /* Breite Bühne: Fenster wächst mit (--mz aus mock.js fit) */
 .mv-stage { zoom: var(--mz, 1); }
-.mw.shot .mw-body img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--fade, .9s) var(--ease); }
-.mw.shot .mw-body img.on { opacity: 1; }
+/* Neues Bild blendet ueber dem alten ein; das alte bleibt so lange deckend, sonst wird es zwischendurch dunkel (2026-12-22) */
+.mw.shot .mw-body img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0s linear var(--fade, .9s); }
+.mw.shot .mw-body img.on { opacity: 1; z-index: 1; transition: opacity var(--fade, .9s) var(--ease); }
+.mw.shot .mw-body .m-cursor { z-index: 2; }
 [data-zoom] { cursor: zoom-in; }
 .shot-zoom { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5, 7, 10, .88); cursor: zoom-out; overflow: auto; animation: fade-in .2s var(--ease); }
 .shot-zoom img { max-width: min(1520px, 100%); max-height: 100%; border-radius: 8px; border: 1px solid #3f3f46; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9); }

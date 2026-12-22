@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotionPilot &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
+<meta name="description" content="Siemens-Technologieobjekte &#252;ber OPC UA in Betrieb nehmen und analysieren: Status, Online-Konfiguration, drei Scopes mit berechneten Werten und Steuertafel &#252;ber den Achs-FB.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/MotionPilot.de.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/MotionPilot.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/MotionPilot.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MotionPilot &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta property="og:description" content="Siemens-Technologieobjekte &#252;ber OPC UA in Betrieb nehmen und analysieren: Status, Online-Konfiguration, drei Scopes mit berechneten Werten und Steuertafel &#252;ber den Achs-FB.">
+<meta property="og:url" content="https://plcsharp.dev/tools/MotionPilot.de.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/MotionPilot.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://plcsharp.dev/media/MotionPilot/de-1.png">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1240">
+<meta property="og:image:alt" content="MotionPilot &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/de.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/de.html#tools"},{"@type":"ListItem","position":3,"name":"MotionPilot","item":"https://plcsharp.dev/tools/MotionPilot.de.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/MotionPilot.de.html#article","url":"https://plcsharp.dev/tools/MotionPilot.de.html","inLanguage":"de","headline":"MotionPilot - PLC# Anleitung","description":"Siemens-Technologieobjekte über OPC UA in Betrieb nehmen und analysieren: Status, Online-Konfiguration, drei Scopes mit berechneten Werten und Steuertafel über den Achs-FB.","image":"https://plcsharp.dev/media/MotionPilot/de-1.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/shots.js" defer></script>
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a>
+    <nav class="nav" aria-label="Main"><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="MotionPilot.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Men&uuml;" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap">
+    <div class="tool-top reveal">
+      <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Inbetriebnahme</span></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="MachineBackup.de.html" title="Vorheriges Tool: Machine Backup"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Machine Backup</span></a><a href="QuickDashboard.de.html" title="N&auml;chstes Tool: QuickDashboard"><span>QuickDashboard</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+    </div>
+  </div>
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Gauge"/></svg></span><h1>MotionPilot</h1></div>
+      <p class="lead">Siemens-Technologieobjekte &#252;ber OPC UA in Betrieb nehmen und analysieren: Status, Online-Konfiguration, drei Scopes mit berechneten Werten und Steuertafel &#252;ber den Achs-FB.</p>
+      <div class="tags"><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-ultimate">Ultimate</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="MotionPilot" role="img" aria-label="Echte Ansicht mit Beispieldaten (Klick vergr&ouml;&szlig;ert): MotionPilot"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-ultimate">Ultimate</span><p>Status, Konfiguration und Live-Werte der Achsen, Scopes und XY-Diagramm, Lasterkennung, Steuertafel mit Tippen, Positionieren und Sequenz</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#voraussetzungen">Voraussetzungen</a><a href="#so-geht-s">So geht&#39;s</a><a href="#hinweise">Hinweise</a></nav>
+    <article class="guide reveal">
+<p>Inbetriebnahme und Analyse von Siemens-Technologieobjekten (Positionier-, Gleichlauf- und Drehzahlachsen) in der Companion. MotionPilot liest das ganze TO &#252;ber OPC UA und zeigt Status, Konfiguration und Live-Werte. Bis zu drei Scopes zeichnen beliebige Werte des TOs und berechnete Werte wie die Lastmasse einer Vertikalachse auf. Die Steuertafel bewegt die Achse &#252;ber einen kleinen Achs-FB in deinem Projekt.</p>
+<h2 id="voraussetzungen">Voraussetzungen</h2>
+<ul><li>Siemens S7-1500 mit OPC-UA-Server und eine gespeicherte OPC-UA-Verbindung (Companion → <em>SPS-Verbindungen</em>). Der TO-DB muss aus HMI/OPC UA erreichbar sein (Standard).</li><li>F&#252;r die Steuertafel: der Achs-FB <code>FB_PlcSharp_MotionPilot</code> im Projekt, je Achse eine Instanz, zyklisch aufgerufen (z. B. im OB1 oder im MC-Servo-nahen OB).</li></ul>
+<h2 id="so-geht-s">So geht&#39;s</h2>
+<ol><li><strong>TOs suchen:</strong> In der Companion unter <em>Inbetriebnahme</em> → <em>MotionPilot</em> die OPC-UA-Verbindung w&#228;hlen und <em>TOs suchen</em> (oder im Men&#252; <em>Projekt</em> → <em>MotionPilot: TOs suchen</em>). Die gefundenen TOs stehen mit ihrer Art (Positionier-, Gleichlauf-, Drehzahlachse) im MotionPilot-Tab und im Projektbaum als eigener Zweig <strong>MotionPilot</strong>, unabh&#228;ngig vom TIA-Projekt und ohne TIA Portal. Die Verbindungen sind dort zun&#228;chst zugeklappt.</li><li><strong>TO &#246;ffnen:</strong> Doppelklick auf ein TO im Projektbaum oder Klick in der Liste des MotionPilot-Tabs &#246;ffnet das TO in einem <strong>eigenen Tab</strong>. Tabs lassen sich nebeneinanderlegen oder abdocken, um mehrere Achsen gleichzeitig zu beobachten. Findet die Suche ein TO nicht, den DB-Namen (z. B. <code>TO_Achse_X</code>) von Hand eingeben und <em>&#214;ffnen</em>.</li><li><strong>Online:</strong> Ein neu ge&#246;ffneter Tab geht gleich online: Er liest das TO einmal ganz (alle Werte) und danach zyklisch die angezeigten Werte. Der Online-Schalter trennt bzw. verbindet wieder, <em>Neu lesen</em> (Pfeile) aktualisiert die Konfiguration. Ein Tab im Hintergrund pausiert und deaktiviert die Steuertafel; nach dem Neustart kommen die Tabs offline wieder.</li><li><strong>Drive:</strong> Die Tabs oben: <em>Drive</em>, <em>Scope</em>, <em>Konfiguration</em>, <em>Alle Werte</em>. <em>Drive</em> zeigt oben die Steuertafel und darunter Kacheln f&#252;r Position, Geschwindigkeit, Beschleunigung, Schleppabstand (Balken gegen Warn- und Fehlergrenze), Restweg, Drehzahl, Moment und Override; Status-, Fehler- und Warnbits als Leuchten; Antriebs- und Geberwerte (Temperaturen, Str&#246;me, Auslastung …) werden am Namen erkannt.</li><li><strong>Berechnete Werte:</strong> Motordrehzahl, Lastkraft, Lastmoment, <strong>Masse in kg und g</strong>, mechanische Leistung, effektives Kv sowie Auslastung von Geschwindigkeit und Schleppabstand. Die Formel steht im Tooltip. Quelle von Moment/Kraft w&#228;hlen und ob sie last- oder motorseitig ist (motorseitig wird mit &#220;bersetzung, Steigung und Wirkungsgrad des TOs umgerechnet).</li><li><strong>Lasterkennung:</strong> <em>Lasterkennung</em> sammelt die Kraft je Richtung, solange die Achse mit konstanter Geschwindigkeit f&#228;hrt, z. B. mit der <em>Sequenz</em>. Ergebnis: Gewichtskraft, Reibung und Masse einer Vertikalachse.</li><li><strong>Konfiguration:</strong> Seiten und Grafiken des TO-Konfigurators mit den Werten der CPU, nur lesend.</li><li><strong>Scopes:</strong> 1, 2 oder 3 Scopes &#252;bereinander (Vorgabe 3). Werte aus der Liste links (Bewegung, berechnet, Antrieb, Statusbits und alle &#252;brigen Werte des TOs) mit der Maus in einen Scope ziehen oder per Rechtsklick <em>In Scope 1/2/3</em>. Unter jedem Diagramm steht eine Tabelle: H&#228;kchen blendet die Kurve aus und ein, daneben Aktualwert, ein Pfeil f&#252;r die Richtung der letzten &#196;nderung und der Vorwert; <em>&#215;</em> entfernt den Wert. Zeilen lassen sich in einen anderen Scope ziehen (verschieben, mit Strg kopieren). Das Aufleuchten bei &#196;nderungen schaltet der Knopf mit den Funken in der Werkzeugzeile ab, z. B. bei unruhigen Positionen. Fenster 2–300 s, Abtastzeit 20–1000 ms, Pause und Leeren. Die Auswahl wird je Verbindung und TO gespeichert.</li><li><strong>X-Achse:</strong> &#220;ber der Tabelle w&#228;hlt der Knopf <em>X: Zeit</em> statt der fortlaufenden Zeit einen Wert als X-Achse (oder einen Wert auf den Knopf ziehen, oder Rechtsklick auf eine Zeile <em>Als X-Achse</em>). Der Scope wird dann ein XY-Diagramm, z. B. Schleppabstand &#252;ber der Istposition: schwerg&#228;ngige Stellen und Schwingen beim Beschleunigen werden sichtbar. Der neueste Punkt ist als Kreis markiert; <em>Zeit als X-Achse</em> schaltet zur&#252;ck.</li><li><strong>Alle Werte:</strong> Alle Werte des TOs mit Einheit und Bedeutung, filterbar. Zeilen markieren und <em>In Scope 1/2/3</em>.</li><li><strong>Achs-FB:</strong> Im Tab <em>Drive</em> speichert in der Instanzzeile der Steuertafel <em>Quelle speichern</em> den FB als SCL-Quelle; <em>In TIA importieren</em> legt ihn im offenen TIA-Projekt an und &#252;bersetzt ihn. Je Achse eine Instanz anlegen und mit dem TO an <code>io_axis</code> aufrufen. Gibt dein Programm die Achse mit eigenem MC_Power frei, schalte dessen <code>Enable</code> &#252;ber <code>cmd.active</code> der Instanz ab: Die Steuertafel gibt erst 1 s nach <em>Freigabe</em> frei.</li><li><strong>Aktivieren:</strong> Instanz-DB eingeben, Sicherheitshinweis best&#228;tigen und <em>Aktivieren</em>. PLC# schreibt alle 250 ms ein Lebenszeichen; bleibt es l&#228;nger als 1 s aus (offline, Verbindung weg, Companion geschlossen), h&#228;lt der FB die Achse an. Die Betriebsarten lassen sich schon vorher umschalten, um die Bedienelemente anzusehen.</li><li><strong>Bedienen:</strong> <em>Freigabe</em> (MC_Power), <em>Quittieren</em> (MC_Reset) und der rote <strong>STOPP</strong> (MC_Halt, auch <code>Esc</code>) sind immer da. Betriebsarten: Tippen mit federndem Schieberegler oder − / + halten, endlos + / −, Schritt &#177;1 (1 mm bzw. 1&#176;, Schrittweite einstellbar), absolut und relativ nur solange der gr&#252;ne Play-Knopf gehalten wird (absolut mit einer Tabelle von Zielpositionen, <em>+</em> legt eine Zeile an; relativ mit <em>Invertieren</em> f&#252;r die Gegenrichtung), <em>Sequenz</em>: 2 bis 16 benannte Positionen mit eigener Geschwindigkeit, Beschleunigung, Verz&#246;gerung und Wartezeit nacheinander und endlos bis STOPP, mit gemessener Fahrzeit je Position und hervorgehobener laufender Zeile (nach einer neuen Version von PLC# den Achs-FB neu importieren), Referenzieren bzw. Istposition setzen. Das Positionssymbol &#252;bernimmt die Istposition. Zahlen haben immer einen Dezimalpunkt, ein getipptes Komma wird ersetzt. Der Balken unter <em>Bewegung</em> l&#228;uft, solange die Achse f&#228;hrt: nach rechts bei positiver, nach links bei negativer Richtung, schneller bei h&#246;herer Geschwindigkeit.</li><li><strong>Dynamik:</strong> Geschwindigkeit, Beschleunigung, Verz&#246;gerung und Ruck als Textfeld und Schieberegler (bis zu den Grenzen des TOs); daneben steht die Hoch-/R&#252;cklaufzeit bzw. Verrundungszeit, auch dort kann eingegeben werden. <em>Default</em> &#252;bernimmt die Dynamikvorgaben des TOs, ein Doppelklick auf einen Regler nur die eine.</li></ol>
+<h2 id="hinweise">Hinweise</h2>
+<ul><li>Lesen schreibt nie. Die Steuertafel schreibt nur in den Instanz-DB des Achs-FBs; Aktivieren, Freigabe, Parameter, Auftr&#228;ge, Stopp und Quittieren stehen im Schreibprotokoll (nicht das Lebenszeichen und die Zwischenwerte beim Tippen).</li><li>Du bist f&#252;r alle Bewegungen verantwortlich. Zuerst an einer freien Achse testen; dein Programm darf die Achse nicht gleichzeitig ansteuern.</li><li>Rechtsklick im Zweig <em>MotionPilot</em>: <em>TOs suchen</em> je Verbindung, <em>TOs neu suchen</em>, Verbindung entfernen, <em>Name kopieren</em> und den Zweig ausblenden (Men&#252; <em>Projekt</em> → <em>MotionPilot im Projektbaum</em> blendet ihn wieder ein).</li><li>In der Testversion l&#228;uft die Online-Ansicht je 60 s, die Steuertafel ist gesperrt.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="MachineBackup.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Machine Backup</b></a>
+      <a class="card next" href="QuickDashboard.de.html"><small>N&auml;chstes Tool</small><b>QuickDashboard<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Probier es an deinem Projekt aus</h2>
+      <p>Jedes Tool 7 Tage kostenlos. Alle Tools laufen offline.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, Inbetriebnahme, Diagnose und Instandhaltung f&uuml;r Siemens TIA Portal und Beckhoff TwinCAT 3.</p></div>
+      <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
+      <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
+    </div>
+    <div class="fine"><p>&copy; 2026 PLC#. Alle Rechte vorbehalten.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>
