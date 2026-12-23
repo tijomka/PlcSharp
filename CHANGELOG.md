@@ -5,6 +5,11 @@ The section of a version becomes the text of its GitHub release.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-23
+
+### Fixed
+- **Visual Studio and XAE Shell: tools could fail to open** (since 1.1.0): EtherCAT Diagnostics, IO Resolver, LineId Cleaner, Library Inventory, Declarations and other tools with short notifications stopped with the message that the resource `Icon.Check` cannot be found. The AI chat widget, the folder dialog and the QuickDeclare window in the TwinCAT editor had the same problem.
+
 ## [1.2.0] - 2026-12-22
 
 ### Added
