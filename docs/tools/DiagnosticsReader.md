@@ -4,6 +4,7 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](DiagnosticsReader.de.md)
 <!-- summary: Read the S7 diagnostic buffer and alarms and the TwinCAT event log and alarms – without TIA Portal or XAE. -->
+<!-- remote: Read the diagnostics buffer and messages with search and long text, and add entries to the commissioning report. -->
 
 Reads the diagnostic buffer and pending alarms of an S7-1500 via the Web API, or the event log and active alarms of the TwinCAT EventLogger via ADS – without TIA Portal or XAE and without the engineering project. The texts come from the controller. Read only.
 

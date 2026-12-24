@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aktionshistorie &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
+<meta name="description" content="Eingaben in jedem Tool-Fenster schrittweise zur&#252;cknehmen und wiederholen – mit Strg+Z, Strg+Y oder per Klick in die Liste. SPS-Werte werden dabei nie geschrieben.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="canonical" href="https://plcsharp.dev/tools/ActionHistory.de.html">
+<link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/ActionHistory.html">
+<link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/ActionHistory.de.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aktionshistorie &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta property="og:description" content="Eingaben in jedem Tool-Fenster schrittweise zur&#252;cknehmen und wiederholen – mit Strg+Z, Strg+Y oder per Klick in die Liste. SPS-Werte werden dabei nie geschrieben.">
+<meta property="og:url" content="https://plcsharp.dev/tools/ActionHistory.de.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/ActionHistory.html">
+<meta property="og:site_name" content="PLC#">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://plcsharp.dev/assets/og-de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aktionshistorie &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/de.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/de.html#tools"},{"@type":"ListItem","position":3,"name":"Aktionshistorie","item":"https://plcsharp.dev/tools/ActionHistory.de.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/ActionHistory.de.html#article","url":"https://plcsharp.dev/tools/ActionHistory.de.html","inLanguage":"de","headline":"Aktionshistorie - PLC# Anleitung","description":"Eingaben in jedem Tool-Fenster schrittweise zurücknehmen und wiederholen – mit Strg+Z, Strg+Y oder per Klick in die Liste. SPS-Werte werden dabei nie geschrieben.","image":"https://plcsharp.dev/assets/og-de.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/shots.js" defer></script>
+<script src="../assets/mock.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head><body class="page-tool">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a>
+    <nav class="nav" aria-label="Main"><a href="../de.html#app">App</a><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="ActionHistory.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <button class="menu-toggle" type="button" aria-label="Men&uuml;" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="top">
+<section class="tool-hero">
+  <div class="wrap">
+    <div class="tool-top reveal">
+      <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programmieren</span></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="TargetInspector.de.html" title="Vorheriges Tool: Target Inspector"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Target Inspector</span></a><a href="PouEditor.de.html" title="N&auml;chstes Tool: Baustein-Editor"><span>Baustein-Editor</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+    </div>
+  </div>
+  <div class="wrap tool-hero-grid">
+    <div class="reveal">
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Undo"/></svg></span><h1>Aktionshistorie</h1></div>
+      <p class="lead">Eingaben in jedem Tool-Fenster schrittweise zur&#252;cknehmen und wiederholen – mit Strg+Z, Strg+Y oder per Klick in die Liste. SPS-Werte werden dabei nie geschrieben.</p>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-free">Kostenlos</span></div>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="ActionHistory" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Aktionshistorie"></div></div>
+  </div>
+</section>
+<section class="alt" style="padding:64px 0">
+  <div class="wrap">
+    <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
+    <div class="tiers" data-stagger>
+<div class="tier reveal"><span class="ed ed-free">Kostenlos</span><p>R&#252;ckg&#228;ngig und Wiederholen in jedem Tool, Liste als Popup oder andockbares Fenster – auch ohne Lizenz</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap guide-layout">
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#was-in-der-historie-steht">Was in der Historie steht</a><a href="#gut-zu-wissen">Gut zu wissen</a></nav>
+    <article class="guide reveal">
+<p>Jedes Tool-Fenster merkt sich, was Sie darin ge&#228;ndert haben: Werte der Steuertafel, Zeilen in Tabellen, Snippets, Ordner, Code. Die Aktionshistorie zeigt diese Schritte mit einer kurzen Beschreibung und nimmt sie einzeln oder bis zu einer bestimmten Stelle zur&#252;ck.</p>
+<h2 id="so-geht-s">So geht&#39;s</h2>
+<ol><li><strong>R&#252;ckg&#228;ngig und Wiederholen:</strong> <code>Strg+Z</code> nimmt die letzte Aktion im aktiven Fenster zur&#252;ck, <code>Strg+Y</code> (oder <code>Strg+Umschalt+Z</code>) wiederholt sie. In der Companion stehen beide Befehle auch im Men&#252; <em>Bearbeiten</em>, mit der Beschreibung der n&#228;chsten Aktion.</li><li><strong>Popup (Companion):</strong> Der Knopf mit der Uhr oben rechts, links neben <em>Minimieren</em>, &#246;ffnet am Mauszeiger die Aktionen des aktiven Fensters. Sein Name steht oben.</li><li><strong>Fenster:</strong> In Visual Studio/XAE unter <em>Erweiterungen</em> → <em>PLC#</em> → <em>Allgemein</em> → <em>Aktionshistorie</em>, in der Companion unter <em>Bearbeiten</em> → <em>Aktionshistorie &#246;ffnen</em> oder <em>Allgemein</em> → <em>Aktionshistorie</em>. Das Fenster l&#228;sst sich andocken und folgt immer dem Fenster, in dem Sie gerade arbeiten.</li><li><strong>Zu einer Stelle springen:</strong> Die neueste Aktion steht oben. Ein Klick auf eine Aktion nimmt sie und alle neueren zur&#252;ck; beim Dar&#252;berfahren sind die betroffenen Zeilen markiert.</li><li><strong>Wiederholen:</strong> Zur&#252;ckgenommene Aktionen bleiben leicht farbig in der Liste. Ein Klick wiederholt alles bis dorthin. Erst eine neue Aktion verwirft sie.</li></ol>
+<h2 id="was-in-der-historie-steht">Was in der Historie steht</h2>
+<ul><li><strong>MotionPilot:</strong> Werte der Steuertafel, Zeilen und Werte der Tabellen, Anordnung der Scopes – je Achse eine eigene Historie.</li><li><strong>WatchTable:</strong> Variablen, Tabellen und Ordner hinzuf&#252;gen, l&#246;schen, verschieben und umbenennen, vorbereitete Werte.</li><li><strong>CodeSnippets:</strong> Snippets und Ordner hinzuf&#252;gen, l&#246;schen, verschieben und bearbeiten.</li><li><strong>QuickDashboard:</strong> alle &#196;nderungen im Bearbeitungsmodus.</li><li><strong>IO Resolver:</strong> Kan&#228;le, Klemmen und Verkn&#252;pfungen.</li><li><strong>Deklarationen, StepChain-Diagnose, Baustein-Editor:</strong> jede &#196;nderung am Code. Im Baustein-Editor laufen <code>Strg+Z</code> im Text und die Liste gemeinsam.</li></ul>
+<h2 id="gut-zu-wissen">Gut zu wissen</h2>
+<ul><li><strong>SPS-Werte werden nie geschrieben</strong>, weder beim Zur&#252;cknehmen noch beim Wiederholen. Einen geschriebenen Wert setzt das <em>Schreibprotokoll</em> zur&#252;ck.</li><li>Nicht in der Historie stehen Kn&#246;pfe wie <em>Online</em>, Schreiben (Blitz), <em>Speichern</em>, <em>Scannen</em> sowie <em>Aktivieren</em>, <em>Freigeben</em> und Bewegen im MotionPilot.</li><li>Solange Sie in einem Feld tippen, geh&#246;rt <code>Strg+Z</code> dem Feld. Ist die Eingabe &#252;bernommen, geht es mit der Historie des Fensters weiter.</li><li>Schnelle &#196;nderungen desselben Werts (Schieberegler, Tippen an einer Stelle) sind eine Aktion.</li><li>Je Fenster bleiben die letzten 100 Aktionen, bis es geschlossen wird. <em>Leeren</em> entfernt sie; die Werte bleiben, wie sie sind.</li><li>Hat ein anderes Programm die Snippet-Datei ge&#228;ndert, steht das als <em>Au&#223;erhalb dieses Fensters ge&#228;ndert</em> in der Liste.</li></ul>
+    </article>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pager">
+      <a class="card prev" href="TargetInspector.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Target Inspector</b></a>
+      <a class="card next" href="PouEditor.de.html"><small>N&auml;chstes Tool</small><b>Baustein-Editor<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+    </div>
+    <div class="cta reveal" style="margin-top:56px">
+      <h2>Probier es an deinem Projekt aus</h2>
+      <p>Jedes Tool 7 Tage kostenlos. Alle Tools laufen offline.</p>
+      <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a><p>Engineering, Inbetriebnahme, Diagnose und Instandhaltung f&uuml;r Siemens TIA Portal und Beckhoff TwinCAT 3.</p></div>
+      <div><h4>Produkt</h4><a href="../de.html#tools">Alle Tools</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="https://github.com/tijomka/PlcSharp/releases/latest">Download</a><a href="https://github.com/tijomka/PlcSharp/blob/main/CHANGELOG.md">&Auml;nderungsprotokoll</a></div>
+      <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:plc.sharp.dev@gmail.com">plc.sharp.dev@gmail.com</a></div>
+      <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
+    </div>
+    <div class="fine"><p>&copy; 2026 PLC#. Alle Rechte vorbehalten.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+  </div>
+</footer>
+</body>
+</html>

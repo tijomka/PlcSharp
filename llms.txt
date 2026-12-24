@@ -17,6 +17,7 @@ Key facts:
 
 ### Programming
 
+- [Action History](https://plcsharp.dev/tools/ActionHistory.html): Undo and redo what you entered in any tool window, step by step – with Ctrl+Z, Ctrl+Y or a click in the list. PLC values are never written. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Free)
 - [Case-Of Refresh](https://plcsharp.dev/tools/CaseOfRefresh.html): Renumber a CASE step chain with one hotkey – every jump follows automatically. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Basic)
 - [Code Compare](https://plcsharp.dev/tools/CodeCompare.html): Detailed comparison of complete projects with a clear view of the differences. (TwinCAT 3; runs in Companion; edition Pro)
 - [CodeSnippets](https://plcsharp.dev/tools/CodeSnippets.html): Your own library of reusable code blocks for SCL (ST), FBD and LAD – insert by drag and drop, copy or hotkey. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Basic)
@@ -39,9 +40,10 @@ Key facts:
 - [Commissioning Report](https://plcsharp.dev/tools/CommissioningReport.html): Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click. (TIA Portal and TwinCAT 3; runs in Companion; edition Ultimate)
 - [IO Resolver](https://plcsharp.dev/tools/IoResolver.html): Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links. Link variables easily, also by byte address. (TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Pro)
 - [Machine Backup](https://plcsharp.dev/tools/MachineBackup.html): Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed. (TwinCAT 3; runs in Companion; edition Ultimate)
-- [MotionPilot](https://plcsharp.dev/tools/MotionPilot.html): Commission and analyse Siemens technology objects over OPC UA: status, online configuration, three scopes with computed values and a control panel via the axis FB. (TIA Portal; runs in Companion; edition Ultimate)
+- [MotionPilot](https://plcsharp.dev/tools/MotionPilot.html): Commission and analyse axes, Siemens technology objects over OPC UA and TwinCAT NC axes over ADS: status, online configuration, three scopes with computed values and a control panel via the axis FB. (TIA Portal and TwinCAT 3; runs in Companion; edition Ultimate)
 - [QuickDashboard](https://plcsharp.dev/tools/QuickDashboard.html): Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Ultimate)
 - [QuickSnapshot](https://plcsharp.dev/tools/QuickSnapshot.html): Save persistent values or selected data blocks of a PLC as CSV – and restore them, compared against the actual values. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Ultimate)
+- [Remote Control (Phone)](https://plcsharp.dev/tools/RemoteControl.html): Operates PLC# Companion from an Android phone: values, dashboards, scope, code and axes right at the machine. (TIA Portal and TwinCAT 3; runs in Companion; edition Basic)
 - [TCP/IP Chat](https://plcsharp.dev/tools/TcpChat.html): Test scanners, printers and other devices over TCP or UDP – send messages and see the answers like in a chat. Free with one connection. (TIA Portal and TwinCAT 3; runs in Companion; edition Free)
 - [TIA Hardware](https://plcsharp.dev/tools/TiaHardware.html): All devices and modules of a TIA project as table and topology. Instant PROFINET scan even of large networks – with LED blinking, changing PROFINET name and IP address and direct import into TIA Portal. (TIA Portal; runs in Visual Studio / TwinCAT XAE and Companion; edition Free)
 - [WatchTable](https://plcsharp.dev/tools/WatchTable.html): Watch table with actual value, min/max, folders, comments and prepared values – for TwinCAT and TIA. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Basic)
@@ -64,6 +66,7 @@ Key facts:
 - Does my code leave my PC? No. Everything runs locally; only license and update checks go online. The AI Chat sends data only to the AI provider you choose – with a local model, nothing leaves your PC.
 - Where does PLC# run? With TIA Portal (most TIA tools use Openness; some work directly in the TIA editor), in Visual Studio 2022/2026 (Community, Professional, Enterprise), in the TwinCAT 3 XAE Shell (64-bit) and in the standalone Companion.
 - How does the trial work? Install PLC# and use every tool for 7 days, with a daily limit per tool. A license key removes the limits for your edition.
+- Can I use PLC# from my phone? Yes, with the Android app PLC# Remote (preview). It connects to the Companion on your PC over Wi-Fi or Bluetooth and never talks to the PLC directly. Writing values and moving axes must be allowed on the PC first, and every write is logged in the Write Journal.
 - Can PLC# change values on my PLC? Only with your confirmation (the yellow lightning button). The Write Journal logs every write with time, tool, old and new value – the old value can be restored with one click.
 - Is PLC# made by Beckhoff or Siemens? No. PLC# is an independent product that complements the engineering tools of both manufacturers.
 

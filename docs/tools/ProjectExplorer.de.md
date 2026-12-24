@@ -6,6 +6,7 @@
 <!-- summary: Projekte, Achsen, TCP/IP-Verbindungen und Beobachtungstabellen in einem Baum – ein Doppelklick öffnet, was du brauchst. -->
 <!-- edition: Free | Ein TIA- oder TwinCAT-Projekt für alle Tools, dazu die Zweige der Tools je nach Edition -->
 <!-- edition: Pro | Mappen mit mehreren Projekten, Bausteine direkt öffnen -->
+<!-- remote: Zuletzt benutzte Projektmappen öffnen und mit laufenden TIA-Instanzen verbinden. -->
 
 Der Baum der Companion für Siemens und Beckhoff. Oben stehen die Projekte: einmal gewählt, arbeiten alle Tools damit. Darunter folgen die Zweige **MotionPilot** (Achsen der Steuerungen), **TCP/IP-Chat** (Geräte im Netzwerk) und **Beobachtungstabellen**. Ein Doppelklick öffnet jeden Eintrag in einem eigenen Tab.
 

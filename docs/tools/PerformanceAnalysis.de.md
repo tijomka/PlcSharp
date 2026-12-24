@@ -4,6 +4,7 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](PerformanceAnalysis.md)
 <!-- summary: Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart. -->
+<!-- remote: Engpass, Takte und Schritte ansehen, die Messung starten und zurücksetzen. -->
 
 Misst beliebig viele Schrittketten („Abläufe“) gleichzeitig: Zeit je Schritt, Zykluszeit und Takte pro Minute. Ein Funnel-Chart neben der Liste zeigt den Engpass der Anlage – je enger der Kanal, desto weniger Takte schafft der Ablauf dieser Station.
 
@@ -14,7 +15,7 @@ Misst beliebig viele Schrittketten („Abläufe“) gleichzeitig: Zeit je Schrit
 
 ## So geht's
 
-1. **Öffnen:** *Erweiterungen → PLC# → Performance Analysis* (Visual Studio/XAE) oder *Inbetriebnahme → Performance-Analysis* (Companion).
+1. **Öffnen:** *Erweiterungen → PLC# → Beobachten und Steuern → Performance Analysis* (Visual Studio/XAE) oder *Beobachten und Steuern → Performance-Analysis* (Companion).
 2. **Analyse anlegen:** `+` in der Liste links. Eigenschaften: Name, Steuerung, Abtastzeit (Standard 50 ms) und Schichtdauer für die Hochrechnung (Standard 480 min).
 3. **Abläufe hinzufügen:** *Ablauf* oder eine Variable auf die Liste ziehen, dann die **Schrittvariable** eintragen.
 4. **Trigger festlegen:** Ein Trigger markiert einen fertigen Takt, z. B. `{MAIN.fbStation.nStep} = 100` oder `{MAIN.bTeilFertig} AND {MAIN.bAuto}`. Jede steigende Flanke beendet einen Zyklus; mehrere Trigger gelten als ODER. `…` öffnet den Ausdruckseditor mit Online-Test.
@@ -46,7 +47,7 @@ Misst beliebig viele Schrittketten („Abläufe“) gleichzeitig: Zeit je Schrit
 ## Hinweise
 
 - Die Messung bleibt offline erhalten und wird automatisch gespeichert (online alle 5 s). *Zurücksetzen* löscht sie.
-- Zeiten sind auf etwa eine Abtastzeit genau; für sehr kurze Schritte verkleinern (ab 20 ms).
+- Zeiten sind auf etwa eine Abtastzeit genau; für sehr kurze Schritte verkleinern (TwinCAT ab 1 ms, OPC UA ab 20 ms).
 - Ein rotes Symbol am Ablauf nennt fehlende Variablen, ungültige Ausdrücke oder fehlende Trigger.
 - **S7-GRAPH:** Ein gezogenes Glied einer GRAPH-Instanz (z. B. `"DB_Station".OFF_SQ`) wird zur Schrittvariable `"DB_Station".S_NO`. *Schrittnamen* (Ordner-Symbol im Eigenschaftenfeld des Ablaufs) lädt die Namen aus dem SimaticML-Export (`.xml`) des GRAPH-FB; die Schritte zeigen dann z. B. `Schritt 3 · Greifer zu`.
 - Nur lesend: In die SPS wird nichts geschrieben.

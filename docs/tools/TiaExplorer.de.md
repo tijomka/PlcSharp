@@ -15,7 +15,7 @@ Verbindet sich mit geöffneten Instanzen des TIA Portals und zeigt Bausteine, PL
 
 ## So geht's
 
-1. **Öffnen:** *PLC# → TIA Portal Explorer* (Visual Studio) oder in der Companion.
+1. **Öffnen:** *PLC# → TIA Portal → TIA Portal Explorer* (Visual Studio) oder in der Companion.
 2. **Verbinden:** TIA-Version und Instanz wählen, *Verbinden* klicken und den Openness-Zugriff in TIA bestätigen.
 3. **Baustein öffnen:** Doppelklick auf einen SCL-Baustein, DB oder Datentyp (UDT).
 4. **Bearbeiten:** In Visual Studio mit Hervorhebung, IntelliSense (`#` lokale Variablen, `"` globale Symbole, `.` Mitglieder) und Fehlerprüfung beim Tippen.

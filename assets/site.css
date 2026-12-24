@@ -81,6 +81,8 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface3); 
 .tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--muted); background: rgba(255, 255, 255, .05); }
 .tag.tc { color: #9fd0ff; background: rgba(111, 179, 255, .12); }
 .tag.tia { color: #7fe3d0; background: rgba(60, 200, 170, .12); }
+.tag.remote { color: #c9d8f0; background: rgba(143, 172, 217, .16); }
+.tag.remote .icon { font-size: 13px; }
 .ed { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; }
 .ed-free { color: var(--ed-free); background: rgba(137, 209, 133, .13); }
 .ed-basic { color: var(--ed-basic); background: rgba(111, 179, 255, .13); }
@@ -109,22 +111,30 @@ h3 { font-size: 19px; }
 .reveal.zoom.in { transform: none; }
 
 /* ---------- Hero ---------- */
-.hero { padding: 72px 0 40px; }
-.hero-grid { display: grid; grid-template-columns: 1.02fr 1.1fr; gap: 56px; align-items: center; }
-.hero h1 { font-size: clamp(40px, 5.6vw, 68px); font-weight: 800; letter-spacing: -.035em; margin: 18px 0 20px; }
-.hero .lead { font-size: 19px; color: var(--muted); max-width: 580px; margin: 0 0 30px; }
-.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
-.hero .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.hero .pills.soon { margin-top: 10px; align-items: center; }
+/* Text mittig, darunter die Buehne: Fenster und Handy mit demselben Tool (solo = Tool ohne Ansicht in der App, das Handy faehrt weg) */
+.hero { padding: 64px 0 56px; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(rgba(170, 190, 220, .13) 1px, transparent 1px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(760px 420px at 50% 24%, #000, transparent); mask-image: radial-gradient(760px 420px at 50% 24%, #000, transparent); }
+.hero-head { text-align: center; }
+.hero-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 236px; align-items: center; max-width: 1100px; margin: 44px auto 0; }
+.hero-stage::before { content: ""; position: absolute; inset: 4% 4% -6%; background: radial-gradient(closest-side, rgba(60, 140, 230, .32), transparent); filter: blur(30px); z-index: -1; animation: glow 8s ease-in-out infinite alternate; }
+.hero-win { display: flex; align-items: center; aspect-ratio: 928 / 652; margin-right: -44px; transition: transform .8s var(--ease); }
+.hero-win .mock-stage { width: 100%; }
+.hero-phone { position: relative; z-index: 2; --pw: 236px; transition: transform .8s var(--ease), opacity .5s; }
+.hero-phone .phone-tag { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 12px; font-size: 13px; font-weight: 600; }
+.hero-stage.solo .hero-win { transform: translateX(96px); }
+.hero-stage.solo .hero-phone { opacity: 0; transform: translateX(50px) scale(.94); pointer-events: none; }
+.hero h1 { font-size: clamp(40px, 6vw, 76px); font-weight: 800; letter-spacing: -.035em; margin: 18px 0 18px; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 760px; margin: 0 auto 28px; }
+.hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 22px; }
+.hero .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.hero .pills.soon { margin-top: 26px; align-items: center; }
 .pills.soon .soon-label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
 .pill.soon { background: transparent; border-style: dashed; font-size: 12.5px; padding: 4px 11px; }
 .hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; border-radius: 99px; background: rgba(60, 140, 230, .10); border: 1px solid rgba(60, 140, 230, .28); font-size: 13.5px; color: #cfe3ff; }
 .hero-badge b { padding: 2px 9px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 12px; }
 .hero-badge:hover { color: #fff; }
-.hero-visual { position: relative; }
-.hero-visual::before { content: ""; position: absolute; inset: 8% -6% -8% 6%; background: radial-gradient(closest-side, rgba(60, 140, 230, .35), transparent); filter: blur(30px); z-index: -1; animation: glow 8s ease-in-out infinite alternate; }
 @keyframes glow { from { opacity: .55; transform: scale(.95); } to { opacity: 1; transform: scale(1.05); } }
-.hero-tabs { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+.hero-tabs { display: flex; justify-content: center; gap: 6px; margin: 22px auto 0; flex-wrap: wrap; max-width: 1000px; }
 .hero-tabs button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border); background: rgba(255, 255, 255, .03); color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; position: relative; overflow: hidden; transition: color .2s, border-color .2s, background .2s; }
 .hero-tabs button:hover { color: var(--text); border-color: var(--border2); }
 .hero-tabs button.active { color: #fff; border-color: rgba(60, 140, 230, .5); background: rgba(60, 140, 230, .16); }
@@ -132,6 +142,34 @@ h3 { font-size: 19px; }
 .hero-tabs button.active .bar { animation: tabbar var(--dur, 7s) linear forwards; }
 .hero-tabs.paused button.active .bar { animation: none; width: 100%; opacity: .5; }
 @keyframes tabbar { to { width: 100%; } }
+/* ---------- PLC# Remote: Handy mit umschaltbaren Tools ---------- */
+.app-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "head phone" "tabs phone" "more phone"; column-gap: 72px; align-items: center; }
+.app-grid .section-head { grid-area: head; margin-bottom: 26px; }
+.app-phone { grid-area: phone; position: relative; --pw: 316px; }
+.app-phone::before { content: ""; position: absolute; inset: 4% -14%; background: radial-gradient(closest-side, rgba(60, 140, 230, .3), transparent); filter: blur(30px); z-index: -1; }
+.app-tabs { grid-area: tabs; display: grid; gap: 6px; }
+.app-tabs button { position: relative; overflow: hidden; display: grid; grid-template-columns: 40px 1fr; gap: 0 14px; align-items: center; padding: 11px 16px 11px 12px; text-align: left; font: inherit; color: var(--muted); cursor: pointer; background: none; border: 1px solid transparent; border-radius: 14px; transition: background .25s, border-color .25s, color .25s; }
+.app-tabs button .ti { grid-row: span 2; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-size: 21px; color: var(--steel2); background: var(--surface2); border: 1px solid var(--border); transition: background .25s, color .25s; }
+.app-tabs button b { color: var(--text); font-size: 16px; line-height: 1.35; }
+.app-tabs button small { font-size: 14.5px; line-height: 1.45; }
+.app-tabs button:hover { background: rgba(255, 255, 255, .025); }
+.app-tabs button.active { background: var(--surface); border-color: var(--border2); }
+.app-tabs button.active .ti { background: var(--accent); color: #fff; }
+.app-tabs button .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--accent2); }
+.app-tabs button.active .bar { animation: tabbar var(--dur, 7s) linear forwards; }
+.app-tabs.paused button.active .bar { animation: none; width: 100%; opacity: .5; }
+.app-more { grid-area: more; margin-top: 24px; }
+.app-more .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.app-more .also { margin: 18px 0 0; color: var(--muted); font-size: 14.5px; }
+.app-more .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 14px; }
+.app-more .note { margin: 0; font-size: 13px; }
+/* Warum PLC#: ungleiche Kacheln */
+.cards.bento { grid-template-columns: repeat(6, 1fr); }
+.bento .card { grid-column: span 2; }
+.bento .card.w4 { grid-column: span 4; background: radial-gradient(460px 220px at 100% 0%, rgba(60, 140, 230, .16), transparent 70%), var(--surface); }
+.bento .card.w3 { grid-column: span 3; }
+.bento .card.w4 h3 { font-size: 24px; }
+.bento .card.w4 p { font-size: 17px; max-width: 560px; }
 /* ---------- Karten ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .card {
@@ -185,7 +223,7 @@ h3 { font-size: 19px; }
 .tag { transition: opacity .3s, filter .3s; }
 /* Tool-Uebersicht als Tabelle: Umschalter, Edition, sortierbare Spalten (site.js) */
 .view-toggle { margin-left: auto; }
-.view-toggle .chip { display: inline-flex; align-items: center; gap: 7px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; }
 .select { position: relative; }
 .select select { appearance: none; -webkit-appearance: none; padding: 9px 36px 9px 14px; border-radius: 11px; border: 1px solid var(--border2); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
 .select select:focus { outline: none; border-color: var(--accent); }
@@ -212,6 +250,8 @@ h3 { font-size: 19px; }
 .tool-table .c-group { color: var(--muted); white-space: nowrap; }
 .tool-table .c-desc { color: var(--muted); font-size: 13.5px; min-width: 260px; }
 .tool-table .c-plc, .tool-table .c-env { white-space: nowrap; }
+.tool-table td.c-env { white-space: normal; min-width: 170px; }
+.tool-table td.c-env .tag { margin: 2px 4px 2px 0; }
 .tool-table .tag + .tag { margin-left: 4px; }
 html[data-platform="tc"] .tool-table .tag.tia, html[data-platform="tia"] .tool-table .tag.tc { opacity: .3; filter: grayscale(1); }
 html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-card .tag.tc { opacity: .3; filter: grayscale(1); }
@@ -414,6 +454,24 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .mw.shot .mw-body img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0s linear var(--fade, .9s); }
 .mw.shot .mw-body img.on { opacity: 1; z-index: 1; transition: opacity var(--fade, .9s) var(--ease); }
 .mw.shot .mw-body .m-cursor { z-index: 2; }
+/* Handyrahmen fuer Bilder der App: Tipp statt Mauszeiger; ph-key = Tasten am Rand, vol leuchtet, solange die zweite Taste gehalten ist */
+.phone-stage .mv-stage { zoom: 1; max-width: var(--pw, 300px); margin: 0 auto; }
+.mw.phone { overflow: visible; padding: 22px 7px 13px; border: 0; border-radius: 34px; background: #07090d; box-shadow: 0 0 0 1px #465062, 0 0 0 4px #161b23, 0 0 0 5px #343c49, 0 40px 80px -24px rgba(0, 0, 0, .95); }
+.mw.phone::before { content: ""; position: absolute; top: 7px; left: 50%; width: 9px; height: 9px; margin-left: -4px; border-radius: 50%; background: #1b212b; box-shadow: inset 0 0 0 2px #10141a; }
+.mw.phone .mw-body { border-radius: 18px; background: #11151c; }
+.ph-key { position: absolute; right: -8px; top: 17%; width: 3px; height: 7%; border-radius: 0 3px 3px 0; background: #343c49; }
+.ph-key.vol { top: 28%; height: 13%; transition: background .2s, box-shadow .2s, transform .2s; }
+.phone.keyed .ph-key.vol { background: #e8c268; box-shadow: 0 0 14px 2px rgba(232, 194, 104, .75); transform: translateX(-2px); }
+.mw.phone .m-cursor { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: rgba(255, 255, 255, .22); box-shadow: 0 0 0 2px rgba(255, 255, 255, .6), 0 4px 14px rgba(0, 0, 0, .5); }
+.mw.phone .m-cursor::before { display: none; }
+.mw.phone .m-cursor.click::after { left: 0; top: 0; width: 30px; height: 30px; box-sizing: border-box; border-color: #cfe0fb; }
+.mw.phone .m-cursor.drag { transition: left .2s linear, opacity .2s; background: rgba(255, 255, 255, .34); }
+.shot-zoom.ph img { width: auto; max-width: 100%; max-height: 100%; border-radius: 18px; }
+/* Tool-Seite: dasselbe Tool in der App */
+.remote-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 72px; align-items: center; }
+.remote-grid.text { grid-template-columns: 1fr; }
+.remote-grid h2 { font-size: clamp(26px, 3.2vw, 36px); }
+.remote-grid p { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 0 22px; }
 [data-zoom] { cursor: zoom-in; }
 .shot-zoom { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5, 7, 10, .88); cursor: zoom-out; overflow: auto; animation: fade-in .2s var(--ease); }
 .shot-zoom img { max-width: min(1520px, 100%); max-height: 100%; border-radius: 8px; border: 1px solid #3f3f46; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9); }
@@ -661,7 +719,10 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 @media (min-width: 2000px) { html { zoom: 1.2; } }
 @media (min-width: 2400px) { html { zoom: 1.3; } }
 @media (max-width: 1060px) {
-  .hero-grid, .ai-grid, .tool-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .ai-grid, .tool-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .app-grid, .remote-grid { grid-template-columns: minmax(0, 1fr) 320px; column-gap: 36px; }
+  .cards.bento { grid-template-columns: repeat(2, 1fr); }
+  .bento .card, .bento .card.w4, .bento .card.w3 { grid-column: auto; }
   .tool-cards, .cards, .plans { grid-template-columns: repeat(2, 1fr); }
   .guide-layout { grid-template-columns: 1fr; }
   .toc { display: none; }
@@ -676,6 +737,26 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
   .nav .lang, .nav .btn { margin: 6px 0 0; justify-content: center; }
   .site-header { background: rgba(11, 14, 19, .85); backdrop-filter: blur(12px); }
   section { padding: 72px 0; }
+  .hero-stage { display: block; margin-top: 32px; }
+  .hero-win { margin: 0; }
+  .hero-phone { --pw: 230px; margin-top: -26px; }
+  .hero-tabs button:not([data-phone]) { display: none; }
+  .app-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "tabs" "phone" "more"; }
+  .app-grid .section-head { text-align: center; }
+  .app-phone { --pw: 280px; margin-bottom: 26px; }
+  .app-phone::before { inset: 4% 0; }
+  /* Schmal: fuenf Knoepfe nebeneinander ueber dem Handy, darunter nur der Satz des gewaehlten Tools */
+  .app-tabs { position: relative; grid-template-columns: repeat(5, 1fr); gap: 4px; padding-bottom: 82px; margin-bottom: 10px; }
+  .app-tabs button { position: static; overflow: visible; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 4px 0; }
+  .app-tabs button:hover, .app-tabs button.active { background: none; border-color: transparent; }
+  .app-tabs button .ti { width: 46px; height: 46px; }
+  .app-tabs button b { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .app-tabs button.active b { color: var(--text); }
+  .app-tabs button small { display: none; }
+  .app-tabs button.active small { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 68px; text-align: center; }
+  .app-tabs button .bar { display: none; }
+  .remote-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .shot-zoom.ph { align-items: center; justify-content: center; }
   .etree-cols { grid-template-columns: minmax(0, 1fr) repeat(4, 48px); }
   .etree-head { padding: 6px 10px; }
   .etree-head .tools-col span { display: none; }
@@ -685,7 +766,7 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }
-  .tool-cards, .cards, .plans, .pager { grid-template-columns: 1fr; }
+  .tool-cards, .cards, .cards.bento, .plans, .pager { grid-template-columns: 1fr; }
   .hero { padding-top: 40px; }
   .mw-body { height: 280px; }
   .mw.shot .mw-body { height: auto; }
@@ -697,6 +778,6 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 }
 /* Reduzierte Bewegung: Deko und Scrollen ruhig; Vorfuehrungen der Tools (Szenen, Bildfolgen, Laufbalken) laufen weiter (Nutzer 2026-12-17) */
 @media (prefers-reduced-motion: reduce) {
-  :not(.mock-stage *, .hero-tabs *), :not(.mock-stage *, .hero-tabs *)::before, :not(.mock-stage *, .hero-tabs *)::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  :not(.mock-stage *, .hero-tabs *, .app-tabs *, .hero-stage *), :not(.mock-stage *, .hero-tabs *, .app-tabs *, .hero-stage *)::before, :not(.mock-stage *, .hero-tabs *, .app-tabs *, .hero-stage *)::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }

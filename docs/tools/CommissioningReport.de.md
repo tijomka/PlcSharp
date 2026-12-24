@@ -4,6 +4,7 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](CommissioningReport.md)
 <!-- summary: Maschinendaten, Checklisten und Notizen für FAT/SAT in einer Datei – und der PDF-Bericht für den Kunden mit einem Klick. -->
+<!-- remote: Prüfpunkte an der Anlage bestätigen und Notizen schreiben; außer Reichweite werden die Eingaben gesammelt und nachgereicht. -->
 
 Maschinenakte für Inbetriebnahme und Abnahme (FAT/SAT): Maschinendaten, Checklisten aus Vorlagen und Notizen an einer Stelle – und daraus mit einem Klick ein PDF-Protokoll für den Kunden.
 
@@ -15,6 +16,8 @@ Maschinenakte für Inbetriebnahme und Abnahme (FAT/SAT): Maschinendaten, Checkli
 4. **Abarbeiten:** Je Prüfpunkt den Status per Chip setzen – *Offen*, *OK*, *Nicht OK*, *Entfällt* – und bei Bedarf eine Bemerkung schreiben. Zeitpunkt und Bearbeiter werden automatisch vermerkt. Die Filter *Offen* und *Nicht OK* zeigen, was noch zu tun ist.
 5. **Notizen:** Rechts freie Notizen mit Zeitstempel, z. B. getauschte Teile oder Absprachen.
 6. **Exportieren:** *PDF* erzeugt das Protokoll mit Kopfdaten, Checklisten, Notizen und Unterschriftenfeld. *Markdown* und *CSV* (für Excel) gibt es zusätzlich.
+
+7. **Am Handy abhaken:** In der App *PLC# Remote* dieselbe Akte öffnen und an der Anlage bestätigen, auch außer Reichweite (Seite *Fernbedienung*).
 
 Alles wird automatisch gespeichert – oben erscheint kurz „Gespeichert“ mit Häkchen.
 

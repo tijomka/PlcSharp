@@ -9,7 +9,7 @@ Zeigt die Variablen des geöffneten Bausteins, der Methode, GVL oder DUT als Tab
 
 ## So geht's
 
-1. **Öffnen:** In Visual Studio bzw. der XAE Shell *PLC# → Beckhoff → Deklarationen*, in der Companion das Tool *Deklarationen*. Die Tabelle folgt dem Baustein im Editor (in der Companion dem gewählten Abschnitt).
+1. **Öffnen:** In Visual Studio bzw. der XAE Shell *PLC# → Code → Deklarationen*, in der Companion das Tool *Deklarationen*. Die Tabelle folgt dem Baustein im Editor (in der Companion dem gewählten Abschnitt).
 2. **Bearbeiten:** Name, Typ, Initialwert, Adresse (`%I*`, `I*` oder `AT %QX0.1`) und Kommentar direkt in der Zelle ändern; Enter übernimmt, Esc verwirft.
 3. **Hinzufügen:** *Variable* (oder Einfg) fügt im Bereich der Auswahl `newVar1 : BOOL` ein und markiert den Namen; das „+“ am Bereichskopf fügt in genau diesem Bereich ein. Fehlt der Bereich im Code (z. B. `VAR_IN_OUT`), wird er an der passenden Stelle angelegt.
 4. **Verschieben:** Am Griff links neben dem Namen in einen anderen Bereich oder vor eine andere Variable ziehen – Pragmas und Kommentarzeilen darüber wandern mit. Alternativ Rechtsklick → *Verschieben nach*.

@@ -6,6 +6,7 @@
 <!-- summary: All devices and modules of a TIA project as table and topology. Instant PROFINET scan even of large networks – with LED blinking, changing PROFINET name and IP address and direct import into TIA Portal. -->
 <!-- edition: Free | Devices as table and topology, PROFINET scan and compare, flash, assign name and IP – also without a license -->
 <!-- edition: Pro | Create scanned devices in TIA and apply addresses -->
+<!-- remote: Devices as a list or network graphic with reachability, ports and modules; blinking shows the device in the cabinet. -->
 
 All devices and modules of the connected TIA project as a compact table and topology – PROFINET name, IP address, IO addresses, article number, firmware and more. PROFINET is scanned instantly and optionally compared with the selected project. Only what you explicitly apply is written to the project; direct import into the TIA project is possible.
 

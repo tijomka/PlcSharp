@@ -6,6 +6,7 @@
 <!-- summary: Projects, axes, TCP/IP connections and watch tables in one tree – a double-click opens what you need. -->
 <!-- edition: Free | One TIA or TwinCAT project for all tools, plus the branches of the tools depending on the edition -->
 <!-- edition: Pro | Solutions with several projects, open POUs directly -->
+<!-- remote: Open recently used solutions and connect to running TIA instances. -->
 
 The tree of the Companion for Siemens and Beckhoff. The projects are at the top: choose one once and all tools work with it. Below them are the branches **MotionPilot** (axes of the PLCs), **TCP/IP Chat** (devices on the network) and **Watch tables**. A double-click opens each entry in its own tab.
 

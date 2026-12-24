@@ -6,6 +6,7 @@
 <!-- summary: Scanner, Drucker und andere Geräte über TCP oder UDP testen – Nachrichten senden und Antworten sehen wie in einem Chat. Kostenlos mit einer Verbindung. -->
 <!-- edition: Free | Chat über TCP oder UDP mit einer Verbindung, HEX, Sonderzeichen, Verlauf und Ping – auch ohne Lizenz -->
 <!-- edition: Pro | Mehrere Verbindungen, TCP-Server, CSV-Export und Verbindungen in der Projektmappe -->
+<!-- remote: Nachrichten an Geräte senden, die der PC erreicht, mit Steuerzeichen und HEX. -->
 
 Verbindet sich über TCP oder UDP mit einem Gerät im Netzwerk (z. B. Scanner von Cognex, Keyence oder Sick, Drucker von Videojet oder Wolke) und zeigt die Kommunikation wie einen Chat. So ist das Protokoll geklärt, bevor der Baustein in der SPS entsteht.
 

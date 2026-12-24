@@ -1230,7 +1230,10 @@
     { shots: true, from: 15, to: 16, ms: [3800, 5200], fade: 0.4, cur: { en: [[6.6, 96.3, 'click', 0.5]], de: [[5.7, 96.3, 'click', 0.5]] }, en: 'Status and load identification', de: 'Status und Lasterkennung' },
     { shots: true, from: 17, to: 20, ms: [1300, 1900, 2200, 5200], fade: 0.2, cur: [null, [12.3, 73.2, 'click', 0.1], [62.8, 85.1, 'click', 0.1]], en: 'Live scopes', de: 'Live-Scopes' },
     { shots: true, from: 21, to: 22, ms: [3400, 5600], fade: 0.4, cur: { en: [[33.2, 91.6, 'click', 0.5]], de: [[32.9, 91.6, 'click', 0.5]] }, en: 'XY chart: following error over position', de: 'XY-Diagramm: Schleppabstand über Position' },
-    { shots: true, from: 23, to: 25, ms: [3000, 3800, 4600], fade: 0.35, cur: { en: [[8.9, 36.1, 'click', 0.4], [37.8, 7.9, 'click', 0.5]], de: [[8.9, 36.1, 'click', 0.4], [38.1, 7.9, 'click', 0.5]] }, en: 'Configuration and all values', de: 'Konfiguration und alle Werte' }];
+    { shots: true, from: 23, to: 25, ms: [3000, 3800, 4600], fade: 0.35, cur: { en: [[8.9, 36.1, 'click', 0.4], [37.8, 7.9, 'click', 0.5]], de: [[8.9, 36.1, 'click', 0.4], [38.1, 7.9, 'click', 0.5]] }, en: 'Configuration and all values', de: 'Konfiguration und alle Werte' },
+    // Virtuelle Achse der TwinCAT-Runtime (tools/ProductShots/MotionPilotNcShots.cs)
+    { shots: true, from: 26, to: 29, ms: [2600, 2600, 4600, 4600], fade: 0.35, d: { title: 'MotionPilot – PlcSharp_Virtual', icon: 'Icon.Gauge', host: 'Companion' },
+      cur: { en: [[22.6, 46.5, 'hover', 0.3], [38.4, 46.5, 'hover', 0.2], [26.4, 7.9, 'click', 0.5]], de: [[22.6, 51.1, 'hover', 0.3], [38.4, 51.1, 'hover', 0.2], [26.4, 7.9, 'click', 0.5]] }, en: 'TwinCAT NC axis', de: 'TwinCAT-NC-Achse' }];
   V.TcpChat = [{ shots: true, from: 1, to: 5, ms: [2400, 2800, 700, 2800, 4400], fade: 0.25, en: 'Query a scanner', de: 'Scanner abfragen', d: { title: DE ? 'TCP/IP-Chat' : 'TCP/IP Chat', icon: 'Icon.Send', host: 'Companion' },
     cur: { en: [[2.6, 3.5, 'click', 0.35], [95.3, 96.1, 'click', 0.4]], de: [[2.6, 3.5, 'click', 0.35], [94.4, 96.1, 'click', 0.4]] } },
     { shots: true, from: 6, to: 8, ms: [2800, 2600, 4800], fade: 0.25, cur: [[2.6, 89.3, 'click', 0.4], [28.1, 89.3, 'click', 0.4]], en: 'Control characters and HEX', de: 'Sonderzeichen und HEX' },
@@ -1239,12 +1242,30 @@
   V.ProjectExplorer = [{ shots: true, from: 1, to: 4, ms: [3000, 3600, 3600, 4000], fade: 0.35, cur: [[11.8, 64.9, 'click', 0.5], [10.1, 71.1, 'click', 0.6], [9.8, 80.5, 'click', 0.6]], en: 'MotionPilot, TCP/IP Chat, watch tables', de: 'MotionPilot, TCP/IP-Chat, Beobachtungstabellen', d: { bare: true } },
     { shots: true, from: 4, to: 5, ms: [2200, 4600], fade: 0.3, cur: [[15.4, 13.3, 'click', 0.3]], en: 'One filter for all branches', de: 'Ein Filter für alle Zweige' },
     { shots: true, from: 6, to: 6, ms: 5000, cur: [[10.1, 71.1, 'hover', 0.1]], en: 'Commands by right-click', de: 'Befehle per Rechtsklick' }];
+  // PLC# Remote: Bilder der echten App (tools/ProductShots/Render-AppShots.ps1, Lage der Tipps aus dessen Ausgabe) im Handyrahmen.
+  // 'drag' = Finger liegt auf und folgt ohne Klick; key = von..bis Bild gehaltene zweite Taste (Leiser-Taste leuchtet am Rahmen)
+  var PH = { phone: true };
+  var JOG = [0.35, 0.7, 1, 1, 1, 1, 1, 1, 0.4, -0.3, -0.6, -0.6, -0.6, -0.6].map(function (x) { return [50 + 35.5 * x, 74.6, 'drag']; });
+  function times(n, v) { var out = []; while (n--) out.push(v); return out; }
+  V.RemoteAxes = [{ shots: true, ms: [1900, 1500].concat(times(14, 300), [2600]), fade: [0.3, 0.3].concat(times(15, 0.12)), cur: [null, [50, 74.6, 'click', 0.3]].concat(JOG), key: [2, 16], d: PH, en: 'MotionPilot', de: 'MotionPilot' }];
+  V.RemoteTables = [{ shots: true, ms: [900, 900, 900, 2000, 2600, 2400, 2800, 900, 900, 900, 2600], fade: 0.2, d: PH, en: 'WatchTable', de: 'WatchTable',
+    cur: { en: [null, null, null, [85.5, 30.3, 'click', 0.2], [71.5, 58.7, 'click', 0.6], [18.1, 95.3, 'click', 0.5], [71.5, 58.5, 'click', 0.6]], de: [null, null, null, [85.5, 30.3, 'click', 0.2], [71.5, 58.7, 'click', 0.6], [22.1, 95.3, 'click', 0.5], [71.5, 59.3, 'click', 0.6]] } }];
+  // 16 bzw. 8 Bilder je Periode (2 s): endlos ohne Sprung
+  V.RemoteScope = [{ shots: true, from: 1, to: 16, ms: 125, fade: 0.05, total: 6000, d: PH, en: 'Scope', de: 'Scope' }, { shots: true, join: true, from: 1, to: 2, ms: [500, 650], fade: 0.1, cur: [[21.8, 95.3, 'hover'], [21.8, 95.3, 'click']] },
+    { shots: true, join: true, from: 17, to: 24, ms: 250, fade: 0.05, total: 6000 }];
+  V.RemoteDashboard = [{ shots: true, ms: [2600].concat(times(9, 420), [2800]), fade: 0.25, cur: [[57, 27.4, 'click', 0.6]], d: PH, en: 'QuickDashboard', de: 'QuickDashboard' }];
+  V.RemoteCode = [{ shots: true, from: 1, to: 6, ms: [2200, 1700, 1700, 1700, 1700, 2600], fade: 0.25, cur: [[9.8, 95.3, 'click', 0.6], null, null, null, null, [45.8, 95.3, 'click', 0.6]], d: PH, en: 'Code', de: 'Code' },
+    { shots: true, from: 7, to: 10, ms: 1500, fade: 0.25, total: 7200, d: PH, en: 'Step chain', de: 'Schrittkette' }];
+  V.RemoteSteps = [Object.assign({}, V.RemoteCode[1], { src: 'RemoteCode' })];
+  V.RemoteControl = ['RemoteAxes', 'RemoteTables', 'RemoteScope', 'RemoteDashboard', 'RemoteCode'].reduce(function (list, id) {
+    return list.concat(V[id].map(function (v) { return Object.assign({}, v, { src: id }); }));
+  }, []);
   // ---------- Einhaengen ----------
   var live = new WeakMap();
   // Vergroesserung einer echten Ansicht in voller Aufloesung; Klick, Escape oder Zurueck schliesst
-  function zoom(src) {
+  function zoom(src, phone) {
     var box = document.createElement('div');
-    box.className = 'shot-zoom';
+    box.className = 'shot-zoom' + (phone ? ' ph' : '');
     box.innerHTML = '<img src="' + esc(src) + '" alt="">';
     function close() { box.remove(); document.removeEventListener('keydown', key); }
     function key(e) { if (e.key === 'Escape') close(); }
@@ -1287,7 +1308,7 @@
             // Bild mit Klick endet kurz nach dem Klick (der Klick loest das naechste Bild aus)
             if (p && p[2] === 'click') ms = Math.min(ms, cursorTiming(ms, p).end);
             chips[chip].ms += ms;
-            list.push({ img: frames[i], frame: (v.src || id) + i, shots: shots, d: shotD, ms: ms, fade: Math.min(at(v.fade, i - from, 0.9), 0.45), cur: p, chip: chip });
+            list.push({ img: frames[i], frame: (v.src || id) + i, shots: shots, d: shotD, ms: ms, fade: Math.min(at(v.fade, i - from, 0.9), 0.45), cur: p, chip: chip, key: !!v.key && i + 1 >= v.key[0] && i + 1 <= v.key[1] });
           }
         } while (v.total && chips[chip].ms - ms0 < v.total);
       } else if (S[v.scene]) {
@@ -1306,8 +1327,9 @@
       first = false;
       return html;
     }).join('');
-    return '<div class="mw shot' + (d.bare ? ' bare' : '') + '" aria-hidden="true"><div class="mw-title">' + ic(d.icon || 'Icon.Tools') + '<span class="t">' + esc(d.title) + '</span><span class="host">' + esc(d.host || '') + '</span><span class="dots"><i></i><i></i><i></i></span></div>' +
-      '<div class="mw-body" style="aspect-ratio:' + shots.w + ' / ' + shots.h + '">' + imgs + '<div class="m-cursor gone"></div></div></div>';
+    var body = '<div class="mw-body" style="aspect-ratio:' + shots.w + ' / ' + shots.h + '">' + imgs + '<div class="m-cursor gone"></div></div>';
+    if (d.phone) return '<div class="mw shot phone" aria-hidden="true"><i class="ph-key"></i><i class="ph-key vol"></i>' + body + '</div>';
+    return '<div class="mw shot' + (d.bare ? ' bare' : '') + '" aria-hidden="true"><div class="mw-title">' + ic(d.icon || 'Icon.Tools') + '<span class="t">' + esc(d.title) + '</span><span class="host">' + esc(d.host || '') + '</span><span class="dots"><i></i><i></i><i></i></span></div>' + body + '</div>';
   }
 
   // Ansichten auf die Chips in pick beschraenken (Hero: ein Ausschnitt je Tool), Chips neu nummerieren
@@ -1339,11 +1361,13 @@
     var pick = opt && opt.chips ? opt.chips : hero ? [0] : null;
     if (pick && views.length) { set = pickChips(views, chips, pick); views = set.views; chips = set.chips; }
     if (!views.length) { el.innerHTML = ''; return 0; }
-    var showChips = chips.length > 1 && !hero;
+    var showChips = chips.length > 1 && !hero && !el.hasAttribute('data-plain'), phone = !!(views[0].d && views[0].d.phone);
+    el.classList.toggle('phone-stage', phone);
     el.innerHTML = '<div class="mv-stage"></div>' + (showChips ? '<div class="mv-chips">' + chips.map(function (c, i) { return '<button type="button" data-c="' + i + '"><span>' + esc(c.cap || String(i + 1)) + '</span><i></i></button>'; }).join('') + '</div>' : '');
     var stage = el.querySelector('.mv-stage');
-    fit(el);
-    if (fitter && !hero) fitter.observe(el);
+    // Handy: feste Breite aus dem Stylesheet, waechst nicht mit der Buehne
+    if (phone) el.style.removeProperty('--mz');
+    else { fit(el); if (fitter && !hero) fitter.observe(el); }
     var ctl = { alive: true, visible: true, paused: false, index: -1, chip: -1, timer: null, runner: null, cur: [] };
     // Mauszeiger ueber einem Bild: faehrt zum Ziel des naechsten Schritts und klickt kurz vor dem Wechsel
     function shotCursor(view) {
@@ -1351,6 +1375,8 @@
       var c = stage.querySelector('.mw.shot .m-cursor'), p = view.cur;
       if (!c) return;
       if (!p) { c.classList.add('gone'); return; }
+      c.classList.toggle('drag', p[2] === 'drag');
+      if (p[2] === 'drag') { c.classList.remove('gone', 'click'); c.style.left = p[0] + '%'; c.style.top = p[1] + '%'; return; }
       if (c.classList.contains('gone')) { c.style.transition = 'none'; c.style.left = Math.min(p[0] + 14, 92) + '%'; c.style.top = Math.min(p[1] + 18, 90) + '%'; void c.offsetWidth; c.style.transition = ''; }
       c.classList.remove('gone', 'click');
       var t = cursorTiming(view.ms, p);
@@ -1375,13 +1401,14 @@
       if (next === ctl.index) return;
       var left = ms;
       (function tick() {
+        var step = Math.min(250, Math.max(left, 20));
         ctl.timer = setTimeout(function () {
           if (!ctl.alive) return;
           if (!ctl.visible || document.hidden) { tick(); return; }
-          left -= 250;
+          left -= step;
           if (left > 0) { tick(); return; }
           show(nextIndex());
-        }, 250);
+        }, step);
       })();
     }
     function show(i) {
@@ -1400,8 +1427,11 @@
         var box = stage.querySelector('.mw.shot'), d = view.d || {};
         // Ueberblenddauer je Bild (Blinken und Aufleuchten schnell, sonst sanft); Titel je Abschnitt (z. B. Desktop mit Widgets)
         box.style.setProperty('--fade', (view.fade || 0.9) + 's');
-        box.querySelector('.mw-title .t').textContent = d.title || '';
-        box.querySelector('.mw-title .host').textContent = d.host || '';
+        box.classList.toggle('keyed', !!view.key);
+        if (!d.phone) {
+          box.querySelector('.mw-title .t').textContent = d.title || '';
+          box.querySelector('.mw-title .host').textContent = d.host || '';
+        }
         // Noch nicht geladenes Bild (langsames Netz, Handy): das vorige stehen lassen und erst nach dem Laden wechseln
         var target = box.querySelector('.mw-body img[data-frame="' + view.frame + '"]');
         var reveal = function () {
@@ -1448,7 +1478,7 @@
     });
     if (!el.hasAttribute('data-zoom')) {
       el.setAttribute('data-zoom', '');
-      el.addEventListener('click', function () { var on = el.querySelector('.mw.shot img.on'); if (on) zoom(on.src); });
+      el.addEventListener('click', function () { var on = el.querySelector('.mw.shot img.on'); if (on) zoom(on.src, !!on.closest('.phone')); });
     }
     show(0);
     return views.reduce(function (sum, v) { return sum + v.ms; }, 0);

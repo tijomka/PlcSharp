@@ -13,7 +13,7 @@ Eigene Bibliothek wiederverwendbarer Codeblöcke für jede Programmiersprache in
 
 ## So geht's
 
-1. **Öffnen:** *PLC# → CodeSnippets* (Visual Studio, XAE Shell) oder in der Companion.
+1. **Öffnen:** *PLC# → Code → CodeSnippets* (Visual Studio, XAE Shell) oder in der Companion.
 2. **Anlegen:**
    - Code im Editor markieren und ins Fenster ziehen, oder
    - Code kopieren und im Fenster `Strg+V` drücken, oder

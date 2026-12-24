@@ -9,7 +9,7 @@ Shows which libraries the TwinCAT PLC projects use in which version, whether the
 
 ## How to
 
-1. **Open:** In Visual Studio/XAE under *Extensions* → *PLC#* → *Library Inventory*, in the Companion under *Beckhoff TwinCAT* → *Library Inventory*. The current project (open solution or active TwinCAT project) is read right away.
+1. **Open:** In Visual Studio/XAE under *Extensions* → *PLC#* → *TwinCAT* → *Library Inventory*, in the Companion under *TwinCAT* → *Library Inventory*. The current project (open solution or active TwinCAT project) is read right away.
 2. **Compare:** *Add folder* adds more folders, such as the projects of other machines. Each folder is searched for PLC projects (`.plcproj`) and kept; `×` in the list on the left removes it again.
 3. **Read:** The table is grouped by library. The header shows company, installed versions and in how many projects the library is used; each row shows project, kind, set and resolved version and the hints.
 4. **Narrow down:** Filter by library, project and version; *Issues only* shows only rows with a hint.
@@ -25,7 +25,7 @@ Shows which libraries the TwinCAT PLC projects use in which version, whether the
 ## Good to know
 
 - Placeholders with a fixed resolution count with the fixed version. Internal system libraries (company “System”) are not listed.
-- The repository is searched in the standard locations of TwinCAT 3.1 (`C:\TwinCAT\3.1\…` and `C:\Program Files (x86)\Beckhoff\TwinCAT\3.1\…`). Add further repositories with `+` in the *Repository* card (folder “Managed Libraries”). Without a repository, the hints *Not installed* and *Newer installed* are skipped.
+- The repository is searched in the standard locations of TwinCAT 3.1 (`C:\ProgramData\Beckhoff\TwinCAT\PlcEngineering\…` since build 4026, `C:\TwinCAT\3.1\…` and `C:\Program Files (x86)\Beckhoff\TwinCAT\3.1\…`). Add further repositories with `+` in the *Repository* card (folder “Managed Libraries”). Without a repository, the hints *Not installed* and *Newer installed* are skipped.
 - The comparison with the target system is done by the Target Inspector.
 
 > Edition: Pro · Environment: Beckhoff TwinCAT

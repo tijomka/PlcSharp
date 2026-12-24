@@ -15,7 +15,7 @@ Connects to open TIA Portal instances and shows blocks, PLC data types and tags.
 
 ## How to
 
-1. **Open:** *PLC# → TIA Portal Explorer* (Visual Studio) or in the Companion.
+1. **Open:** *PLC# → TIA Portal → TIA Portal Explorer* (Visual Studio) or in the Companion.
 2. **Connect:** Choose the TIA version and instance, click *Connect* and confirm the Openness access in TIA.
 3. **Open a block:** Double-click an SCL block, DB or data type (UDT).
 4. **Edit:** In Visual Studio with highlighting, IntelliSense (`#` local variables, `"` global symbols, `.` members) and checks while typing.

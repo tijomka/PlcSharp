@@ -4,6 +4,7 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](DiagnosticsReader.md)
 <!-- summary: S7-Diagnosepuffer und Meldungen sowie TwinCAT-Meldungsprotokoll und Alarme lesen – ohne TIA Portal oder XAE. -->
+<!-- remote: Diagnosepuffer und Meldungen mit Suche und Langtext lesen und Einträge ins IBN-Protokoll übernehmen. -->
 
 Liest den Diagnosepuffer und die anstehenden Meldungen einer S7-1500 über die Web API bzw. das Meldungsprotokoll und die aktiven Alarme des TwinCAT-EventLoggers über ADS – ohne TIA Portal oder XAE und ohne Engineering-Projekt. Die Texte kommen von der Steuerung. Nur lesend.
 

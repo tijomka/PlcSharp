@@ -11,7 +11,7 @@ Shows the outline of the open PLC POU as a tree: regions, step chains and custom
 
 ## How to
 
-1. **Open:** *PLC# → RegionExplorer*. The window always follows the active editor.
+1. **Open:** *PLC# → Code → RegionExplorer*. The window always follows the active editor.
 2. **Create regions:** In ST use `{region "Name"}` … `{endregion}`, in SCL `REGION Name` … `END_REGION`.
 3. **Jump:** Click a node – the editor jumps to the line.
 4. **Expand:** The buttons in the header expand or collapse all nodes.

@@ -9,7 +9,7 @@ Zeigt, welche Bibliotheken die TwinCAT-SPS-Projekte in welcher Version einbinden
 
 ## So geht's
 
-1. **Öffnen:** In Visual Studio/XAE unter *Erweiterungen* → *PLC#* → *Library Inventory*, in der Companion unter *Beckhoff TwinCAT* → *Bibliotheks-Inventar*. Das aktuelle Projekt (geöffnete Projektmappe bzw. aktives TwinCAT-Projekt) wird sofort gelesen.
+1. **Öffnen:** In Visual Studio/XAE unter *Erweiterungen* → *PLC#* → *TwinCAT* → *Library Inventory*, in der Companion unter *TwinCAT* → *Bibliotheks-Inventar*. Das aktuelle Projekt (geöffnete Projektmappe bzw. aktives TwinCAT-Projekt) wird sofort gelesen.
 2. **Vergleichen:** Mit *Ordner hinzufügen* weitere Ordner aufnehmen, etwa die Projekte anderer Anlagen. Jeder Ordner wird nach SPS-Projekten (`.plcproj`) durchsucht und bleibt gemerkt; `×` in der Liste links entfernt ihn wieder.
 3. **Lesen:** Die Tabelle ist nach Bibliothek gruppiert. Der Kopf zeigt Firma, installierte Versionen und in wie vielen Projekten die Bibliothek vorkommt; jede Zeile zeigt Projekt, Art, eingestellte und aufgelöste Version und die Hinweise.
 4. **Eingrenzen:** Filter über Bibliothek, Projekt und Version; *Nur Hinweise* zeigt nur Zeilen mit Hinweis.
@@ -25,7 +25,7 @@ Zeigt, welche Bibliotheken die TwinCAT-SPS-Projekte in welcher Version einbinden
 ## Gut zu wissen
 
 - Platzhalter mit fester Auflösung zählen mit der festen Version. Interne Systembibliotheken (Firma „System“) werden nicht gelistet.
-- Das Repository wird an den Standardorten von TwinCAT 3.1 gesucht (`C:\TwinCAT\3.1\…` und `C:\Program Files (x86)\Beckhoff\TwinCAT\3.1\…`). Weitere Repositories mit `+` in der Karte *Repository* hinzufügen (Ordner „Managed Libraries“). Ohne Repository entfallen die Hinweise *Nicht installiert* und *Neuere installiert*.
+- Das Repository wird an den Standardorten von TwinCAT 3.1 gesucht (`C:\ProgramData\Beckhoff\TwinCAT\PlcEngineering\…` ab Build 4026, `C:\TwinCAT\3.1\…` und `C:\Program Files (x86)\Beckhoff\TwinCAT\3.1\…`). Weitere Repositories mit `+` in der Karte *Repository* hinzufügen (Ordner „Managed Libraries“). Ohne Repository entfallen die Hinweise *Nicht installiert* und *Neuere installiert*.
 - Den Abgleich mit dem Zielsystem macht der Target Inspector.
 
 > Edition: Pro · Umgebung: Beckhoff TwinCAT

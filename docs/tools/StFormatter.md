@@ -10,7 +10,7 @@ Formats ST (TwinCAT) and SCL (TIA Portal) consistently: indentation, spaces arou
 ## How to (Visual Studio, XAE Shell)
 
 1. Select code in the ST editor – or select nothing to format the whole editor.
-2. `Ctrl+Alt+Shift+F`, the context menu or *PLC# → ST/SCL Formatter*.
+2. `Ctrl+Alt+Shift+F`, the context menu or *PLC# → Code → ST/SCL Formatter*.
 3. `Ctrl+Z` undoes the formatting in one step.
 
 Settings: *Tools → Options → PLC# → ST/SCL Formatter* (indentation, keywords, alignment, blank lines).

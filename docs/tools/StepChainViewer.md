@@ -6,12 +6,13 @@
 <!-- summary: Shows every step chain as a tree with jumps and conditions, flags dead steps and follows the active step online with timing. -->
 <!-- edition: Pro | Step chains as a tree, dead steps, follow the active step online -->
 <!-- edition: Ultimate | Track and record several blocks at once -->
+<!-- remote: Follow the active step, step times and transition conditions of the step chains in a block. -->
 
 Shows the step chains (`CASE … OF` with step numbers) of a POU as a tree – every step with its jumps and their conditions – and checks them for errors. Online it follows the active step and measures the time per step.
 
 ## How to (Visual Studio, XAE Shell)
 
-1. **Open:** *PLC# → StepChain Diagnostics* (XAE Shell: *Tools → PLC#*).
+1. **Open:** *PLC# → Code → StepChain Diagnostics* (XAE Shell: *Tools → PLC#*).
 2. **Choose a POU:** open it in the editor – the view follows the active editor and updates while you type.
 3. **Read:** chain → steps → transitions `→ 20   [bStart]`. Step names come from the comment after the label, otherwise from the first condition; the tooltip shows the step's code.
 4. **Jump:** click or `Enter` goes to that place in the editor.

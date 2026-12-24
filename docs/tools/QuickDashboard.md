@@ -6,6 +6,7 @@
 <!-- summary: Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online. -->
 <!-- edition: Free | Design dashboards and use the widget mode; online 20 × 10 s a day -->
 <!-- edition: Ultimate | Online without limit -->
+<!-- remote: Operate the dashboards from the PC with charts, switches and buttons – also as a floating widget above the other pages. -->
 
 A small operator interface for commissioning and testing, without an HMI project: drag buttons, displays, sliders and charts onto a canvas, link them to PLC variables and operate them online – also as a scalable widget window. Selected widgets can open at Windows startup and connect automatically.
 
@@ -15,7 +16,7 @@ A small operator interface for commissioning and testing, without an HMI project
 
 ## Quick start
 
-1. **Open:** *Extensions → PLC# → QuickDashboard* (Visual Studio/XAE) or *Commissioning → QuickDashboard* (Companion).
+1. **Open:** *Extensions → PLC# → Monitoring and Control → QuickDashboard* (Visual Studio/XAE) or *Monitoring and Control → QuickDashboard* (Companion).
 2. **Edit:** the pencil switches edit mode on. Toolbox on the left, *Properties* and *Elements* on the right.
 3. **Add:** drag an element from the toolbox onto the canvas or double-click it.
 4. **Link:** enter a variable in the properties or drag it from an editor, the declaration, the WatchTable or TIA Portal onto the element.

@@ -6,6 +6,7 @@
 <!-- summary: Mini-HMI: Steuerelemente per Drag & Drop auf eine Fläche legen, mit SPS-Variablen verknüpfen und online bedienen. -->
 <!-- edition: Free | Dashboards gestalten und Widget-Mode nutzen; online 20 × 10 s am Tag -->
 <!-- edition: Ultimate | Online ohne Begrenzung -->
+<!-- remote: Dashboards vom PC bedienen, mit Kurven, Schaltern und Tasten – auch als schwebendes Widget über den anderen Seiten. -->
 
 Eine kleine Bedienoberfläche für Inbetriebnahme und Test, ohne HMI-Projekt: Taster, Anzeigen, Slider und Diagramme auf eine Fläche ziehen, mit SPS-Variablen verknüpfen und online bedienen – auch als skalierbares Widget-Fenster. Ausgewählte Widgets öffnen sich auf Wunsch beim Windows-Start und verbinden sich automatisch.
 
@@ -15,7 +16,7 @@ Eine kleine Bedienoberfläche für Inbetriebnahme und Test, ohne HMI-Projekt: Ta
 
 ## Schnellstart
 
-1. **Öffnen:** *Erweiterungen → PLC# → QuickDashboard* (Visual Studio/XAE) oder *Inbetriebnahme → QuickDashboard* (Companion).
+1. **Öffnen:** *Erweiterungen → PLC# → Beobachten und Steuern → QuickDashboard* (Visual Studio/XAE) oder *Beobachten und Steuern → QuickDashboard* (Companion).
 2. **Bearbeiten:** Der Stift schaltet den Bearbeitungsmodus ein. Links die Toolbox, rechts *Eigenschaften* und *Elemente*.
 3. **Hinzufügen:** Element aus der Toolbox auf die Fläche ziehen oder doppelklicken.
 4. **Verknüpfen:** Variable in den Eigenschaften eingeben oder aus Editor, Deklaration, WatchTable oder TIA Portal auf das Element ziehen.

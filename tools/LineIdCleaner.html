@@ -34,7 +34,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a>
-    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="LineIdCleaner.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <nav class="nav" aria-label="Main"><a href="../index.html#app">App</a><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="LineIdCleaner.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
     <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -66,13 +66,22 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#good-to-know">Good to know</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#set-up-for-git">Set up for Git</a><a href="#good-to-know">Good to know</a></nav>
     <article class="guide reveal">
 <p>TwinCAT writes <code>LineIds</code> blocks into the PLC files when compiling and during online changes. They change constantly and bloat diffs and merge conflicts. The LineId Cleaner removes them without changing anything else in the files.</p>
 <h2 id="how-to">How to</h2>
-<ol><li><strong>Open:</strong> <em>PLC# → LineId Cleaner</em> (Visual Studio, XAE Shell) or in the Companion.</li><li><strong>Check:</strong> Select the project folder (preset to the solution in VS) and click <em>Check</em>. The list shows every file with its number of LineId blocks.</li><li><strong>Clean:</strong> <em>Clean</em> removes the blocks. Encoding, line endings and BOM stay unchanged.</li><li><strong>Commit:</strong> Git now shows only real changes.</li></ol>
+<ol><li><strong>Open:</strong> <em>PLC# → TwinCAT → LineId Cleaner</em> (Visual Studio, XAE Shell) or in the Companion.</li><li><strong>Check:</strong> Select the project folder (preset to the solution in VS) and click <em>Check</em>. The list shows every file with its number of LineId blocks.</li><li><strong>Clean:</strong> <em>Clean</em> removes the blocks. Encoding, line endings and BOM stay unchanged.</li><li><strong>Commit:</strong> Git now shows only real changes.</li></ol>
+<h2 id="set-up-for-git">Set up for Git</h2>
+<ul><li><strong>Normalize project files:</strong> TwinCAT writes the variables of the process images in <code>.tsproj</code> and <code>.xti</code> in changing order on saving. The button sorts them by name; links are kept. Close the project in TwinCAT first.</li><li><strong>Create .gitignore:</strong> adds generated folders and files (<code>_Boot/</code>, <code>_CompileInfo/</code>, <code>*.tclrs</code> …), your own entries are kept. Git keeps tracking files that are already committed.</li><li><strong>Clean before every commit:</strong> sets up a pre-commit hook. Git then removes LineIds and sorts project files itself, also when you commit from Visual Studio. Applies to this repository on this PC and needs the Companion.</li><li><strong>Team rules…:</strong> opens <code>.plcsharp\gitclean.json</code> in the repository. Once committed it applies to everyone:</li></ul>
+<pre><code>{
+  &quot;lineIds&quot;: true,
+  &quot;processImages&quot;: true,
+  &quot;workingFiles&quot;: true,
+  &quot;exclude&quot;: [ &quot;Vendor/&quot;, &quot;*.TcTTO&quot; ]
+}</code></pre>
+<ul><li><strong>Build server:</strong> <code>PlcSharp.Companion.exe --gitclean --check &lt;folder&gt;</code> returns exit code 1 if there is something to clean; without <code>--check</code> it cleans. No license is needed for this. In PowerShell append <code>| Out-Host</code> so that it waits for the result.</li></ul>
 <h2 id="good-to-know">Good to know</h2>
-<ul><li>Best run right before every commit.</li><li>Close open TwinCAT editors first, otherwise TwinCAT asks to reload the files.</li><li>TwinCAT creates the LineIds again on the next build or download. The project still compiles without errors.</li></ul>
+<ul><li>Without the hook, best run right before every commit.</li><li><code>git commit --no-verify</code> allows a commit without cleaning.</li><li>Close open TwinCAT editors first, otherwise TwinCAT asks to reload the files.</li><li>TwinCAT creates the LineIds again on the next build or download. The project still compiles without errors.</li></ul>
     </article>
   </div>
 </section>

@@ -13,7 +13,7 @@ Your own library of reusable code blocks for any programming language in coloure
 
 ## How to
 
-1. **Open:** *PLC# → CodeSnippets* (Visual Studio, XAE Shell) or in the Companion.
+1. **Open:** *PLC# → Code → CodeSnippets* (Visual Studio, XAE Shell) or in the Companion.
 2. **Create:**
    - select code in the editor and drag it into the window, or
    - copy code and press `Ctrl+V` in the window, or

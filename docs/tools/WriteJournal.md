@@ -15,7 +15,7 @@ Lists every value that PLC# writes to a PLC: from the WatchTable, MiniScope, Qui
 
 ## How to
 
-1. **Open:** In Visual Studio/XAE under *Extensions* → *PLC#* → *Write Journal*, in the Companion under *Commissioning* → *Write Journal*.
+1. **Open:** In Visual Studio/XAE under *Extensions* → *PLC#* → *Monitoring and Control* → *Write Journal*, in the Companion under *Monitoring and Control* → *Write Journal*.
 2. **Read:** The newest entry is at the top. The search box filters by variable, target, tool and values; `Esc` clears it. *Errors only* shows failed writes.
 3. **Restore:** Select an entry and click the lightning button. After a confirmation, the old value is written back to the same target. The restore appears as its own entry.
 4. **History (Pro):** *History* shows the writes of the last 30 days from Visual Studio/XAE and the Companion. With Pro, every write is saved automatically.

@@ -16,7 +16,7 @@ Shows where a variable is declared, read, written or called – even without Twi
 
 ## Check project
 
-The *Check project* toggle in the header lists the variables of the whole project that are **never used**, **only written** or **only read** – grouped by block, with the count per category in the chips. A click (or `Enter`) jumps to the declaration, *Refresh* checks again, clicking the toggle again shows the cross references.
+The *Check project* toggle in the header lists the variables of the whole project that are **never used**, **only written** or **only read** – grouped by block, with the count per category in the chips. A click (or `Enter`) jumps to the declaration, *Refresh* checks again, clicking the toggle again shows the cross references. Flags (`AT %M`) that share their memory with another variable in use (for example message bits under a word array) are not reported; their number is shown on the right of the filter line.
 
 - Calling an instance counts as read and write; variables of a block also count in derived blocks (`EXTENDS`).
 - Inputs and outputs are only checked for whether the block uses them at all. Constants, parameters with an initial value and `AT %I`/`AT %Q` do not count as 

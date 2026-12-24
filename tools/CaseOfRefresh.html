@@ -34,7 +34,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a>
-    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="CaseOfRefresh.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <nav class="nav" aria-label="Main"><a href="../index.html#app">App</a><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="CaseOfRefresh.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
     <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -43,7 +43,7 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programming</span></nav>
-      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="TargetInspector.html" title="Previous tool: Target Inspector"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Target Inspector</span></a><a href="CodeCompare.html" title="Next tool: Code Compare"><span>Code Compare</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="ActionHistory.html" title="Previous tool: Action History"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Action History</span></a><a href="CodeCompare.html" title="Next tool: Code Compare"><span>Code Compare</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
@@ -71,7 +71,7 @@
     <article class="guide reveal">
 <p>Renumbers the steps of a CASE step chain and updates all jumps (<code>Step := 30;</code>). Handy after inserting a step when the numbers should be even again.</p>
 <h2 id="how-to-visual-studio-xae-shell">How to (Visual Studio, XAE Shell)</h2>
-<ol><li><strong>Select:</strong> Select the steps in the ST or SCL editor – ideally including the <code>CASE</code> variable.</li><li><strong>Run:</strong> <code>Ctrl+Alt+Shift+R</code>, the context menu or <em>PLC# → Case-Of Refresh</em>.</li><li><strong>Review:</strong> The optional preview shows every line &quot;old → new&quot;. You can change the increment there (default 1, remembered).</li><li><strong>Apply:</strong> The selection is replaced in one step – <code>Ctrl+Z</code> undoes everything.</li></ol>
+<ol><li><strong>Select:</strong> Select the steps in the ST or SCL editor – ideally including the <code>CASE</code> variable.</li><li><strong>Run:</strong> <code>Ctrl+Alt+Shift+R</code>, the context menu or <em>PLC# → Code → Case-Of Refresh</em>.</li><li><strong>Review:</strong> The optional preview shows every line &quot;old → new&quot;. You can change the increment there (default 1, remembered).</li><li><strong>Apply:</strong> The selection is replaced in one step – <code>Ctrl+Z</code> undoes everything.</li></ol>
 <h2 id="how-to-companion-tia-portal">How to (Companion, TIA Portal)</h2>
 <ul><li>In the Companion POU editor: select the steps, right-click → <em>Case-Of Refresh</em> or press <code>Ctrl+Alt+Shift+R</code>. The selection is replaced in one step (<code>Ctrl+Z</code>); the increment comes from the Case-Of Refresh tool.</li><li>In the Companion <em>Case-Of Refresh</em> tool paste the code and copy the result.</li><li>Directly in the TIA SCL editor (from <strong>Pro</strong>, feature &quot;Direct Hotkeys in TIA Portal&quot;): select the steps and press <code>Ctrl+Alt+Shift+R</code> (see <em>QuickCommand</em>). In Basic, paste the code into the <em>Case-Of Refresh</em> tool of the Companion instead; the hotkey only shows a hint.</li></ul>
 <h2 id="rules">Rules</h2>
@@ -82,7 +82,7 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="TargetInspector.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Target Inspector</b></a>
+      <a class="card prev" href="ActionHistory.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Action History</b></a>
       <a class="card next" href="CodeCompare.html"><small>Next tool</small><b>Code Compare<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">

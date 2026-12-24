@@ -26,7 +26,7 @@ A chat with your **own** AI account – Claude, ChatGPT, Gemini or a local model
 
 ## How to
 
-1. **Open:** *Extensions → PLC# → AI Chat* (Visual Studio/XAE) or *Commissioning → AI Chat* (Companion).
+1. **Open:** *Extensions → PLC# → General → AI Chat* (Visual Studio/XAE) or *General → AI Chat* (Companion).
 2. **Enter a key:** the gear opens the settings. Keys are stored encrypted for your Windows user. For a local server enter its URL, e.g. `http://localhost:11434/v1`.
 3. **Pick a model:** provider and model at the bottom of the input; the circular arrow loads the available models.
 4. **Chat:** `Enter` sends, `Shift+Enter` adds a line, *Stop* cancels. Each tool call appears as a small line with its result in the tooltip.

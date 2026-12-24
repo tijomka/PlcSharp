@@ -9,7 +9,7 @@ Shows the variables of the open POU, method, GVL or DUT as a table grouped by se
 
 ## How to
 
-1. **Open:** In Visual Studio or the XAE Shell *PLC# → Beckhoff → Declarations*, in the Companion the *Declarations* tool. The table follows the POU in the editor (in the Companion the selected section).
+1. **Open:** In Visual Studio or the XAE Shell *PLC# → Code → Declarations*, in the Companion the *Declarations* tool. The table follows the POU in the editor (in the Companion the selected section).
 2. **Edit:** Change name, type, initial value, address (`%I*`, `I*` or `AT %QX0.1`) and comment directly in the cell; Enter applies, Esc discards.
 3. **Add:** *Variable* (or Ins) adds `newVar1 : BOOL` to the section of the selection and selects the name; the “+” on a section header adds to exactly that section. If the section is missing in the code (e.g. `VAR_IN_OUT`), it is created at the right place.
 4. **Move:** Drag the grip left of the name into another section or in front of another variable – pragmas and comment lines above move along. Or right-click → *Move to*.

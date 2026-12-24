@@ -4,6 +4,7 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](WatchTable.de.md)
 <!-- summary: Watch table with actual value, min/max, folders, comments and prepared values – for TwinCAT and TIA. -->
+<!-- remote: Follow tables live, prepare values and write them after an “old → new” check, add rows and create new tables. -->
 
 A watch table for PLC variables: actual value with previous value and trend, min/max, type, address and comment. Prepared values are written at the push of a button; folders and comment lines structure long lists.
 
@@ -13,7 +14,7 @@ A watch table for PLC variables: actual value with previous value and trend, min
 
 ## How to
 
-1. **Open:** In Visual Studio/XAE under *Extensions* → *PLC#* → *WatchTable*, in the Companion in the project explorer under *Watch tables* (double-click a table) or under *Commissioning* → *WatchTable* (last used table). Each table has its own window that can be docked or floated.
+1. **Open:** In Visual Studio/XAE under *Extensions* → *PLC#* → *Monitoring and Control* → *WatchTable*, in the Companion in the project explorer under *Watch tables* (double-click a table) or under *Monitoring and Control* → *WatchTable* (last used table). Each table has its own window that can be docked or floated.
 2. **Add variables:** Type the name into the last row *Add variable …*. Suggestions from the PLC appear like IntelliSense (↑/↓, `Enter` adds). You can also drag variables from editors, the declaration, TIA Portal or the MiniScope into the table.
 3. **Structure:** An entry starting with `//` becomes a comment line. *Folder* creates a folder; selected rows move into it. Folders expand and collapse with their arrow, the arrow buttons in the toolbar expand or collapse all. `F2` renames folders and comments.
 4. **Arrange:** Drag rows with the mouse to another place or into a folder. A line shows where they will land. Click a column header to sort; the funnel filters just that column. The search box filters by name, comment, type and address.

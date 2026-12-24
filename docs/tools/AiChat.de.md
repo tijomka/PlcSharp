@@ -26,7 +26,7 @@ Ein Chat mit deinem **eigenen** KI-Konto – Claude, ChatGPT, Gemini oder ein lo
 
 ## So geht's
 
-1. **Öffnen:** *Erweiterungen → PLC# → AI-Chat* (Visual Studio/XAE) oder *Inbetriebnahme → AI-Chat* (Companion).
+1. **Öffnen:** *Erweiterungen → PLC# → Allgemein → AI-Chat* (Visual Studio/XAE) oder *Allgemein → AI-Chat* (Companion).
 2. **Schlüssel eintragen:** Das Zahnrad öffnet die Einstellungen. Schlüssel werden verschlüsselt für deinen Windows-Benutzer gespeichert. Für einen lokalen Server dessen Adresse eintragen, z. B. `http://localhost:11434/v1`.
 3. **Modell wählen:** Anbieter und Modell unten an der Eingabe; der Kreispfeil lädt die verfügbaren Modelle.
 4. **Chatten:** `Enter` sendet, `Umschalt+Enter` fügt eine Zeile ein, *Stopp* bricht ab. Jeder Werkzeugaufruf erscheint als kleine Zeile mit dem Ergebnis im Tooltip.

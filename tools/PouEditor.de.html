@@ -34,7 +34,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../de.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a>
-    <nav class="nav" aria-label="Main"><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="PouEditor.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <nav class="nav" aria-label="Main"><a href="../de.html#app">App</a><a href="../de.html#tools">Tools</a><a href="../de.html#ai">KI</a><a href="../de.html#editions">Editionen</a><a href="../de.html#pricing">Preise</a><a href="../de.html#help">Hilfe</a><a class="lang" href="PouEditor.html" hreflang="en" lang="en"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>EN</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
     <button class="menu-toggle" type="button" aria-label="Men&uuml;" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -43,19 +43,20 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Programmieren</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="TargetInspector.de.html" title="Vorheriges Tool: Target Inspector"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Target Inspector</span></a><a href="LibraryInventory.de.html" title="N&auml;chstes Tool: Bibliotheks-Inventar"><span>Bibliotheks-Inventar</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="ActionHistory.de.html" title="Vorheriges Tool: Aktionshistorie"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>Aktionshistorie</span></a><a href="LibraryInventory.de.html" title="N&auml;chstes Tool: Bibliotheks-Inventar"><span>Bibliotheks-Inventar</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Edit"/></svg></span><h1>Baustein-Editor</h1></div>
       <p class="lead">Schneller Editor zum Programmieren und Beobachten – in der Companion auch ohne Entwicklungsumgebung (TIA Portal, TwinCAT XAE, Visual Studio).</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="tag remote" title="Auch in der App PLC# Remote auf dem Handy verf&uuml;gbar"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="PouEditor" role="img" aria-label="Echte Ansicht mit Beispieldaten (Klick vergr&ouml;&szlig;ert): Baustein-Editor"></div></div>
   </div>
 </section>
+<section style="padding:64px 0"><div class="wrap remote-grid"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>Auf dem Handy</h2><p>Bausteine mit Online-Werten direkt hinter den Variablen lesen. Bearbeitet wird am PC.</p><a class="btn" href="RemoteControl.de.html">Mehr zur App <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div><div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="RemoteCode" role="img" aria-label="Echte Ansicht mit Beispieldaten (Klick vergr&ouml;&szlig;ert)"></div></div></div></section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
     <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
@@ -79,7 +80,7 @@
 <p>Im Kontextmen&#252; stehen unten zwei KI-Hilfen mit dem Anbieter und Modell aus dem AI-Chat:</p>
 <ul><li><strong>Kommentare &#252;bersetzen (KI) …</strong> &#252;bersetzt alle Kommentare des Bausteins nach Englisch oder Deutsch. Nur die Kommentartexte gehen an den Anbieter. Die Vorschau zeigt je Kommentar alt und neu; neue Texte lassen sich bearbeiten oder abw&#228;hlen. <em>&#220;bernehmen</em> ersetzt nur die Kommentare, <code>Strg+Z</code> nimmt es zur&#252;ck.</li><li><strong>Baustein erkl&#228;ren (KI) …</strong> beschreibt Zweck, Ein-/Ausg&#228;nge und Ablauf des Bausteins; <em>Kopieren</em> &#252;bernimmt die Erkl&#228;rung in die Zwischenablage.</li></ul>
 <h2 id="in-visual-studio-und-der-xae-shell">In Visual Studio und der XAE Shell</h2>
-<ul><li>Derselbe Editor steht als Dokumentfenster bereit: <em>PLC# → Im PLC#-Editor &#246;ffnen</em> (auch im Kontextmen&#252; des TwinCAT-ST-Editors) &#246;ffnet den markierten bzw. aktiven Baustein.</li><li>Als Standard: Rechtsklick auf die Datei, <em>&#214;ffnen mit…</em>, <strong>PLC# POU Editor</strong> w&#228;hlen und <em>Als Standard festlegen</em>. Bis dahin bleibt der TwinCAT-Editor Standard.</li><li>Gespeichert wird &#252;ber Visual Studio (<code>Strg+S</code>, <em>Alle speichern</em>, Nachfrage beim Schlie&#223;en). TwinCAT bemerkt die ge&#228;nderte Datei und fragt nach dem Neuladen – best&#228;tigen, sonst beh&#228;lt TwinCAT seinen Stand.</li><li>Ein Baustein kann nur in einem Editor zugleich offen sein; Visual Studio bietet an, den anderen zu schlie&#223;en.</li></ul>
+<ul><li>Derselbe Editor steht als Dokumentfenster bereit: <em>PLC# → Code → Im PLC#-Editor &#246;ffnen</em> (auch im Kontextmen&#252; des TwinCAT-ST-Editors) &#246;ffnet den markierten bzw. aktiven Baustein.</li><li>Als Standard: Rechtsklick auf die Datei, <em>&#214;ffnen mit…</em>, <strong>PLC# POU Editor</strong> w&#228;hlen und <em>Als Standard festlegen</em>. Bis dahin bleibt der TwinCAT-Editor Standard.</li><li>Gespeichert wird &#252;ber Visual Studio (<code>Strg+S</code>, <em>Alle speichern</em>, Nachfrage beim Schlie&#223;en). TwinCAT bemerkt die ge&#228;nderte Datei und fragt nach dem Neuladen – best&#228;tigen, sonst beh&#228;lt TwinCAT seinen Stand.</li><li>Ein Baustein kann nur in einem Editor zugleich offen sein; Visual Studio bietet an, den anderen zu schlie&#223;en.</li></ul>
 <h2 id="gut-zu-wissen">Gut zu wissen</h2>
 <ul><li>&#196;ndert ein anderes Programm (z. B. TwinCAT XAE) die Datei, l&#228;dt der Editor sie ohne eigene &#196;nderungen automatisch neu, sonst erscheint ein Hinweis mit <em>Neu laden</em>.</li><li>Beim Schlie&#223;en mit ungespeicherten &#196;nderungen fragt der Editor nach.</li></ul>
     </article>
@@ -88,7 +89,7 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="TargetInspector.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Target Inspector</b></a>
+      <a class="card prev" href="ActionHistory.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>Aktionshistorie</b></a>
       <a class="card next" href="LibraryInventory.de.html"><small>N&auml;chstes Tool</small><b>Bibliotheks-Inventar<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">

@@ -4,6 +4,7 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](WatchTable.md)
 <!-- summary: Beobachtungstabelle mit Aktualwert, Min/Max, Ordnern, Kommentaren und vorbereiteten Werten – für TwinCAT und TIA. -->
+<!-- remote: Tabellen live verfolgen, Werte vorbereiten und nach der Rückfrage „alt → neu“ schreiben, Zeilen ergänzen und neue Tabellen anlegen. -->
 
 Eine Beobachtungstabelle für SPS-Variablen: Aktualwert mit Vorwert und Trend, Min/Max, Typ, Adresse und Kommentar. Vorbereitete Werte werden auf Knopfdruck geschrieben; Ordner und Kommentarzeilen gliedern lange Listen.
 
@@ -13,7 +14,7 @@ Eine Beobachtungstabelle für SPS-Variablen: Aktualwert mit Vorwert und Trend, M
 
 ## So geht's
 
-1. **Öffnen:** In Visual Studio/XAE unter *Erweiterungen* → *PLC#* → *WatchTable*, in der Companion im Projektmappen-Explorer unter *Beobachtungstabellen* (Doppelklick auf eine Tabelle) oder unter *Inbetriebnahme* → *WatchTable* (zuletzt benutzte Tabelle). Jede Tabelle hat ihr eigenes Fenster, das sich andocken oder abziehen lässt.
+1. **Öffnen:** In Visual Studio/XAE unter *Erweiterungen* → *PLC#* → *Beobachten und Steuern* → *WatchTable*, in der Companion im Projektmappen-Explorer unter *Beobachtungstabellen* (Doppelklick auf eine Tabelle) oder unter *Beobachten und Steuern* → *WatchTable* (zuletzt benutzte Tabelle). Jede Tabelle hat ihr eigenes Fenster, das sich andocken oder abziehen lässt.
 2. **Variablen hinzufügen:** In der letzten Zeile *Variable hinzufügen …* den Namen tippen. Vorschläge der Steuerung erscheinen wie IntelliSense (↑/↓, `Enter` übernimmt). Variablen lassen sich auch aus Editoren, der Deklaration, dem TIA Portal oder dem MiniScope in die Tabelle ziehen.
 3. **Gliedern:** Eine Eingabe mit `//` am Anfang wird eine Kommentarzeile. *Ordner* legt einen Ordner an; markierte Zeilen wandern hinein. Ordner klappen per Pfeil auf und zu, die Pfeilknöpfe der Werkzeugzeile klappen alle. `F2` benennt Ordner und Kommentare um.
 4. **Ordnen:** Zeilen mit der Maus an eine andere Stelle oder in einen Ordner ziehen. Eine Linie zeigt, wo sie landen. Ein Klick auf einen Spaltenkopf sortiert, der Trichter filtert nur diese Spalte. Das Suchfeld filtert nach Name, Kommentar, Typ und Adresse.

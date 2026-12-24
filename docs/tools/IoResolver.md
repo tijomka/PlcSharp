@@ -17,6 +17,13 @@ Shows which terminal and channel every variable with an AT address is wired to â
 6. **Jump:** Double-click or Enter opens the declaration of the variable.
 7. **Export:** *CSV* saves the filtered table (semicolon, for Excel).
 
+## Online
+
+The *Online* button shows actual values of the running controller (read only) in all three views. The tooltip names state and target.
+
+- **Table:** actual value per variable; grouped by byte also the value of the byte.
+- **Link:** every terminal shows its channels as small lamps (gold = TRUE, grey = FALSE, outline only = not linked or not readable), analog terminals show their numbers, expanded channels their value. The linked PLC variable is read, even if no variable has been declared for the channel yet.
+
 ## Link
 
 The *Link* switch shows the I/O tree with columns (name, type, channels, byte, offset, planned address, current link).

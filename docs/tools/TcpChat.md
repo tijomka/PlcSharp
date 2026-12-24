@@ -6,6 +6,7 @@
 <!-- summary: Test scanners, printers and other devices over TCP or UDP – send messages and see the answers like in a chat. Free with one connection. -->
 <!-- edition: Free | Chat over TCP or UDP with one connection, HEX, control characters, history and ping – also without a license -->
 <!-- edition: Pro | Multiple connections, TCP server, CSV export and connections in the solution -->
+<!-- remote: Send messages to devices the PC can reach, with control characters and HEX. -->
 
 Connects to a device in the network over TCP or UDP (for example scanners from Cognex, Keyence or Sick, printers from Videojet or Wolke) and shows the communication like a chat. The protocol is clear before you write the block for the PLC.
 

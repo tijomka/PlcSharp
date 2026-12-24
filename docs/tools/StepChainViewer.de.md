@@ -6,12 +6,13 @@
 <!-- summary: Zeigt jede Schrittkette als Baum mit Sprüngen und Bedingungen, meldet tote Schritte und zeigt online den aktiven Schritt mit Zeitmessung. -->
 <!-- edition: Pro | Schrittketten als Baum, tote Schritte, aktiven Schritt online verfolgen -->
 <!-- edition: Ultimate | Mehrere Bausteine gleichzeitig verfolgen und aufzeichnen -->
+<!-- remote: Aktiven Schritt, Schrittzeiten und Übergangsbedingungen der Schrittketten eines Bausteins verfolgen. -->
 
 Zeigt die Schrittketten (`CASE … OF` mit Schrittnummern) eines Bausteins als Baum – jeden Schritt mit seinen Sprüngen und deren Bedingungen – und prüft sie auf Fehler. Online verfolgt sie den aktiven Schritt und misst die Zeit je Schritt.
 
 ## So geht's (Visual Studio, XAE Shell)
 
-1. **Öffnen:** *PLC# → StepChain-Diagnose* (XAE Shell: *Extras → PLC#*).
+1. **Öffnen:** *PLC# → Code → StepChain-Diagnose* (XAE Shell: *Extras → PLC#*).
 2. **Baustein wählen:** im Editor öffnen – die Ansicht folgt dem aktiven Editor und aktualisiert sich beim Tippen.
 3. **Lesen:** Kette → Schritte → Übergänge `→ 20   [bStart]`. Schrittnamen kommen aus dem Kommentar hinter dem Label, sonst aus der ersten Bedingung; der Tooltip zeigt den Code des Schritts.
 4. **Springen:** Klick oder `Enter` führt an die Stelle im Editor.

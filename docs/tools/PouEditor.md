@@ -4,6 +4,7 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](PouEditor.de.md)
 <!-- summary: Fast editor for programming and monitoring – in the Companion even without an engineering environment (TIA Portal, TwinCAT XAE, Visual Studio). -->
+<!-- remote: Read blocks with online values right behind the variables. Editing stays on the PC. -->
 
 Opens a POU directly in the Companion – for quick reading and changes on the commissioning laptop without TwinCAT XAE or Visual Studio. In Visual Studio and TwinCAT XAE, the editor can also be used as the default editor for POUs.
 
@@ -41,7 +42,7 @@ At the bottom of the context menu are two AI helpers that use the provider and m
 
 ## In Visual Studio and the XAE Shell
 
-- The same editor is available as a document window: *PLC# → Open in PLC# Editor* (also in the context menu of the TwinCAT ST editor) opens the selected or active POU.
+- The same editor is available as a document window: *PLC# → Code → Open in PLC# Editor* (also in the context menu of the TwinCAT ST editor) opens the selected or active POU.
 - To use it by default: right-click the file, *Open With…*, choose **PLC# POU Editor** and *Set as Default*. Until then the TwinCAT editor stays the default.
 - Saving goes through Visual Studio (`Ctrl+S`, *Save All*, prompt when closing). TwinCAT notices the changed file and asks to reload it – confirm, otherwise TwinCAT keeps its own version.
 - A POU can only be open in one editor at a time; Visual Studio offers to close the other one.

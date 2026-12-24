@@ -9,14 +9,33 @@ TwinCAT writes `LineIds` blocks into the PLC files when compiling and during onl
 
 ## How to
 
-1. **Open:** *PLC# → LineId Cleaner* (Visual Studio, XAE Shell) or in the Companion.
+1. **Open:** *PLC# → TwinCAT → LineId Cleaner* (Visual Studio, XAE Shell) or in the Companion.
 2. **Check:** Select the project folder (preset to the solution in VS) and click *Check*. The list shows every file with its number of LineId blocks.
 3. **Clean:** *Clean* removes the blocks. Encoding, line endings and BOM stay unchanged.
 4. **Commit:** Git now shows only real changes.
 
+## Set up for Git
+
+- **Normalize project files:** TwinCAT writes the variables of the process images in `.tsproj` and `.xti` in changing order on saving. The button sorts them by name; links are kept. Close the project in TwinCAT first.
+- **Create .gitignore:** adds generated folders and files (`_Boot/`, `_CompileInfo/`, `*.tclrs` …), your own entries are kept. Git keeps tracking files that are already committed.
+- **Clean before every commit:** sets up a pre-commit hook. Git then removes LineIds and sorts project files itself, also when you commit from Visual Studio. Applies to this repository on this PC and needs the Companion.
+- **Team rules…:** opens `.plcsharp\gitclean.json` in the repository. Once committed it applies to everyone:
+
+```json
+{
+  "lineIds": true,
+  "processImages": true,
+  "workingFiles": true,
+  "exclude": [ "Vendor/", "*.TcTTO" ]
+}
+```
+
+- **Build server:** `PlcSharp.Companion.exe --gitclean --check <folder>` returns exit code 1 if there is something to clean; without `--check` it cleans. No license is needed for this. In PowerShell append `| Out-Host` so that it waits for the result.
+
 ## Good to know
 
-- Best run right before every commit.
+- Without the hook, best run right before every commit.
+- `git commit --no-verify` allows a commit without cleaning.
 - Close open TwinCAT editors first, otherwise TwinCAT asks to reload the files.
 - TwinCAT creates the LineIds again on the next build or download. The project still compiles without errors.
 

@@ -4,12 +4,13 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](QuickSearch.de.md)
 <!-- summary: Find any text in a TwinCAT or TIA project while you type and jump straight to the line. -->
+<!-- remote: Search the whole project; a hit opens the block at that line. -->
 
 Full-text search across all POUs, DUTs, GVLs, methods, actions and properties of a TwinCAT project. In the Companion it also covers the SCL blocks (FB, FC, OB) of a TIA project that have been loaded at least once. Results appear while you type; a double-click jumps to the line in the preferred ST editor.
 
 ## How to
 
-1. **Open:** In Visual Studio or the XAE Shell press `Ctrl+Alt+Shift+Q` or choose *PLC# → QuickSearch*. The index is built for the open solution. In the Companion, select the project folder first.
+1. **Open:** In Visual Studio or the XAE Shell press `Ctrl+Alt+Shift+Q` or choose *PLC# → TwinCAT → QuickSearch*. The index is built for the open solution. In the Companion, select the project folder first.
 2. **Search:** Type a term. The list shows the POU, the part (declaration, method …), the line and the highlighted match.
 3. **Jump:** Double-click or press `Enter` to open the POU at that line. In the Companion the file opens in the default editor.
 

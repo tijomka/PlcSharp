@@ -16,7 +16,7 @@ Zeigt, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird �
 
 ## Projekt prüfen
 
-Der Umschalter *Projekt prüfen* in der Kopfzeile listet die Variablen des ganzen Projekts, die **nie verwendet**, **nur geschrieben** oder **nur gelesen** werden – nach Baustein gruppiert, mit der Anzahl je Kategorie in den Chips. Ein Klick (oder `Enter`) springt zur Deklaration, *Aktualisieren* prüft neu, erneutes Klicken auf den Umschalter zeigt wieder die Querverweise.
+Der Umschalter *Projekt prüfen* in der Kopfzeile listet die Variablen des ganzen Projekts, die **nie verwendet**, **nur geschrieben** oder **nur gelesen** werden – nach Baustein gruppiert, mit der Anzahl je Kategorie in den Chips. Ein Klick (oder `Enter`) springt zur Deklaration, *Aktualisieren* prüft neu, erneutes Klicken auf den Umschalter zeigt wieder die Querverweise. Merker (`AT %M`), die auf demselben Speicher wie eine andere verwendete Variable liegen (z. B. Meldebits unter einem Wortfeld), werden nicht gemeldet; ihre Anzahl steht rechts in der Filterzeile.
 
 - Ein Aufruf einer Instanz zählt als Lesen und Schreiben; Variablen eines Bausteins zählen auch in abgeleiteten Bausteinen (`EXTENDS`).
 - Ein- und Ausgänge werden nur darauf geprüft, ob der Baustein sie überhaupt verwendet. Konstanten, Parameter mit Initialwert und `AT %I`/`AT %Q` gelten nicht als 

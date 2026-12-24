@@ -4,6 +4,7 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](PerformanceAnalysis.de.md)
 <!-- summary: Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart. -->
+<!-- remote: View bottleneck, cycles and steps, start and reset the measurement. -->
 
 Measures any number of step chains ("sequences") at the same time: time per step, cycle time and cycles per minute. A funnel chart next to the list shows the bottleneck of the machine – the narrower the channel, the fewer cycles the sequence of this station manages.
 
@@ -14,7 +15,7 @@ Measures any number of step chains ("sequences") at the same time: time per step
 
 ## How to
 
-1. **Open:** *Extensions → PLC# → Performance Analysis* (Visual Studio/XAE) or *Commissioning → Performance Analysis* (Companion).
+1. **Open:** *Extensions → PLC# → Monitoring and Control → Performance Analysis* (Visual Studio/XAE) or *Monitoring and Control → Performance Analysis* (Companion).
 2. **Create an analysis:** `+` in the list on the left. Properties: name, PLC, sample time (default 50 ms) and shift length for the projection (default 480 min).
 3. **Add sequences:** *Sequence* or drag a variable onto the list, then enter the **step variable**.
 4. **Set triggers:** a trigger marks a finished cycle, e.g. `{MAIN.fbStation.nStep} = 100` or `{MAIN.bPartDone} AND {MAIN.bAuto}`. Each rising edge ends a cycle; several triggers count as OR. `…` opens the expression editor with online test.
@@ -46,7 +47,7 @@ Measures any number of step chains ("sequences") at the same time: time per step
 ## Notes
 
 - The measurement is kept offline and saved automatically (every 5 s while online). *Reset* clears it.
-- Times are accurate to about one sample time; for very short steps lower it (from 20 ms).
+- Times are accurate to about one sample time; for very short steps lower it (TwinCAT from 1 ms, OPC UA from 20 ms).
 - A red icon on a sequence names missing variables, invalid expressions or missing triggers.
 - **S7-GRAPH:** a dragged member of a GRAPH instance (for example `"DB_Station".OFF_SQ`) becomes the step variable `"DB_Station".S_NO`. *Step names* (folder icon in the sequence properties) loads the names from the SimaticML export (`.xml`) of the GRAPH FB; the steps then show for example `Step 3 · Gripper closed`.
 - Read-only: nothing is written to the PLC.

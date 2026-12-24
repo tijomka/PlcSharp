@@ -6,6 +6,7 @@
 <!-- summary: Alle Geräte und Module eines TIA-Projekts als Tabelle und Topologie. Instant-PROFINET-Scan auch für große Netze – mit LED-Blinken, Ändern von PROFINET-Name und IP-Adresse und direktem Import ins TIA Portal. -->
 <!-- edition: Free | Geräte als Tabelle und Topologie, PROFINET-Scan und Abgleich, Blinken, Name und IP zuweisen – auch ohne Lizenz -->
 <!-- edition: Pro | Gescannte Geräte in TIA anlegen und Adressen übernehmen -->
+<!-- remote: Geräte als Liste oder Netzgrafik mit Erreichbarkeit, Ports und Baugruppen; Blinken zeigt das Gerät im Schaltschrank. -->
 
 Alle Geräte und Baugruppen des verbundenen TIA-Projekts als kompakte Tabelle und Topologie – PROFINET-Name, IP-Adresse, E/A-Adressen, Artikelnummer, Firmware und mehr. PROFINET wird sofort gescannt und optional mit dem gewählten Projekt verglichen. Ins Projekt geschrieben wird nur, was du ausdrücklich übernimmst; der direkte Import ins TIA-Projekt ist möglich.
 

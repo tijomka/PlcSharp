@@ -11,7 +11,7 @@ Zeigt die Gliederung des geöffneten SPS-Bausteins als Baum: Regionen, Schrittke
 
 ## So geht's
 
-1. **Öffnen:** *PLC# → RegionExplorer*. Das Fenster folgt immer dem aktiven Editor.
+1. **Öffnen:** *PLC# → Code → RegionExplorer*. Das Fenster folgt immer dem aktiven Editor.
 2. **Regionen anlegen:** Im ST-Code `{region "Name"}` … `{endregion}`, in SCL `REGION Name` … `END_REGION`.
 3. **Springen:** Knoten anklicken – der Editor springt zur Zeile.
 4. **Aufklappen:** Die Knöpfe im Kopf klappen alle Knoten auf oder zu.

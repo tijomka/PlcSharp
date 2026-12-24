@@ -139,6 +139,11 @@
     });
   });
 
+  // Verweis auf die Uebersicht mit gesetztem Filter (Abschnitt PLC# Remote)
+  $$('[data-set-filter]').forEach(function (a) {
+    a.addEventListener('click', function () { var chip = $('.chip[data-filter="' + a.getAttribute('data-set-filter') + '"]'); if (chip) chip.click(); });
+  });
+
   // Tabelle aus den Karten (Nutzer 2026-12-17: „Tool-Übersicht auch tabellarisch anzeigen (umschaltbar, sortierbar und filterbar)“)
   var DE = (root.lang || 'en').slice(0, 2) === 'de';
   var COLS = [['name', 'Tool'], ['group', DE ? 'Bereich' : 'Area'], ['desc', DE ? 'Beschreibung' : 'Description'],
@@ -154,7 +159,7 @@
     cards.forEach(function (card, i) {
       var tr = doc.createElement('tr');
       var plc = (card.getAttribute('data-tc') === '1' ? tag('tc', 'TwinCAT') : '') + (card.getAttribute('data-tia') === '1' ? tag('tia', 'TIA Portal') : '');
-      var env = (card.getAttribute('data-vs') === '1' ? tag('', 'VS / XAE') : '') + (card.getAttribute('data-cmp') === '1' ? tag('', 'Companion') : '');
+      var env = (card.getAttribute('data-vs') === '1' ? tag('', 'VS / XAE') : '') + (card.getAttribute('data-cmp') === '1' ? tag('', 'Companion') : '') + ($('.tag.remote', card) ? $('.tag.remote', card).outerHTML : '');
       var ed = $('.head .ed', card);
       tr.innerHTML = '<td class="c-name"><a href="' + card.getAttribute('href') + '">' + $('.head .ti', card).innerHTML + '<b>' + $('.head b', card).innerHTML + '</b></a></td>' +
         '<td class="c-group">' + (card.getAttribute('data-group') || '') + '</td><td class="c-desc">' + ($('p', card) ? $('p', card).innerHTML : '') + '</td>' +
@@ -162,7 +167,7 @@
       tr._sort = {
         i: i, name: $('.head b', card).textContent.toLowerCase(), group: +(card.getAttribute('data-gi') || 0),
         plc: (card.getAttribute('data-tc') === '1' ? 1 : 0) * 2 + (card.getAttribute('data-tia') === '1' ? 1 : 0),
-        env: (card.getAttribute('data-vs') === '1' ? 1 : 0) * 2 + (card.getAttribute('data-cmp') === '1' ? 1 : 0), ed: +(card.getAttribute('data-ed') || 0)
+        env: (card.getAttribute('data-vs') === '1' ? 1 : 0) * 2 + (card.getAttribute('data-cmp') === '1' ? 1 : 0) + (card.getAttribute('data-remote') === '1' ? 4 : 0), ed: +(card.getAttribute('data-ed') || 0)
       };
       card._row = tr;
       body.appendChild(tr);
@@ -253,19 +258,31 @@
   }
   // Hero: Tools wechseln von selbst (auch bei reduzierter Bewegung, Nutzer 2026-12-17); Dauer = ein Durchlauf der Vorfuehrung,
   // begrenzt auf data-min..data-max Sekunden; data-chips waehlt den Ausschnitt (z. B. Widgets bei QuickDashboard)
-  $$('.hero-tabs').forEach(function (tabs) {
-    var stage = $('.mock-stage', tabs.parentNode), buttons = $$('button', tabs), index = 0, timer = null, paused = false;
+  $$('.hero-tabs, .app-tabs').forEach(function (tabs) {
+    // data-stage: Buehne an anderer Stelle; data-phone: Handy daneben mit derselben Ansicht in der App (sonst faehrt es weg)
+    var place = tabs.getAttribute('data-stage'), stage = place ? $(place) : $('.mock-stage', tabs.parentNode);
+    var buttons = $$('button', tabs), index = 0, timer = null, paused = false;
+    var phone = $(tabs.getAttribute('data-phone-stage') || '#none'), group = phone && phone.closest('.hero-stage');
+    function options(chips) { return chips ? { chips: chips.split(',').map(Number) } : null; }
+    function isVisible() { var r = stage.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight && !doc.hidden; }
     var min = parseFloat(tabs.getAttribute('data-min')) || 8, max = parseFloat(tabs.getAttribute('data-max')) || 16;
     function show(i) {
       index = (i + buttons.length) % buttons.length;
-      var b = buttons[index], chips = b.getAttribute('data-chips');
+      var b = buttons[index], chips = b.getAttribute('data-chips'), app = b.getAttribute('data-phone');
       buttons.forEach(function (x, j) { x.classList.toggle('active', j === index); x.setAttribute('aria-selected', j === index ? 'true' : 'false'); });
-      var ms = mountMock(stage, b.getAttribute('data-mock'), chips ? { chips: chips.split(',').map(Number) } : null);
+      var ms = mountMock(stage, b.getAttribute('data-mock'), options(chips));
+      if (group) {
+        group.classList.toggle('solo', !app);
+        if (app) mountMock(phone, app, options(b.getAttribute('data-phone-chips')));
+      }
       var dur = Math.min(max, Math.max(min, ms / 1000));
       tabs.style.setProperty('--dur', dur + 's');
       clearTimeout(timer);
-      if (!paused) timer = setTimeout(function () { show(index + 1); }, dur * 1000);
+      // Erst weiterschalten, wenn die Buehne zu sehen ist (sonst beginnt man beim Hinscrollen irgendwo)
+      if (!paused) timer = setTimeout(function next() { if (isVisible()) show(index + 1); else timer = setTimeout(next, 500); }, dur * 1000);
     }
+    // Schmal: nur Tools mit Ansicht in der App (die anderen Knoepfe blendet das Stylesheet aus)
+    if (group && window.matchMedia('(max-width: 860px)').matches) buttons = buttons.filter(function (b) { return b.hasAttribute('data-phone'); });
     buttons.forEach(function (b, j) { b.addEventListener('click', function () { paused = true; tabs.classList.add('paused'); show(j); }); });
     show(0);
   });

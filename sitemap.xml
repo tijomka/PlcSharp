@@ -14,6 +14,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/"/>
   </url>
   <url>
+    <loc>https://plcsharp.dev/tools/ActionHistory.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/ActionHistory.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/ActionHistory.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/ActionHistory.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/ActionHistory.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/ActionHistory.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/ActionHistory.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/ActionHistory.html"/>
+  </url>
+  <url>
     <loc>https://plcsharp.dev/tools/CaseOfRefresh.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CaseOfRefresh.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CaseOfRefresh.de.html"/>
@@ -276,6 +288,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/QuickSnapshot.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/QuickSnapshot.de.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/QuickSnapshot.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/RemoteControl.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RemoteControl.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RemoteControl.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/RemoteControl.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/RemoteControl.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RemoteControl.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RemoteControl.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/RemoteControl.html"/>
   </url>
   <url>
     <loc>https://plcsharp.dev/tools/TcpChat.html</loc>

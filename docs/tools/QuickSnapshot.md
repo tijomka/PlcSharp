@@ -9,7 +9,7 @@ Saves the persistent values of a PLC (Siemens, Beckhoff) as a CSV file and compa
 
 ## How to
 
-1. **Open:** *Extensions → PLC# → QuickSnapshot* (Visual Studio/XAE) or *Commissioning → QuickSnapshot* (Companion). The target comes from the TwinCAT project of the active file; in the Companion from the first ADS connection, otherwise the local PLC on port 851.
+1. **Open:** *Extensions → PLC# → Commissioning → QuickSnapshot* (Visual Studio/XAE) or *Commissioning → QuickSnapshot* (Companion). The target comes from the TwinCAT project of the active file; in the Companion from the first ADS connection, otherwise the local PLC on port 851.
 2. **Load:** *Load* reads symbols and current values (read only). The status line counts found and skipped variables (pointers, references, interfaces, arrays above 10,000 elements).
 3. **Filter:** searches symbol, type, value and comment.
 4. **Export:** *CSV* saves the table (semicolon, UTF-8 with BOM, opens in Excel) with header lines `# Target`, `# Date`, `# Project`. Values as IEC literals (`T#1s500ms`, `TRUE`).

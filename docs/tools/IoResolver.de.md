@@ -17,6 +17,13 @@ Zeigt, an welcher Klemme und welchem Kanal jede Variable mit AT-Adresse hängt �
 6. **Springen:** Doppelklick oder Enter öffnet die Deklaration der Variable.
 7. **Export:** *CSV* speichert die gefilterte Tabelle (Semikolon, für Excel).
 
+## Online
+
+Der Knopf *Online* zeigt Aktualwerte aus der laufenden Steuerung (nur lesend), in allen drei Ansichten. Der Tooltip nennt Zustand und Ziel.
+
+- **Tabelle:** Aktualwert je Variable, mit Gruppierung nach Byte auch der Bytewert.
+- **Verknüpfen:** Jede Klemme zeigt ihre Kanäle als kleine Leuchten (Gold = TRUE, Grau = FALSE, nur umrandet = nicht verknüpft oder nicht lesbar), Analogklemmen ihre Zahlen, aufgeklappte Kanäle ihren Wert. Gelesen wird die verknüpfte SPS-Variable, auch wenn es zum Kanal noch keine eigene Variable gibt.
+
 ## Verknüpfen
 
 Umschalter *Verknüpfen* zeigt den IO-Baum mit Spalten (Name, Typ, Kanäle, Byte, Versatz, geplante Adresse, aktuelle Verknüpfung).

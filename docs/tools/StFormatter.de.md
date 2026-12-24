@@ -10,7 +10,7 @@ Formatiert ST (TwinCAT) und SCL (TIA Portal) einheitlich: Einrückung, Leerzeich
 ## So geht's (Visual Studio, XAE Shell)
 
 1. Code im ST-Editor markieren – oder nichts markieren, dann wird der ganze Editorinhalt formatiert.
-2. `Strg+Alt+Umschalt+F`, Kontextmenü oder *PLC# → ST/SCL-Formatter*.
+2. `Strg+Alt+Umschalt+F`, Kontextmenü oder *PLC# → Code → ST/SCL-Formatter*.
 3. `Strg+Z` macht das Formatieren in einem Schritt rückgängig.
 
 Einstellungen: *Extras → Optionen → PLC# → ST/SCL Formatter* (Einrückung, Schlüsselwörter, Ausrichtung, Leerzeilen).

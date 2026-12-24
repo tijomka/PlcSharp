@@ -4,6 +4,7 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](CommissioningReport.de.md)
 <!-- summary: Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click. -->
+<!-- remote: Confirm check items at the machine and write notes; out of range, entries are collected and handed in later. -->
 
 Machine file for commissioning and acceptance (FAT/SAT): machine data, checklists from templates and notes in one place – and a PDF report for the customer in one click.
 
@@ -15,6 +16,8 @@ Machine file for commissioning and acceptance (FAT/SAT): machine data, checklist
 4. **Work through it:** Set the status of each item with a chip – *Open*, *OK*, *Not OK*, *N/A* – and add a remark if needed. Time and editor are recorded automatically. The filters *Open* and *Not OK* show what is left.
 5. **Notes:** Free notes with timestamp on the right, e.g. replaced parts or agreements.
 6. **Export:** *PDF* creates the report with machine data, checklists, notes and signature fields. *Markdown* and *CSV* (for Excel) are available as well.
+
+7. **Tick items on the phone:** Open the same machine file in the app *PLC# Remote* and confirm at the machine, even out of range (page *Remote control*).
 
 Everything is saved automatically – "Saved" with a check mark briefly appears at the top.
 

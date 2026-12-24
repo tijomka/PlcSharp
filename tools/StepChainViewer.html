@@ -34,7 +34,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="PLC#" width="52" height="44"></a>
-    <nav class="nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="StepChainViewer.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
+    <nav class="nav" aria-label="Main"><a href="../index.html#app">App</a><a href="../index.html#tools">Tools</a><a href="../index.html#ai">AI</a><a href="../index.html#editions">Editions</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#help">Help</a><a class="lang" href="StepChainViewer.de.html" hreflang="de" lang="de"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg>DE</a><a class="btn primary small" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download</a></nav>
     <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -50,12 +50,13 @@
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ListCheck"/></svg></span><h1>StepChain Diagnostics</h1></div>
       <p class="lead">Shows every step chain as a tree with jumps and conditions, flags dead steps and follows the active step online with timing.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-pro">Pro+</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="tag remote" title="Also available in the PLC# Remote app on your phone"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-pro">Pro+</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="StepChainViewer" role="img" aria-label="Actual view with sample data (click to enlarge): StepChain Diagnostics"></div></div>
   </div>
 </section>
+<section style="padding:64px 0"><div class="wrap remote-grid"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>On your phone</h2><p>Follow the active step, step times and transition conditions of the step chains in a block.</p><a class="btn" href="RemoteControl.html">More about the app <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div><div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="RemoteSteps" role="img" aria-label="Actual view with sample data (click to enlarge)"></div></div></div></section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
     <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Each edition includes everything in the editions below it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
@@ -71,7 +72,7 @@
     <article class="guide reveal">
 <p>Shows the step chains (<code>CASE … OF</code> with step numbers) of a POU as a tree – every step with its jumps and their conditions – and checks them for errors. Online it follows the active step and measures the time per step.</p>
 <h2 id="how-to-visual-studio-xae-shell">How to (Visual Studio, XAE Shell)</h2>
-<ol><li><strong>Open:</strong> <em>PLC# → StepChain Diagnostics</em> (XAE Shell: <em>Tools → PLC#</em>).</li><li><strong>Choose a POU:</strong> open it in the editor – the view follows the active editor and updates while you type.</li><li><strong>Read:</strong> chain → steps → transitions <code>→ 20   [bStart]</code>. Step names come from the comment after the label, otherwise from the first condition; the tooltip shows the step&#39;s code.</li><li><strong>Jump:</strong> click or <code>Enter</code> goes to that place in the editor.</li></ol>
+<ol><li><strong>Open:</strong> <em>PLC# → Code → StepChain Diagnostics</em> (XAE Shell: <em>Tools → PLC#</em>).</li><li><strong>Choose a POU:</strong> open it in the editor – the view follows the active editor and updates while you type.</li><li><strong>Read:</strong> chain → steps → transitions <code>→ 20   [bStart]</code>. Step names come from the comment after the label, otherwise from the first condition; the tooltip shows the step&#39;s code.</li><li><strong>Jump:</strong> click or <code>Enter</code> goes to that place in the editor.</li></ol>
 <h2 id="how-to-companion">How to (Companion)</h2>
 <ul><li>With an open POU editor it works as in Visual Studio, including unsaved changes.</li><li>Without an editor: <em>Browse</em> opens a <code>.TcPOU</code>, <code>.st</code> or <code>.scl</code> file (all ST parts of a TcPOU, refreshed on save).</li><li>Without a project: <strong><code>&lt;/&gt;</code></strong> shows a code field – paste ST/SCL, e.g. a block copied from TIA Portal, and the chains appear at once.</li><li><strong>S7-GRAPH:</strong> <em>Browse</em> also opens the SimaticML export (<code>.xml</code>) of a GRAPH FB. Steps appear with their names, transitions with the transition name; online, <code>S_NO</code> of the instance DB is read. GRAPH chains are display only (no moving or renumbering).</li></ul>
 <h2 id="reorder-and-renumber">Reorder and renumber</h2>

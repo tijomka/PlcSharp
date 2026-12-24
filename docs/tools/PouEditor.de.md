@@ -4,6 +4,7 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](PouEditor.md)
 <!-- summary: Schneller Editor zum Programmieren und Beobachten – in der Companion auch ohne Entwicklungsumgebung (TIA Portal, TwinCAT XAE, Visual Studio). -->
+<!-- remote: Bausteine mit Online-Werten direkt hinter den Variablen lesen. Bearbeitet wird am PC. -->
 
 Öffnet einen Baustein direkt in der Companion – zum schnellen Lesen und Ändern auf dem Inbetriebnahme-Laptop, ohne TwinCAT XAE oder Visual Studio. In Visual Studio und TwinCAT XAE lässt sich der Editor auch als Standard-Editor für Bausteine verwenden.
 
@@ -41,7 +42,7 @@ Im Kontextmenü stehen unten zwei KI-Hilfen mit dem Anbieter und Modell aus dem 
 
 ## In Visual Studio und der XAE Shell
 
-- Derselbe Editor steht als Dokumentfenster bereit: *PLC# → Im PLC#-Editor öffnen* (auch im Kontextmenü des TwinCAT-ST-Editors) öffnet den markierten bzw. aktiven Baustein.
+- Derselbe Editor steht als Dokumentfenster bereit: *PLC# → Code → Im PLC#-Editor öffnen* (auch im Kontextmenü des TwinCAT-ST-Editors) öffnet den markierten bzw. aktiven Baustein.
 - Als Standard: Rechtsklick auf die Datei, *Öffnen mit…*, **PLC# POU Editor** wählen und *Als Standard festlegen*. Bis dahin bleibt der TwinCAT-Editor Standard.
 - Gespeichert wird über Visual Studio (`Strg+S`, *Alle speichern*, Nachfrage beim Schließen). TwinCAT bemerkt die geänderte Datei und fragt nach dem Neuladen – bestätigen, sonst behält TwinCAT seinen Stand.
 - Ein Baustein kann nur in einem Editor zugleich offen sein; Visual Studio bietet an, den anderen zu schließen.

@@ -9,7 +9,7 @@ Sichert die persistenten Werte einer Steuerung (Siemens, Beckhoff) als CSV-Datei
 
 ## So geht's
 
-1. **Öffnen:** *Erweiterungen → PLC# → QuickSnapshot* (Visual Studio/XAE) oder *Inbetriebnahme → QuickSnapshot* (Companion). Das Ziel kommt aus dem TwinCAT-Projekt der aktiven Datei; in der Companion aus der ersten ADS-Verbindung, sonst die lokale PLC auf Port 851.
+1. **Öffnen:** *Erweiterungen → PLC# → Inbetriebnahme → QuickSnapshot* (Visual Studio/XAE) oder *Inbetriebnahme → QuickSnapshot* (Companion). Das Ziel kommt aus dem TwinCAT-Projekt der aktiven Datei; in der Companion aus der ersten ADS-Verbindung, sonst die lokale PLC auf Port 851.
 2. **Laden:** *Laden* liest Symbole und Aktualwerte (nur lesend). Die Statuszeile zählt gefundene und übersprungene Variablen (Zeiger, Referenzen, Interfaces, Arrays über 10.000 Elemente).
 3. **Filtern:** durchsucht Symbol, Typ, Wert und Kommentar.
 4. **Exportieren:** *CSV* speichert die Tabelle (Semikolon, UTF-8 mit BOM, öffnet in Excel) mit Kopfzeilen `# Target`, `# Date`, `# Project`. Werte als IEC-Literale (`T#1s500ms`, `TRUE`).

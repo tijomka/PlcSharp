@@ -4,12 +4,13 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](QuickSearch.md)
 <!-- summary: Jeden Text in einem TwinCAT- oder TIA-Projekt schon beim Tippen finden und direkt zur Zeile springen. -->
+<!-- remote: Im ganzen Projekt suchen; ein Treffer öffnet den Baustein an der Zeile. -->
 
 Volltextsuche über alle Bausteine eines TwinCAT-Projekts – POUs, DUTs, GVLs, Methoden, Aktionen und Properties. In der Companion auch über die SCL-Bausteine (FB, FC, OB) eines TIA-Projekts, die schon einmal geladen wurden. Ergebnisse erscheinen beim Tippen, ein Doppelklick springt an die Stelle im bevorzugten ST-Editor.
 
 ## So geht's
 
-1. **Öffnen:** In Visual Studio bzw. der XAE Shell `Strg+Alt+Umschalt+Q` oder *PLC# → QuickSearch*. Der Index wird für die geöffnete Projektmappe aufgebaut. In der Companion zuerst den Projektordner wählen.
+1. **Öffnen:** In Visual Studio bzw. der XAE Shell `Strg+Alt+Umschalt+Q` oder *PLC# → TwinCAT → QuickSearch*. Der Index wird für die geöffnete Projektmappe aufgebaut. In der Companion zuerst den Projektordner wählen.
 2. **Suchen:** Suchbegriff eingeben. Die Liste zeigt Baustein, Teil (Deklaration, Methode …), Zeile und die Fundstelle hervorgehoben.
 3. **Springen:** Doppelklick oder `Enter` öffnet den Baustein und markiert die Zeile. In der Companion wird die Datei im Standardeditor geöffnet.
 
