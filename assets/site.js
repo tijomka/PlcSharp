@@ -140,6 +140,17 @@
   });
 
   // Verweis auf die Uebersicht mit gesetztem Filter (Abschnitt PLC# Remote)
+  // Preiskarten: statt Tool-Listen Anzahl und Sprung in die Übersicht mit gesetztem Editionsfilter (Nutzer 2026-12-26)
+  $$('[data-set-edition]').forEach(function (a) {
+    var max = +a.getAttribute('data-set-edition'), n = cards.filter(function (c) { return +(c.getAttribute('data-ed') || 0) <= max; }).length, count = $('span', a);
+    if (n && count) count.textContent = '(' + n + ')';
+    a.addEventListener('click', function () {
+      if (!edition) return;
+      if (search) search.value = '';
+      var all = $('.chip[data-filter="all"]'); if (all) all.click();
+      edition.value = String(max); applyFilter();
+    });
+  });
   $$('[data-set-filter]').forEach(function (a) {
     a.addEventListener('click', function () { var chip = $('.chip[data-filter="' + a.getAttribute('data-set-filter') + '"]'); if (chip) chip.click(); });
   });

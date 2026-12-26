@@ -723,7 +723,7 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
   .app-grid, .remote-grid { grid-template-columns: minmax(0, 1fr) 320px; column-gap: 36px; }
   .cards.bento { grid-template-columns: repeat(2, 1fr); }
   .bento .card, .bento .card.w4, .bento .card.w3 { grid-column: auto; }
-  .tool-cards, .cards, .plans { grid-template-columns: repeat(2, 1fr); }
+  .tool-cards, .cards { grid-template-columns: repeat(2, 1fr); }
   .guide-layout { grid-template-columns: 1fr; }
   .toc { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -836,3 +836,8 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
   .msg-toasts .msg-note { padding: 4px 10px 5px; }
   .msg-toasts .h { display: none; }
 }
+
+/* Preiskarten: kurz, drei nebeneinander (Nutzer 2026-12-26) */
+.plan .focus { margin: 0 0 16px; font-weight: 700; font-size: 16px; }
+.plan-tools { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: -10px 0 18px; font-size: 14px; font-weight: 600; }
+@media (max-width: 860px) { .plans { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
