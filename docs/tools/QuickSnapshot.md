@@ -27,7 +27,6 @@ Saves the persistent values of a PLC (Siemens, Beckhoff) as a CSV file and compa
 - **Project:** choose the TIA project, the PLC and the OPC UA connection to the CPU (*PLC connections*). If the project is not connected, PLC# offers to connect via Openness.
 - **Data blocks:** the list on the left shows all DBs in their folders; only ticked DBs are read.
 - **Without TIA Portal:** if all selected DBs are in the cache of the last connection, values are read via OPC UA alone. With *All values*, missing DBs are browsed via OPC UA.
-- **From TIA Portal:** with the PLC# add-in, *Back up DB values* in the context menu of DBs or folders opens QuickSnapshot with exactly these DBs.
 - **Requirements:** CPU with OPC UA server enabled; members must be "Accessible from HMI/OPC UA" (others are skipped and counted). Retentive bit memory is not included yet.
 - Siemens files compare only with TIA projects, TwinCAT files only with TwinCAT projects.
 

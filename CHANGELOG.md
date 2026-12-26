@@ -5,6 +5,122 @@ The section of a version becomes the text of its GitHub release.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-26
+
+### Added
+- **PLC# Messenger (Pro):** monitors expressions in the PLC and reports as a Windows notification, as a pop-up window or in the app PLC# Remote, even with a locked smartphone. Messages per PLC connection in nested folders, with variables in the text, a lock time against floods and an activation that is fixed or depends on an expression. With Ultimate also as XML or JSON to a web service over HTTP or HTTPS.
+- **Text Lists (Pro):** texts for numbers in colored folders, with several columns, for example per language. The Messenger picks the text by a PLC variable.
+- **The same tools in Visual Studio/XAE as in the Companion:** Code Compare, Create documentation, QuickCommand, Commissioning Report, Machine Backup, MotionPilot, PLC# Remote-Control, TCP/IP Chat, ADS Route Doctor, Diagnostics Reader, Target Inspector and PLC connections – with the same windows. CodeSnippets and the Case-Of Refresh preview now look the same in both, too.
+- **Siemens over OPC UA in Visual Studio/XAE:** QuickScope, MiniScope, WatchTable, QuickDashboard and Performance Analysis use the saved PLC connections of the Companion.
+- **Visual Studio and Companion side by side:** watch tables, dashboards, analyses, scopes, snippets, connections, MotionPilot tables and tool settings come from the same place. Changes made in one program appear in the other.
+- **Commissioning Report open twice** (Visual Studio and Companion, or a colleague on the network drive): entries are merged instead of overwritten.
+- **App: several watch table variables at once.** Long-press selects, swipe left offers *Scope* and *Delete* for one row; variables can be added to a scope.
+- **App: prepared values in scopes**, written with the lightning button like in MiniScope.
+- **App: EtherCAT state of every box and terminal** (OP, INIT, PREOP, SAFEOP) with CRC and link-lost counters.
+- **App: frosted glass look** in light and dark: soft background, translucent cards with a light edge and shadow, blurred toolbar, menu and dialogs.
+- **App: new start screen** with a smooth transition into the app; round, animated buttons in the swipe menu of watch table variables.
+- App: the acknowledge button of the MotionPilot now blinks as a whole on a fault or while a message can be acknowledged.
+- App: the Performance-Analysis overview shows the funnel chart, collapsible like the other sections.
+- **App: declaration above the code** in a resizable split view; text or table is chosen with an icon button and remembered, prepared values show in both.
+- **App: performance overview** in one line per sequence with column header; sequence details list the cycle triggers. The side menu is more transparent.
+- **App: floating dashboard** without header: move it with the round grip at the bottom left; drop it on one of the circles that appear to close or minimize it.
+- **App:** swiping a watch table row now moves the row aside instead of covering it; the scope timeline can be resized with two fingers and no longer triggers the back gesture; the floating dashboard can be made much smaller.
+- **App: scope** with two cursors, a timeline to move the visible range (also back through a running scope), a value table (C1, C2, delta, min, max, average) and the trigger settings of QuickScope scopes.
+- Performance analysis (PC and app): the status line about offline/connected state is gone, only errors remain.
+- **App: license page.** Shows the license of the Companion like on the PC and activates a key pasted on the phone; locked tools link to it.
+- **App: one lightning button for all tools**, always next to the menu, with the number of prepared values as a badge.
+- **Animated preview while loading**: MotionPilot, the technology object configuration, TIA Hardware and EtherCAT Diagnostics show soft placeholders in the shape of the coming content instead of an empty window. TIA blocks open a preview tab at once in Companion; closing it cancels opening. The app shows the same previews on its pages. They also stand in, without animation, whenever there is no data yet (before a manual read or a PROFINET scan, not connected), and in the app they replace outdated values while the connection is lost.
+
+### Security
+- **Connections, tool settings, CodeSnippets, the TIA cache and the TCP/IP chat history are encrypted** for your Windows user. Existing files are taken over.
+- **OPC UA: user name and password only over a protected connection.** With *Encrypted (recommended)* the password was sent in plain text if the server offered nothing but an unencrypted endpoint. PLC# now stops with a hint instead; anonymous connections and the deliberately chosen unencrypted mode work as before.
+- **Signed updates**: the setup only downloads a release whose file list carries a valid signature of PLC#. The full setup package works without internet as before.
+- **Removing PLC# without keeping the data deletes everything**, including exported TIA blocks, the write journal, crash reports and temporary project copies. Blocks that were changed in PLC# but not imported into TIA yet are listed first. Only the license stays.
+- AI chats and the results stored for the AI are encrypted for your Windows user. Existing chats are taken over.
+- Temporary copies of projects are deleted after 7 days.
+- QuickDashboard: the web page element only opens `http` and `https` addresses. If the AI chat creates a dashboard with a web page or VNC element, PLC# shows the address and asks first.
+- AI chat and MCP server: actions that change something always ask first; incomplete requests end after 15 seconds. Archives and QuickScope files are only unpacked up to a limit.
+
+### Changed
+- **Declarations: arrays expand**, also those of simple types and with constants as bounds. Blocks from libraries such as `MC_Power` expand as soon as the tool has been online once. In the app, structures, instances and arrays also open without a connection to the PLC.
+- **App: jog slider in steps of 5 %** of the chosen velocity, so that a trembling finger no longer restarts the movement all the time.
+- QuickSearch and the project symbols read a project with about half the memory and share files that were already read, which helps large projects in the 32-bit XAE Shell.
+- Settings, tables, dashboards, checklists and blocks saved in the editor are written in one step: a crash while saving leaves the previous file intact.
+- Online tools with the same interval on the same PLC now read together even if they were opened at different times, so that shared variables are no longer read twice.
+
+### Fixed
+- Input fields no longer cut off the lower part of letters such as g and p; typed text starts where the hint stands.
+- Saving shared data no longer fails while Visual Studio or the Companion is reading the same file.
+- QuickDashboard: the web page element did not load in the 64-bit Companion because a 32-bit component was shipped. The Companion is now a pure 64-bit application.
+- PLC# Remote: connecting over Bluetooth failed with *Connection lost* because the 64-bit Companion could not register its Bluetooth service.
+- OPC UA: the connection to a server that no longer answers is now closed instead of staying open.
+- MotionPilot with TwinCAT: a write that waits for its answer no longer blocks the heartbeat of the control panel, which could trigger the watchdog.
+- App: opened structures and instances in the declaration table can be closed again; global lists with `{attribute 'Tc2GvlVarNames'}` show their structures and values.
+- App: the lightning button in the code view blinks while prepared values are waiting.
+
+### Removed
+- **TIA Portal add-in**: no longer part of PLC# for now. The setup removes an installed add-in; the tools for TIA Portal in the Companion are unchanged.
+- Separate downloads (VSIX, XAE Shell package, portable Companion): the setup contains everything and is the only file of a release.
+
+## [1.3.0] - 2026-12-24
+
+### Added
+- **Remote control by phone (preview)**: the new Android app *PLC# Remote* operates PLC# Companion directly at the machine: watch tables, dashboards, live scopes and recordings, project tree and code with online values right behind each variable, and the control panel of MotionPilot. The phone is paired once with a QR code and connects over Wi-Fi or Bluetooth, always encrypted. The app never talks to the PLC itself; connections, projects and license stay on the PC. The new page *PLC# Remote-Control* in Companion is off by default, and writing values and moving axes are separate permissions.
+- **Watch tables and scopes managed from the phone**: create, rename and delete watch tables and scopes, add and remove variables, and start or stop a QuickScope recording.
+- **App: calmer online values in the code view**: a grey or green dot for BOOL values, a small rounded badge for everything else.
+- **App: declaration as a table** for Siemens and Beckhoff with name, type, start value, actual value and a prepared value; structures and instances expand (TwinCAT). Long-press a variable in the code to prepare a value; the lightning button writes all prepared values after confirmation.
+- **Commissioning Report on the phone**: tick items, add remarks and notes while walking around the machine. Phone and Companion always show the same machine file; entries made out of range are delivered later with the time of the check.
+- **Projects, QuickSearch and step chains on the phone**: open recent TwinCAT and TIA projects, connect to running TIA instances, search the whole project and open the block at the line; step chains show the active step and the times.
+- **Bottom bar of the app as a pill**: round buttons of the open tool, its search, filter or message field and the menu in one floating bar; hold a button to see its name.
+- **Performance Analysis and TCP/IP Chat on the phone**: bottleneck, cycles and steps of a measurement, and chats with scanners, printers and other devices through the connection of the PC.
+- **TIA Hardware and EtherCAT Diagnostics on the phone**: devices, reachability, states and CRC counters as a list or a zoomable network graphic, and blinking LEDs to find a device in the cabinet.
+- **Diagnostics Reader on the phone**: diagnostic buffer and pending messages of S7-1500 and TwinCAT with search, new entries since the last read and the full text; entries can be added to the Commissioning Report.
+- **App: floating dashboard** as a movable widget over the other pages of the app (no extra Android permission), a lock with fingerprint, face or PIN for opening the app and before writing, and German or English independent of the phone.
+- **Remote control: permissions per tool**: every tool can be removed from the app or set to view only. The app shows a warning each time a tool that may write is opened.
+- **Moving axes from the phone only with two keys**: the axis moves while a second key (volume-down or a touch field) and then the movement button are held, and stops when either is released or the axis page is left, the signal stays away for 300 ms, the connection is lost or the app leaves the foreground. The speed is limited in Companion (10 % by default), and endless movement is blocked.
+- **Action history in every tool**: Ctrl+Z and Ctrl+Y undo and redo what you entered in the active window, for example values of the MotionPilot control panel, rows in watch tables, snippets and folders, dashboards, IO links, declarations and code. A small popup in the title bar of the Companion and a dockable window (also in Visual Studio/XAE) list the actions with a short description; a click goes back or forward to that point. PLC values are never written.
+- **Menu *Edit* in the Companion**: Save, Save All, Undo, Redo and Open Action History.
+- **MotionPilot for TwinCAT**: NC axes of TwinCAT 3 over ADS, next to the Siemens technology objects. *Find axes* lists the axes of the NC; status, configuration, scopes and all values work as for Siemens. The control panel moves the axis through an instance of the included `FB_PlcSharp_MotionPilot` for TwinCAT (save the files or add them to a PLC project): jog, endless, step, absolute, relative, sequence and homing. The axis FB of both vendors can also be saved or added to a project from the project tree (right-click *MotionPilot* → *Axis FB*).
+- **MotionPilot: modulo axes**: modulo axes are marked, the actual position is shown as modulo value (the absolute one below), and for absolute moves and sequences you choose the direction (shortest way, positive, negative). Also in the app. With a fixed direction, a target window (default 1) avoids an almost full turn when the axis is just past the target. Targets from one modulo length up drive additional full turns (361 at 360 means position 1 and one more turn). The axis block has a new version 8: import it again.
+- **MotionPilot: all error numbers in plain text**: technology alarms with their reaction (Siemens), error IDs of the motion control blocks and NC error codes (TwinCAT). The tooltip shows causes and remedies from the installed TIA help or TwinCAT. The status section always shows the error number of the axis, 0 meaning no error.
+- **Sample times of 1, 2, 5 and 10 ms with TwinCAT (ADS)** in MiniScope, QuickScope, MotionPilot, Performance Analysis and in recordings of the AI assistant, selectable from a list. The values carry the timestamp of the PLC. With OPC UA the times that are not possible are greyed out.
+- **LineId Cleaner: set up for Git**: *Normalize project files* sorts the process images in `.tsproj` and `.xti` that TwinCAT writes in changing order, *Create .gitignore* adds the generated folders, and *Clean before every commit* sets up a pre-commit hook that cleans the staged files. Rules for the whole team in `.plcsharp\gitclean.json`; command line `PlcSharp.Companion.exe --gitclean` for build servers, without a license.
+- **EtherCAT Diagnostics: ports and connections** as in TIA Hardware: the ports of every device are small circles at the top right of its card, a click highlights a connection, and the tooltip names both ends. Online, the lines to devices that cannot be reached turn red. Lines no longer cross cards or each other, even in large projects.
+- **Alternating row colours in all tables**, for example TIA Hardware, EtherCAT Diagnostics, WatchTable and *All values* in MotionPilot.
+- **IO Resolver: actual values in the link tree**: *Online* now also works in the *Link* view. Every terminal shows its channels as small lamps or numbers, expanded channels show their value, even if no variable has been declared for the channel yet.
+
+### Changed
+- **Companion settings redesigned**: one page per category, a short explanation for every setting, switches instead of check boxes, and a search (Ctrl+F) across all settings that highlights the matching text. The permissions for the phone and the hotkeys are now there as well, and every change is saved at once.
+- **Global variables without the leading dot**: with `{attribute 'Tc2GvlVarNames'}` a variable is called `.name` in the PLC; every tool now also finds it when you enter just `name`.
+- **QuickDashboard variable fields**: the suggestions show every variable that contains the typed text, not only those that start with it.
+- **MotionPilot: steady actual values**: tiles and *All values* reserve space for the minus sign, so the digits no longer jump when a value fluctuates around zero.
+- **App: code view** zooms with two fingers, and a long press on a variable adds it to a MiniScope or a watch table.
+- **App: dashboards look like in the Companion**: same positions, shapes, colors and pictograms instead of tiles; elements that write to the PLC carry a small bolt at the top right.
+- **Time values without a unit**: `100` is read as 100 ms and `1.0` or `30.5` as seconds wherever a TIME or LTIME value is written, also to Siemens controllers over OPC UA.
+- **Menus by category**: the tools are grouped into submenus (TwinCAT, TIA Portal, Code, Monitoring and Control, Commissioning, General), in the *Tools* menu of the Companion as well as under *Extensions → PLC#* in Visual Studio and *Tools → PLC#* in the XAE Shell. Settings, License, Feedback and the tool guides stay directly in the menu.
+
+### Fixed
+- **Large TwinCAT projects**: types, comments and structures of many watched variables are resolved much faster (about 600 ms before, now a few milliseconds for 200 variables and 60,000 symbols).
+- **Variables declared behind a pragma** on the same line (e.g. `{attribute 'OPC.UA.DA' := '1'} psp_width : LREAL;`) are known again: they get online values in the code, completion and tooltips.
+- **Tools of one vendor only**: with only Siemens selected, some TwinCAT tools such as MiniScope and the Library Inventory stayed visible in the menu of Visual Studio.
+- **EtherCAT Diagnostics: E-bus current** is shown again. The column stayed empty because the value was looked up at the wrong place in the device descriptions (ESI) of TwinCAT.
+- **EtherCAT Diagnostics: Blink LEDs** switches off when going offline, and a quick restart no longer leaves the device in INIT.
+- **Sample times are kept exactly**: cyclic reading no longer drifts (20 ms were 31 ms in practice, 50 ms were 62 ms), and values of fast recordings keep the spacing of the PLC when the clocks of PC and PLC drift apart.
+- **Code Compare: project ↔ controller** works with TwinCAT build 4026, where the PLC sources are stored in a separate archive next to `CurrentConfig.tszip`.
+- **Diagnostics Reader**: the event log of the TwinCAT EventLogger could not be read because the 32-bit library was shipped with the 64-bit Companion.
+- **Code editor online (TwinCAT)**: values are shown for blocks whose instances are declared in a GVL with `{attribute 'Tc2GvlVarNames'}`; instances from files excluded from the build are no longer offered, and library instances no longer show an error in the side panel.
+- **Writing values (TwinCAT)**: enumerations, alias types, `BIT` members, `DATE`, `DATE_AND_TIME` and `TIME_OF_DAY` can be written in all tools, including the persistent snapshot.
+- **WatchTable**: correct addresses for inputs and outputs (for example `%QX135.4`), and type, comment and address for array elements. Expandable rows no longer keep an error mark, and times can be entered as displayed (`60000 ms`, `0,5 s`).
+- **OPC UA connections**: errors while connecting (server not reachable, certificate rejected or expired, user required, no free session, no unencrypted endpoint) are shown in plain text with the remedy instead of the English text of the library.
+- **IO Resolver and IO Check**: linked global variables are read online in projects with `{attribute 'Tc2GvlVarNames'}` (`.name`); before, most channels stayed empty.
+- **QuickScope**: the hint of the previous input disappears with the next one.
+- **QuickDashboard, Performance Analysis and MiniScope**: global variables with a leading dot (`.name`) are accepted in expressions and as text.
+- **Library Inventory**: finds the library repository of TwinCAT build 4026.
+- **Route Doctor**: no false finding for the own computer; routes of TwinCAT build 4026 are read.
+- **Declaration editor**: setting a comment no longer cuts into a block comment above the group.
+- **Cross references, check project**: files excluded from the build are no longer reported. Flags (`AT %M`) that share their memory with another variable in use, for example message bits under a word array, are no longer reported as unused; the filter line shows how many were skipped.
+- **Project Explorer in Companion (TwinCAT)**: files in folders with special characters (for example `Function's`) can be opened.
+
 ## [1.2.1] - 2026-12-23
 
 ### Fixed

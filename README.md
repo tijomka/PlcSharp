@@ -9,7 +9,6 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tijomka/PlcSharp?label=release&color=56748F)](https://github.com/tijomka/PlcSharp/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/tijomka/PlcSharp/total?color=56748F)](https://github.com/tijomka/PlcSharp/releases)
-[![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/tijomka.PlcSharp?label=VS%20Marketplace&color=56748F)](https://marketplace.visualstudio.com/items?itemName=tijomka.PlcSharp)
 [![License: EULA](https://img.shields.io/badge/license-EULA-788C9F)](EULA.en.md)
 
 `TIA Portal + TwinCAT 3` · `All tools offline` · `Native and fast`
@@ -43,16 +42,17 @@ Every name links to a short guide.
 
 | Tool | What it does | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
+| [**Action History**](docs/tools/ActionHistory.md) | Undo and redo what you entered in any tool window, step by step – with Ctrl+Z, Ctrl+Y or a click in the list. PLC values are never written. | ✔ | ✔ | ✔ | ✔ | Free* |
 | [**Case-Of Refresh**](docs/tools/CaseOfRefresh.md) | Renumber a CASE step chain with one hotkey – every jump follows automatically. | ✔ | ✔ | ✔ | ✔ | Basic* |
-| [**Code Compare**](docs/tools/CodeCompare.md) | Detailed comparison of complete projects with a clear view of the differences. | ✔ |  |  | ✔ | Pro |
+| [**Code Compare**](docs/tools/CodeCompare.md) | Detailed comparison of complete projects with a clear view of the differences. | ✔ |  | ✔ | ✔ | Pro |
 | [**CodeSnippets**](docs/tools/CodeSnippets.md) | Your own library of reusable code blocks for SCL (ST), FBD and LAD – insert by drag and drop, copy or hotkey. | ✔ | ✔ | ✔ | ✔ | Basic* |
-| [**Create documentation**](docs/tools/BlockDoc.md) | Generate a readable documentation of blocks from the code: interface tables, regions, step chains and calls, as Markdown or HTML. | ✔ | ✔ |  | ✔ | Pro |
+| [**Create documentation**](docs/tools/BlockDoc.md) | Generate a readable documentation of blocks from the code: interface tables, regions, step chains and calls, as Markdown or HTML. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**Cross references**](docs/tools/CrossReference.md) | See where a variable is declared, read, written or called – in the Companion even without XAE. | ✔ |  |  | ✔ | Pro* |
 | [**Declarations**](docs/tools/DeclarationEditor.md) | Edit the variables of a POU, GVL or DUT as a clear table instead of scrolling through text. | ✔ |  | ✔ | ✔ | Pro |
 | [**Library Inventory**](docs/tools/LibraryInventory.md) | Which libraries the TwinCAT PLC projects use in which version – compared across projects and with the local repository. | ✔ |  | ✔ | ✔ | Pro |
 | [**LineId Cleaner**](docs/tools/LineIdCleaner.md) | Removes the LineIds blocks TwinCAT writes on every build, so Git diffs show only real changes. | ✔ |  | ✔ | ✔ | Pro |
-| [**POU Editor**](docs/tools/PouEditor.md) | Fast editor for programming and monitoring – in the Companion even without an engineering environment (TIA Portal, TwinCAT XAE, Visual Studio). | ✔ | ✔ |  | ✔ | Pro |
-| [**QuickCommand**](docs/tools/TextTransform.md) | Hotkeys in the TIA Portal SCL editor, VS and XAE: renumber step chains, store snippets, open MiniScope, format code. |  | ✔ |  | ✔ | Basic |
+| [**POU Editor**](docs/tools/PouEditor.md) | Fast editor for programming and monitoring – in the Companion even without an engineering environment (TIA Portal, TwinCAT XAE, Visual Studio). | ✔ | ✔ | ✔ | ✔ | Pro |
+| [**QuickCommand**](docs/tools/TextTransform.md) | Hotkeys in the TIA Portal SCL editor, VS and XAE: renumber step chains, store snippets, open MiniScope, format code. |  | ✔ | ✔ | ✔ | Basic |
 | [**QuickSearch**](docs/tools/QuickSearch.md) | Find any text in a TwinCAT or TIA project while you type and jump straight to the line. | ✔ |  | ✔ | ✔ | Pro |
 | [**RegionExplorer**](docs/tools/RegionExplorer.md) | Outline of the open POU with custom regions and step chains – one click jumps to the line. For any POU and language: ST, C#, XML … | ✔ | ✔ | ✔ | ✔ | Basic* |
 | [**Solution Explorer**](docs/tools/ProjectExplorer.md) | Projects, axes, TCP/IP connections and watch tables in one tree – a double-click opens what you need. | ✔ | ✔ |  | ✔ | Free* |
@@ -64,13 +64,15 @@ Every name links to a short guide.
 | Tool | What it does | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
 | [**AI Chat**](docs/tools/AiChat.md) | Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code simply via the MCP server. | ✔ | ✔ | ✔ | ✔ | Free* |
-| [**Commissioning Report**](docs/tools/CommissioningReport.md) | Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click. | ✔ | ✔ |  | ✔ | Ultimate |
+| [**Commissioning Report**](docs/tools/CommissioningReport.md) | Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**IO Resolver**](docs/tools/IoResolver.md) | Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links. Link variables easily, also by byte address. | ✔ |  | ✔ | ✔ | Pro |
-| [**Machine Backup**](docs/tools/MachineBackup.md) | Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed. | ✔ |  |  | ✔ | Ultimate |
-| [**MotionPilot**](docs/tools/MotionPilot.md) | Commission and analyse Siemens technology objects over OPC UA: status, online configuration, three scopes with computed values and a control panel via the axis FB. |  | ✔ |  | ✔ | Ultimate |
+| [**Machine Backup**](docs/tools/MachineBackup.md) | Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed. | ✔ |  | ✔ | ✔ | Ultimate |
+| [**MotionPilot**](docs/tools/MotionPilot.md) | Commission and analyse axes, Siemens technology objects over OPC UA and TwinCAT NC axes over ADS: status, online configuration, three scopes with computed values and a control panel via the axis FB. | ✔ | ✔ | ✔ | ✔ | Ultimate |
+| [**PLC# Remote-Control**](docs/tools/RemoteControl.md) | Operates PLC# Companion from an Android smartphone: values, dashboards, scope, code and axes right at the machine. | ✔ | ✔ | ✔ | ✔ | Basic |
 | [**QuickDashboard**](docs/tools/QuickDashboard.md) | Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online. | ✔ | ✔ | ✔ | ✔ | Ultimate* |
 | [**QuickSnapshot**](docs/tools/QuickSnapshot.md) | Save persistent values or selected data blocks of a PLC as CSV – and restore them, compared against the actual values. | ✔ | ✔ | ✔ | ✔ | Ultimate |
-| [**TCP/IP Chat**](docs/tools/TcpChat.md) | Test scanners, printers and other devices over TCP or UDP – send messages and see the answers like in a chat. Free with one connection. | ✔ | ✔ |  | ✔ | Free* |
+| [**TCP/IP Chat**](docs/tools/TcpChat.md) | Test scanners, printers and other devices over TCP or UDP – send messages and see the answers like in a chat. Free with one connection. | ✔ | ✔ | ✔ | ✔ | Free* |
+| [**Text Lists**](docs/tools/TextLists.md) | Maintain texts for numbers once and use them in several tools, for example for error numbers in the Messenger. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**TIA Hardware**](docs/tools/TiaHardware.md) | All devices and modules of a TIA project as table and topology. Instant PROFINET scan even of large networks – with LED blinking, changing PROFINET name and IP address and direct import into TIA Portal. |  | ✔ | ✔ | ✔ | Free* |
 | [**WatchTable**](docs/tools/WatchTable.md) | Watch table with actual value, min/max, folders, comments and prepared values – for TwinCAT and TIA. | ✔ | ✔ | ✔ | ✔ | Basic |
 | [**Write Journal**](docs/tools/WriteJournal.md) | Every value PLC# writes to a PLC – with time, tool, old and new value; the old value can be restored with one click. | ✔ | ✔ | ✔ | ✔ | Basic* |
@@ -79,14 +81,15 @@ Every name links to a short guide.
 
 | Tool | What it does | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
-| [**ADS Route Doctor**](docs/tools/RouteDoctor.md) | Finds out why an ADS connection fails and tells you the fix in plain words. | ✔ |  |  | ✔ | Basic |
-| [**Diagnostics Reader**](docs/tools/DiagnosticsReader.md) | Read the S7 diagnostic buffer and alarms and the TwinCAT event log and alarms – without TIA Portal or XAE. | ✔ | ✔ |  | ✔ | Pro |
+| [**ADS Route Doctor**](docs/tools/RouteDoctor.md) | Finds out why an ADS connection fails and tells you the fix in plain words. | ✔ |  | ✔ | ✔ | Basic |
+| [**Diagnostics Reader**](docs/tools/DiagnosticsReader.md) | Read the S7 diagnostic buffer and alarms and the TwinCAT event log and alarms – without TIA Portal or XAE. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**EtherCAT Diagnostics**](docs/tools/EtherCatDiagnostics.md) | Draws the EtherCAT line with live state, CRC errors and sporadic link-lost counters per port – the faulty cable or device is found in seconds. | ✔ |  | ✔ | ✔ | Ultimate |
 | [**MiniScope**](docs/tools/MiniScope.md) | Drag any variables into a small always-on-top window and watch them live – no scope project needed. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**Performance Analysis**](docs/tools/PerformanceAnalysis.md) | Measure many step chains in parallel: step times, cycle time, cycles per minute and the bottleneck of the machine in a funnel chart. | ✔ | ✔ | ✔ | ✔ | Ultimate |
-| [**QuickScope**](docs/tools/QuickScope.md) | High-performance scope for PLC signals over ADS or OPC UA: record by drag and drop, analyse with triggers, cursors and calculated values. | ✔ | ✔ |  | ✔ | Ultimate |
+| [**PLC# Messenger**](docs/tools/Messenger.md) | Tells you as soon as something happens in the PLC – as a Windows notification, a pop-up or on your smartphone, even with a locked screen. | ✔ | ✔ | ✔ | ✔ | Pro* |
+| [**QuickScope**](docs/tools/QuickScope.md) | High-performance scope for PLC signals over ADS or OPC UA: record by drag and drop, analyse with triggers, cursors and calculated values. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**StepChain Diagnostics**](docs/tools/StepChainViewer.md) | Shows every step chain as a tree with jumps and conditions, flags dead steps and follows the active step online with timing. | ✔ | ✔ | ✔ | ✔ | Pro |
-| [**Target Inspector**](docs/tools/TargetInspector.md) | Read TwinCAT version, state, boot project and library versions of a controller – without the engineering project. | ✔ |  |  | ✔ | Pro |
+| [**Target Inspector**](docs/tools/TargetInspector.md) | Read TwinCAT version, state, boot project and library versions of a controller – without the engineering project. | ✔ |  | ✔ | ✔ | Pro |
 
 <sub>* More features in a higher edition – see the tool page. VS / XAE: Visual Studio 2022/2026 and TwinCAT XAE Shell.</sub>
 <!-- tools:end -->
@@ -107,16 +110,7 @@ Missing a tool? Ideas and plans live in [Discussions → Ideas](https://github.c
 
 The setup is not yet code-signed. If Windows SmartScreen appears, choose *More info* → *Run anyway*.
 
-**Other ways to install**
-
-| | For | Note |
-|---|---|---|
-| [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=tijomka.PlcSharp) | Visual Studio 2022/2026 | *Extensions → Manage Extensions*, search for "PLC#". Updates through Visual Studio. |
-| `PlcSharp.vsix` | Visual Studio | Double-click to install. |
-| `PlcSharp.XaeShell-X.Y.Z.zip` | TwinCAT XAE Shell | Install script for locked-down machines. |
-| `PlcSharp.Companion-X.Y.Z.zip` | Companion | Portable, no installation. |
-
-All files are attached to every release. The setup contains everything and installs offline.
+The setup contains everything (Visual Studio, XAE Shell and Companion) and installs offline.
 
 **Requirements:** Windows 10/11 (64-bit) with .NET Framework 4.7.2 or later. TIA tools: TIA Portal V20 with Openness. Extension: Visual Studio 2022/2026 (Community, Professional or Enterprise) or TwinCAT 3 XAE Shell (64-bit).
 

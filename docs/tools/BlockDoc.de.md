@@ -12,7 +12,6 @@ Erstellt eine Dokumentation von Bausteinen und Datentypen direkt aus dem Code �
 1. **Bausteine wählen:**
    - Visual Studio/XAE: Bei geöffnetem TwinCAT-Baustein dokumentiert *PLC# → Code → Doku erstellen* ihn sofort.
    - Companion, Projektmappen-Explorer: *Doku erstellen* im Kontextmenü einer TwinCAT-Datei oder eines Ordners bzw. eines TIA-Bausteins oder -Ordners (TIA-Projekt verbunden). Ordner werden rekursiv gelesen.
-   - TIA Portal: mit dem PLC#-Add-in *PLC#* → *Doku erstellen* im Kontextmenü von Bausteinen oder Gruppen.
    - Im Tool: *Dateien öffnen…* liest `.TcPOU`-, `.TcDUT`-, `.TcGVL`-, `.scl`-, `.db`- und `.udt`-Dateien.
 2. **Vorschau:** Die Doku erscheint als Vorschau. Große Gruppen werden im Hintergrund mit Fortschrittsbalken gelesen; *Abbrechen* beendet das Lesen.
 3. **Inhalt:** *Inhalt* wählt die Bereiche der Schnittstelle (Eingänge, Ausgänge, Durchgänge, Statisch, Konstanten, Temp), Regionen, Schrittketten, ein Mermaid-Diagramm der Schrittketten, Aufrufe und die Sprache der Überschriften (Englisch oder Deutsch). Die Vorschau folgt sofort.

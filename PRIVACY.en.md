@@ -1,6 +1,6 @@
 # Privacy policy for PLC#
 
-As of 24 December 2026. The [German version](PRIVACY.md) prevails in case of differences.
+As of 26 December 2026. The [German version](PRIVACY.md) prevails in case of differences.
 
 ## 1. Controller
 
@@ -69,9 +69,9 @@ You or your company are responsible for this information. We have no access to i
 
 Feedback and contact only open your browser (GitHub Issues/Discussions) or your e-mail program when you click them. You decide what you send. We use e-mails only to answer your request (Art. 6(1)(b) or (f) GDPR) and delete them once they are no longer needed and no retention obligation applies.
 
-## 12. GitHub repository and Visual Studio Marketplace
+## 12. GitHub repository
 
-The project page and downloads are hosted on GitHub, the extension is also listed on the Visual Studio Marketplace (Microsoft). When you visit these pages, GitHub or Microsoft process data under their own responsibility and privacy policies. We do not use any trackers there.
+The project page and downloads are hosted on GitHub. When you visit these pages, GitHub processes data under its own responsibility and privacy policy. We do not use any trackers there.
 
 ## 13. Transfers to third countries
 

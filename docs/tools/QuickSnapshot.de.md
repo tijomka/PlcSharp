@@ -27,7 +27,6 @@ Sichert die persistenten Werte einer Steuerung (Siemens, Beckhoff) als CSV-Datei
 - **Projekt:** TIA-Projekt, Steuerung und OPC-UA-Verbindung zur CPU (*SPS-Verbindungen*) wählen. Ist das Projekt nicht verbunden, bietet PLC# die Verbindung über Openness an.
 - **Datenbausteine:** Die Liste links zeigt alle DBs in ihren Ordnern; gelesen werden nur die angehakten.
 - **Ohne TIA Portal:** Liegen alle gewählten DBs im Cache der letzten Verbindung, werden die Werte allein über OPC UA gelesen. Bei *Alle Werte* werden fehlende DBs über OPC UA durchsucht.
-- **Aus dem TIA Portal:** Mit dem PLC#-Add-in öffnet *DB-Werte sichern* im Kontextmenü von DBs oder Ordnern den QuickSnapshot mit genau diesen DBs.
 - **Voraussetzungen:** OPC-UA-Server der CPU aktiv; Elemente müssen „Erreichbar aus HMI/OPC UA“ sein (andere werden übersprungen und gezählt). Remanente Merker sind noch nicht enthalten.
 - Siemens-Dateien lassen sich nur mit TIA-Projekten vergleichen, TwinCAT-Dateien nur mit TwinCAT-Projekten.
 

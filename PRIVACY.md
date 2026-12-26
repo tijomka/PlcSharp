@@ -1,6 +1,6 @@
 # Datenschutzerklärung für PLC#
 
-Stand 24.12.2026
+Stand 26.12.2026
 
 ## 1. Verantwortlicher
 
@@ -69,9 +69,9 @@ Für diese Angaben bist du bzw. dein Unternehmen verantwortlich. Wir haben keine
 
 Feedback und Kontakt öffnen nur auf deinen Klick deinen Browser (GitHub Issues/Discussions) oder dein E-Mail-Programm. Was du dort absendest, bestimmst du selbst. E-Mails an uns verwenden wir nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und löschen sie, wenn sie dafür nicht mehr gebraucht werden und keine Aufbewahrungspflicht besteht.
 
-## 12. GitHub-Repository und Visual Studio Marketplace
+## 12. GitHub-Repository
 
-Die Projektseite und die Downloads liegen bei GitHub, die Erweiterung zusätzlich im Visual Studio Marketplace (Microsoft). Beim Aufruf dieser Seiten verarbeiten GitHub bzw. Microsoft Daten in eigener Verantwortung nach ihren Datenschutzerklärungen. Wir selbst setzen dort keine Tracker ein.
+Die Projektseite und die Downloads liegen bei GitHub. Beim Aufruf dieser Seiten verarbeitet GitHub Daten in eigener Verantwortung nach der eigenen Datenschutzerklärung. Wir selbst setzen dort keine Tracker ein.
 
 ## 13. Übermittlung in Drittländer
 

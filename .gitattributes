@@ -1,0 +1,4 @@
+# "Source code (zip/tar.gz)" of a release and "Download ZIP" contain only the license agreement; PLC# itself is the setup in the release.
+* export-ignore
+/EULA.md -export-ignore
+/EULA.en.md -export-ignore
