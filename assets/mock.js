@@ -1242,6 +1242,78 @@
   V.ProjectExplorer = [{ shots: true, from: 1, to: 4, ms: [3000, 3600, 3600, 4000], fade: 0.35, cur: [[11.8, 64.9, 'click', 0.5], [10.1, 71.1, 'click', 0.6], [9.8, 80.5, 'click', 0.6]], en: 'MotionPilot, TCP/IP Chat, watch tables', de: 'MotionPilot, TCP/IP-Chat, Beobachtungstabellen', d: { bare: true } },
     { shots: true, from: 4, to: 5, ms: [2200, 4600], fade: 0.3, cur: [[15.4, 13.3, 'click', 0.3]], en: 'One filter for all branches', de: 'Ein Filter für alle Zweige' },
     { shots: true, from: 6, to: 6, ms: 5000, cur: [[10.1, 71.1, 'hover', 0.1]], en: 'Commands by right-click', de: 'Befehle per Rechtsklick' }];
+  // PLC# Messenger (Nutzer 2026-12-26: keine Konfigurationsansicht): drei Meldungen aktivieren, dann kommen sie über
+  // SPS-Variablen am PC (unten rechts) und auf dem gesperrten Smartphone an
+  var MSG = [
+    { name: DE ? 'Öltemperatur zu hoch' : 'Oil temperature too high', expr: '{GVL.fOilTemp} > 80', v: 'GVL.fOilTemp', from: '74.1', to: '82.4', text: DE ? 'Öltemperatur 82,4 °C an Presse 1' : 'Oil temperature 82.4 °C on press 1' },
+    { name: DE ? 'Magazin leer' : 'Magazine empty', expr: 'NOT {GVL.bPartPresent}', v: 'GVL.bPartPresent', from: 'TRUE', to: 'FALSE', text: DE ? 'Magazin 2 ist leer – bitte nachfüllen' : 'Magazine 2 is empty – please refill' },
+    { name: DE ? 'Schrittkette steht' : 'Step chain stopped', expr: '{MAIN.tStep.Q}', v: 'MAIN.tStep.Q', from: 'FALSE', to: 'TRUE', text: DE ? 'Station 3 wartet in Schritt 30' : 'Station 3 is waiting in step 30' }
+  ];
+  var MSG_STATUS = '<span>' + (DE ? 'Meldungen aus SPS-Variablen · TwinCAT und TIA Portal' : 'Messages from PLC variables · TwinCAT and TIA Portal') + '</span>';
+  function msgVars() {
+    return '<div class="msg-vars"><b>' + ic('Icon.Cpu') + (DE ? 'SPS' : 'PLC') + '</b>' + MSG.map(function (m, i) { return '<div class="msg-var" data-v="' + i + '"><span>' + m.v + '</span><i>' + m.from + '</i></div>'; }).join('') + '</div>';
+  }
+  function msgNote(m, i) {
+    return '<div class="msg-note" data-n="' + i + '"><div class="h">' + ic('Icon.Message') + '<span>PLC# Messenger</span><em>' + (DE ? 'jetzt' : 'now') + '</em></div><b>' + esc(m.name) + '</b><p>' + esc(m.text) + '</p></div>';
+  }
+  async function msgArrive(r) {
+    await r.wait(900);
+    for (var i = 0; i < MSG.length && r.alive; i++) {
+      var row = r.q('.msg-var[data-v="' + i + '"]');
+      row.querySelector('i').textContent = MSG[i].to;
+      row.classList.add('hit');
+      await r.wait(450);
+      r.q('.msg-note[data-n="' + i + '"]').classList.add('show');
+      await r.wait(900);
+    }
+  }
+  S.MessengerSelect = {
+    d: { title: 'PLC# Messenger', icon: 'Icon.Message', host: 'Companion', tall: true, status: MSG_STATUS }, dur: 7600,
+    body: function () {
+      return '<div class="msg msg-sel"><h4>' + (DE ? 'Wann soll PLC# dich benachrichtigen?' : 'When should PLC# notify you?') + '</h4>' + MSG.map(function (m, i) {
+        return '<div class="msg-row" data-r="' + i + '"><span class="msg-check">' + ic('Icon.Check') + '</span><div><b>' + esc(m.name) + '</b><code>' + esc(m.expr) + '</code></div></div>';
+      }).join('') + '</div>';
+    },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.MessengerSelect.body();
+        await r.wait(700);
+        for (var i = 0; i < MSG.length && r.alive; i++) {
+          var row = r.q('.msg-row[data-r="' + i + '"]'), box = row.querySelector('.msg-check');
+          await r.moveTo(box, box.offsetWidth / 2);
+          await r.click();
+          row.classList.add('on');
+          await r.wait(350);
+        }
+        await r.wait(2600);
+      }
+    }
+  };
+  S.MessengerPc = {
+    d: { title: DE ? 'Dein PC – Windows' : 'Your PC – Windows', icon: 'Icon.AppWindow', host: DE ? 'Desktop' : 'Desktop', tall: true, status: MSG_STATUS }, dur: 8800,
+    body: function () {
+      return '<div class="msg msg-desk">' + msgVars() + '<div class="msg-toasts">' + MSG.map(msgNote).join('') + '</div><div class="msg-taskbar"><i></i><i></i><i></i><i></i><span>14:32</span></div></div>';
+    },
+    run: async function (r) {
+      while (r.alive) { r.q('.mw-body').innerHTML = S.MessengerPc.body(); await msgArrive(r); await r.wait(3000); }
+    }
+  };
+  S.MessengerPhone = {
+    d: { title: DE ? 'Dein Smartphone – PLC# Remote' : 'Your smartphone – PLC# Remote', icon: 'Icon.Devices', host: 'Android', raw: true }, dur: 9200,
+    body: function () {
+      // Derselbe Geräterahmen wie bei den Bildern der App (.mw.phone), ohne Fenster darum
+      return '<div class="msg-duo">' + msgVars() + '<div class="mw phone"><i class="ph-key"></i><i class="ph-key vol"></i><div class="mw-body msg-lock"><div class="msg-clock">14:32<small>' + (DE ? 'Gesperrt' : 'Locked') + '</small></div>' + MSG.map(msgNote).join('') + '</div></div></div>';
+    },
+    run: async function (r) {
+      while (r.alive) {
+        r.el.innerHTML = S.MessengerPhone.body();
+        await r.wait(200);
+        await msgArrive(r);
+        await r.wait(3200);
+      }
+    }
+  };
+  V.Messenger = [{ scene: 'MessengerSelect', en: 'Activate', de: 'Aktivieren' }, { scene: 'MessengerPc', en: 'On the PC', de: 'Am PC' }, { scene: 'MessengerPhone', en: 'Smartphone', de: 'Smartphone' }];
   // PLC# Remote: Bilder der echten App (tools/ProductShots/Render-AppShots.ps1, Lage der Tipps aus dessen Ausgabe) im Handyrahmen.
   // 'drag' = Finger liegt auf und folgt ohne Klick; key = von..bis Bild gehaltene zweite Taste (Leiser-Taste leuchtet am Rahmen)
   var PH = { phone: true };
@@ -1450,7 +1522,8 @@
       } else {
         if (ctl.runner) ctl.runner.alive = false;
         ctl.cur.forEach(clearTimeout); ctl.cur = [];
-        stage.innerHTML = win(view.scene.d, view.scene.body ? view.scene.body() : '');
+        var html = view.scene.body ? view.scene.body() : '';
+        stage.innerHTML = view.scene.d.raw ? html : win(view.scene.d, html);
         var runner = new Runner(stage);
         runner.visible = ctl.visible;
         ctl.runner = runner;

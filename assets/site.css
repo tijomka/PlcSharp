@@ -789,3 +789,50 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .idea-text h3 { margin: 0 0 4px; }
 .idea-text p { margin: 0; color: var(--muted); }
 .idea-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* PLC# Messenger: Meldungen aktivieren, am PC und auf dem Smartphone empfangen */
+.msg { position: relative; height: 100%; overflow: hidden; container-type: inline-size; }
+.msg-sel { padding: 22px 26px; }
+.msg-sel h4 { margin: 0 0 16px; font-size: 16px; color: #f1f1f1; }
+.msg-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; padding: 13px 16px; border-radius: 10px; border: 1px solid #383840; background: #252529; transition: border-color .3s, background .3s; }
+.msg-row b { display: block; font-size: 14px; }
+.msg-row code { display: block; font: 12px/1.6 var(--mono); color: #8fb8ec; background: none; padding: 0; border: 0; }
+.msg-row.on { border-color: #3c8ce6; background: #1f2c40; }
+.msg-check { flex: none; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; border: 2px solid #6b7385; color: transparent; transition: background .2s, border-color .2s, color .2s; }
+.msg-row.on .msg-check { background: #3c8ce6; border-color: #3c8ce6; color: #fff; animation: msgpop .35s var(--ease); }
+@keyframes msgpop { 50% { transform: scale(1.3); } }
+.msg-desk { background: radial-gradient(120% 90% at 30% 10%, #24406b, #131a2b 70%); }
+.msg-vars { position: absolute; left: 18px; top: 18px; width: 214px; padding: 10px 12px; border-radius: 10px; background: rgba(16, 19, 28, .85); border: 1px solid #384157; }
+.msg-vars > b { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 12px; color: #a6b6d0; }
+.msg-var { display: flex; justify-content: space-between; gap: 8px; margin: 0 -6px; padding: 4px 6px; border-radius: 6px; font: 11.5px/1.5 var(--mono); transition: background .3s; }
+.msg-var i { font-style: normal; color: #9fd6a3; }
+.msg-var.hit { background: rgba(232, 194, 104, .18); }
+.msg-var.hit i { color: #e8c268; font-weight: 700; }
+.msg-note { padding: 8px 12px 9px; border-radius: 10px; background: #2b2e36; border: 1px solid #444a59; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .9); opacity: 0; transform: translateX(36px); transition: opacity .35s, transform .45s var(--ease); }
+.msg-note.show { opacity: 1; transform: none; }
+.msg-note .h { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: #a9b1c3; }
+.msg-note .h em { margin-left: auto; font-style: normal; }
+.msg-note b { display: block; font-size: 12.5px; }
+.msg-note p { margin: 0; font-size: 11.5px; line-height: 1.4; color: #cfd4e0; }
+.msg-toasts { position: absolute; right: 12px; bottom: 42px; width: 270px; display: flex; flex-direction: column; gap: 8px; }
+.msg-taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 32px; display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(18, 21, 30, .92); border-top: 1px solid #333a4d; }
+.msg-taskbar i { width: 16px; height: 16px; border-radius: 4px; background: #46516b; }
+.msg-taskbar i:first-child { background: #3c8ce6; }
+.msg-taskbar span { position: absolute; right: 12px; font-size: 11.5px; color: #cfd4e0; }
+.msg-duo { position: relative; container-type: inline-size; zoom: calc(1 / var(--mz, 1)); padding: 6px 0; }
+.msg-duo .mw.phone { width: min(300px, 100% - 12px); margin: 0 auto; }
+.msg-duo .msg-vars { top: 40px; left: 0; }
+.msg-lock.mw-body { height: auto; aspect-ratio: 300 / 615; display: flex; flex-direction: column; gap: 8px; padding: 34px 9px 9px; background: radial-gradient(120% 70% at 50% 0, #2a4570, #101522 75%); }
+.msg-clock { text-align: center; font-size: 44px; font-weight: 300; line-height: 1.1; margin-bottom: 12px; }
+.msg-clock small { display: block; font-size: 12px; color: #a9b1c3; }
+.msg-lock .msg-note { transform: translateY(-16px) scale(.96); }
+.msg-lock .msg-note.show { transform: none; }
+@container (max-width: 700px) { .msg-duo .msg-vars { display: none; } }
+@container (max-width: 500px) {
+  .msg-sel { padding: 16px 14px; }
+  .msg-vars { left: 10px; top: 10px; width: 184px; padding: 7px 10px; }
+  .msg-var { font-size: 10px; }
+  .msg-toasts { right: 8px; width: 238px; }
+  .msg-toasts .msg-note { padding: 4px 10px 5px; }
+  .msg-toasts .h { display: none; }
+}
