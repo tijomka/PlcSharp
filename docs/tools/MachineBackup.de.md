@@ -7,7 +7,7 @@
 
 Sichert eine TwinCAT-Steuerung mit einem Klick: Das komplette Boot-Verzeichnis (Boot-Projekt, Persistent-Daten, Konfiguration) wird per ADS gelesen und mit einer SHA-256-Prüfsumme je Datei abgelegt. Backups lassen sich vergleichen und nach Bestätigung zurückspielen.
 
-## So geht's (Companion)
+## So geht's
 
 1. **Steuerung:** AMS Net ID eintragen (leer = lokales System) und *Verbinden* – angezeigt werden Gerät, TwinCAT-Version und Zustand. Für entfernte Steuerungen muss eine ADS-Route bestehen.
 2. **Ablage wählen:** Ordner für alle Backups, z. B. auf dem Netzlaufwerk oder in einem Git-Repository.

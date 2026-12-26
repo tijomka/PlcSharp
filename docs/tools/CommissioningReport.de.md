@@ -8,7 +8,7 @@
 
 Maschinenakte für Inbetriebnahme und Abnahme (FAT/SAT): Maschinendaten, Checklisten aus Vorlagen und Notizen an einer Stelle – und daraus mit einem Klick ein PDF-Protokoll für den Kunden.
 
-## So geht's (Companion)
+## So geht's
 
 1. **Anlegen:** *Neu…* und einen Ordner für die Maschine wählen (z. B. im Projekt-Repository oder auf dem Netzlaufwerk). Dort entsteht `machine.json`. *Öffnen…* lädt eine vorhandene Akte.
 2. **Kopfdaten:** Maschine, Kunde, Seriennummer, Standort und Steuerungen links eintragen.
@@ -17,7 +17,7 @@ Maschinenakte für Inbetriebnahme und Abnahme (FAT/SAT): Maschinendaten, Checkli
 5. **Notizen:** Rechts freie Notizen mit Zeitstempel, z. B. getauschte Teile oder Absprachen.
 6. **Exportieren:** *PDF* erzeugt das Protokoll mit Kopfdaten, Checklisten, Notizen und Unterschriftenfeld. *Markdown* und *CSV* (für Excel) gibt es zusätzlich.
 
-7. **Am Handy abhaken:** In der App *PLC# Remote* dieselbe Akte öffnen und an der Anlage bestätigen, auch außer Reichweite (Seite *Fernbedienung*).
+7. **Am Smartphone abhaken:** In der App *PLC# Remote* dieselbe Akte öffnen und an der Anlage bestätigen, auch außer Reichweite (Seite *PLC# Remote-Control*).
 
 Alles wird automatisch gespeichert – oben erscheint kurz „Gespeichert“ mit Häkchen.
 

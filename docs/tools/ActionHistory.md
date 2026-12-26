@@ -18,6 +18,7 @@ Every tool window remembers what you changed in it: values of the control panel,
 
 ## What the history contains
 
+- **Messenger, Text Lists:** messages, folders, lists, rows and columns.
 - **MotionPilot:** values of the control panel, rows and values of the tables, arrangement of the scopes – one history per axis.
 - **WatchTable:** adding, deleting, moving and renaming variables, tables and folders, prepared values.
 - **CodeSnippets:** adding, deleting, moving and editing snippets and folders.

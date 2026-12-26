@@ -4,13 +4,13 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](QuickScope.de.md)
 <!-- summary: High-performance scope for PLC signals over ADS or OPC UA: record by drag and drop, analyse with triggers, cursors and calculated values. -->
-<!-- remote: View and zoom the running recording and saved recordings. -->
+<!-- remote: Start and view recordings, measure with cursors and set the trigger. -->
 
 Records and analyses PLC variables directly from the controller, without the engineering project: Beckhoff over ADS, Siemens S7-1200/1500 over OPC UA.
 
 ## How it works
 
-1. **Open:** in the Companion under *Monitoring and Control → QuickScope*. The last project is loaded.
+1. **Open:** *Monitoring and Control → QuickScope* in the Companion or in the PLC# menu of Visual Studio/XAE. The last project is loaded.
 2. **Scopes:** the left side lists the project's scopes and recordings. *+* adds a scope; the context menu duplicates, renames (`F2`) and deletes.
 3. **Settings:** per scope PLC, sample time (ms), recording length (s), visible window (s) and trigger. ADS below 20 ms uses notifications with PLC timestamps; OPC UA needs at least 50 ms, shorter times are greyed out there.
 4. **Variables:** type into the row *Add variable …* – suggestions come from the PLC; `Enter` or `Tab` adds. Or drag variables from TIA Portal, the Declaration Editor or an editor onto a chart. Up to 20 variables per scope.
@@ -47,4 +47,4 @@ For rare faults: trigger on, mode *Repeat*, set how many recordings to *Keep*, s
 
 ---
 
-> Edition: Ultimate · Environment: Beckhoff TwinCAT (ADS), Siemens TIA Portal (OPC UA), Companion
+> Edition: Ultimate · Environment: Beckhoff TwinCAT (ADS), Siemens TIA Portal (OPC UA)

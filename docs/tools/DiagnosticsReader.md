@@ -8,7 +8,7 @@
 
 Reads the diagnostic buffer and pending alarms of an S7-1500 via the Web API, or the event log and active alarms of the TwinCAT EventLogger via ADS – without TIA Portal or XAE and without the engineering project. The texts come from the controller. Read only.
 
-## How to (Companion)
+## How to
 
 1. **Controller:** Choose *local* (TwinCAT on this PC) or a saved connection – TwinCAT over ADS, S7-1500 over the Web API (create it under *PLC Connections*).
 2. **Read:** The list shows the newest entries first: time, kind (*Log* or *Pending*), severity (TwinCAT), state (incoming/outgoing, raised, acknowledged …), ID, source and text. Long text and help are in the tooltip.
@@ -22,4 +22,4 @@ Reads the diagnostic buffer and pending alarms of an S7-1500 via the Web API, or
 - **TwinCAT:** Remote controllers need an ADS route (see *ADS Route Doctor*). At most 500 entries of the event log are read.
 - Acknowledging alarms and clearing the buffer are deliberately not offered.
 
-> Edition: Pro · Environment: Siemens S7-1500 (Web API), Beckhoff TwinCAT (Companion)
+> Edition: Pro · Environment: Siemens S7-1500 (Web API), Beckhoff TwinCAT

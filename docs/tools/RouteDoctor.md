@@ -7,7 +7,7 @@
 
 Finds out why an ADS connection to a TwinCAT controller fails – step by step, with a fix in plain words. The Route Doctor only reads and changes nothing on the system.
 
-## How to (Companion)
+## How to
 
 1. **Enter the target:** IP address or computer name, optionally the AMS Net ID. Without an address it is derived from the Net ID (IP + `.1.1`).
 2. **Check:** The checks appear one after another with a green check mark, a yellow triangle or a red cross.

@@ -10,6 +10,7 @@ Generates documentation of blocks and data types directly from the code – Twin
 ## How to
 
 1. **Choose blocks:**
+   - Visual Studio/XAE: with a TwinCAT block open, *PLC# → Code → Create documentation* documents it right away.
    - Companion, solution explorer: *Create documentation* in the context menu of a TwinCAT file or folder, or of a TIA block or folder (TIA project connected). Folders are read recursively.
    - TIA Portal: with the PLC# add-in, *PLC#* → *Create documentation* in the context menu of blocks or groups.
    - In the tool: *Open files…* reads `.TcPOU`, `.TcDUT`, `.TcGVL`, `.scl`, `.db` and `.udt` files.
@@ -33,4 +34,4 @@ Generates documentation of blocks and data types directly from the code – Twin
 
 ---
 
-> Edition: Pro · Environment: Beckhoff TwinCAT, Siemens TIA Portal (Companion)
+> Edition: Pro · Environment: Beckhoff TwinCAT, Siemens TIA Portal

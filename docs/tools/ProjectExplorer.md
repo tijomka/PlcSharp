@@ -8,16 +8,17 @@
 <!-- edition: Pro | Solutions with several projects, open POUs directly -->
 <!-- remote: Open recently used solutions and connect to running TIA instances. -->
 
-The tree of the Companion for Siemens and Beckhoff. The projects are at the top: choose one once and all tools work with it. Below them are the branches **MotionPilot** (axes of the PLCs), **TCP/IP Chat** (devices on the network) and **Watch tables**. A double-click opens each entry in its own tab.
+The tree of the Companion for Siemens and Beckhoff. The projects are at the top: choose one once and all tools work with it. Below them are the branches **MotionPilot** (axes of the PLCs), **Messenger** (messages per PLC), **TCP/IP Chat** (devices on the network) and **Watch tables**. A double-click opens each entry in its own tab.
 
 ## How to (Companion)
 
 1. **Choose a project:** *Open project…* (`.sln`, `.tsproj`, `.plcproj`, TIA `.ap20` …) or *Folder…*. Alternatively click *Use* under *Running TIA instances*.
 2. **Project tree:** After *Connect*, TIA projects show hardware, blocks, data types, tag tables and technology objects. TwinCAT projects appear like in XAE: solution → TwinCAT project → PLC project → folders, POUs, DUTs, GVLs, tasks; below a POU its methods, actions and properties. A double-click opens a block in the editor (Pro).
 3. **MotionPilot:** The technology objects found over OPC UA, per connection and with their kind. A double-click opens the axis and goes online. Right-click → *Find TOs* fills the branch, even without TIA Portal.
-4. **TCP/IP Chat:** Your devices such as scanners or printers. A green dot means connected, a yellow one waits for the device. A double-click opens the chat; right-click to connect, disconnect, *Ping*, edit or add a connection.
-5. **Watch tables:** Each table has its own window and its own PLC connection. Right-click to add, import, rename, duplicate or export one.
-6. **Filter:** *Filter…* searches all branches. *X* or `Esc` clears the filter, the arrow shows the most recent ones.
+4. **Messenger:** Messages and folders per PLC connection. A double-click opens the message; right-click to create, duplicate or switch monitoring on.
+5. **TCP/IP Chat:** Your devices such as scanners or printers. A green dot means connected, a yellow one waits for the device. A double-click opens the chat; right-click to connect, disconnect, *Ping*, edit or add a connection.
+6. **Watch tables:** Each table has its own window and its own PLC connection. Right-click to add, import, rename, duplicate or export one.
+7. **Filter:** *Filter…* searches all branches. *X* or `Esc` clears the filter, the arrow shows the most recent ones.
 7. **Project menu:** open, folder, *Recent* (right-click: pin or remove from the list – nothing is deleted in the project), add project, save solution, reload and close. Solutions with several projects need Pro. The menu also shows and hides the three branches. A right-click on the free area below the tree offers the same commands as the menu bar.
 8. **Tools:** Open tools follow a project change immediately. The status bar shows the current project.
 

@@ -8,7 +8,7 @@
 
 Liest den Diagnosepuffer und die anstehenden Meldungen einer S7-1500 über die Web API bzw. das Meldungsprotokoll und die aktiven Alarme des TwinCAT-EventLoggers über ADS – ohne TIA Portal oder XAE und ohne Engineering-Projekt. Die Texte kommen von der Steuerung. Nur lesend.
 
-## So geht's (Companion)
+## So geht's
 
 1. **Steuerung:** *Lokal* (TwinCAT auf diesem PC) oder eine gespeicherte Verbindung wählen – TwinCAT über ADS, S7-1500 über die Web API (anlegen unter *SPS-Verbindungen*).
 2. **Lesen:** Die Liste zeigt die neuesten Einträge zuerst: Zeit, Art (*Verlauf* bzw. *Anstehend*), Schwere (TwinCAT), Zustand (kommend/gehend, ausgelöst, quittiert …), Kennung, Quelle und Text. Langtext und Hilfe stehen im Tooltip.
@@ -22,4 +22,4 @@ Liest den Diagnosepuffer und die anstehenden Meldungen einer S7-1500 über die W
 - **TwinCAT:** Für entfernte Steuerungen muss eine ADS-Route bestehen (siehe *ADS Route Doctor*). Gelesen werden höchstens 500 Einträge des Protokolls.
 - Quittieren und Löschen des Puffers bietet der Diagnose-Leser bewusst nicht an.
 
-> Edition: Pro · Umgebung: Siemens S7-1500 (Web API), Beckhoff TwinCAT (Companion)
+> Edition: Pro · Umgebung: Siemens S7-1500 (Web API), Beckhoff TwinCAT

@@ -7,7 +7,7 @@
 
 Liest ein TwinCAT-Zielsystem per ADS aus – ohne Engineering-Projekt: Gerät, TwinCAT-Version, Zustand, aktiviertes Boot-Projekt und die Bibliotheksstände jeder SPS. Auf Wunsch vergleicht er die Bibliotheken mit einem TwinCAT-Projekt und erstellt einen Bericht.
 
-## So geht's (Companion)
+## So geht's
 
 1. **Ziel:** AMS Net ID eintragen (leer = lokales System) und *Auslesen*.
 2. **Lesen:** Oben Gerät, Version und Zustand (Run/Config), darunter Boot-Projekt, Plattform und Komponenten. Je SPS-Port eine Tabelle mit allen Bibliotheken und Versionen.

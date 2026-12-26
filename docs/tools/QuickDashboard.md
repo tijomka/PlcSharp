@@ -12,7 +12,7 @@ A small operator interface for commissioning and testing, without an HMI project
 
 ## Requirements
 
-- TwinCAT via ADS (Visual Studio/XAE: the project of the active file; Companion: a saved ADS connection) or Siemens S7-1200/1500 via OPC UA (Companion).
+- TwinCAT via ADS (a saved connection, in Visual Studio/XAE also the project of the active file) or Siemens S7-1200/1500 via OPC UA.
 
 ## Quick start
 
@@ -71,7 +71,6 @@ The widget button opens the dashboard in its own window without title bar: pin f
 
 - Push buttons release (FALSE) on mouse up, on window change and when going offline.
 - Not a safety HMI: emergency stop and safety functions do not belong here.
-- Visual Studio/XAE: TwinCAT via ADS only; Siemens via OPC UA in the Companion.
 - Web page and VNC view connect only while online. The VNC password is stored encrypted for your Windows user.
 
 ---

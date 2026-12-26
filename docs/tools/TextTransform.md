@@ -5,11 +5,11 @@
 [← Back to PLC#](../../README.md) · [Deutsch](TextTransform.de.md)
 <!-- summary: Hotkeys in the TIA Portal SCL editor, VS and XAE: renumber step chains, store snippets, open MiniScope, format code. -->
 
-Hotkeys directly in TIA Portal, TwinCAT XAE and Visual Studio. Every hotkey can be changed or turned off. For TIA, the Companion keeps running in the notification area; Openness is not needed.
+Hotkeys directly in TIA Portal, TwinCAT XAE and Visual Studio. Every hotkey can be changed or turned off. For TIA, the Companion runs in the notification area or Visual Studio/XAE is open; Openness is not needed.
 
 ## How to
 
-1. **Start the Companion** and open *QuickCommand*. Turn on *Hotkeys active*; each hotkey can be turned off and on individually (check box in front of the row) and changed.
+1. **Open** *QuickCommand* in the Companion or under *PLC# → TIA Portal* in Visual Studio/XAE. If both run, the Companion handles the hotkeys; the list applies to both. Turn on *Hotkeys active*; each hotkey can be turned off and on individually (check box in front of the row) and changed.
 2. Select code in the editor.
 3. Press a hotkey – the selection is replaced or the action runs.
 

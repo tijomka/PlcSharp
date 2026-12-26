@@ -8,7 +8,7 @@
 
 Machine file for commissioning and acceptance (FAT/SAT): machine data, checklists from templates and notes in one place – and a PDF report for the customer in one click.
 
-## How to (Companion)
+## How to
 
 1. **Create:** *New…* and choose a folder for the machine (e.g. in the project repository or on a network drive). A `machine.json` is created there. *Open…* loads an existing machine file.
 2. **Machine data:** Enter machine, customer, serial number, location and controllers on the left.
@@ -17,7 +17,7 @@ Machine file for commissioning and acceptance (FAT/SAT): machine data, checklist
 5. **Notes:** Free notes with timestamp on the right, e.g. replaced parts or agreements.
 6. **Export:** *PDF* creates the report with machine data, checklists, notes and signature fields. *Markdown* and *CSV* (for Excel) are available as well.
 
-7. **Tick items on the phone:** Open the same machine file in the app *PLC# Remote* and confirm at the machine, even out of range (page *Remote control*).
+7. **Tick items on the phone:** Open the same machine file in the app *PLC# Remote* and confirm at the machine, even out of range (page *PLC# Remote-Control*).
 
 Everything is saved automatically – "Saved" with a check mark briefly appears at the top.
 

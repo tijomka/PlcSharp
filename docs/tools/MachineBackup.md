@@ -7,7 +7,7 @@
 
 Backs up a TwinCAT controller with one click: the complete boot folder (boot project, persistent data, configuration) is read via ADS and stored with a SHA-256 checksum per file. Backups can be compared and restored after confirmation.
 
-## How to (Companion)
+## How to
 
 1. **Controller:** Enter the AMS Net ID (empty = local system) and click *Connect* – device, TwinCAT version and state are shown. Remote controllers need an ADS route.
 2. **Choose a folder:** Folder for all backups, e.g. on a network drive or in a Git repository.

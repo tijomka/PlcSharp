@@ -10,9 +10,9 @@
 
 Connects to a device in the network over TCP or UDP (for example scanners from Cognex, Keyence or Sick, printers from Videojet or Wolke) and shows the communication like a chat. The protocol is clear before you write the block for the PLC.
 
-## How to (Companion)
+## How to
 
-1. **Create a connection:** Menu *Project › TCP/IP Chat: add connection* or right-click *TCP/IP Chat* in the project tree. Enter address, port and TCP or UDP; *Ping* checks whether the device answers.
+1. **Create a connection:** On the start page of the tool, or in the Companion via the menu *Project › TCP/IP Chat: add connection* or a right-click on *TCP/IP Chat* in the project tree. Enter address, port and TCP or UDP; *Ping* checks whether the device answers.
 2. **Connect:** Double-click the connection to open its chat in its own tab, which can be undocked as a window. *Online* (top left) connects; success or failure is shown in the chat. Connected devices carry a green dot in the project tree.
 3. **Send:** Type a message and send it with `Enter` or *Send*. The field keeps its content, so another `Enter` sends it again; *X* clears it.
 4. **Control characters:** *CR*, *LF*, *STX*, *ETX* and more (*…*) insert the character at the cursor, `Shift+Enter` inserts CR LF. Typed or pasted `$02` (as in TIA Portal and Hercules), `\r`, `\n`, `\t` and `\x02` are converted as well; `Ctrl+Z` reverts it. Control characters appear as colored labels.
@@ -31,8 +31,8 @@ While a PLC# solution is open, *Save in the solution* stores the connection in t
 ## Notes
 
 - **CodeSnippets:** Store recurring messages in CodeSnippets and drag them into the input field. Line breaks become CR LF.
-- **Closing:** Closing the chat disconnects (after a confirmation), and so does exiting the Companion. The chat itself is not saved.
+- **Closing:** Closing the chat disconnects (after a confirmation), and so does exiting the Companion or Visual Studio. The chat itself is not saved.
 - **TCP** has no message boundaries: data arriving with pauses of up to 15 ms appears as one message. **UDP** has no connection setup; *Ready* only means that messages can be sent.
 - **Character set:** Latin-1, one character is one byte. Send other characters (for example `€`) as HEX.
 
-> Edition: all (free with one connection, also without a license; multiple connections, TCP server, CSV export and solution: Pro) · Environment: Vendor-independent, TCP and UDP (Companion)
+> Edition: all (free with one connection, also without a license; multiple connections, TCP server, CSV export and solution: Pro) · Environment: Vendor-independent, TCP and UDP

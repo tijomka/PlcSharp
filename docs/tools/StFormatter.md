@@ -17,7 +17,7 @@ Settings: *Tools → Options → PLC# → ST/SCL Formatter* (indentation, keywor
 
 ## How to (TIA Portal)
 
-- Select code in the SCL editor and press `Ctrl+Alt+Shift+F` (the Companion must be running, see *QuickCommand*). Indentation uses 4 spaces, like TIA itself.
+- Select code in the SCL editor and press `Ctrl+Alt+Shift+F` (the Companion or Visual Studio/XAE must be running, see *QuickCommand*). Indentation uses 4 spaces, like TIA itself.
 
 ## How to (Companion)
 

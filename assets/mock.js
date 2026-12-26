@@ -1249,12 +1249,12 @@
   function times(n, v) { var out = []; while (n--) out.push(v); return out; }
   V.RemoteAxes = [{ shots: true, ms: [1900, 1500].concat(times(14, 300), [2600]), fade: [0.3, 0.3].concat(times(15, 0.12)), cur: [null, [50, 74.6, 'click', 0.3]].concat(JOG), key: [2, 16], d: PH, en: 'MotionPilot', de: 'MotionPilot' }];
   V.RemoteTables = [{ shots: true, ms: [900, 900, 900, 2000, 2600, 2400, 2800, 900, 900, 900, 2600], fade: 0.2, d: PH, en: 'WatchTable', de: 'WatchTable',
-    cur: { en: [null, null, null, [85.5, 30.3, 'click', 0.2], [71.5, 58.7, 'click', 0.6], [18.1, 95.3, 'click', 0.5], [71.5, 58.5, 'click', 0.6]], de: [null, null, null, [85.5, 30.3, 'click', 0.2], [71.5, 58.7, 'click', 0.6], [22.1, 95.3, 'click', 0.5], [71.5, 59.3, 'click', 0.6]] } }];
+    cur: { en: [null, null, null, [85.5, 30.3, 'click', 0.2], [71.5, 58.7, 'click', 0.6], [78.2, 95.3, 'click', 0.5], [71.5, 58.5, 'click', 0.6]], de: [null, null, null, [85.5, 30.3, 'click', 0.2], [71.5, 58.7, 'click', 0.6], [78.2, 95.3, 'click', 0.5], [71.5, 59.3, 'click', 0.6]] } }];
   // 16 bzw. 8 Bilder je Periode (2 s): endlos ohne Sprung
   V.RemoteScope = [{ shots: true, from: 1, to: 16, ms: 125, fade: 0.05, total: 6000, d: PH, en: 'Scope', de: 'Scope' }, { shots: true, join: true, from: 1, to: 2, ms: [500, 650], fade: 0.1, cur: [[21.8, 95.3, 'hover'], [21.8, 95.3, 'click']] },
     { shots: true, join: true, from: 17, to: 24, ms: 250, fade: 0.05, total: 6000 }];
   V.RemoteDashboard = [{ shots: true, ms: [2600].concat(times(9, 420), [2800]), fade: 0.25, cur: [[57, 27.4, 'click', 0.6]], d: PH, en: 'QuickDashboard', de: 'QuickDashboard' }];
-  V.RemoteCode = [{ shots: true, from: 1, to: 6, ms: [2200, 1700, 1700, 1700, 1700, 2600], fade: 0.25, cur: [[9.8, 95.3, 'click', 0.6], null, null, null, null, [45.8, 95.3, 'click', 0.6]], d: PH, en: 'Code', de: 'Code' },
+  V.RemoteCode = [{ shots: true, from: 1, to: 6, ms: [2200, 1700, 1700, 1700, 1700, 2600], fade: 0.25, cur: [[9.8, 95.3, 'click', 0.6], null, null, null, null, [33.8, 95.3, 'click', 0.6]], d: PH, en: 'Code', de: 'Code' },
     { shots: true, from: 7, to: 10, ms: 1500, fade: 0.25, total: 7200, d: PH, en: 'Step chain', de: 'Schrittkette' }];
   V.RemoteSteps = [Object.assign({}, V.RemoteCode[1], { src: 'RemoteCode' })];
   V.RemoteControl = ['RemoteAxes', 'RemoteTables', 'RemoteScope', 'RemoteDashboard', 'RemoteCode'].reduce(function (list, id) {

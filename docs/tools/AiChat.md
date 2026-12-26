@@ -88,4 +88,4 @@ The AI first checks what PLC# already knows instead of working it out again – 
 ## Notes
 
 - Whatever you share (e.g. variable names and values) goes to the chosen provider; with a local model everything stays on your PC.
-- Chats are stored in `%AppData%\PlcSharp\AiChat`.
+- Chats and stored results are kept encrypted in `%AppData%\PlcSharp\AiChat`. Only your Windows user can open them; they cannot be read on another PC.

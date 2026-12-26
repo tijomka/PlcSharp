@@ -17,7 +17,7 @@ A small always-on-top window: drag a few variables into it and watch their curve
 5. **Table:** the arrow at the bottom left shows name, value and type. Click the colour dot to hide a curve, *Delete* removes it.
 6. **Sample time:** default 50 ms, minimum 1; type it or pick it from the list. From 20 ms the PLC is read cyclically, below that via ADS notifications with PLC timestamps. Double-click the target to change it (`AMS Net ID:port`).
 
-## Siemens (Companion)
+## Siemens
 
 Choose an OPC UA connection in the footer to read an S7-1200/1500 (OPC UA runtime licence required). Add variables by dragging text or typing the path, e.g. `"DB_Main".Speed`; unknown paths turn red. Only BOOL and numbers are drawn; minimum sample time 50 ms.
 
@@ -29,4 +29,4 @@ Choose an OPC UA connection in the footer to read an S7-1200/1500 (OPC UA runtim
 
 ---
 
-> Edition: Ultimate · Environment: Beckhoff TwinCAT, Siemens TIA Portal (OPC UA, Companion)
+> Edition: Ultimate · Environment: Beckhoff TwinCAT, Siemens TIA Portal (OPC UA)

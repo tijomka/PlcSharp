@@ -36,7 +36,7 @@ Shows the step chains (`CASE … OF` with step numbers) of a POU as a tree – e
 ## Online: active step and time per step
 
 1. Switch on **Online**. PLC# only reads.
-2. **Connection:** Visual Studio uses the target of the TwinCAT project (ADS); the Companion offers the saved connections (ADS or OPC UA).
+2. **Connection:** Choose one of the saved connections (ADS or OPC UA); in Visual Studio the target of the TwinCAT project is offered as well.
 3. **Instance:** Beckhoff instances are found in the symbol table (e.g. `MAIN.fbStation1`); otherwise type it. For Siemens enter the instance DB, e.g. `station_1_DB`. Global variables need no instance.
 4. The **active step** is highlighted green; the chain row shows step and duration (`▶ 20 · 3.2 s`).
 5. Each step shows its **time in step**; the tooltip adds shortest, average, longest and number of runs. The circular arrow resets the times.
@@ -60,4 +60,4 @@ Shows the step chains (`CASE … OF` with step numbers) of a POU as a tree – e
 - Nested CASE appears under its step (can be switched off) and never changes the outer chain.
 - Long conditions are shortened (full text in the tooltip); `ELSE` shows the negated condition.
 
-> Edition: Pro · Environment: Beckhoff TwinCAT (ST) and Siemens TIA Portal (SCL, Companion). Online over ADS (Beckhoff) and OPC UA (Siemens, Companion).
+> Edition: Pro · Environment: Beckhoff TwinCAT (ST) and Siemens TIA Portal (SCL, Companion). Online over ADS (Beckhoff) and OPC UA (Siemens).

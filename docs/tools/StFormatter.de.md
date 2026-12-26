@@ -17,7 +17,7 @@ Einstellungen: *Extras → Optionen → PLC# → ST/SCL Formatter* (Einrückung,
 
 ## So geht's (TIA Portal)
 
-- Im SCL-Editor Code markieren und `Strg+Alt+Umschalt+F` drücken (die Companion muss laufen, siehe *QuickCommand*). Eingerückt wird mit 4 Leerzeichen, wie TIA selbst.
+- Im SCL-Editor Code markieren und `Strg+Alt+Umschalt+F` drücken (die Companion oder Visual Studio/XAE muss laufen, siehe *QuickCommand*). Eingerückt wird mit 4 Leerzeichen, wie TIA selbst.
 
 ## So geht's (Companion)
 

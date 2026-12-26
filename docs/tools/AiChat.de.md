@@ -88,4 +88,4 @@ Die KI prüft zuerst, was PLC# schon weiß, statt es neu zu ermitteln – das sp
 ## Hinweise
 
 - Was du teilst (z. B. Variablennamen und Werte), geht an den gewählten Anbieter; mit einem lokalen Modell bleibt alles auf deinem Rechner.
-- Chats liegen unter `%AppData%\PlcSharp\AiChat`.
+- Chats und abgelegte Ergebnisse liegen verschlüsselt unter `%AppData%\PlcSharp\AiChat`. Nur dein Windows-Benutzer kann sie öffnen, auf einem anderen PC sind sie nicht lesbar.

@@ -1,6 +1,6 @@
 # Privacy policy for PLC#
 
-As of 17 December 2026. The [German version](PRIVACY.md) prevails in case of differences.
+As of 24 December 2026. The [German version](PRIVACY.md) prevails in case of differences.
 
 ## 1. Controller
 
@@ -11,7 +11,7 @@ We have not appointed a data protection officer; we are not required to.
 
 ## 2. In short
 
-PLC# works locally. Your projects, programs, variables and controller data never leave your device and are not uploaded, stored or analysed by us. There is no telemetry, no usage statistics and no advertising trackers. PLC# only goes online for the license and the update check – and, in the optional AI Chat, only if you choose a cloud provider yourself (section 6).
+PLC# works locally. Your projects, programs, variables and controller data stay on your own devices and are not uploaded, stored or analysed by us. There is no telemetry, no usage statistics and no advertising trackers. PLC# only goes online for the license and the update check – and, in the optional AI Chat, only if you choose a cloud provider yourself (section 6), and in dashboards into which you embed a web page yourself (section 9).
 
 ## 3. License (activation, check)
 
@@ -37,24 +37,50 @@ At most once a day PLC# asks GitHub (GitHub Inc., USA) whether a new version is 
 
 The AI Chat is optional. With a **local model** (for example Ollama or LM Studio on your computer) all data stays on your device; the chat then works without internet.
 
-If you choose a **cloud provider** yourself (Anthropic, OpenAI, Google) and enter your own API key, PLC# sends your messages, attached files and the results of the tools the AI calls (for example variable names, values, diagnostic data) directly to that provider. We receive none of it. The provider processes the data under its own responsibility according to its terms and privacy policy; in the free tier of Google AI Studio, Google may use inputs to improve its services. PLC# stores keys and chats only locally (keys encrypted for your Windows user).
+If you choose a **cloud provider** yourself (Anthropic, OpenAI, Google) and enter your own API key, PLC# sends your messages, attached files and the results of the tools the AI calls (for example variable names, values, diagnostic data) directly to that provider. We receive none of it. The provider processes the data under its own responsibility according to its terms and privacy policy; in the free tier of Google AI Studio, Google may use inputs to improve its services. PLC# stores keys and chats only locally, both encrypted for your Windows user.
 
-## 7. Feedback and contact
+## 7. PLC# Remote app (optional)
+
+The Android app *PLC# Remote* only connects to PLC# Companion on your own PC, directly over Wi-Fi or Bluetooth and encrypted. There is no server in between, and the app sends nothing to us or to anyone else on the internet.
+
+- **Camera:** only to read the QR code when pairing. The picture is evaluated on the smartphone and not stored.
+- **Bluetooth and network:** only for the connection to your PC. The app does not scan for devices nearby and does not request your location.
+- **Fingerprint, face or PIN** (if switched on): checked by Android. The app only learns whether the check was successful.
+- **Stored** on the smartphone are the name and address of your PC, the pairing key (protected by Android), your settings and entries of the Commissioning Report that have not been delivered yet. For each paired smartphone, the Companion stores its name, platform, the time of pairing and of the last connection, and the key (protected for your Windows user). Removing the smartphone in the Companion, or uninstalling the app, deletes this data there.
+
+## 8. Crash reports
+
+When an error occurs, PLC# stores a report on your PC (at most 20, the oldest are deleted). User name, computer name, paths and keys are made unrecognisable. The report is **not sent automatically**: you see it in full first and decide yourself whether to send it to us via GitHub or e-mail.
+
+## 9. Embedded web pages and links
+
+If you embed a web page or camera in a dashboard, PLC# opens this address directly. As in any browser, its operator receives your IP address and can set cookies; they are kept in a separate browser profile on your PC. Links to vendor pages, documentation or a Google search are only opened in your browser when you click them.
+
+## 10. What is stored on your PC
+
+PLC# stores settings, tables, dashboards, recordings and caches only locally in your Windows user profile. Some of these files can contain names of persons if you enter them or accept the suggested Windows user name:
+
+- **Commissioning Report and IO Check:** who checked an item and when,
+- **Write journal:** which value was written to the controller when and by which tool, for the app including the name of the smartphone. It is not deleted automatically because it serves as a record during commissioning; you can delete the files yourself at any time.
+
+You or your company are responsible for this information. We have no access to it.
+
+## 11. Feedback and contact
 
 Feedback and contact only open your browser (GitHub Issues/Discussions) or your e-mail program when you click them. You decide what you send. We use e-mails only to answer your request (Art. 6(1)(b) or (f) GDPR) and delete them once they are no longer needed and no retention obligation applies.
 
-## 8. GitHub repository and Visual Studio Marketplace
+## 12. GitHub repository and Visual Studio Marketplace
 
 The project page and downloads are hosted on GitHub, the extension is also listed on the Visual Studio Marketplace (Microsoft). When you visit these pages, GitHub or Microsoft process data under their own responsibility and privacy policies. We do not use any trackers there.
 
-## 9. Transfers to third countries
+## 13. Transfers to third countries
 
 Dodo Payments, GitHub and Microsoft, as well as the AI providers you choose (section 6), may process data outside the EU, in particular in the USA, based on the safeguards of these providers, such as the EU Commission's standard contractual clauses or certification under the EU-US Data Privacy Framework.
 
-## 10. Retention
+## 14. Retention
 
-License data is kept as long as the license exists and afterwards as long as statutory retention obligations require. You can delete what PLC# stores on your device (settings, license state, caches) at any time; we release the activation in the license service on request by e-mail.
+License data is kept as long as the license exists and afterwards as long as statutory retention obligations require. You can delete what PLC# stores on your device (settings, license state, caches) at any time: when removing PLC# with the setup, clear “Keep settings, snippets and templates”, and all data of the tools is deleted; the license state stays in the registry (`HKEY_CURRENT_USER\SOFTWARE\PlcSharp`) for a later installation. We release the activation in the license service on request by e-mail.
 
-## 11. Your rights
+## 15. Your rights
 
 You have the right to access, rectification, erasure, restriction of processing, data portability and to object to processing based on Art. 6(1)(f) GDPR. Write to the e-mail address above. You can also lodge a complaint with a data protection supervisory authority, e.g. in your place of residence or the one responsible for our registered office.

@@ -10,7 +10,7 @@ Eine Beobachtungstabelle für SPS-Variablen: Aktualwert mit Vorwert und Trend, M
 
 ## Voraussetzungen
 
-- TwinCAT über ADS (Visual Studio/XAE: das TwinCAT-Projekt der aktiven Datei; Companion: eine gespeicherte ADS-Verbindung) oder Siemens S7-1200/1500 über OPC UA (Companion, gespeicherte Verbindung).
+- TwinCAT über ADS (eine gespeicherte ADS-Verbindung, in Visual Studio/XAE auch das TwinCAT-Projekt der aktiven Datei) oder Siemens S7-1200/1500 über OPC UA (gespeicherte Verbindung). Die gespeicherten Verbindungen gelten für Companion und Visual Studio/XAE.
 
 ## So geht's
 

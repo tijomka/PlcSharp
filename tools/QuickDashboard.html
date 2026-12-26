@@ -43,20 +43,20 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Commissioning</span></nav>
-      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="MotionPilot.html" title="Previous tool: MotionPilot"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>MotionPilot</span></a><a href="QuickSnapshot.html" title="Next tool: QuickSnapshot"><span>QuickSnapshot</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="RemoteControl.html" title="Previous tool: PLC# Remote-Control"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>PLC# Remote-Control</span></a><a href="QuickSnapshot.html" title="Next tool: QuickSnapshot"><span>QuickSnapshot</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Dashboard"/></svg></span><h1>QuickDashboard</h1></div>
       <p class="lead">Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="tag remote" title="Also available in the PLC# Remote app on your phone"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-free">Free+</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="tag remote" title="Also available in the PLC# Remote app on your smartphone"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-free">Free+</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="QuickDashboard" role="img" aria-label="Actual view with sample data (click to enlarge): QuickDashboard"></div></div>
   </div>
 </section>
-<section style="padding:64px 0"><div class="wrap remote-grid"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>On your phone</h2><p>Operate the dashboards from the PC with charts, switches and buttons – also as a floating widget above the other pages.</p><a class="btn" href="RemoteControl.html">More about the app <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div><div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="RemoteDashboard" role="img" aria-label="Actual view with sample data (click to enlarge)"></div></div></div></section>
+<section style="padding:64px 0"><div class="wrap remote-grid"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>On your smartphone</h2><p>Operate the dashboards from the PC with charts, switches and buttons – also as a floating widget above the other pages.</p><a class="btn" href="RemoteControl.html">More about the app <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div><div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="RemoteDashboard" role="img" aria-label="Actual view with sample data (click to enlarge)"></div></div></div></section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
     <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Each edition includes everything in the editions below it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
@@ -72,7 +72,7 @@
     <article class="guide reveal">
 <p>A small operator interface for commissioning and testing, without an HMI project: drag buttons, displays, sliders and charts onto a canvas, link them to PLC variables and operate them online – also as a scalable widget window. Selected widgets can open at Windows startup and connect automatically.</p>
 <h2 id="requirements">Requirements</h2>
-<ul><li>TwinCAT via ADS (Visual Studio/XAE: the project of the active file; Companion: a saved ADS connection) or Siemens S7-1200/1500 via OPC UA (Companion).</li></ul>
+<ul><li>TwinCAT via ADS (a saved connection, in Visual Studio/XAE also the project of the active file) or Siemens S7-1200/1500 via OPC UA.</li></ul>
 <h2 id="quick-start">Quick start</h2>
 <ol><li><strong>Open:</strong> <em>Extensions → PLC# → Monitoring and Control → QuickDashboard</em> (Visual Studio/XAE) or <em>Monitoring and Control → QuickDashboard</em> (Companion).</li><li><strong>Edit:</strong> the pencil switches edit mode on. Toolbox on the left, <em>Properties</em> and <em>Elements</em> on the right.</li><li><strong>Add:</strong> drag an element from the toolbox onto the canvas or double-click it.</li><li><strong>Link:</strong> enter a variable in the properties or drag it from an editor, the declaration, the WatchTable or TIA Portal onto the element.</li><li><strong>Online:</strong> the online switch shows actual values and ends editing.</li></ol>
 <h2 id="editing">Editing</h2>
@@ -90,14 +90,14 @@
 <h2 id="managing-dashboards">Managing dashboards</h2>
 <ul><li>The list on the left holds dashboards in folders: <code>+</code> new, <em>Duplicate</em> (<code>Ctrl+D</code>), <code>F2</code> rename, bin deletes. Drag to sort or move into a folder.</li><li><em>Export</em> / <em>Import</em> as <code>.plcdash</code>. Everything is saved automatically.</li></ul>
 <h2 id="notes">Notes</h2>
-<ul><li>Push buttons release (FALSE) on mouse up, on window change and when going offline.</li><li>Not a safety HMI: emergency stop and safety functions do not belong here.</li><li>Visual Studio/XAE: TwinCAT via ADS only; Siemens via OPC UA in the Companion.</li><li>Web page and VNC view connect only while online. The VNC password is stored encrypted for your Windows user.</li></ul>
+<ul><li>Push buttons release (FALSE) on mouse up, on window change and when going offline.</li><li>Not a safety HMI: emergency stop and safety functions do not belong here.</li><li>Web page and VNC view connect only while online. The VNC password is stored encrypted for your Windows user.</li></ul>
     </article>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="MotionPilot.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>MotionPilot</b></a>
+      <a class="card prev" href="RemoteControl.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>PLC# Remote-Control</b></a>
       <a class="card next" href="QuickSnapshot.html"><small>Next tool</small><b>QuickSnapshot<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">

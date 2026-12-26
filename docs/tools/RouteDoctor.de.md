@@ -7,7 +7,7 @@
 
 Findet heraus, warum eine ADS-Verbindung zu einer TwinCAT-Steuerung nicht klappt – Schritt für Schritt, mit Lösungsvorschlag in Klartext. Der Route Doctor liest nur und ändert nichts am System.
 
-## So geht's (Companion)
+## So geht's
 
 1. **Ziel angeben:** IP-Adresse oder Rechnername, optional die AMS Net ID. Ohne Adresse wird sie aus der Net ID abgeleitet (IP + `.1.1`).
 2. **Prüfen:** Die Prüfschritte erscheinen nacheinander mit grünem Haken, gelbem Dreieck oder rotem Kreuz.

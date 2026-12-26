@@ -7,7 +7,7 @@
 
 Reads a TwinCAT target system via ADS – without the engineering project: device, TwinCAT version, state, activated boot project and the library versions of every PLC. Optionally it compares the libraries with a TwinCAT project and creates a report.
 
-## How to (Companion)
+## How to
 
 1. **Target:** Enter the AMS Net ID (empty = local system) and click *Read*.
 2. **Read:** Device, version and state (Run/Config) at the top, below the boot project, platform and components. One table per PLC port with all libraries and versions.

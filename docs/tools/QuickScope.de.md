@@ -4,13 +4,13 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](QuickScope.md)
 <!-- summary: Hochperformanter Scope für SPS-Signale über ADS oder OPC UA: per Drag & Drop aufzeichnen, mit Trigger, Cursorn und berechneten Werten auswerten. -->
-<!-- remote: Laufende Aufnahme und gespeicherte Aufzeichnungen ansehen und zoomen. -->
+<!-- remote: Aufnahmen starten, ansehen und mit Cursorn auswerten, Trigger einstellen. -->
 
 Zeichnet SPS-Variablen direkt an der Steuerung auf und wertet sie aus, ohne Engineering-Projekt: Beckhoff über ADS, Siemens S7-1200/1500 über OPC UA.
 
 ## So geht's
 
-1. **Öffnen:** in der Companion unter *Beobachten und Steuern → QuickScope*. Das letzte Projekt wird geladen.
+1. **Öffnen:** *Beobachten und Steuern → QuickScope* in der Companion oder im PLC#-Menü von Visual Studio/XAE. Das letzte Projekt wird geladen.
 2. **Scopes:** Links stehen die Scopes des Projekts mit ihren Aufnahmen. *+* legt einen Scope an; das Kontextmenü dupliziert, benennt um (`F2`) und löscht.
 3. **Einstellungen:** je Scope Steuerung, Abtastzeit (ms), Aufnahmelänge (s), sichtbares Fenster (s) und Trigger. Bei ADS unter 20 ms kommen Notifications mit dem Zeitstempel der Steuerung zum Einsatz; OPC UA braucht mindestens 50 ms, kürzere Zeiten sind dort ausgegraut.
 4. **Variablen:** in die Zeile *Variable hinzufügen …* tippen – Vorschläge kommen aus der Steuerung; `Enter` oder `Tab` übernimmt. Oder Variablen aus TIA Portal, Deklarationseditor oder einem Editor auf ein Diagramm ziehen. Bis 20 Variablen je Scope.
@@ -47,4 +47,4 @@ Für seltene Fehler: Trigger an, Modus *Wiederholt*, unter *Behalten* die Anzahl
 
 ---
 
-> Edition: Ultimate · Umgebung: Beckhoff TwinCAT (ADS), Siemens TIA Portal (OPC UA), Companion
+> Edition: Ultimate · Umgebung: Beckhoff TwinCAT (ADS), Siemens TIA Portal (OPC UA)

@@ -50,7 +50,7 @@
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Monitor"/></svg></span><h1>Target Inspector</h1></div>
       <p class="lead">TwinCAT-Version, Zustand, Bootprojekt und Bibliotheksst&#228;nde einer Steuerung lesen – ohne Engineering-Projekt.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="TargetInspector" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Target Inspector"></div></div>
@@ -66,10 +66,10 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#hinweise">Hinweise</a></nav>
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#hinweise">Hinweise</a></nav>
     <article class="guide reveal">
 <p>Liest ein TwinCAT-Zielsystem per ADS aus – ohne Engineering-Projekt: Ger&#228;t, TwinCAT-Version, Zustand, aktiviertes Boot-Projekt und die Bibliotheksst&#228;nde jeder SPS. Auf Wunsch vergleicht er die Bibliotheken mit einem TwinCAT-Projekt und erstellt einen Bericht.</p>
-<h2 id="so-geht-s-companion">So geht&#39;s (Companion)</h2>
+<h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>Ziel:</strong> AMS Net ID eintragen (leer = lokales System) und <em>Auslesen</em>.</li><li><strong>Lesen:</strong> Oben Ger&#228;t, Version und Zustand (Run/Config), darunter Boot-Projekt, Plattform und Komponenten. Je SPS-Port eine Tabelle mit allen Bibliotheken und Versionen.</li><li><strong>Vergleichen (optional):</strong> Ein TwinCAT-Projekt w&#228;hlen (<code>.sln</code>, <code>.tsproj</code> oder <code>.plcproj</code>). Die Spalte <em>Vergleich</em> zeigt <em>Gleich</em>, <em>Abweichend</em>, <em>Nur im Projekt</em>, <em>Nur auf dem Ziel</em> oder <em>Projekt: neueste (\</em>)*. Abweichungen und eine andere TwinCAT-Version sind mit einem gelben Dreieck markiert.</li><li><strong>Bericht:</strong> <em>PDF</em> oder <em>Markdown</em> f&#252;r den Service-Bericht.</li></ol>
 <h2 id="hinweise">Hinweise</h2>
 <ul><li>Gelesen werden <code>Boot\CurrentProjectInfo.json</code> und <code>Boot\Plc\Port_xxx.json</code> &#252;ber den ADS-Dateidienst – f&#252;r entfernte Steuerungen muss eine ADS-Route bestehen (siehe <em>ADS Route Doctor</em>).</li><li>Bibliotheken mit <code>*</code> im Projekt („immer die neueste“) lassen sich nicht exakt vergleichen und werden nur als Hinweis gezeigt.</li><li>Lizenzen werden noch nicht ausgelesen.</li></ul>

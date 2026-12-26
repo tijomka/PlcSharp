@@ -43,20 +43,20 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Diagnose</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="MiniScope.de.html" title="Vorheriges Tool: MiniScope"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>MiniScope</span></a><a href="QuickScope.de.html" title="N&auml;chstes Tool: QuickScope"><span>QuickScope</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="MiniScope.de.html" title="Vorheriges Tool: MiniScope"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>MiniScope</span></a><a href="Messenger.de.html" title="N&auml;chstes Tool: PLC# Messenger"><span>PLC# Messenger</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ChartFunnel"/></svg></span><h1>Performance-Analysis</h1></div>
       <p class="lead">Viele Schrittketten parallel messen: Schrittzeiten, Zykluszeit, Takte pro Minute und der Engpass der Anlage im Funnel-Chart.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="tag remote" title="Auch in der App PLC# Remote auf dem Handy verf&uuml;gbar"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-ultimate">Ultimate</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="tag remote" title="Auch in der App PLC# Remote auf dem Smartphone verf&uuml;gbar"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-ultimate">Ultimate</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="PerformanceAnalysis" role="img" aria-label="Echte Ansicht mit Beispieldaten (Klick vergr&ouml;&szlig;ert): Performance-Analysis"></div></div>
   </div>
 </section>
-<section style="padding:64px 0"><div class="wrap remote-grid text"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>Auf dem Handy</h2><p>Engpass, Takte und Schritte ansehen, die Messung starten und zur&#252;cksetzen.</p><a class="btn" href="RemoteControl.de.html">Mehr zur App <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div></div></section>
+<section style="padding:64px 0"><div class="wrap remote-grid text"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>Auf dem Smartphone</h2><p>Engpass, Takte und Schritte ansehen, die Messung starten und zur&#252;cksetzen.</p><a class="btn" href="RemoteControl.de.html">Mehr zur App <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div></div></section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
     <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
@@ -71,7 +71,7 @@
     <article class="guide reveal">
 <p>Misst beliebig viele Schrittketten („Abl&#228;ufe“) gleichzeitig: Zeit je Schritt, Zykluszeit und Takte pro Minute. Ein Funnel-Chart neben der Liste zeigt den Engpass der Anlage – je enger der Kanal, desto weniger Takte schafft der Ablauf dieser Station.</p>
 <h2 id="voraussetzungen">Voraussetzungen</h2>
-<ul><li>TwinCAT &#252;ber ADS (Visual Studio/XAE: das Projekt der aktiven Datei; Companion: eine gespeicherte ADS-Verbindung) oder Siemens S7-1200/1500 &#252;ber OPC UA (Companion).</li><li>Je Schrittkette eine Variable mit der Schrittnummer. Kein SPS-Code n&#246;tig.</li></ul>
+<ul><li>TwinCAT &#252;ber ADS (eine gespeicherte Verbindung, in Visual Studio/XAE auch das Projekt der aktiven Datei) oder Siemens S7-1200/1500 &#252;ber OPC UA.</li><li>Je Schrittkette eine Variable mit der Schrittnummer. Kein SPS-Code n&#246;tig.</li></ul>
 <h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>&#214;ffnen:</strong> <em>Erweiterungen → PLC# → Beobachten und Steuern → Performance Analysis</em> (Visual Studio/XAE) oder <em>Beobachten und Steuern → Performance-Analysis</em> (Companion).</li><li><strong>Analyse anlegen:</strong> <code>+</code> in der Liste links. Eigenschaften: Name, Steuerung, Abtastzeit (Standard 50 ms) und Schichtdauer f&#252;r die Hochrechnung (Standard 480 min).</li><li><strong>Abl&#228;ufe hinzuf&#252;gen:</strong> <em>Ablauf</em> oder eine Variable auf die Liste ziehen, dann die <strong>Schrittvariable</strong> eintragen.</li><li><strong>Trigger festlegen:</strong> Ein Trigger markiert einen fertigen Takt, z. B. <code>{MAIN.fbStation.nStep} = 100</code> oder <code>{MAIN.bTeilFertig} AND {MAIN.bAuto}</code>. Jede steigende Flanke beendet einen Zyklus; mehrere Trigger gelten als ODER. <code>…</code> &#246;ffnet den Ausdruckseditor mit Online-Test.</li><li><strong>Online gehen:</strong> Jeder gesehene Schritt erscheint unter seinem Ablauf mit Anzahl, letzter und mittlerer Zeit und Anteil am Takt; der aktive Schritt ist gr&#252;n. Die Ablaufzeile zeigt aktuellen Schritt, Zykluszeit und <strong>Takte pro Minute</strong>.</li></ol>
 <h2 id="optionale-bedingungen">Optionale Bedingungen</h2>
@@ -89,7 +89,7 @@
   <div class="wrap">
     <div class="pager">
       <a class="card prev" href="MiniScope.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>MiniScope</b></a>
-      <a class="card next" href="QuickScope.de.html"><small>N&auml;chstes Tool</small><b>QuickScope<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card next" href="Messenger.de.html"><small>N&auml;chstes Tool</small><b>PLC# Messenger<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>

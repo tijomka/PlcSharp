@@ -50,7 +50,7 @@
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg></span><h1>ADS Route Doctor</h1></div>
       <p class="lead">Finds out why an ADS connection fails and tells you the fix in plain words.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-basic">Basic</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-basic">Basic</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="RouteDoctor" role="img" aria-label="Animated illustration with sample data: ADS Route Doctor"></div></div>
@@ -66,10 +66,10 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to-companion">How to (Companion)</a><a href="#checks">Checks</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#checks">Checks</a></nav>
     <article class="guide reveal">
 <p>Finds out why an ADS connection to a TwinCAT controller fails – step by step, with a fix in plain words. The Route Doctor only reads and changes nothing on the system.</p>
-<h2 id="how-to-companion">How to (Companion)</h2>
+<h2 id="how-to">How to</h2>
 <ol><li><strong>Enter the target:</strong> IP address or computer name, optionally the AMS Net ID. Without an address it is derived from the Net ID (IP + <code>.1.1</code>).</li><li><strong>Check:</strong> The checks appear one after another with a green check mark, a yellow triangle or a red cross.</li><li><strong>Read the fix:</strong> The result is summed up at the top; every step with a problem shows a fix.</li><li><strong>Search network:</strong> Finds TwinCAT systems in the network (name, Net ID, IP, TwinCAT and Windows version). A click takes over the target and checks it.</li></ol>
 <h2 id="checks">Checks</h2>
 <div class="table-wrap"><table><tr><th>Step</th><th>What is checked</th></tr><tr><td>Address</td><td>name or IP can be resolved</td></tr><tr><td>Reachability</td><td>ping (blocked ping is only a hint)</td></tr><tr><td>ADS port</td><td>TCP 48898 open – otherwise firewall or TwinCAT not started; detects Secure ADS (8016)</td></tr><tr><td>TwinCAT search</td><td>UDP 48899: Net ID, name and version of the target</td></tr><tr><td>AMS Net ID</td><td>valid, matches the target, not the same as this computer</td></tr><tr><td>Route</td><td>route on this computer exists and points to the right address</td></tr><tr><td>ADS connection</td><td>the target&#39;s system service answers; error codes (7, 1861 …) are explained, e.g. &quot;route back missing on the target&quot;</td></tr></table></div>

@@ -10,7 +10,7 @@ A watch table for PLC variables: actual value with previous value and trend, min
 
 ## Requirements
 
-- TwinCAT via ADS (Visual Studio/XAE: the TwinCAT project of the active file; Companion: a saved ADS connection) or Siemens S7-1200/1500 via OPC UA (Companion, saved connection).
+- TwinCAT via ADS (a saved ADS connection, in Visual Studio/XAE also the TwinCAT project of the active file) or Siemens S7-1200/1500 via OPC UA (saved connection). The saved connections apply to the Companion and Visual Studio/XAE.
 
 ## How to
 

@@ -50,13 +50,13 @@
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Bell"/></svg></span><h1>Diagnose-Leser</h1></div>
       <p class="lead">S7-Diagnosepuffer und Meldungen sowie TwinCAT-Meldungsprotokoll und Alarme lesen – ohne TIA Portal oder XAE.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="tag remote" title="Auch in der App PLC# Remote auf dem Handy verf&uuml;gbar"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-pro">Pro</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="tag remote" title="Auch in der App PLC# Remote auf dem Smartphone verf&uuml;gbar"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="DiagnosticsReader" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Diagnose-Leser"></div></div>
   </div>
 </section>
-<section style="padding:64px 0"><div class="wrap remote-grid text"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>Auf dem Handy</h2><p>Diagnosepuffer und Meldungen mit Suche und Langtext lesen und Eintr&#228;ge ins IBN-Protokoll &#252;bernehmen.</p><a class="btn" href="RemoteControl.de.html">Mehr zur App <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div></div></section>
+<section style="padding:64px 0"><div class="wrap remote-grid text"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>Auf dem Smartphone</h2><p>Diagnosepuffer und Meldungen mit Suche und Langtext lesen und Eintr&#228;ge ins IBN-Protokoll &#252;bernehmen.</p><a class="btn" href="RemoteControl.de.html">Mehr zur App <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div></div></section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
     <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
@@ -67,10 +67,10 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#hinweise">Hinweise</a></nav>
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#hinweise">Hinweise</a></nav>
     <article class="guide reveal">
 <p>Liest den Diagnosepuffer und die anstehenden Meldungen einer S7-1500 &#252;ber die Web API bzw. das Meldungsprotokoll und die aktiven Alarme des TwinCAT-EventLoggers &#252;ber ADS – ohne TIA Portal oder XAE und ohne Engineering-Projekt. Die Texte kommen von der Steuerung. Nur lesend.</p>
-<h2 id="so-geht-s-companion">So geht&#39;s (Companion)</h2>
+<h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>Steuerung:</strong> <em>Lokal</em> (TwinCAT auf diesem PC) oder eine gespeicherte Verbindung w&#228;hlen – TwinCAT &#252;ber ADS, S7-1500 &#252;ber die Web API (anlegen unter <em>SPS-Verbindungen</em>).</li><li><strong>Lesen:</strong> Die Liste zeigt die neuesten Eintr&#228;ge zuerst: Zeit, Art (<em>Verlauf</em> bzw. <em>Anstehend</em>), Schwere (TwinCAT), Zustand (kommend/gehend, ausgel&#246;st, quittiert …), Kennung, Quelle und Text. Langtext und Hilfe stehen im Tooltip.</li><li><strong>Neu seit letztem Lesen:</strong> Eintr&#228;ge, die seit dem letzten Lesen derselben Steuerung dazugekommen sind, tragen einen blauen Punkt; der Chip <em>Neu</em> zeigt nur diese. Beim ersten Lesen ist nichts markiert.</li><li><strong>Filtern:</strong> Suchfeld (Text, Details, Kennung, Quelle, Zustand), Chips <em>Verlauf</em> und <em>Anstehend</em>. <code>Esc</code> leert das Suchfeld, <code>Strg+C</code> kopiert markierte Zeilen.</li><li><strong>Weitergeben:</strong> <em>Exportieren</em> speichert die angezeigten Eintr&#228;ge als CSV oder Markdown; <em>IBN-Protokoll</em> &#252;bernimmt sie als Notiz in die zuletzt ge&#246;ffnete Maschinenakte (Ultimate).</li></ol>
 <h2 id="hinweise">Hinweise</h2>
 <ul><li><strong>S7-1500:</strong> Web API ab Firmware 3.0 (<code>DiagnosticBuffer.Browse</code>, <code>Alarms.Browse</code>), Webserver aktiv, Benutzer mit dem Recht <em>Diagnose lesen</em>. Bietet die CPU eine Methode nicht an oder fehlt das Recht, steht ein Hinweis &#252;ber der Liste. Die Texte kommen in der Projektsprache, die zur Sprache von PLC# passt.</li><li><strong>TwinCAT:</strong> F&#252;r entfernte Steuerungen muss eine ADS-Route bestehen (siehe <em>ADS Route Doctor</em>). Gelesen werden h&#246;chstens 500 Eintr&#228;ge des Protokolls.</li><li>Quittieren und L&#246;schen des Puffers bietet der Diagnose-Leser bewusst nicht an.</li></ul>

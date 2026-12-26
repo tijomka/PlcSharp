@@ -50,7 +50,7 @@
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Reset"/></svg></span><h1>Machine Backup</h1></div>
       <p class="lead">Bootordner einer TwinCAT-Steuerung mit einem Klick samt Pr&#252;fsummen sichern und bei Bedarf zur&#252;ckspielen.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-ultimate">Ultimate</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-ultimate">Ultimate</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="MachineBackup" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Machine Backup"></div></div>
@@ -66,10 +66,10 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#zurueckspielen">Zur&#252;ckspielen</a><a href="#coe-parameter-ethercat">CoE-Parameter (EtherCAT)</a><a href="#hinweise">Hinweise</a></nav>
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#zurueckspielen">Zur&#252;ckspielen</a><a href="#coe-parameter-ethercat">CoE-Parameter (EtherCAT)</a><a href="#hinweise">Hinweise</a></nav>
     <article class="guide reveal">
 <p>Sichert eine TwinCAT-Steuerung mit einem Klick: Das komplette Boot-Verzeichnis (Boot-Projekt, Persistent-Daten, Konfiguration) wird per ADS gelesen und mit einer SHA-256-Pr&#252;fsumme je Datei abgelegt. Backups lassen sich vergleichen und nach Best&#228;tigung zur&#252;ckspielen.</p>
-<h2 id="so-geht-s-companion">So geht&#39;s (Companion)</h2>
+<h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>Steuerung:</strong> AMS Net ID eintragen (leer = lokales System) und <em>Verbinden</em> – angezeigt werden Ger&#228;t, TwinCAT-Version und Zustand. F&#252;r entfernte Steuerungen muss eine ADS-Route bestehen.</li><li><strong>Ablage w&#228;hlen:</strong> Ordner f&#252;r alle Backups, z. B. auf dem Netzlaufwerk oder in einem Git-Repository.</li><li><strong>Sichern:</strong> Optional einen Kommentar eingeben (z. B. „nach FAT“) und <em>Backup erstellen</em>. Es entsteht ein Ordner <code>JJJJ-MM-TT_HHMMSS_&lt;NetId&gt;</code> mit <code>backup.json</code> und dem Unterordner <code>Boot</code>.</li><li><strong>Vergleichen:</strong> Zwei Backups markieren (Strg+Klick) und <em>Vergleichen</em> – ge&#228;nderte, hinzugekommene und entfernte Dateien.</li><li><strong>Pr&#252;fen:</strong> Pr&#252;ft, ob die Dateien eines Backups noch zu den gespeicherten Pr&#252;fsummen passen.</li></ol>
 <h2 id="zurueckspielen">Zur&#252;ckspielen</h2>
 <ol><li>Ein Backup markieren und <em>Zur&#252;ckspielen…</em> w&#228;hlen.</li><li>PLC# vergleicht das Backup mit der Steuerung und zeigt, welche Dateien <strong>&#252;berschrieben</strong> bzw. <strong>angelegt</strong> werden. Dateien, die nur auf der Steuerung liegen, bleiben unver&#228;ndert – PLC# l&#246;scht nie Dateien. Hinweise (gelbes Dreieck) zeigen z. B. solche Dateien, einen fehlenden Config-Modus oder eine abweichende TwinCAT-Version.</li><li>Nach der Best&#228;tigung wird zuerst der aktuelle Stand als Sicherheitsbackup (<code>…_before-restore</code>) gesichert, dann werden die Dateien geschrieben.</li><li>Jeder Lauf wird in <code>restore.log</code> im Ablageordner protokolliert.</li><li>TwinCAT danach neu starten, damit das zur&#252;ckgespielte Boot-Projekt geladen wird.</li></ol>

@@ -36,7 +36,7 @@ Zeigt die Schrittketten (`CASE … OF` mit Schrittnummern) eines Bausteins als B
 ## Online: aktiver Schritt und Zeit je Schritt
 
 1. **Online** einschalten. PLC# liest nur.
-2. **Verbindung:** Visual Studio nutzt das Zielsystem des TwinCAT-Projekts (ADS); die Companion bietet die gespeicherten Verbindungen an (ADS oder OPC UA).
+2. **Verbindung:** Zur Wahl stehen die gespeicherten Verbindungen (ADS oder OPC UA), in Visual Studio zusätzlich das Zielsystem des TwinCAT-Projekts.
 3. **Instanz:** Beckhoff-Instanzen werden in der Symboltabelle gefunden (z. B. `MAIN.fbStation1`), sonst eintippen. Für Siemens den Instanz-DB eintragen, z. B. `station_1_DB`. Globale Variablen brauchen keine Instanz.
 4. Der **aktive Schritt** ist grün hinterlegt; die Kettenzeile zeigt Schritt und Dauer (`▶ 20 · 3.2 s`).
 5. Jeder Schritt zeigt seine **Verweildauer**; der Tooltip ergänzt kürzeste, mittlere, längste Zeit und Anzahl der Durchläufe. Der Kreispfeil setzt die Zeiten zurück.
@@ -60,4 +60,4 @@ Zeigt die Schrittketten (`CASE … OF` mit Schrittnummern) eines Bausteins als B
 - Untergeordnete CASE erscheinen unter ihrem Schritt (abschaltbar) und ändern nie die äußere Kette.
 - Lange Bedingungen werden gekürzt (voller Text im Tooltip); bei `ELSE` steht die verneinte Bedingung.
 
-> Edition: Pro · Umgebung: Beckhoff TwinCAT (ST) und Siemens TIA Portal (SCL, Companion). Online über ADS (Beckhoff) und OPC UA (Siemens, Companion).
+> Edition: Pro · Umgebung: Beckhoff TwinCAT (ST) und Siemens TIA Portal (SCL, Companion). Online über ADS (Beckhoff) und OPC UA (Siemens).

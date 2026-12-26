@@ -50,7 +50,7 @@
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Reset"/></svg></span><h1>Machine Backup</h1></div>
       <p class="lead">Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-ultimate">Ultimate</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-ultimate">Ultimate</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="MachineBackup" role="img" aria-label="Animated illustration with sample data: Machine Backup"></div></div>
@@ -66,10 +66,10 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to-companion">How to (Companion)</a><a href="#restore">Restore</a><a href="#coe-parameters-ethercat">CoE parameters (EtherCAT)</a><a href="#notes">Notes</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#restore">Restore</a><a href="#coe-parameters-ethercat">CoE parameters (EtherCAT)</a><a href="#notes">Notes</a></nav>
     <article class="guide reveal">
 <p>Backs up a TwinCAT controller with one click: the complete boot folder (boot project, persistent data, configuration) is read via ADS and stored with a SHA-256 checksum per file. Backups can be compared and restored after confirmation.</p>
-<h2 id="how-to-companion">How to (Companion)</h2>
+<h2 id="how-to">How to</h2>
 <ol><li><strong>Controller:</strong> Enter the AMS Net ID (empty = local system) and click <em>Connect</em> – device, TwinCAT version and state are shown. Remote controllers need an ADS route.</li><li><strong>Choose a folder:</strong> Folder for all backups, e.g. on a network drive or in a Git repository.</li><li><strong>Back up:</strong> Optionally enter a comment (e.g. &quot;after FAT&quot;) and click <em>Create backup</em>. A folder <code>YYYY-MM-DD_HHMMSS_&lt;NetId&gt;</code> with <code>backup.json</code> and the subfolder <code>Boot</code> is created.</li><li><strong>Compare:</strong> Select two backups (Ctrl+click) and click <em>Compare</em> – changed, added and removed files.</li><li><strong>Verify:</strong> Checks whether the files of a backup still match the stored checksums.</li></ol>
 <h2 id="restore">Restore</h2>
 <ol><li>Select a backup and choose <em>Restore…</em>.</li><li>PLC# compares the backup with the controller and shows which files will be <strong>overwritten</strong> or <strong>created</strong>. Files that exist only on the controller stay unchanged – PLC# never deletes files. Hints (yellow triangle) show e.g. such files, a missing Config mode or a different TwinCAT version.</li><li>After confirmation, the current state is first saved as a safety backup (<code>…_before-restore</code>), then the files are written.</li><li>Every run is logged in <code>restore.log</code> in the backup folder.</li><li>Restart TwinCAT afterwards so the restored boot project is loaded.</li></ol>

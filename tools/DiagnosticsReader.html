@@ -50,13 +50,13 @@
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Bell"/></svg></span><h1>Diagnostics Reader</h1></div>
       <p class="lead">Read the S7 diagnostic buffer and alarms and the TwinCAT event log and alarms – without TIA Portal or XAE.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="tag remote" title="Also available in the PLC# Remote app on your phone"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-pro">Pro</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="tag remote" title="Also available in the PLC# Remote app on your smartphone"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="DiagnosticsReader" role="img" aria-label="Animated illustration with sample data: Diagnostics Reader"></div></div>
   </div>
 </section>
-<section style="padding:64px 0"><div class="wrap remote-grid text"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>On your phone</h2><p>Read the diagnostics buffer and messages with search and long text, and add entries to the commissioning report.</p><a class="btn" href="RemoteControl.html">More about the app <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div></div></section>
+<section style="padding:64px 0"><div class="wrap remote-grid text"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>On your smartphone</h2><p>Read the diagnostics buffer and messages with search and long text, and add entries to the commissioning report.</p><a class="btn" href="RemoteControl.html">More about the app <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div></div></section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
     <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Each edition includes everything in the editions below it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
@@ -67,10 +67,10 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to-companion">How to (Companion)</a><a href="#notes">Notes</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#notes">Notes</a></nav>
     <article class="guide reveal">
 <p>Reads the diagnostic buffer and pending alarms of an S7-1500 via the Web API, or the event log and active alarms of the TwinCAT EventLogger via ADS – without TIA Portal or XAE and without the engineering project. The texts come from the controller. Read only.</p>
-<h2 id="how-to-companion">How to (Companion)</h2>
+<h2 id="how-to">How to</h2>
 <ol><li><strong>Controller:</strong> Choose <em>local</em> (TwinCAT on this PC) or a saved connection – TwinCAT over ADS, S7-1500 over the Web API (create it under <em>PLC Connections</em>).</li><li><strong>Read:</strong> The list shows the newest entries first: time, kind (<em>Log</em> or <em>Pending</em>), severity (TwinCAT), state (incoming/outgoing, raised, acknowledged …), ID, source and text. Long text and help are in the tooltip.</li><li><strong>New since the last read:</strong> Entries added since the last read of the same controller carry a blue dot; the <em>New</em> chip shows only these. Nothing is marked on the first read.</li><li><strong>Filter:</strong> Search box (text, details, ID, source, state), chips <em>Log</em> and <em>Pending</em>. <code>Esc</code> clears the search box, <code>Ctrl+C</code> copies the selected rows.</li><li><strong>Share:</strong> <em>Export</em> saves the shown entries as CSV or Markdown; <em>Commissioning report</em> adds them as a note to the last opened machine file (Ultimate).</li></ol>
 <h2 id="notes">Notes</h2>
 <ul><li><strong>S7-1500:</strong> Web API from firmware 3.0 (<code>DiagnosticBuffer.Browse</code>, <code>Alarms.Browse</code>), web server enabled, a user with the right <em>read diagnostics</em>. If the CPU does not offer a method or the right is missing, a hint appears above the list. The texts come in the project language matching the language of PLC#.</li><li><strong>TwinCAT:</strong> Remote controllers need an ADS route (see <em>ADS Route Doctor</em>). At most 500 entries of the event log are read.</li><li>Acknowledging alarms and clearing the buffer are deliberately not offered.</li></ul>

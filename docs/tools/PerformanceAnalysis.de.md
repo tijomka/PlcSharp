@@ -10,7 +10,7 @@ Misst beliebig viele Schrittketten („Abläufe“) gleichzeitig: Zeit je Schrit
 
 ## Voraussetzungen
 
-- TwinCAT über ADS (Visual Studio/XAE: das Projekt der aktiven Datei; Companion: eine gespeicherte ADS-Verbindung) oder Siemens S7-1200/1500 über OPC UA (Companion).
+- TwinCAT über ADS (eine gespeicherte Verbindung, in Visual Studio/XAE auch das Projekt der aktiven Datei) oder Siemens S7-1200/1500 über OPC UA.
 - Je Schrittkette eine Variable mit der Schrittnummer. Kein SPS-Code nötig.
 
 ## So geht's

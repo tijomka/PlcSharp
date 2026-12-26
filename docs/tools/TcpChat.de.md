@@ -10,9 +10,9 @@
 
 Verbindet sich über TCP oder UDP mit einem Gerät im Netzwerk (z. B. Scanner von Cognex, Keyence oder Sick, Drucker von Videojet oder Wolke) und zeigt die Kommunikation wie einen Chat. So ist das Protokoll geklärt, bevor der Baustein in der SPS entsteht.
 
-## So geht's (Companion)
+## So geht's
 
-1. **Verbindung anlegen:** Menü *Projekt › TCP/IP-Chat: Verbindung hinzufügen* oder Rechtsklick auf *TCP/IP-Chat* im Projektbaum. Adresse, Port und TCP oder UDP eingeben; *Ping* prüft, ob das Gerät antwortet.
+1. **Verbindung anlegen:** Auf der Startseite des Tools, in der Companion auch über das Menü *Projekt › TCP/IP-Chat: Verbindung hinzufügen* oder per Rechtsklick auf *TCP/IP-Chat* im Projektbaum. Adresse, Port und TCP oder UDP eingeben; *Ping* prüft, ob das Gerät antwortet.
 2. **Verbinden:** Doppelklick auf die Verbindung öffnet ihren Chat in einem eigenen Tab, der sich als Fenster abdocken lässt. *Online* (oben links) verbindet; Erfolg oder Fehler stehen im Chat. Verbundene Geräte tragen im Projektbaum einen grünen Punkt.
 3. **Senden:** Nachricht eingeben und mit `Enter` oder *Senden* abschicken. Das Feld bleibt gefüllt, erneutes `Enter` sendet noch einmal; *X* leert es.
 4. **Sonderzeichen:** *CR*, *LF*, *STX*, *ETX* und weitere (*…*) fügen das Zeichen am Cursor ein, `Umschalt+Enter` fügt CR LF ein. Auch getippt oder eingefügt werden `$02` (wie in TIA Portal und Hercules), `\r`, `\n`, `\t` und `\x02` umgewandelt; `Strg+Z` nimmt das zurück. Sonderzeichen erscheinen als farbige Marke.
@@ -31,8 +31,8 @@ Ist eine PLC#-Mappe geöffnet, speichert *In der Mappe speichern* die Verbindung
 ## Hinweise
 
 - **CodeSnippets:** Wiederkehrende Nachrichten lassen sich in CodeSnippets ablegen und per Drag & Drop ins Eingabefeld ziehen. Zeilenumbrüche werden dabei zu CR LF.
-- **Schließen:** Das Schließen des Chats trennt die Verbindung (mit Rückfrage), ebenso das Beenden der Companion. Der Chat selbst wird nicht gespeichert.
+- **Schließen:** Das Schließen des Chats trennt die Verbindung (mit Rückfrage), ebenso das Beenden der Companion bzw. von Visual Studio. Der Chat selbst wird nicht gespeichert.
 - **TCP** kennt keine Nachrichtengrenzen: Was mit höchstens 15 ms Pause eintrifft, erscheint als eine Nachricht. **UDP** hat keinen Verbindungsaufbau; *Bereit* heißt nur, dass gesendet werden kann.
 - **Zeichensatz:** Latin-1, ein Zeichen ist ein Byte. Andere Zeichen (z. B. `€`) als HEX senden.
 
-> Edition: alle (kostenlos mit einer Verbindung, auch ohne Lizenz; mehrere Verbindungen, TCP-Server, CSV-Export und Projektmappe: Pro) · Umgebung: Herstellerneutral, TCP und UDP (Companion)
+> Edition: alle (kostenlos mit einer Verbindung, auch ohne Lizenz; mehrere Verbindungen, TCP-Server, CSV-Export und Projektmappe: Pro) · Umgebung: Herstellerneutral, TCP und UDP

@@ -50,7 +50,7 @@
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.World"/></svg></span><h1>ADS Route Doctor</h1></div>
       <p class="lead">Findet heraus, warum eine ADS-Verbindung scheitert, und nennt die L&#246;sung in klaren Worten.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-basic">Basic</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="ed ed-basic">Basic</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="RouteDoctor" role="img" aria-label="Animierte Darstellung mit Beispieldaten: ADS Route Doctor"></div></div>
@@ -66,10 +66,10 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#pruefschritte">Pr&#252;fschritte</a></nav>
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#pruefschritte">Pr&#252;fschritte</a></nav>
     <article class="guide reveal">
 <p>Findet heraus, warum eine ADS-Verbindung zu einer TwinCAT-Steuerung nicht klappt – Schritt f&#252;r Schritt, mit L&#246;sungsvorschlag in Klartext. Der Route Doctor liest nur und &#228;ndert nichts am System.</p>
-<h2 id="so-geht-s-companion">So geht&#39;s (Companion)</h2>
+<h2 id="so-geht-s">So geht&#39;s</h2>
 <ol><li><strong>Ziel angeben:</strong> IP-Adresse oder Rechnername, optional die AMS Net ID. Ohne Adresse wird sie aus der Net ID abgeleitet (IP + <code>.1.1</code>).</li><li><strong>Pr&#252;fen:</strong> Die Pr&#252;fschritte erscheinen nacheinander mit gr&#252;nem Haken, gelbem Dreieck oder rotem Kreuz.</li><li><strong>L&#246;sung lesen:</strong> Oben steht das Ergebnis in einem Satz, bei jedem Schritt mit Problem ein L&#246;sungsvorschlag.</li><li><strong>Netz durchsuchen:</strong> Findet TwinCAT-Systeme im Netz (Name, Net ID, IP, TwinCAT- und Windows-Version). Ein Klick &#252;bernimmt das Ziel und pr&#252;ft es.</li></ol>
 <h2 id="pruefschritte">Pr&#252;fschritte</h2>
 <div class="table-wrap"><table><tr><th>Schritt</th><th>Was gepr&#252;ft wird</th></tr><tr><td>Adresse</td><td>Name bzw. IP aufl&#246;sbar</td></tr><tr><td>Erreichbarkeit</td><td>Ping (gesperrter Ping ist nur ein Hinweis)</td></tr><tr><td>ADS-Port</td><td>TCP 48898 offen – sonst Firewall oder TwinCAT nicht gestartet; erkennt Secure ADS (8016)</td></tr><tr><td>TwinCAT-Suche</td><td>UDP 48899: Net ID, Name und Version des Ziels</td></tr><tr><td>AMS Net ID</td><td>g&#252;ltig, passend zum Ziel, nicht doppelt mit diesem Rechner</td></tr><tr><td>Route</td><td>Route auf diesem Rechner vorhanden und mit der richtigen Adresse</td></tr><tr><td>ADS-Verbindung</td><td>Systemdienst des Ziels antwortet; Fehlercodes (7, 1861 …) werden erkl&#228;rt, z. B. „fehlende Gegenroute auf dem Ziel“</td></tr></table></div>

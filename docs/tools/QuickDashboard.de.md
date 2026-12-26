@@ -12,7 +12,7 @@ Eine kleine Bedienoberfläche für Inbetriebnahme und Test, ohne HMI-Projekt: Ta
 
 ## Voraussetzungen
 
-- TwinCAT über ADS (Visual Studio/XAE: das Projekt der aktiven Datei; Companion: eine gespeicherte ADS-Verbindung) oder Siemens S7-1200/1500 über OPC UA (Companion).
+- TwinCAT über ADS (eine gespeicherte Verbindung, in Visual Studio/XAE auch das Projekt der aktiven Datei) oder Siemens S7-1200/1500 über OPC UA.
 
 ## Schnellstart
 
@@ -71,7 +71,6 @@ Der Widget-Knopf öffnet das Dashboard in einem eigenen Fenster ohne Titelleiste
 
 - Taster lassen beim Loslassen, beim Fensterwechsel und beim Offline-Gehen los (FALSE).
 - Kein Sicherheits-HMI: Not-Halt und Sicherheitsfunktionen gehören nicht hierher.
-- Visual Studio/XAE: nur TwinCAT über ADS; Siemens über OPC UA in der Companion.
 - Webseite und VNC-Ansicht verbinden sich nur, solange das Dashboard online ist. Das VNC-Kennwort wird verschlüsselt für deinen Windows-Benutzer gespeichert.
 
 ---

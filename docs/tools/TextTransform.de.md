@@ -5,11 +5,11 @@
 [← Zurück zu PLC#](../../README.de.md) · [English](TextTransform.md)
 <!-- summary: Tastenkürzel im SCL-Editor des TIA Portals, in VS und XAE: Schrittketten nummerieren, Snippets ablegen, MiniScope öffnen, Code formatieren. -->
 
-Tastenkürzel direkt im TIA Portal, in TwinCAT XAE und Visual Studio. Jedes Kürzel lässt sich ändern oder abschalten. Für TIA läuft die Companion im Infobereich mit; Openness ist nicht nötig.
+Tastenkürzel direkt im TIA Portal, in TwinCAT XAE und Visual Studio. Jedes Kürzel lässt sich ändern oder abschalten. Für TIA läuft die Companion im Infobereich oder Visual Studio/XAE ist geöffnet; Openness ist nicht nötig.
 
 ## So geht's
 
-1. **Companion starten** und *QuickCommand* öffnen. *Tastenkürzel aktiv* einschalten; jedes Kürzel lässt sich einzeln (Häkchen vor der Zeile) aus- und einschalten und ändern.
+1. *QuickCommand* **öffnen**, in der Companion oder unter *PLC# → TIA Portal* in Visual Studio/XAE. Laufen beide, bedient die Companion die Kürzel; die Liste gilt für beide. *Tastenkürzel aktiv* einschalten; jedes Kürzel lässt sich einzeln (Häkchen vor der Zeile) aus- und einschalten und ändern.
 2. Im Editor Code markieren.
 3. Tastenkürzel drücken – die Markierung wird ersetzt bzw. die Aktion ausgeführt.
 

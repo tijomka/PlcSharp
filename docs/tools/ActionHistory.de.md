@@ -18,6 +18,7 @@ Jedes Tool-Fenster merkt sich, was Sie darin geändert haben: Werte der Steuerta
 
 ## Was in der Historie steht
 
+- **Messenger, Textlisten:** Meldungen, Ordner, Listen, Zeilen und Spalten.
 - **MotionPilot:** Werte der Steuertafel, Zeilen und Werte der Tabellen, Anordnung der Scopes – je Achse eine eigene Historie.
 - **WatchTable:** Variablen, Tabellen und Ordner hinzufügen, löschen, verschieben und umbenennen, vorbereitete Werte.
 - **CodeSnippets:** Snippets und Ordner hinzufügen, löschen, verschieben und bearbeiten.

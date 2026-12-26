@@ -10,7 +10,7 @@ Measures any number of step chains ("sequences") at the same time: time per step
 
 ## Requirements
 
-- TwinCAT via ADS (Visual Studio/XAE: the project of the active file; Companion: a saved ADS connection) or Siemens S7-1200/1500 via OPC UA (Companion).
+- TwinCAT via ADS (a saved connection, in Visual Studio/XAE also the project of the active file) or Siemens S7-1200/1500 via OPC UA.
 - One variable with the step number per step chain. No PLC code is needed.
 
 ## How to

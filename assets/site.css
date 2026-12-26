@@ -781,3 +781,11 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
   :not(.mock-stage *, .hero-tabs *, .app-tabs *, .hero-stage *), :not(.mock-stage *, .hero-tabs *, .app-tabs *, .hero-stage *)::before, :not(.mock-stage *, .hero-tabs *, .app-tabs *, .hero-stage *)::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Aufruf zu Ideen und Feedback vor der Tool-Uebersicht */
+.idea-box { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin: 0 0 28px; padding: 20px 24px; border: 1px solid rgba(60, 140, 230, .35); border-radius: 16px; background: linear-gradient(135deg, rgba(60, 140, 230, .14), rgba(60, 140, 230, .04)); }
+.idea-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; font-size: 24px; color: var(--accent2); background: rgba(60, 140, 230, .16); }
+.idea-text { flex: 1 1 320px; }
+.idea-text h3 { margin: 0 0 4px; }
+.idea-text p { margin: 0; color: var(--muted); }
+.idea-actions { display: flex; flex-wrap: wrap; gap: 10px; }

@@ -4,7 +4,7 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](MiniScope.md)
 <!-- summary: Beliebige Variablen in ein kleines Fenster im Vordergrund ziehen und live verfolgen – ohne Scope-Projekt. -->
-<!-- remote: MiniScope am PC öffnen, Variablen am Handy wählen und die Kurven live verfolgen. -->
+<!-- remote: MiniScope am PC öffnen, Variablen am Smartphone wählen und die Kurven live verfolgen. -->
 
 Ein kleines Fenster, das immer im Vordergrund bleibt: Variablen hineinziehen und den Verlauf live sehen – ohne Scope-Projekt und ohne Platz im Layout zu verlieren. Jeder Aufruf öffnet ein weiteres MiniScope.
 
@@ -17,7 +17,7 @@ Ein kleines Fenster, das immer im Vordergrund bleibt: Variablen hineinziehen und
 5. **Tabelle:** Der Pfeil unten links zeigt Name, Wert und Typ. Klick auf den Farbpunkt blendet eine Kurve aus, *Entf* entfernt sie.
 6. **Abtastzeit:** Standard 50 ms, mindestens 1; eintippen oder aus der Liste wählen. Ab 20 ms wird zyklisch gelesen, darunter über ADS-Notifications mit dem Zeitstempel der Steuerung. Doppelklick auf das Ziel ändert es (`AMS Net ID:Port`).
 
-## Siemens (Companion)
+## Siemens
 
 Im Fuß eine OPC-UA-Verbindung wählen, um eine S7-1200/1500 zu lesen (OPC-UA-Runtime-Lizenz der CPU nötig). Variablen per Drag & Drop des Textes oder durch Eingabe des Pfads hinzufügen, z. B. `"DB_Main".Speed`; unbekannte Pfade werden rot. Gezeichnet werden nur BOOL und Zahlen; Abtastzeit mindestens 50 ms.
 
@@ -29,4 +29,4 @@ Im Fuß eine OPC-UA-Verbindung wählen, um eine S7-1200/1500 zu lesen (OPC-UA-Ru
 
 ---
 
-> Edition: Ultimate · Umgebung: Beckhoff TwinCAT, Siemens TIA Portal (OPC UA, Companion)
+> Edition: Ultimate · Umgebung: Beckhoff TwinCAT, Siemens TIA Portal (OPC UA)

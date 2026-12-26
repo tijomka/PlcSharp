@@ -266,6 +266,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/MotionPilot.html"/>
   </url>
   <url>
+    <loc>https://plcsharp.dev/tools/RemoteControl.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RemoteControl.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RemoteControl.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/RemoteControl.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/RemoteControl.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RemoteControl.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RemoteControl.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/RemoteControl.html"/>
+  </url>
+  <url>
     <loc>https://plcsharp.dev/tools/QuickDashboard.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/QuickDashboard.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/QuickDashboard.de.html"/>
@@ -290,18 +302,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/QuickSnapshot.html"/>
   </url>
   <url>
-    <loc>https://plcsharp.dev/tools/RemoteControl.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RemoteControl.html"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RemoteControl.de.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/RemoteControl.html"/>
-  </url>
-  <url>
-    <loc>https://plcsharp.dev/tools/RemoteControl.de.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/RemoteControl.html"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/RemoteControl.de.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/RemoteControl.html"/>
-  </url>
-  <url>
     <loc>https://plcsharp.dev/tools/TcpChat.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TcpChat.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TcpChat.de.html"/>
@@ -312,6 +312,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TcpChat.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TcpChat.de.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TcpChat.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TextLists.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TextLists.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TextLists.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TextLists.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/TextLists.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/TextLists.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/TextLists.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TextLists.html"/>
   </url>
   <url>
     <loc>https://plcsharp.dev/tools/TiaHardware.html</loc>
@@ -408,6 +420,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/PerformanceAnalysis.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/PerformanceAnalysis.de.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/PerformanceAnalysis.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/Messenger.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/Messenger.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/Messenger.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/Messenger.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/Messenger.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/Messenger.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/Messenger.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/Messenger.html"/>
   </url>
   <url>
     <loc>https://plcsharp.dev/tools/QuickScope.html</loc>
