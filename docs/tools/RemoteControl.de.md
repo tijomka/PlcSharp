@@ -20,10 +20,39 @@ Die Seite ist in der Companion und in Visual Studio/XAE dieselbe. Der Dienst fü
 
 | Weg | Voraussetzung |
 |---|---|
-| WLAN | Smartphone und PC im selben Netz, Port 52490 in der Windows-Firewall für PLC# Companion erlaubt |
-| Bluetooth | Smartphone in den Windows-Einstellungen mit dem PC gekoppelt; das WLAN des Smartphones bleibt frei |
+| WLAN | Smartphone und PC im selben Netz, PLC# Companion in der Windows-Firewall freigegeben. Ist sie gesperrt, zeigt die Seite das an und bietet die Freigabe an (einmalig, mit Administratorrechten) |
+| Bluetooth | Smartphone in den Windows-Einstellungen mit dem PC gekoppelt; das WLAN des Smartphones bleibt frei. Braucht keine Freigabe in der Firewall und keine Administratorrechte |
 
-Die Verbindung ist immer verschlüsselt. Ein entferntes Smartphone kommt ohne neue Kopplung nicht mehr hinein.
+**Welcher Weg wofür?** Im WLAN der Firma bleibt das Smartphone mit der Companion verbunden, solange es Empfang hat: Du bewegst dich frei durch Halle und Gebäude, das Netzwerk von Smartphone und PC bleibt dabei normal nutzbar. Bluetooth reicht nur wenige Meter und passt direkt an der Maschine oder dort, wo es kein gemeinsames Netz gibt.
+
+- Die Steuerung selbst muss vom WLAN aus nicht erreichbar sein, das Smartphone spricht nur mit der Companion.
+- Das Firmennetz muss Verbindungen vom WLAN zum PC zulassen (Port 52490). Getrennte Netze, etwa ein Gäste-WLAN, gibt die IT frei.
+- Der PC sollte immer dieselbe Adresse behalten, die App merkt sie sich beim Koppeln.
+- Achsen nur mit Sicht auf die Anlage bewegen, auch wenn die Verbindung weiter reicht.
+
+**Die Verbindung ist immer verschlüsselt**, im WLAN genauso wie über Bluetooth. Abschalten lässt sich das nicht.
+
+## Sicherheit: Angaben für die IT
+
+| Thema | So ist es gelöst |
+|---|---|
+| Verschlüsselung | TLS 1.2 auf beiden Wegen. Unverschlüsselte Verbindungen nimmt die Companion nicht an |
+| Echtheit des PCs | Die Companion hat ein eigenes Zertifikat, das sich die App beim Koppeln merkt. Meldet sich ein anderer Rechner unter der Adresse, bricht sie ab |
+| Anmeldung | Kopplungscode mit 16 Zeichen: gilt einmal und fünf Minuten, nach fünf falschen Eingaben ist er gesperrt. Danach hat jedes Smartphone seinen eigenen Schlüssel |
+| Ablage der Schlüssel | Am PC verschlüsselt für den Windows-Benutzer, auf dem Smartphone geschützt durch den Schlüsselspeicher von Android |
+| Kein Server dazwischen | Smartphone und PC sprechen direkt miteinander, ohne Cloud und ohne Internet |
+| Netzwerk | Eingehend TCP-Port 52490 am PC, nur für PLC# Companion und nur, solange die Fernbedienung mit WLAN eingeschaltet ist |
+| Rechte | Die Companion läuft ohne Administratorrechte. Nur die Freigabe in der Windows-Firewall braucht sie einmal |
+| Verlorenes Smartphone | In der Companion aus der Liste entfernen, es kommt ohne neue Kopplung nicht mehr hinein |
+| Nachvollziehbar | Jeder Schreibzugriff steht mit dem Namen des Smartphones im Schreibprotokoll |
+
+Empfehlungen für das Firmennetz:
+
+- Den Port nur aus dem WLAN-Bereich der Arbeitssmartphones zum PC freigeben und **nie aus dem Internet erreichbar machen**, also keine Portweiterleitung im Router.
+- Das Netz der Steuerungen getrennt lassen. Zugriff darauf braucht nur der PC.
+- Prüft die Firewall verschlüsselte Verbindungen, indem sie sie aufbricht, diese Verbindung davon ausnehmen: Die App lehnt ein fremdes Zertifikat ab.
+- Auf den Smartphones Bildschirmsperre und in der App *Beim Öffnen der App bestätigen* einschalten.
+- Schreiben und Achsen nur freigeben, solange es gebraucht wird.
 
 ## Freigaben
 

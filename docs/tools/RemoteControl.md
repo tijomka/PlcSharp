@@ -20,10 +20,39 @@ The page is the same in the Companion and in Visual Studio/XAE. The service for 
 
 | Path | Requirement |
 |---|---|
-| Wi-Fi | Phone and PC in the same network, port 52490 allowed for PLC# Companion in the Windows firewall |
-| Bluetooth | Phone paired with the PC in the Windows settings; the phone's Wi-Fi stays free |
+| Wi-Fi | Phone and PC in the same network, PLC# Companion allowed in the Windows firewall. If it is blocked, the page says so and offers the release (once, with administrator rights) |
+| Bluetooth | Phone paired with the PC in the Windows settings; the phone's Wi-Fi stays free. Needs no firewall release and no administrator rights |
 
-The connection is always encrypted. A removed phone cannot connect again without pairing.
+**Which path for what?** In the company Wi-Fi the phone stays connected to the Companion as long as it has reception: you move freely through the hall and the building, and the network of phone and PC remains usable as normal. Bluetooth only covers a few metres and suits work right at the machine or places without a shared network.
+
+- The PLC itself does not have to be reachable from the Wi-Fi, the phone only talks to the Companion.
+- The company network must allow connections from the Wi-Fi to the PC (port 52490). Separate networks, such as a guest Wi-Fi, are released by the IT department.
+- The PC should always keep the same address, the app remembers it when pairing.
+- Only move axes with a view of the machine, even if the connection reaches further.
+
+**The connection is always encrypted**, over Wi-Fi as well as over Bluetooth. This cannot be switched off.
+
+## Security: information for the IT department
+
+| Topic | How it is solved |
+|---|---|
+| Encryption | TLS 1.2 on both paths. The Companion does not accept unencrypted connections |
+| Authenticity of the PC | The Companion has its own certificate, which the app remembers when pairing. If another computer answers at the address, the app disconnects |
+| Sign-in | Pairing code with 16 characters: valid once and for five minutes, blocked after five wrong entries. After that, every phone has its own key |
+| Storage of the keys | Encrypted for the Windows user on the PC, protected by the Android key store on the phone |
+| No server in between | Phone and PC talk to each other directly, without a cloud and without the internet |
+| Network | Incoming TCP port 52490 on the PC, only for PLC# Companion and only while remote control over Wi-Fi is switched on |
+| Rights | The Companion runs without administrator rights. Only the release in the Windows firewall needs them, once |
+| Lost phone | Remove it from the list in the Companion; it cannot connect again without pairing |
+| Traceable | Every write appears in the write journal with the name of the phone |
+
+Recommendations for the company network:
+
+- Allow the port only from the Wi-Fi range of the work smartphones to the PC and **never make it reachable from the internet**, so no port forwarding in the router.
+- Keep the network of the PLCs separate. Only the PC needs access to it.
+- If the firewall inspects encrypted connections by breaking them up, exclude this one: the app rejects any other certificate.
+- Switch on the screen lock of the phones and *Confirm when opening the app* in the app.
+- Allow writing and axes only as long as they are needed.
 
 ## Permissions
 

@@ -48,6 +48,8 @@ Unter *Webservice* sendet eine Meldung zusätzlich eine Nachricht an einen Serve
 
 Die Seite *Messenger* der App zeigt Verbindungen, Ordner und Meldungen; anlegen, bearbeiten, duplizieren und löschen geht auch dort. Der Schalter *Im Hintergrund empfangen* hält eine zweite, reine Empfangsverbindung offen: Meldungen kommen dann auch bei gesperrtem Bildschirm. Android zeigt dafür dauerhaft eine Benachrichtigung an. Was während einer Unterbrechung kam, wird nachgereicht (höchstens 20 Meldungen, nicht älter als 24 h). PLC# Companion muss laufen und erreichbar sein.
 
+**Für die Instandhaltung:** Im WLAN der Firma kommen Meldungen überall dort an, wo das Arbeitssmartphone Empfang hat, nicht nur an der Maschine. Mehrere gekoppelte Smartphones können gleichzeitig empfangen. Außerhalb des Firmennetzes kommt nichts an; was in dieser Zeit gemeldet wurde, wird nachgereicht. Die Verbindung ist verschlüsselt und läuft direkt zum PC, ohne Server dazwischen. Angaben für die IT: siehe *PLC# Remote-Control*.
+
 ## Hinweise
 
 - **Companion und Visual Studio zugleich:** Nur ein Programm überwacht, nichts kommt doppelt. Einstellungen gelten in beiden.

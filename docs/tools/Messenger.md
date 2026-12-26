@@ -48,6 +48,8 @@ With *Web service* a message also sends data to a server. Trigger and lock time 
 
 The *Messenger* page of the app shows connections, folders and messages; you can create, edit, duplicate and delete them there too. The switch *Receive in the background* keeps a second, receive-only connection open: messages then arrive even with a locked screen. Android permanently shows a notification for this. Messages from an interruption are delivered afterwards (up to 20, not older than 24 h). PLC# Companion must be running and reachable.
 
+**For maintenance:** In the company Wi-Fi, messages arrive wherever the work smartphone has reception, not only at the machine. Several paired smartphones can receive at the same time. Nothing arrives outside the company network; messages from that time are delivered afterwards. The connection is encrypted and runs directly to the PC, without a server in between. Information for the IT department: see *PLC# Remote-Control*.
+
 ## Notes
 
 - **Companion and Visual Studio at the same time:** Only one program monitors, nothing arrives twice. Settings apply to both.
