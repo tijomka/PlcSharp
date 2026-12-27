@@ -8,7 +8,7 @@ Turnstr. 29\
 Deutschland
 
 **Kontakt**\
-E-Mail: plc.sharp.dev@gmail.com
+E-Mail: support@plcsharp.dev
 
 **Verantwortlich für den Inhalt** nach § 18 Abs. 2 MStV: Thomas Ditz, Anschrift wie oben
 

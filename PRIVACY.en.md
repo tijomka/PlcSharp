@@ -1,11 +1,11 @@
 # Privacy policy for PLC#
 
-As of 26 December 2026. The [German version](PRIVACY.md) prevails in case of differences.
+As of 27 December 2026. The [German version](PRIVACY.md) prevails in case of differences.
 
 ## 1. Controller
 
 The controller is the provider of PLC#; name and address are given in the **legal notice at https://plcsharp.dev/impressum.html**.
-E-mail: plc.sharp.dev@gmail.com
+E-mail: support@plcsharp.dev
 
 We have not appointed a data protection officer; we are not required to.
 
@@ -67,7 +67,7 @@ You or your company are responsible for this information. We have no access to i
 
 ## 11. Feedback and contact
 
-Feedback and contact only open your browser (GitHub Issues/Discussions) or your e-mail program when you click them. You decide what you send. We use e-mails only to answer your request (Art. 6(1)(b) or (f) GDPR) and delete them once they are no longer needed and no retention obligation applies.
+Feedback and contact only open your browser (GitHub Issues/Discussions) or your e-mail program when you click them. You decide what you send. We use e-mails only to answer your request (Art. 6(1)(b) or (f) GDPR) and delete them once they are no longer needed and no retention obligation applies. E-mails to support@plcsharp.dev are forwarded by the service Cloudflare to our mailbox at Google (Gmail).
 
 ## 12. GitHub repository
 
@@ -75,7 +75,7 @@ The project page and downloads are hosted on GitHub. When you visit these pages,
 
 ## 13. Transfers to third countries
 
-Dodo Payments, GitHub and Microsoft, as well as the AI providers you choose (section 6), may process data outside the EU, in particular in the USA, based on the safeguards of these providers, such as the EU Commission's standard contractual clauses or certification under the EU-US Data Privacy Framework.
+Dodo Payments, GitHub, Microsoft, Cloudflare and Google, as well as the AI providers you choose (section 6), may process data outside the EU, in particular in the USA, based on the safeguards of these providers, such as the EU Commission's standard contractual clauses or certification under the EU-US Data Privacy Framework.
 
 ## 14. Retention
 

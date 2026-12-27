@@ -1,11 +1,11 @@
 # Datenschutzerklärung für PLC#
 
-Stand 26.12.2026
+Stand 27.12.2026
 
 ## 1. Verantwortlicher
 
 Verantwortlich ist der Anbieter von PLC#; Name und Anschrift stehen im **Impressum unter https://plcsharp.dev/impressum.html**.
-E-Mail: plc.sharp.dev@gmail.com
+E-Mail: support@plcsharp.dev
 
 Einen Datenschutzbeauftragten haben wir nicht bestellt; dazu besteht keine Pflicht.
 
@@ -67,7 +67,7 @@ Für diese Angaben bist du bzw. dein Unternehmen verantwortlich. Wir haben keine
 
 ## 11. Feedback und Kontakt
 
-Feedback und Kontakt öffnen nur auf deinen Klick deinen Browser (GitHub Issues/Discussions) oder dein E-Mail-Programm. Was du dort absendest, bestimmst du selbst. E-Mails an uns verwenden wir nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und löschen sie, wenn sie dafür nicht mehr gebraucht werden und keine Aufbewahrungspflicht besteht.
+Feedback und Kontakt öffnen nur auf deinen Klick deinen Browser (GitHub Issues/Discussions) oder dein E-Mail-Programm. Was du dort absendest, bestimmst du selbst. E-Mails an uns verwenden wir nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und löschen sie, wenn sie dafür nicht mehr gebraucht werden und keine Aufbewahrungspflicht besteht. E-Mails an support@plcsharp.dev leitet der Dienst Cloudflare an unser Postfach bei Google (Gmail) weiter.
 
 ## 12. GitHub-Repository
 
@@ -75,7 +75,7 @@ Die Projektseite und die Downloads liegen bei GitHub. Beim Aufruf dieser Seiten 
 
 ## 13. Übermittlung in Drittländer
 
-Dodo Payments, GitHub und Microsoft sowie die von dir gewählten KI-Anbieter (Abschnitt 6) können Daten auch außerhalb der EU verarbeiten, insbesondere in den USA. Grundlage sind die Garantien dieser Anbieter, etwa Standardvertragsklauseln der EU-Kommission bzw. eine Zertifizierung nach dem EU-US Data Privacy Framework.
+Dodo Payments, GitHub, Microsoft, Cloudflare und Google sowie die von dir gewählten KI-Anbieter (Abschnitt 6) können Daten auch außerhalb der EU verarbeiten, insbesondere in den USA. Grundlage sind die Garantien dieser Anbieter, etwa Standardvertragsklauseln der EU-Kommission bzw. eine Zertifizierung nach dem EU-US Data Privacy Framework.
 
 ## 14. Speicherdauer
 

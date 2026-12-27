@@ -10,7 +10,7 @@ Please read this agreement in full. By confirming it in the program you accept a
 1.1 This agreement governs the use of the software “PLC#” (PlcSharp) between the licensor and you as the user (“licensee”).
 
 Licensor: **the provider of PLC# as stated in the legal notice at https://plcsharp.dev/impressum.html (name and address)**
-Contact: plc.sharp.dev@gmail.com
+Contact: support@plcsharp.dev
 
 1.2 “Software” covers all editions and components of PLC#, in particular the extension for Visual Studio and the TwinCAT XAE Shell, the desktop application “PLC# Companion”, the helper programs for TIA Portal Openness, future variants (e.g. for mobile devices), updates, included templates, checklists and documentation.
 
