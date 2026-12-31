@@ -5,6 +5,9 @@ The section of a version becomes the text of its GitHub release.
 
 ## [Unreleased]
 
+### Added
+- **Declarations: changed values light up** briefly in the *Actual value* column while online, like in the WatchTable (Companion and Visual Studio/XAE).
+
 ## [1.5.0] - 2026-12-31
 
 ### Changed

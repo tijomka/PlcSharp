@@ -146,48 +146,6 @@
   // Mehrere Ansichten je Tool (Nutzer 2026-12-17), Eintraege unten vor "Einhaengen"
   var V = {};
 
-  // Schrittkette neu nummerieren (Case-Of Refresh, QuickCommand)
-  // opt.keys: ohne Markierung, Schreibmarke in der Kette und Tastenkuerzel (QuickCommand in TIA); opt.step/toast: Tempo und Meldedauer
-  function renumberScene(d, lines, before, after, opt) {
-    opt = opt || {};
-    return {
-      d: d, dur: opt.dur, body: function () { return codeHtml(lines, before); },
-      run: async function (r) {
-        while (r.alive) {
-          r.qa('[data-k]').forEach(function (n) { n.textContent = before[n.getAttribute('data-k')]; });
-          await r.wait(opt.keys ? 1800 : 1400);
-          var ln = r.qa('.ln'), key = r.q('[data-id="hotkey"]');
-          if (opt.keys) {
-            await r.moveTo(ln[2], 240, 10); await r.click();
-            caretAt(r, ln[2]);
-            await r.wait(700);
-            await keys(r, opt.keys);
-          } else {
-            for (var i = 0; i < ln.length; i++) { ln[i].classList.add('sel'); await r.wait(45); }
-            if (key) key.classList.add('on');
-            await r.wait(900);
-          }
-          var nodes = r.qa('[data-k]');
-          for (var j = 0; j < nodes.length; j++) {
-            var k = nodes[j].getAttribute('data-k');
-            if (after[k] !== before[k]) { nodes[j].textContent = after[k]; flash(nodes[j]); await r.wait(opt.step || 160); }
-          }
-          ln.forEach(function (l) { l.classList.remove('sel'); });
-          if (key) key.classList.remove('on');
-          await toast(r, d.done, opt.toast);
-          caretAt(r, null);
-          await r.wait(1200);
-        }
-      }
-    };
-  }
-  var caseLines = [
-    'CASE nStep OF', '  §1§: // Wait for start', '    IF bStart THEN nStep := §2§; END_IF', '  §3§: // Clamp part', '    bClamp := TRUE;',
-    '    IF bClamped THEN nStep := §4§; END_IF', '  §5§: // Drill', '    bDrill := TRUE;', '    IF tDrill.Q THEN nStep := §6§; END_IF',
-    '  §7§: // Release', '    bClamp := FALSE;', '    nStep := §8§;', 'END_CASE'];
-  var caseBefore = { 1: 10, 2: 15, 3: 15, 4: 25, 5: 25, 6: 40, 7: 40, 8: 10 };
-  var caseAfter = { 1: 10, 2: 20, 3: 20, 4: 30, 5: 30, 6: 40, 7: 40, 8: 10 };
-  S.CaseOfRefresh = renumberScene({ title: 'FB_Station.TcPOU', icon: 'Icon.Sort', host: 'Visual Studio', tools: [{ i: 'Icon.Sort', l: 'Ctrl+Alt+Shift+R', id: 'hotkey' }, '|', { i: 'Icon.Settings' }], status: '<span>Step chain: 4 steps</span><span class="ok">Increment 10</span>', done: 'Steps renumbered – jumps updated' }, caseLines, caseBefore, caseAfter);
   // QuickCommand: alle Tastenkuerzel von PLC# und wo sie gelten (Nutzer 2026-12-18: Liste statt Wiederholung von Case-Of Refresh).
   // Spalten v = Visual Studio, x = TwinCAT XAE (beide VSIX), t = TIA Portal (QuickCommand der Companion), c = Companion und jedes andere
   // Programm (globale Kuerzel der Companion); Stand des Codes, Luecken siehe docs/specs/GitHubLanding.md
@@ -249,7 +207,7 @@
       }
     };
   }
-  S.StFormatter = formatScene({ title: 'FB_Conveyor [FB2] – SCL', icon: 'Icon.AlignLeft', host: 'TIA Portal + Companion', status: '<span>TIA Portal V20 · Companion hotkeys</span><span id="fmtstate">Unformatted</span>' },
+  S.StFormatter = formatScene({ title: 'FB_Conveyor [FB2] – SCL', icon: 'Icon.AlignLeft', host: 'TIA Portal + Companion', status: '<span>TIA Portal · Companion hotkeys</span><span id="fmtstate">Unformatted</span>' },
     ['if #bRun and not #bError then #nSpeed:=#nSpeed+1;', '      #bMotor:=true;', ' elsif #bStop    then', '#bMotor :=false ;#nSpeed:=0;', '          end_if;', '#fbTimer(IN:=#bMotor,PT:=t#2s);',
       'case #nStep of 10:#bValve:=TRUE;  20 : #bValve:=false;', '   end_case;'],
     ['IF #bRun AND NOT #bError THEN', '    #nSpeed := #nSpeed + 1;', '    #bMotor := TRUE;', 'ELSIF #bStop THEN', '    #bMotor := FALSE;', '    #nSpeed := 0;', 'END_IF;', '#fbTimer(IN := #bMotor, PT := T#2S);',
@@ -385,7 +343,7 @@
 
   // Strg+Alt+Umschalt+# am Cursor: das echte Auswahlfenster der Companion (Bilder SnippetPicker), Enter fuegt ein (TIA Portal)
   S.SnipKey = {
-    d: { title: 'FB_Station [FB1] – SCL', icon: 'Icon.Code', host: 'TIA Portal + Companion', status: '<span>TIA Portal V20 · Companion hotkeys</span><span id="sk">Ready</span>' }, dur: 13000,
+    d: { title: 'FB_Station [FB1] – SCL', icon: 'Icon.Code', host: 'TIA Portal + Companion', status: '<span>TIA Portal · Companion hotkeys</span><span id="sk">Ready</span>' }, dur: 13000,
     lines: ['REGION Clamp', '    #bClamp := #nStep = 20;', 'END_REGION', '', '', '', '', '', '', '', 'REGION Outputs', '    "Q_Clamp" := #bClamp;', 'END_REGION'],
     body: function () { return codeHtml(this.lines) + pickerHtml([1, 2]); },
     run: async function (r) {
@@ -487,7 +445,7 @@
     return rows;
   }
   S.TiaExplorer = {
-    d: { title: 'TIA Portal Explorer', icon: 'Icon.Cpu', host: 'Visual Studio', tools: [{ i: 'Icon.Online', l: 'TIA V20', on: true }, { input: 'Filter blocks', i: 'Icon.Search' }, '|', { i: 'Icon.Bolt', l: 'Apply', cls: 'write', id: 'w' }], status: '<span>Line3_Infeed.ap20 · PLC_1</span><span id="ts">Connected</span>' },
+    d: { title: 'TIA Portal Explorer', icon: 'Icon.Cpu', host: 'Visual Studio', tools: [{ i: 'Icon.Online', l: 'TIA Portal', on: true }, { input: 'Filter blocks', i: 'Icon.Search' }, '|', { i: 'Icon.Bolt', l: 'Apply', cls: 'write', id: 'w' }], status: '<span>Line3_Infeed · PLC_1</span><span id="ts">Connected</span>' },
     nodes: [{ d: 0, i: 'Icon.Cpu', t: 'PLC_1 [CPU 1516-3 PN/DP]', k: 1 }, { d: 1, i: 'Icon.Folder', t: 'Program blocks', k: 1 }, { d: 2, i: 'Icon.File', t: 'Main [OB1]' }, { d: 2, i: 'Icon.File', t: 'FB_Conveyor [FB10]' }, { d: 2, i: 'Icon.Table', t: 'DB_Settings [DB5]' }, { d: 1, i: 'Icon.Folder', t: 'PLC data types' }, { d: 1, i: 'Icon.Folder', t: 'PLC tags' }],
     body: function () { return '<div class="m-split"><div>' + treeHtml(this.nodes) + '</div><div class="m-ed"></div></div>'; },
     run: async function (r) {
@@ -1026,7 +984,7 @@
     ['Icon.ListCheck', DE ? 'StepChain-Diagnose' : 'StepChain Diagnostics', '', 'sc'], ['Icon.Code', 'CodeSnippets'], ['Icon.Code', 'Insert Snippet by Key', KEY + '#'],
     ['Icon.Code', 'Save Selection as Snippet', KEY + 'C'], ['Icon.List', DE ? 'Deklarationen' : 'Declarations'], ['Icon.Activity', 'QuickScope'],
     ['Icon.Edit', DE ? 'Im PLC#-Editor öffnen' : 'Open in PLC# Editor'], ['Icon.Activity', 'MiniScope', KEY + 'M'], ['Icon.Eye', 'WatchTable', '', 'wt'], ['Icon.FileText', 'QuickSnapshot'],
-    ['-'], ['h', 'Siemens TIA Portal'], ['Icon.Cpu', 'TIA Portal Explorer'], ['-'], ['Icon.Help', DE ? 'Tool-Anleitungen' : 'Tool guides'], ['Icon.Info', 'Info'], ['Icon.Message', 'Feedback']];
+    ['-'], ['h', 'Siemens TIA Portal'], ['Icon.Cpu', 'TIA Portal Explorer', '', 'tia'], ['-'], ['Icon.Help', DE ? 'Tool-Anleitungen' : 'Tool guides'], ['Icon.Info', 'Info'], ['Icon.Message', 'Feedback']];
   function menuRows(rows) {
     return rows.map(function (x) {
       if (x[0] === '-') return '<div class="sep"></div>';
@@ -1076,11 +1034,57 @@
       }
     };
   }
+  var VS_MENU = DE ? ['Datei', 'Bearbeiten', 'Ansicht', 'Git', 'Projekt', 'Erstellen', 'Debuggen', 'Test', 'Extras', 'Erweiterungen', 'Fenster', 'Hilfe'] : ['File', 'Edit', 'View', 'Git', 'Project', 'Build', 'Debug', 'Test', 'Tools', 'Extensions', 'Window', 'Help'];
   S.WaysVs = idePlugin({
     d: { title: 'Line3 – Microsoft Visual Studio', icon: 'Icon.AppWindow', host: 'Visual Studio 2022', tall: true, status: '<span>' + (DE ? 'PLC# als Erweiterung (VSIX) · Menü Erweiterungen › PLC#' : 'PLC# as an extension (VSIX) · Extensions › PLC# menu') + '</span>' },
-    menu: DE ? ['Datei', 'Bearbeiten', 'Ansicht', 'Git', 'Projekt', 'Erstellen', 'Debuggen', 'Test', 'Extras', 'Erweiterungen', 'Fenster', 'Hilfe'] : ['File', 'Edit', 'View', 'Git', 'Project', 'Build', 'Debug', 'Test', 'Tools', 'Extensions', 'Window', 'Help'],
+    menu: VS_MENU,
     ext: 9, item: 'sc', shot: 'StepChainViewer', frame: 4, toolIcon: 'Icon.ListCheck', toolName: DE ? 'StepChain-Diagnose' : 'StepChain Diagnostics'
   });
+  // Projektmappe in Visual Studio (Nutzer 2026-12-31): die PLC#-Projektmappe steht als Projekt neben TwinCAT, HMI und Drive Manager 2
+  // (docs/specs/ProjectExplorer.md M10), Symbole und Farben wie ProjectNodeIcons
+  var VS_SLN = [['Icon.AppWindow', DE ? "Projektmappe 'Line3' (4 von 4 Projekten)" : "Solution 'Line3' (4 of 4 projects)", 0], ['Icon.Cpu', 'Line3 · TwinCAT', 1, '#8C8CE0'], ['Icon.File', 'Line3_HMI · TwinCAT HMI', 1, '#5BB98C'], ['Icon.File', 'DriveManager2 · Drive Manager 2', 1, '#E5C07B'],
+    ['Icon.Books', DE ? 'Verpackungsanlage · PLC#' : 'Packaging line · PLC#', 1, '#4FA3E0', 'plc'],
+    ['Icon.NetworkGlobe', DE ? 'Linie 3 – SPS (ADS)' : 'Line 3 – PLC (ADS)', 2, '#56B6C2'], ['Icon.Eye', DE ? 'Beobachtungstabellen' : 'Watch tables', 3, '#C678DD'], ['Icon.Table', 'Station 3', 4, '#56B6C2', 'table'], ['Icon.Table', DE ? 'Förderband' : 'Conveyor', 4, '#56B6C2'],
+    ['Icon.Gauge', 'MotionPilot', 3, '#8C8CE0'], ['Icon.Bell', 'Messenger', 3, '#E5A04B'], ['Icon.Cpu', 'TIA-Project-1', 2, '#8C8CE0', 'tia']];
+  function slnScene(o) {
+    return {
+      d: { title: 'Line3 – Microsoft Visual Studio', icon: 'Icon.AppWindow', host: 'Visual Studio 2022', tall: true, status: '<span>' + o.status + '</span>' }, dur: 12000,
+      body: function () {
+        return '<div class="ide sln"><div class="ide-menu">' + VS_MENU.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div><div class="ide-main"><div class="ide-tree"><div class="sln-head">' + (DE ? 'Projektmappen-Explorer' : 'Solution Explorer') + '</div><div class="m-list">' +
+          VS_SLN.map(function (x) { return '<div class="m-row' + (o.open || x[2] < 2 ? '' : ' hidden') + '"' + (x[4] ? ' data-k="' + x[4] + '"' : '') + ' style="padding-left:' + (6 + x[2] * 12) + 'px"><i' + (x[3] ? ' style="color:' + x[3] + '"' : '') + '>' + ic(x[0]) + '</i><span>' + esc(x[1]) + '</span></div>'; }).join('') +
+          '</div></div><div class="ide-ed"></div></div><div class="ide-dock right" id="dock"><div class="ide-tab">' + ic(o.toolIcon) + esc(o.toolName) + '</div><img src="' + shot(o.shot, o.frame) + '" alt=""></div>' +
+          (o.menu ? '<div class="m-menu sub" id="sub">' + menuRows(PLCM) + '</div>' : '') + '</div>';
+      },
+      run: async function (r) {
+        while (r.alive) {
+          r.q('.mw-body').innerHTML = this.body();
+          await r.wait(1300);
+          await o.steps(r);
+          r.q('#dock').classList.add('show');
+          await r.wait(6000);
+        }
+      }
+    };
+  }
+  S.SolutionVs = slnScene({ status: DE ? 'PLC#-Projektmappe als Projekt neben TwinCAT, HMI und Drive Manager 2' : 'PLC# solution as a project next to TwinCAT, HMI and Drive Manager 2', shot: 'WatchTable', frame: 3, toolIcon: 'Icon.Eye', toolName: 'WatchTable – Station 3', steps: async function (r) {
+    var plc = r.q('[data-k="plc"]');
+    await r.moveTo(plc, 40); await r.click(); plc.classList.add('sel');
+    var rows = r.qa('.sln .m-row.hidden');
+    for (var i = 0; i < rows.length && r.alive; i++) { rows[i].classList.remove('hidden'); rows[i].classList.add('enter'); await r.wait(120); }
+    await r.wait(1100);
+    var table = r.q('[data-k="table"]');
+    await r.moveTo(table, 50); plc.classList.remove('sel'); table.classList.add('sel'); await r.click(); await r.click();
+  } });
+  // TIA Explorer in Visual Studio: PLC# > TIA Portal Explorer, angedockt neben der Projektmappe mit PLC#- und HMI-Projekt
+  S.TiaVs = slnScene({ open: true, menu: true, status: DE ? 'TIA Portal Explorer neben PLC#- und HMI-Projekt' : 'TIA Portal Explorer next to the PLC# and HMI projects', shot: 'TiaExplorer', frame: 1, toolIcon: 'Icon.Cpu', toolName: 'TIA Portal Explorer', steps: async function (r) {
+    var spans = r.qa('.ide-menu span'), ext = spans[VS_MENU.length - 3], sub = r.q('#sub');
+    await r.moveTo(ext, 18); await r.click();
+    ext.classList.add('on'); sub.style.left = Math.min(ext.offsetLeft, r.q('.mw-body').clientWidth - sub.offsetWidth - 8) + 'px'; sub.classList.add('show');
+    await r.wait(1300);
+    var item = sub.querySelector('[data-k="tia"]');
+    await r.moveTo(item, 40); item.classList.add('on'); await r.click();
+    sub.classList.remove('show'); ext.classList.remove('on');
+  } });
   S.WaysXae = idePlugin({
     d: { title: 'Line3 – TcXaeShell', icon: 'Icon.AppWindow', host: 'Beckhoff TwinCAT XAE Shell', tall: true, status: '<span>' + (DE ? 'Direkt in der TwinCAT XAE Shell · gleiche Erweiterung wie in Visual Studio' : 'Right inside the TwinCAT XAE Shell · same extension as in Visual Studio') + '</span>' },
     menu: DE ? ['Datei', 'Bearbeiten', 'Ansicht', 'Projekt', 'Erstellen', 'Debuggen', 'TwinCAT', 'SPS', 'Scope', 'Extras', 'Erweiterungen', 'Fenster', 'Hilfe'] : ['File', 'Edit', 'View', 'Project', 'Build', 'Debug', 'TwinCAT', 'PLC', 'Scope', 'Tools', 'Extensions', 'Window', 'Help'],
@@ -1095,21 +1099,20 @@
   // FUP und KOP wie die Vorschau der Snippets im CodeSnippets-Fenster (gleiche Variablen): UND mit negiertem Eingang auf eine
   // Zuweisung bzw. Oeffner, TON und Spule
   function fbdSvg() {
-    return '<svg class="tia-svg" viewBox="0 0 460 92" preserveAspectRatio="xMinYMid meet"><text x="6" y="22">"Start_Button"</text><text x="6" y="46">"Air_Pressure_OK"</text><text x="6" y="70">"Fault_Active"</text>' +
-      '<line x1="124" y1="18" x2="170" y2="18"/><line x1="124" y1="42" x2="170" y2="42"/><line x1="124" y1="66" x2="163" y2="66"/><circle cx="166.5" cy="66" r="3.5"/>' +
-      '<rect x="170" y="6" width="56" height="74"/><text x="191" y="22" class="op">&amp;</text><line x1="226" y1="42" x2="290" y2="42"/>' +
-      '<rect x="290" y="28" width="46" height="28"/><text x="308" y="47" class="op">=</text><text x="268" y="20">"Conveyor_Release"</text></svg>';
+    return '<svg class="tia-svg" viewBox="0 0 460 92" preserveAspectRatio="xMinYMid meet"><text x="112" y="29" class="end">"Start_Button"</text><text x="112" y="50" class="end">"Air_Pressure_OK"</text><text x="112" y="71" class="end">"Fault_Active"</text>' +
+      '<path d="M118 25.5H152M118 46.5H152M118 67.5H143M206 46.5H300"/><rect x="152" y="8" width="54" height="76" rx="6"/><circle cx="147.5" cy="67.5" r="4"/><text x="179" y="51" class="op">&amp;</text>' +
+      '<rect x="300" y="24" width="52" height="44" rx="6"/><text x="326" y="49" class="op">=</text><text x="326" y="16" class="mid">"Conveyor_Release"</text></svg>';
   }
   function ladSvg() {
-    return '<svg class="tia-svg" viewBox="0 0 460 92" preserveAspectRatio="xMinYMid meet"><line x1="6" y1="6" x2="6" y2="86"/><line x1="6" y1="44" x2="46" y2="44"/><line x1="46" y1="32" x2="46" y2="56"/><line x1="58" y1="32" x2="58" y2="56"/><line x1="44" y1="56" x2="60" y2="32"/><text x="10" y="24">"Door_Closed"</text>' +
-      '<line x1="58" y1="44" x2="150" y2="44"/><text x="150" y="12">#Door_Timer</text><rect x="150" y="18" width="78" height="66"/><text x="176" y="32" class="op">TON</text><text x="155" y="48">IN</text><text x="155" y="74">PT</text><text x="214" y="48">Q</text>' +
-      '<line x1="110" y1="70" x2="150" y2="70"/><text x="84" y="74">T#2s</text><line x1="228" y1="44" x2="330" y2="44"/><path d="M336 32 q-8 12 0 24 M352 32 q8 12 0 24"/><text x="304" y="24">"Warning_Lamp"</text>' +
-      '<line x1="358" y1="44" x2="452" y2="44"/><line x1="452" y1="6" x2="452" y2="86"/></svg>';
+    return '<svg class="tia-svg" viewBox="0 0 460 92" preserveAspectRatio="xMinYMid meet"><path class="rail" d="M8 6V86"/><path d="M8 48H60M72 48H180M236 48H352M372 48H440M166 68H180M236 68H248"/><path class="sym" d="M61 38V58M71 38V58M58 58L74 38M357 38q-6 10 0 20M367 38q6 10 0 20"/>' +
+      '<text x="66" y="30" class="mid">"Door_Closed"</text><text x="208" y="9" class="mid inst">#Door_Timer</text><rect x="180" y="13" width="56" height="70" rx="6"/><path class="head" d="M180 36V19a6 6 0 0 1 6-6H230a6 6 0 0 1 6 6V36Z"/>' +
+      '<text x="208" y="23" class="op small">TON</text><text x="208" y="33" class="mid dim">Time</text><text x="185" y="51">IN</text><text x="185" y="71">PT</text><text x="231" y="51" class="end">Q</text><text x="231" y="71" class="end">ET</text>' +
+      '<text x="162" y="71" class="end lit">T#2s</text><text x="252" y="71">...</text><text x="362" y="30" class="mid">"Warning_Lamp"</text></svg>';
   }
   // FUP und KOP lassen sich nicht als Text einfuegen (CodeSnippetManager.Search zeigt sie im Popup nicht): per Drag & Drop aus
   // dem angedockten CodeSnippets-Fenster (echte Bilder 5 = FUP, 4 = KOP gewaehlt); SCL ueber das Popup am Cursor
   S.WaysTia = {
-    d: { title: 'Line3_Infeed – TIA Portal V20', icon: 'Icon.Cpu', host: 'TIA Portal + Companion', tall: true, status: '<span>' + (DE ? 'Companion im Infobereich · Snippets in FUP, KOP und SCL' : 'Companion in the tray · snippets in FBD, LAD and SCL') + '</span><span id="lang"></span>' }, dur: 26000,
+    d: { title: 'Line3_Infeed – TIA Portal', icon: 'Icon.Cpu', host: 'TIA Portal + Companion', tall: true, status: '<span>' + (DE ? 'Companion im Infobereich · Snippets in FUP, KOP und SCL' : 'Companion in the tray · snippets in FBD, LAD and SCL') + '</span><span id="lang"></span>' }, dur: 26000,
     blocks: [['FB_Conveyor [FB2]', DE ? 'FUP' : 'FBD', 5, 0.75, DE ? 'Freigabe Förderband' : 'Conveyor release'], ['FB_Door [FB3]', DE ? 'KOP' : 'LAD', 4, 0.82, DE ? 'Warnlampe Tür' : 'Door warning lamp'], ['FB_Station [FB1]', 'SCL']],
     body: function () {
       var tree = [['Icon.Cpu', 'PLC_Line3 [CPU 1516F]', 0], ['Icon.Folder', DE ? 'Programmbausteine' : 'Program blocks', 1], ['Icon.File', 'Main [OB1]', 2], ['Icon.File', 'FB_Station [FB1]', 2, 2], ['Icon.File', 'FB_Conveyor [FB2]', 2, 0], ['Icon.File', 'FB_Door [FB3]', 2, 1], ['Icon.Folder', DE ? 'PLC-Variablen' : 'PLC tags', 1]];
@@ -1190,10 +1193,120 @@
   // { shots: true, from, to, ms, fade, total, en, de, d } = echte Bilder from..to (1-basiert) unter einem Chip; ms/fade als Zahl oder
   // je Bild als Liste, total = Bildfolge wiederholen bis zu dieser Dauer (Blinken); { scene: 'Id', ms, en, de } = Szene.
   var CMP = { icon: 'Icon.Exchange', host: 'Companion' };
-  // Arbeitsweisen direkt unter dem Hero: Visual Studio, XAE, TIA Portal, Companion (echte Bilder, Fensterrahmen im Bild)
-  V.Ways = [{ scene: 'WaysVs', en: 'Visual Studio', de: 'Visual Studio' }, { scene: 'WaysXae', en: 'Beckhoff TwinCAT XAE', de: 'Beckhoff TwinCAT XAE' },
-    { scene: 'WaysTia', en: 'TIA Portal: FBD, LAD, SCL', de: 'TIA Portal: FUP, KOP, SCL' },
+  // Arbeitsweisen direkt unter dem Hero: TIA Portal zuerst, dann Visual Studio, XAE, Companion (echte Bilder, Fensterrahmen im Bild)
+  V.Ways = [{ scene: 'WaysTia', en: 'TIA Portal: FBD, LAD, SCL', de: 'TIA Portal: FUP, KOP, SCL' },
+    { scene: 'WaysVs', en: 'Visual Studio', de: 'Visual Studio' }, { scene: 'WaysXae', en: 'Beckhoff TwinCAT XAE', de: 'Beckhoff TwinCAT XAE' },
     { shots: true, src: 'Companion', ms: [3400, 2600, 6000], fade: 0.5, cur: [[12.1, 13.4, 'click'], [12.1, 26.7, 'click', 0.3]], en: 'Companion standalone', de: 'Companion eigenständig', d: { bare: true } }];
+  // Case-Of Refresh (Nutzer 2026-12-31): lange Kette mit lauter Einsen in Schritten von 1, dann eigene Schrittweite mit erkannter
+  // Schrittvariable und nachgezogenen Spruengen, dazu die echte Vorschau (tools/ProductShots/CaseOfRefreshShots.cs).
+  // Verhalten wie CaseRefresher: relative Spruenge (nStep + 1) bleiben, absolute folgen ihrem Schritt.
+  function caseRow(k, text) { return '    §' + k + '§: // ' + text; }
+  var CASE_LONG = (DE ? ['Grundstellung', 'Teil anfordern', 'Teil da', 'Stopper zu', 'Spannen', 'Spanndruck prüfen', 'Achse X vor', 'Spindel an', 'Bohren', 'Bohrer zurück', 'Spindel aus', 'Späne abblasen', 'Achse X zurück', 'Bohrung messen', 'Ergebnis speichern', 'Lösen', 'Stopper auf', 'Teil ausfördern', 'Zähler erhöhen', 'Zyklus fertig']
+    : ['Home position', 'Request part', 'Part present', 'Close stopper', 'Clamp part', 'Check pressure', 'Axis X forward', 'Spindle on', 'Drill', 'Retract drill', 'Spindle off', 'Blow off chips', 'Axis X back', 'Measure hole', 'Save result', 'Unclamp', 'Open stopper', 'Move part out', 'Count part', 'Cycle done']);
+  var CASE_ACT = ['bHome := TRUE;', 'bRequest := TRUE;', 'bRequest := FALSE;', 'bStopper := TRUE;', 'bClamp := TRUE;', 'bCheck := TRUE;', 'bAxisFwd := TRUE;', 'bSpindle := TRUE;', 'bDrill := TRUE;', 'bDrill := FALSE;', 'bSpindle := FALSE;', 'bBlowOff := TRUE;', 'bAxisFwd := FALSE;', 'bMeasure := TRUE;', 'bSave := TRUE;', 'bClamp := FALSE;', 'bStopper := FALSE;', 'bConveyor := TRUE;', 'nParts := nParts + 1;', 'bConveyor := FALSE;'];
+  var CASE_LONG_LINES = ['CASE nStep OF'].concat(CASE_LONG.reduce(function (list, text, i) {
+    return list.concat([caseRow(i + 1, text), '        ' + CASE_ACT[i], '        nStep := ' + (i < 19 ? 'nStep + 1' : '1') + ';']);
+  }, []), ['END_CASE']);
+  var CASE_OLD = { 1: 10, 2: 15, 3: 22, 4: 25, 5: 15, 6: 22, 7: 25, 8: 10 }, CASE_NEW = { 1: 10, 2: 20, 3: 30, 4: 40, 5: 20, 6: 30, 7: 40, 8: 10 };
+  var CASE_JUMP_LINES = ['CASE nStep OF', caseRow(1, DE ? 'Auf Start warten' : 'Wait for start'), '        IF bStart THEN', '            nStep := §5§;', '        END_IF',
+    caseRow(2, DE ? 'Teil spannen' : 'Clamp part'), '        bClamp := TRUE;', '        IF bClamped THEN', '            nStep := §6§;', '        END_IF',
+    caseRow(3, DE ? 'Bohren' : 'Drill'), '        bDrill := TRUE;', '        IF tDrill.Q THEN', '            nStep := §7§;', '        END_IF',
+    caseRow(4, DE ? 'Lösen' : 'Unclamp'), '        bClamp := FALSE;', '        nStep := §8§;', 'END_CASE'];
+  // Zeile in der Ansicht halten (lange Ketten, niedrige Ansicht am Smartphone)
+  function follow(r, ln) {
+    var body = r.q('.mw-body'), code = r.q('.m-code'), y = ln.offsetTop - body.clientHeight * 0.55;
+    code.style.transform = 'translateY(' + -Math.max(0, Math.min(y, code.offsetHeight - body.clientHeight)) + 'px)';
+  }
+  async function caseSelect(r, step) {
+    var ln = r.qa('.ln');
+    await r.moveTo(ln[0], 60, 10); await r.click();
+    for (var i = 0; i < ln.length && r.alive; i++) {
+      ln[i].classList.add('sel');
+      if (i % 4 === 0 || i === ln.length - 1) follow(r, ln[i]);
+      await r.wait(step);
+    }
+    r.cursor().style.opacity = '0';
+    await r.wait(500);
+    follow(r, ln[0]);
+    await r.wait(500);
+    await keys(r, ['Ctrl', 'Alt', 'Shift', 'R'], 350);
+    return ln;
+  }
+  function caseStatus(inc) { return '<span id="cs">' + (DE ? 'Schrittkette markiert' : 'Step chain selected') + '</span><span>' + (DE ? 'Schrittweite ' : 'Increment ') + inc + '</span>'; }
+  S.CaseChain = {
+    d: { title: 'FB_Station.TcPOU', icon: 'Icon.Sort', host: 'Visual Studio / XAE', tall: true, status: caseStatus(1) }, dur: 15500,
+    body: function () { var one = {}; for (var i = 1; i <= 20; i++) one[i] = 1; return codeHtml(CASE_LONG_LINES, one); },
+    run: async function (r) {
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.CaseChain.body();
+        r.q('.m-code').classList.add('cs');
+        r.q('#cs').textContent = DE ? '20 Schritte, alle mit Nummer 1' : '20 steps, all numbered 1';
+        await r.wait(1500);
+        await caseSelect(r, 26);
+        for (var i = 1; i <= 20 && r.alive; i++) {
+          var n = r.q('[data-k="' + i + '"]'), ln = n.closest('.ln');
+          follow(r, ln);
+          n.textContent = i; flash(n);
+          await r.wait(150);
+        }
+        r.qa('.ln').forEach(function (l) { l.classList.remove('sel'); });
+        r.q('#cs').innerHTML = '<span class="ok">' + (DE ? 'Schritte 1 bis 20' : 'Steps 1 to 20') + '</span>';
+        await toast(r, DE ? '20 Schritte neu nummeriert' : '20 steps renumbered', 2200);
+        follow(r, r.qa('.ln')[0]);
+        await r.wait(2200);
+      }
+    }
+  };
+  S.CaseJumps = {
+    d: { title: 'FB_Station.TcPOU', icon: 'Icon.Sort', host: 'Visual Studio / XAE', tall: true, status: caseStatus(10) }, dur: 17000,
+    body: function () { return codeHtml(CASE_JUMP_LINES, CASE_OLD); },
+    run: async function (r) {
+      function note(ln, html, cls) { ln.insertAdjacentHTML('beforeend', '<em class="cs-note ' + cls + '">' + html + '</em>'); }
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = S.CaseJumps.body();
+        r.q('.m-code').classList.add('cs', 'tight');
+        r.qa('.ln > span').forEach(function (s) { s.innerHTML = s.innerHTML.replace(/\bnStep\b/g, '<span class="cs-var">nStep</span>'); });
+        r.q('#cs').textContent = DE ? '4 Schritte: 10, 15, 22, 25' : '4 steps: 10, 15, 22, 25';
+        await r.wait(1300);
+        var ln = await caseSelect(r, 40);
+        ln.forEach(function (l) { l.classList.remove('sel'); });
+        // 1. Variable zwischen CASE und OF erkannt
+        ln[0].querySelector('.cs-var').classList.add('on');
+        note(ln[0], ic('Icon.Check') + (DE ? 'Schrittvariable erkannt' : 'Step variable detected'), 'var');
+        await r.wait(1700);
+        // 2. Schritte
+        for (var i = 1; i <= 4 && r.alive; i++) {
+          var n = r.q('[data-k="' + i + '"]');
+          follow(r, n.closest('.ln'));
+          n.textContent = CASE_NEW[i]; flash(n);
+          await r.wait(380);
+        }
+        await r.wait(500);
+        // 3. Spruenge derselben Variable ziehen mit
+        var jumps = ['5', '6', '7'];
+        for (var j = 0; j < jumps.length && r.alive; j++) {
+          var t = r.q('[data-k="' + jumps[j] + '"]'), line = t.closest('.ln');
+          follow(r, line);
+          line.querySelector('.cs-var').classList.add('on');
+          t.textContent = CASE_NEW[jumps[j]]; flash(t);
+          note(line, (DE ? 'Sprung ' : 'Jump ') + CASE_OLD[jumps[j]] + ' → ' + CASE_NEW[jumps[j]], 'jump');
+          await r.wait(800);
+        }
+        r.q('#cs').innerHTML = '<span class="ok">' + (DE ? '4 Schritte: 10, 20, 30, 40' : '4 steps: 10, 20, 30, 40') + '</span>';
+        await toast(r, DE ? '3 Schritte neu nummeriert, 3 Sprünge angepasst' : '3 steps renumbered, 3 jumps updated', 2600);
+        await r.wait(2000);
+      }
+    }
+  };
+  V.CaseOfRefresh = [{ scene: 'CaseChain', en: 'Renumber by shortcut', de: 'Neu nummerieren per Kürzel' }, { scene: 'CaseJumps', en: 'Own increment, jumps follow', de: 'Eigene Schrittweite, Sprünge ziehen mit' },
+    { shots: true, ms: [3400, 5200], fade: 0.35, cur: { en: [[12.3, 5, 'click', 0.5], [82.4, 96.2, 'click', 0.6]], de: [[13.3, 5, 'click', 0.5], [82.4, 96.2, 'click', 0.6]] }, en: 'Preview (optional)', de: 'Vorschau (optional)', d: { title: 'Case-Of Refresh', icon: 'Icon.Sort', host: 'Visual Studio / XAE' } }];
+  // Aktionshistorie (Nutzer 2026-12-31): Knopf oben rechts in der Companion mit dem Popup, dann als angedocktes Fenster (ActionHistoryShots)
+  V.ActionHistory = [{ shots: true, from: 1, to: 5, ms: [2800, 2400, 2200, 3000, 3600], fade: 0.25, cur: [[83.8, 3, 'click', 0.4], [82.3, 16, 'hover', 0.4], [82.3, 16, 'click', 0.3], [93.7, 7.1, 'click', 0.4]], en: 'Popup in the Companion', de: 'Popup in der Companion', d: { bare: true } },
+    { shots: true, from: 6, to: 8, ms: [2800, 2200, 4200], fade: 0.25, cur: [[85.4, 25.6, 'hover', 0.4], [85.4, 25.6, 'click', 0.3]], en: 'Docked window', de: 'Angedocktes Fenster' }];
+  // Deklarationen (Nutzer 2026-12-31): Tabelle über dem Code, online mit vorbereiteten Werten und Aufleuchten, dann abgedockt
+  V.DeclarationEditor = [{ shots: true, from: 1, to: 7, ms: [2800, 2600, 2600, 450, 2200, 450, 3000], fade: [0.35, 0.35, 0.2, 0.08, 0.5, 0.08, 0.5], cur: [[32.5, 2.7, 'click', 0.4], [57.4, 44.6, 'click', 0.5]], en: 'Online above the code', de: 'Online über dem Code',
+    d: { title: 'FB_Station.TcPOU – ' + (DE ? 'Baustein-Editor' : 'POU Editor'), icon: 'Icon.Edit', host: 'Companion' } },
+    { shots: true, from: 8, to: 12, ms: [2800, 450, 2400, 450, 3600], fade: [0.4, 0.08, 0.5, 0.08, 0.5], en: 'Undocked window', de: 'Abgedocktes Fenster' }];
   V.CodeSnippets = [{ shots: true, ms: 2800, en: 'SCL, C#, XML, LAD, FBD, networks', de: 'SCL, C#, XML, KOP, FUP, Netzwerke', d: { title: 'CodeSnippets', icon: 'Icon.Code', host: 'Companion' } },
     { scene: 'SnipKey', en: 'Ctrl+Alt+Shift+# at the cursor', de: 'Strg+Alt+Umschalt+# am Cursor' }, { scene: 'CodeSnippets', en: 'Drag & drop into the editor', de: 'Drag & Drop in den Editor' }];
   // Echter Editor (PouEditorShots): offline, online mit Werten im Code (Schritt 10, 20, 30), geteilt, Seitenleiste
@@ -1241,9 +1354,11 @@
     { shots: true, from: 12, to: 13, ms: [3000, 4000], fade: 0.25, cur: [[71.7, 59.7, 'click', 0.5]], en: 'New connection with ping', de: 'Neue Verbindung mit Ping' }];
   V.ProjectExplorer = [{ shots: true, from: 1, to: 4, ms: [3000, 3600, 3600, 4000], fade: 0.35, cur: [[13.7, 64.9, 'click', 0.5], [12, 86.7, 'click', 0.6], [13.6, 27.5, 'click', 0.6]], en: 'Tools below the PLC connection', de: 'Tools unter der SPS-Verbindung', d: { bare: true } },
     { shots: true, from: 4, to: 5, ms: [2200, 4600], fade: 0.3, cur: [[15.4, 13.3, 'click', 0.3]], en: 'One filter for all branches', de: 'Ein Filter für alle Zweige' },
-    { shots: true, from: 6, to: 6, ms: 5000, cur: [[14.9, 43.1, 'hover', 0.1]], en: 'Commands by right-click', de: 'Befehle per Rechtsklick' }];
+    { shots: true, from: 6, to: 6, ms: 5000, cur: [[14.9, 43.1, 'hover', 0.1]], en: 'Commands by right-click', de: 'Befehle per Rechtsklick' }, { scene: 'SolutionVs', en: 'In the Visual Studio solution', de: 'In der Projektmappe von Visual Studio' }];
+  V.TiaExplorer = [{ scene: 'TiaVs', en: 'In Visual Studio', de: 'In Visual Studio' },
+    { shots: true, from: 2, to: 3, ms: [3000, 5600], fade: 0.35, cur: [[9.1, 49.3, 'click', 0.6]], en: 'In the Companion', de: 'In der Companion', d: { bare: true } }];
   // PLC# Messenger (Nutzer 2026-12-26: keine Konfigurationsansicht): drei Meldungen aktivieren, dann kommen sie über
-  // SPS-Variablen am PC (unten rechts) und auf dem gesperrten Smartphone an
+  // SPS-Variablen am PC (unten rechts) und auf dem Homescreen des Smartphones an (Nutzer 2026-12-31)
   var MSG = [
     { name: DE ? 'Öltemperatur zu hoch' : 'Oil temperature too high', expr: '{GVL.fOilTemp} > 80', v: 'GVL.fOilTemp', from: '74.1', to: '82.4', text: DE ? 'Öltemperatur 82,4 °C an Presse 1' : 'Oil temperature 82.4 °C on press 1' },
     { name: DE ? 'Magazin leer' : 'Magazine empty', expr: 'NOT {GVL.bPartPresent}', v: 'GVL.bPartPresent', from: 'TRUE', to: 'FALSE', text: DE ? 'Magazin 2 ist leer – bitte nachfüllen' : 'Magazine 2 is empty – please refill' },
@@ -1298,11 +1413,15 @@
       while (r.alive) { r.q('.mw-body').innerHTML = S.MessengerPc.body(); await msgArrive(r); await r.wait(3000); }
     }
   };
+  var HOME_APPS = [['Icon.Clock', '#5a6fa8', DE ? 'Uhr' : 'Clock'], ['Icon.FileText', '#b58a4a', DE ? 'Notizen' : 'Notes'], ['Icon.Eye', '#8a5a8f', DE ? 'Kamera' : 'Camera'], ['Icon.World', '#4a8f86', 'Browser']];
+  var HOME_DOCK = [['Icon.Message', '#4b8a5c'], ['Icon.Bell', '#a8605a'], ['Icon.Settings', '#626b7c']];
   S.MessengerPhone = {
-    d: { title: DE ? 'Dein Smartphone – PLC# Remote' : 'Your smartphone – PLC# Remote', icon: 'Icon.Devices', host: 'Android', raw: true }, dur: 9200,
+    d: { title: DE ? 'Dein Smartphone – PLC# Remote' : 'Your smartphone – PLC# Remote', icon: 'Icon.Devices', host: 'Android', raw: true, phone: true }, dur: 9200,
     body: function () {
       // Derselbe Geräterahmen wie bei den Bildern der App (.mw.phone), ohne Fenster darum
-      return '<div class="msg-duo">' + msgVars() + '<div class="mw phone"><i class="ph-key"></i><i class="ph-key vol"></i><div class="mw-body msg-lock"><div class="msg-clock">14:32<small>' + (DE ? 'Gesperrt' : 'Locked') + '</small></div>' + MSG.map(msgNote).join('') + '</div></div></div>';
+      return '<div class="msg-duo">' + msgVars() + '<div class="mw phone"><i class="ph-key"></i><i class="ph-key vol"></i><div class="mw-body msg-home"><div class="msg-bar"><span>14:32</span>' + ic('Icon.Online') + '</div><div class="msg-clock">14:32<small>' + (DE ? 'Montag, 4. Mai' : 'Monday, May 4') + '</small></div><div class="msg-notes">' + MSG.map(msgNote).join('') + '</div>' +
+        '<div class="msg-apps">' + HOME_APPS.map(function (a) { return '<span><i style="--c:' + a[1] + '">' + ic(a[0]) + '</i>' + a[2] + '</span>'; }).join('') + '</div>' +
+        '<div class="msg-dock">' + HOME_DOCK.map(function (a) { return '<i style="--c:' + a[1] + '">' + ic(a[0]) + '</i>'; }).join('') + '<i class="plc"><img src="' + BASE + 'assets/logo.svg" alt=""></i></div></div></div></div>';
     },
     run: async function (r) {
       while (r.alive) {
@@ -1321,7 +1440,9 @@
   function times(n, v) { var out = []; while (n--) out.push(v); return out; }
   // Ab Bild 18: Beschleunigung am Slider ziehen
   var DYN = [55, 60, 65, 70, 73.8].map(function (x) { return [x, 41.1, 'drag']; });
-  V.RemoteAxes = [{ shots: true, ms: [1900, 1500].concat(times(14, 300), [1800, 1500], times(5, 200), [2600]), fade: [0.3, 0.3].concat(times(15, 0.12), [0.35], times(5, 0.1), [0.15]), cur: [null, [50, 74.6, 'click', 0.3]].concat(JOG, [null, [50, 41.1, 'click', 0.5]], DYN), key: [2, 16], d: PH, en: 'MotionPilot', de: 'MotionPilot' }];
+  // Zweite Ansicht: Sequenz (MobileProductShots.Sequence), beide Tasten gehalten, die laufende Zeile ist markiert
+  V.RemoteAxes = [{ shots: true, ms: [1900, 1500].concat(times(14, 300), [1800, 1500], times(5, 200), [2600]), fade: [0.3, 0.3].concat(times(15, 0.12), [0.35], times(5, 0.1), [0.15]), cur: [null, [50, 74.6, 'click', 0.3]].concat(JOG, [null, [50, 41.1, 'click', 0.5]], DYN), key: [2, 16], d: PH, en: 'MotionPilot: Jog', de: 'MotionPilot: Tippen' },
+    { shots: true, src: 'RemoteSequence', ms: [1700, 1900, 1500].concat(times(18, 260), [2200]), fade: [0.3, 0.3, 0.3].concat(times(18, 0.1), [0.2]), cur: [[50, 28.4, 'click', 0.5], [50, 53.9, 'click', 0.6], [50, 77.8, 'click', 0.3]].concat(times(18, [50, 77.8, 'drag'])), key: [3, 21], d: PH, en: 'MotionPilot: Sequence', de: 'MotionPilot: Sequenz' }];
   V.RemoteTables = [{ shots: true, ms: [900, 900, 900, 2000, 2600, 2400, 2800, 900, 900, 900, 2600], fade: 0.2, d: PH, en: 'WatchTable', de: 'WatchTable',
     cur: { en: [null, null, null, [85.5, 30.3, 'click', 0.2], [71.5, 58.7, 'click', 0.6], [78.2, 95.3, 'click', 0.5], [71.5, 58.5, 'click', 0.6]], de: [null, null, null, [85.5, 30.3, 'click', 0.2], [71.5, 58.7, 'click', 0.6], [78.2, 95.3, 'click', 0.5], [71.5, 59.3, 'click', 0.6]] } }];
   // 16 bzw. 8 Bilder je Periode (2 s): endlos ohne Sprung
@@ -1330,13 +1451,17 @@
   V.RemoteDashboard = [{ shots: true, ms: [2600].concat(times(9, 420), [2800]), fade: 0.25, cur: [[57, 27.4, 'click', 0.6]], d: PH, en: 'QuickDashboard', de: 'QuickDashboard' },
     // Dashboards als Widgets auf dem Homescreen (MobileProductShots.HomeWidget): Schalter antippen, die Werte laufen
     { shots: true, src: 'RemoteWidget', ms: [2400].concat(times(5, 800), [2600]), fade: 0.3, cur: [[56.7, 41.1, 'click', 0.5]], d: PH, en: 'Widget on the home screen', de: 'Widget auf dem Homescreen' }];
-  // Alarm des Messengers durch Schieben quittieren
-  V.RemoteAlarm = [{ shots: true, from: 1, to: 9, ms: [1500, 3400].concat(times(6, 110), [2200]), fade: [0.3, 0.3].concat(times(6, 0.08), [0.35]), d: PH, en: 'Messenger alarm', de: 'Alarm des Messengers',
+  // Messenger: drei Benachrichtigungen auf dem Homescreen, dann ein Alarm, durch Schieben quittiert
+  V.RemoteAlarm = [{ scene: 'MessengerPhone', en: 'Notifications', de: 'Benachrichtigungen' }, { shots: true, from: 1, to: 9, ms: [1500, 3400].concat(times(6, 110), [2200]), fade: [0.3, 0.3].concat(times(6, 0.08), [0.35]), d: PH, en: 'Messenger alarm', de: 'Alarm des Messengers',
     cur: [null, [14.5, 92.4, 'hover', 0.7]].concat([0.15, 0.35, 0.55, 0.75, 0.9, 1].map(function (x) { return [14.5 + 71 * x, 92.4, 'drag']; })) }];
   V.RemoteCode = [{ shots: true, from: 1, to: 6, ms: [2200, 1700, 1700, 1700, 1700, 2600], fade: 0.25, cur: [[9.8, 95.3, 'click', 0.6], null, null, null, null, [33.8, 95.3, 'click', 0.6]], d: PH, en: 'Code', de: 'Code' },
     { shots: true, from: 7, to: 10, ms: 1500, fade: 0.25, total: 7200, d: PH, en: 'Step chain', de: 'Schrittkette' }];
+  // TIA Hardware, EtherCAT-Diagnose und Performance-Analyse in der App (Nutzer 2026-12-31), passend zu den Bildern am PC
+  V.RemoteHardware = [{ shots: true, ms: [2600, 3400, 2800, 4400], fade: 0.3, cur: [[9.8, 95.3, 'click', 0.5], [33.8, 95.3, 'click', 0.6], [50, 32.8, 'click', 0.5]], d: PH, en: 'TIA Hardware', de: 'TIA Hardware' }];
+  V.RemoteEtherCat = [{ shots: true, ms: [2400, 3400, 2400, 2600, 4400], fade: 0.3, cur: [null, [21.8, 95.3, 'click', 0.6], [74, 12.7, 'click', 0.5], [50, 21.5, 'click', 0.5]], d: PH, en: 'EtherCAT Diagnostics', de: 'EtherCAT-Diagnose' }];
+  V.RemotePerformance = [{ shots: true, ms: [1000, 1000, 1000, 1000, 1000, 2000, 1000, 1000, 1000, 2400], fade: 0.25, cur: { en: [null, null, null, null, null, [50, 79.2, 'click', 0.5]], de: [null, null, null, null, null, [50, 80.9, 'click', 0.5]] }, d: PH, en: 'Performance Analysis', de: 'Performance-Analyse' }];
   V.RemoteSteps = [Object.assign({}, V.RemoteCode[1], { src: 'RemoteCode' })];
-  V.RemoteControl = ['RemoteAxes', 'RemoteTables', 'RemoteScope', 'RemoteDashboard', 'RemoteAlarm', 'RemoteCode'].reduce(function (list, id) {
+  V.RemoteControl = ['RemoteAxes', 'RemoteTables', 'RemoteScope', 'RemoteDashboard', 'RemoteAlarm', 'RemoteCode', 'RemoteHardware', 'RemoteEtherCat', 'RemotePerformance'].reduce(function (list, id) {
     return list.concat(V[id].map(function (v) { return Object.assign({}, v, { src: v.src || id }); }));
   }, []);
   // ---------- Einhaengen ----------
@@ -1440,7 +1565,7 @@
     var pick = opt && opt.chips ? opt.chips : hero ? [0] : null;
     if (pick && views.length) { set = pickChips(views, chips, pick); views = set.views; chips = set.chips; }
     if (!views.length) { el.innerHTML = ''; return 0; }
-    var showChips = chips.length > 1 && !hero && !el.hasAttribute('data-plain'), phone = !!(views[0].d && views[0].d.phone);
+    var showChips = chips.length > 1 && !hero && !el.hasAttribute('data-plain'), first = views[0].d || (views[0].scene && views[0].scene.d), phone = !!(first && first.phone);
     el.classList.toggle('phone-stage', phone);
     el.innerHTML = '<div class="mv-stage"></div>' + (showChips ? '<div class="mv-chips">' + chips.map(function (c, i) { return '<button type="button" data-c="' + i + '"><span>' + esc(c.cap || String(i + 1)) + '</span><i></i></button>'; }).join('') + '</div>' : '');
     var stage = el.querySelector('.mv-stage');

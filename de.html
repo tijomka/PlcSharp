@@ -72,10 +72,10 @@
       <button type="button" role="tab" data-mock="PouEditor" data-chips="0" data-phone="RemoteCode" data-phone-chips="0"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Edit"/></svg>Baustein-Editor<span class="bar"></span></button>
       <button type="button" role="tab" data-mock="CodeSnippets" data-chips="1"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Code"/></svg>CodeSnippets<span class="bar"></span></button>
       <button type="button" role="tab" data-mock="WatchTable" data-chips="0" data-phone="RemoteTables"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Eye"/></svg>WatchTable<span class="bar"></span></button>
-      <button type="button" role="tab" data-mock="TiaHardware" data-chips="0"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Monitor"/></svg>TIA Hardware<span class="bar"></span></button>
+      <button type="button" role="tab" data-mock="TiaHardware" data-chips="0" data-phone="RemoteHardware"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Monitor"/></svg>TIA Hardware<span class="bar"></span></button>
       <button type="button" role="tab" data-mock="StepChainViewer" data-phone="RemoteCode" data-phone-chips="1"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.ListCheck"/></svg>StepChain<span class="bar"></span></button>
-      <button type="button" role="tab" data-mock="EtherCatDiagnostics"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Ethernet"/></svg>EtherCAT<span class="bar"></span></button>
-      <button type="button" role="tab" data-mock="PerformanceAnalysis"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.ChartFunnel"/></svg>Performance<span class="bar"></span></button>
+      <button type="button" role="tab" data-mock="EtherCatDiagnostics" data-phone="RemoteEtherCat"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Ethernet"/></svg>EtherCAT<span class="bar"></span></button>
+      <button type="button" role="tab" data-mock="PerformanceAnalysis" data-phone="RemotePerformance"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.ChartFunnel"/></svg>Performance<span class="bar"></span></button>
     </div>
     <div class="pills soon" aria-label="Demnächst"><span class="soon-label">Demnächst</span><span class="pill soon">Weitere Tools</span><span class="pill soon">TwinSAFE</span><span class="pill soon">Siemens AX</span><span class="pill soon">Weitere SPS-Entwicklungsumgebungen</span></div>
   </div>
@@ -94,7 +94,7 @@
       <button type="button" role="tab" data-mock="RemoteTables"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Eye"/></svg></span><b>WatchTables</b><small>Aktualwerte live verfolgen, neue Werte vorbereiten und nach der Rückfrage „alt → neu“ schreiben.</small><span class="bar"></span></button>
       <button type="button" role="tab" data-mock="RemoteScope"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Activity"/></svg></span><b>Scopes</b><small>Kurven live oder als Aufzeichnung, mit zwei Cursorn, Zeitleiste, Min, Max, Mittel und Trigger.</small><span class="bar"></span></button>
       <button type="button" role="tab" data-mock="RemoteDashboard"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Dashboard"/></svg></span><b>Dashboards</b><small>Dieselben Dashboards wie am PC, auch als Widget auf dem Homescreen: Werte sehen und direkt schalten.</small><span class="bar"></span></button>
-      <button type="button" role="tab" data-mock="RemoteAlarm"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Bell"/></svg></span><b>Messenger</b><small>Alarme klingen auch bei gesperrtem Bildschirm, bis du sie durch Schieben quittierst.</small><span class="bar"></span></button>
+      <button type="button" role="tab" data-mock="RemoteAlarm"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Bell"/></svg></span><b>Messenger</b><small>Meldungen kommen als Benachrichtigung an. Alarme klingen auch bei gesperrtem Bildschirm, bis du sie durch Schieben quittierst.</small><span class="bar"></span></button>
       <button type="button" role="tab" data-mock="RemoteCode"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Code"/></svg></span><b>Code</b><small>Bausteine mit Online-Werten direkt hinter den Variablen lesen und Werte vorbereiten, dazu der aktive Schritt jeder Schrittkette.</small><span class="bar"></span></button>
     </div>
     <div class="app-more reveal">
@@ -115,7 +115,7 @@
       <h2>Ein Toolset, drei Einsatzwege</h2>
       <p>Neben dem TIA Portal für FUP, KOP und SCL, als Erweiterung in Visual Studio und der TwinCAT XAE Shell oder eigenständig in der Companion. Die Tools sehen überall gleich aus, und Visual Studio und Companion teilen sich Beobachtungstabellen, Dashboards, Scopes, Snippets und Verbindungen – auch wenn beide geöffnet sind. Die gezeigten Fenster sind echte Ansichten mit Beispieldaten.</p>
     </div>
-    <div class="ways reveal zoom"><div class="mock-stage" data-mock="Ways" role="img" aria-label="Animierte Darstellung: PLC# als Erweiterung in Visual Studio und der TwinCAT XAE Shell, Snippets in FUP, KOP und SCL im TIA Portal und die Companion"></div></div>
+    <div class="ways reveal zoom"><div class="mock-stage" data-mock="Ways" role="img" aria-label="Animierte Darstellung: Snippets in FUP, KOP und SCL im TIA Portal, PLC# als Erweiterung in Visual Studio und der TwinCAT XAE Shell und die Companion"></div></div>
   </div>
 </section>
 
@@ -180,7 +180,7 @@
     <div class="section-head reveal">
       <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Apps"/></svg>Tools</span>
       <h2>Tools für jede Phase</h2>
-      <p>Programmieren, Inbetriebnahme und Diagnose. Öffne ein Tool, um es in Aktion zu sehen und die Anleitung zu lesen.</p>
+      <p>Programmieren, Inbetriebnahme und Diagnose, jedes Tool mit Animation und Anleitung.</p>
     </div>
     <div class="idea-box reveal">
       <span class="idea-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Message"/></svg></span>
@@ -201,6 +201,7 @@
         <button type="button" class="chip" data-view="table" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Table"/></svg>Tabelle</button>
       </div>
     </div>
+    <p class="tools-hint reveal"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Bulb"/></svg>Klick auf ein Tool: eigene Seite mit Animation, Funktionen je Edition und Anleitung<svg class="icon go" aria-hidden="true"><use href="assets/icons.svg#Icon.ArrowRight"/></svg></p>
 <!-- tools:start -->
 <div class="tools-group"><h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Code"/></svg>Programmieren <small><span class="n">16</span> Tools</small></h3><div class="tool-cards" data-stagger="0.04">
 <a class="card tool-card reveal" href="tools/ActionHistory.de.html" data-tc="1" data-tia="1" data-vs="1" data-cmp="1" data-remote="0" data-ed="0" data-gi="0" data-group="Programmieren" data-text="aktionshistorie eingaben in jedem tool-fenster schrittweise zur&#252;cknehmen und wiederholen – mit strg+z, strg+y oder per klick in die liste. sps-werte werden dabei nie geschrieben. programmieren twincat beckhoff tia siemens"><div class="head"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Undo"/></svg></span><b>Aktionshistorie</b><span class="ed ed-free">Kostenlos</span></div><p>Eingaben in jedem Tool-Fenster schrittweise zur&#252;cknehmen und wiederholen – mit Strg+Z, Strg+Y oder per Klick in die Liste. SPS-Werte werden dabei nie geschrieben.</p><div class="foot"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="go"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.ArrowRight"/></svg></span></div></a>
@@ -358,14 +359,28 @@
     <div class="section-head reveal">
       <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Download"/></svg>Installation</span>
       <h2>In zwei Minuten startklar</h2>
-      <p>Windows 10/11 (64 Bit) mit .NET Framework 4.7.2 oder neuer. TIA-Tools: TIA Portal V20 mit Openness. Erweiterung: Visual Studio 2022/2026 oder TwinCAT 3 XAE Shell (64 Bit).</p>
+      <p>Ein Setup für alles, auch ohne Internet. Das braucht dein PC:</p>
     </div>
-    <div class="cards steps" data-stagger>
+    <div class="req reveal">
+      <table>
+        <thead class="sr-only"><tr><th>Software</th><th>Version</th><th>Benötigt für</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.AppWindow"/></svg></span>Windows</th><td>10 oder 11 <span>64 Bit</span></td><td class="for">immer</td></tr>
+          <tr><th scope="row"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Box"/></svg></span>.NET Framework</th><td>4.7.2 oder neuer</td><td class="for">immer</td></tr>
+          <tr><th scope="row"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Cpu"/></svg></span>TIA Portal</th><td>V20 <span>mit Openness</span> <em>geplant: V17–V19 und V21</em></td><td class="for">TIA-Tools</td></tr>
+          <tr><th scope="row"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Code"/></svg></span>Visual Studio</th><td>2022 oder 2026 <span>Community, Professional, Enterprise</span></td><td class="for">Erweiterung</td></tr>
+          <tr><th scope="row"><span class="ti"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Tools"/></svg></span>TwinCAT 3 XAE Shell</th><td>64 Bit</td><td class="for">Erweiterung</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pills sig reveal"><span class="pill"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Shield"/></svg>SHA-256-Prüfsumme bei jedem Download, von deiner IT prüfbar</span><span class="pill"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Key"/></svg>Release-Angaben digital signiert</span><span class="pill soon" title="Erscheint Windows SmartScreen: Weitere Informationen → Trotzdem ausführen"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.Info"/></svg>Bei Windows noch nicht als Herausgeber gelistet: <em>Weitere Informationen</em> → <em>Trotzdem ausführen</em></span></div>
+    <div class="steps flow" data-stagger>
       <div class="card reveal"><h3>Herunterladen</h3><p><code>PlcSharp-Setup-X.Y.Z.exe</code> aus dem <a href="https://github.com/tijomka/PlcSharp/releases/latest">neuesten Release</a> laden. Es enthält alles und installiert offline.</p></div>
+      <span class="flow-arrow reveal" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.ArrowRight"/></svg></span>
       <div class="card reveal"><h3>Auswählen</h3><p>Steuerungen und Installationsziele auswählen.</p></div>
+      <span class="flow-arrow reveal" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#Icon.ArrowRight"/></svg></span>
       <div class="card reveal"><h3>Testen oder aktivieren</h3><p>Die Testversion läuft 7 Tage mit einem Tageslimit je Tool. Der Lizenzschlüssel aus der Kauf-E-Mail hebt es auf.</p></div>
     </div>
-    <p class="note" style="margin-top:20px">Das Setup ist noch nicht signiert; erscheint Windows SmartScreen, wähle <em>Weitere Informationen</em> → <em>Trotzdem ausführen</em>.</p>
   </div>
 </section>
 

@@ -92,7 +92,8 @@ code { font-family: var(--mono); font-size: .88em; background: var(--surface3); 
 .ed-ultimate { color: var(--ed-ultimate); background: rgba(242, 180, 92, .14); }
 
 /* ---------- Abschnitte ---------- */
-section { padding: 96px 0; position: relative; }
+/* clip statt hidden: Lichtschein und Animationen ragen nie seitlich aus der Seite (Smartphone in der Desktop-Ansicht) */
+section { padding: 96px 0; position: relative; overflow-x: clip; }
 section.alt { background: linear-gradient(180deg, rgba(255, 255, 255, .015), rgba(255, 255, 255, .03)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 [id] { scroll-margin-top: 80px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent2); font-weight: 700; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 12px; }
@@ -115,7 +116,13 @@ h3 { font-size: 19px; }
 /* ---------- Hero ---------- */
 /* Text mittig, darunter die Buehne: Fenster und Handy mit demselben Tool (solo = Tool ohne Ansicht in der App, das Handy faehrt weg) */
 .hero { padding: 64px 0 56px; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(rgba(170, 190, 220, .13) 1px, transparent 1px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(760px 420px at 50% 24%, #000, transparent); mask-image: radial-gradient(760px 420px at 50% 24%, #000, transparent); }
+/* Punktmuster (Nutzer 2026-12-31: deutlicher und an mehreren Stellen), je Abschnitt an anderer Stelle eingeblendet */
+.hero, #ways, #project, #install, .tool-hero { --dots: 50% 24%; isolation: isolate; }
+.hero::before, #ways::before, #project::before, #install::before, .tool-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(rgba(178, 200, 232, .27) 1.1px, transparent 1.3px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(860px 480px at var(--dots), #000, transparent); mask-image: radial-gradient(860px 480px at var(--dots), #000, transparent); }
+#ways { --dots: 50% 40%; }
+#project { --dots: 88% 30%; }
+#install { --dots: 12% 45%; }
+.tool-hero { position: relative; --dots: 78% 45%; }
 .hero-head { text-align: center; }
 .hero-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 236px; align-items: center; max-width: 1100px; margin: 44px auto 0; }
 .hero-stage::before { content: ""; position: absolute; inset: 4% 4% -6%; background: radial-gradient(closest-side, rgba(138, 163, 194, .32), transparent); filter: blur(30px); z-index: -1; animation: glow 8s ease-in-out infinite alternate; }
@@ -184,6 +191,14 @@ h3 { font-size: 19px; }
 .card h3 { margin: 16px 0 8px; }
 .card p { color: var(--muted); margin: 0; font-size: 15.5px; }
 .card-icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; color: #dce6f2; background: linear-gradient(145deg, rgba(138, 163, 194, .28), rgba(138, 163, 194, .06)); border: 1px solid rgba(138, 163, 194, .3); transition: transform .45s var(--ease); }
+/* Warum PLC#: je Karte eine eigene Farbe */
+.bento .card-icon { color: rgb(var(--ci)); background: linear-gradient(145deg, rgba(var(--ci), .3), rgba(var(--ci), .07)); border-color: rgba(var(--ci), .42); box-shadow: 0 10px 24px -14px rgba(var(--ci), .9); }
+.bento .card:nth-child(1) { --ci: 134, 178, 240; }
+.bento .card:nth-child(2) { --ci: 240, 190, 112; }
+.bento .card:nth-child(3) { --ci: 130, 212, 156; }
+.bento .card:nth-child(4) { --ci: 188, 162, 240; }
+.bento .card:nth-child(5) { --ci: 108, 206, 206; }
+.bento .card:nth-child(6) { --ci: 242, 152, 164; }
 .card:hover .card-icon { transform: rotate(-8deg) scale(1.08); }
 
 .swap-in { animation: swapin .5s var(--ease); }
@@ -246,7 +261,14 @@ h3 { font-size: 19px; }
 .tool-table th[aria-sort="descending"] button::after { content: "\2193"; opacity: 1; color: var(--accent2); }
 .tool-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .tool-table tbody tr:last-child td { border-bottom: 0; }
-.tool-table tbody tr { transition: background .2s; }
+.tool-table tbody tr { transition: background .2s; cursor: pointer; }
+.tool-table .c-go { position: sticky; right: 0; width: 44px; padding-left: 6px; text-align: center; color: var(--accent2); background: var(--surface); font-size: 17px; }
+.tool-table th.c-go { background: var(--surface2); }
+.tool-table .c-go .icon { transition: transform .25s var(--ease); }
+.tool-table tbody tr:hover .c-go .icon { transform: translateX(4px); }
+.tools-hint { display: flex; align-items: center; gap: 9px; margin: -6px 0 24px; color: var(--accent2); font-size: 15px; font-weight: 600; }
+.tools-hint .icon { flex: none; font-size: 18px; }
+.tools-hint .go { font-size: 16px; }
 .tool-table tbody tr:hover { background: rgba(255, 255, 255, .035); }
 .tool-table .c-name a { display: inline-flex; align-items: center; gap: 10px; color: var(--text); white-space: nowrap; }
 .tool-table .c-name a:hover { color: var(--accent2); }
@@ -328,7 +350,21 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .trust .icon { color: var(--accent2); font-size: 17px; }
 
 /* ---------- Installation, FAQ ---------- */
+/* Voraussetzungen als Tabelle, darunter Angaben zur Signatur und der Ablauf in drei Kacheln */
+.req { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.req table { width: 100%; border-collapse: collapse; }
+.req tbody tr + tr > * { border-top: 1px solid var(--border); }
+.req tbody tr:nth-child(even) { background: rgba(255, 255, 255, .022); }
+.req th, .req td { padding: 13px 20px; text-align: left; vertical-align: middle; }
+.req th { width: 270px; font-weight: 600; white-space: nowrap; }
+.req .ti { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 12px; border-radius: 9px; font-size: 17px; vertical-align: middle; color: var(--accent2); background: var(--accent-soft); }
+.req td span { margin-left: 6px; color: var(--muted); font-size: 14px; }
+.req td em { display: inline-block; margin-left: 10px; padding: 2px 10px; border: 1px dashed var(--border2); border-radius: 99px; color: var(--muted); font-size: 12.5px; font-style: normal; }
+.req .for { width: 130px; color: var(--faint); font-size: 13.5px; text-align: right; white-space: nowrap; }
+.pills.sig { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 34px; }
 .steps { counter-reset: step; }
+.steps.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; }
+.flow-arrow { align-self: center; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-size: 19px; color: var(--accent2); background: var(--accent-soft); border: 1px solid var(--border2); }
 .steps .card h3 { display: flex; align-items: center; gap: 12px; margin-top: 0; }
 .steps .card h3::before { counter-increment: step; content: counter(step); width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 15px; color: #fff; background: var(--accent); }
 .faq { max-width: 860px; margin: 0 auto; display: grid; gap: 10px; }
@@ -432,6 +468,7 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 /* ---------- Tool-Ansichten (Nachbau im dunklen Theme der Tools) ---------- */
 .mw { position: relative; border-radius: 12px; overflow: hidden; background: #1f1f1f; border: 1px solid #3f3f46; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .03); font: 12px/1.5 "Segoe UI", system-ui, sans-serif; color: #f1f1f1; text-align: left; }
 .mw-title { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; background: #2a2a2d; border-bottom: 1px solid #3f3f46; color: #d4d4d4; }
+.mw-title .t { color: inherit; }
 .mw-title .icon { font-size: 14px; color: #8aa3c2; }
 .mw-title .host { margin-left: auto; color: #8a8a8f; font-size: 11px; }
 .mw-title .dots { display: flex; gap: 6px; margin-left: 10px; }
@@ -540,6 +577,12 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .ide-dock img, .tia-dock img { display: block; width: 100%; height: auto; }
 .ide-badge { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(138, 163, 194, .18); color: #b3c6de; font-size: 11px; font-weight: 600; }
 /* TIA Portal: Netzwerke in FUP/KOP, Popup und angedocktes Fenster der Companion */
+.ide.sln .ide-main { grid-template-columns: 40% 60%; }
+.ide.sln .ide-dock.right { width: 60%; }
+.ide.sln .ide-tree .m-row { white-space: nowrap; }
+.sln-head { padding: 5px 10px; border-bottom: 1px solid #333337; color: #a8a8ad; font-size: 11.5px; }
+.ide.sln .m-row i { display: inline-flex; font-style: normal; }
+.ide.sln .m-row i .icon { color: inherit; }
 .ide-main.tia { grid-template-columns: 26% 74%; }
 .tia-ed { position: relative; background: #1e1e1e; }
 .tia-head { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 10px; border-bottom: 1px solid #333337; background: #252526; color: #d4d4d4; }
@@ -550,18 +593,28 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .tia-net .ph { position: absolute; left: 14px; right: 14px; top: 46px; border-top: 1px dashed #55555c; }
 .tia-net .area.drawn { animation: fade-in .5s var(--ease); }
 .tia-svg { display: block; width: 100%; height: 100%; padding: 2px 8px; box-sizing: border-box; }
+/* Netzwerke wie die Vorschau in CodeSnippets: runde Blöcke, helle Leitungen, grüne Stromschiene */
 .tia-svg text { fill: #d4d4d4; font: 10px var(--mono); }
-.tia-svg .op { fill: #fff; font-weight: 700; }
-.tia-svg line, .tia-svg path, .tia-svg circle { stroke: #a0a6ae; stroke-width: 1.3; fill: none; }
-.tia-svg rect { stroke: #a0a6ae; stroke-width: 1.3; fill: #2a2a2e; }
+.tia-svg .end { text-anchor: end; }
+.tia-svg .mid, .tia-svg .op { text-anchor: middle; }
+.tia-svg .inst { fill: #9cdcfe; }
+.tia-svg .lit { fill: #b5cea8; }
+.tia-svg .dim { fill: #a0a6ae; font-size: 8.5px; }
+.tia-svg .op { fill: #fff; font-size: 13px; font-weight: 700; }
+.tia-svg .op.small { font-size: 9.5px; }
+.tia-svg path, .tia-svg circle { stroke: #8aa3c2; stroke-width: 1.6; fill: none; }
+.tia-svg .rail { stroke: #89d185; stroke-width: 3.5; stroke-linecap: round; }
+.tia-svg .sym { stroke: #f1f1f1; stroke-width: 1.8; }
+.tia-svg .head { stroke: none; fill: #4b5261; }
+.tia-svg rect { stroke: #6a7280; stroke-width: 1.1; fill: #3a3f4a; }
 .tia-dock { position: absolute; z-index: 3; right: 0; top: 0; width: 46%; background: #1f1f1f; border-left: 2px solid #5b728f; box-shadow: -12px 0 30px rgba(0, 0, 0, .45); transform: translateX(105%); transition: transform .5s var(--ease); }
 .tia-dock.show { transform: none; }
 .tia-shot { position: relative; }
 .tia-shot img { display: none; }
 .tia-shot img.on { display: block; }
-.m-pick { position: absolute; z-index: 6; width: min(420px, 60%); opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s var(--ease); pointer-events: none; filter: drop-shadow(0 14px 26px rgba(0, 0, 0, .6)); }
+.m-pick { position: absolute; z-index: 6; width: min(350px, 56%); opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s var(--ease); pointer-events: none; filter: drop-shadow(0 14px 26px rgba(0, 0, 0, .6)); }
 .m-pick.show { opacity: 1; transform: none; }
-.m-pick img { display: none; width: 100%; height: auto; border-radius: 6px; }
+.m-pick img { display: none; width: 100%; height: auto; border-radius: 10px; }
 .m-pick img.on { display: block; }
 /* RegionExplorer: Editor links, echtes Panel rechts (Bild je gewaehltem Knoten) */
 .rx { display: grid; grid-template-columns: 1fr auto; height: 100%; }
@@ -607,6 +660,14 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .m-code .ln.add { animation: lnadd .5s var(--ease); }
 @keyframes lnadd { from { opacity: 0; transform: translateY(-6px); background: rgba(137, 209, 133, .25); } }
 .k { color: #569cd6; } .t { color: #4ec9b0; } .s { color: #ce9178; } .n { color: #b5cea8; } .c { color: #6a9955; } .v { color: #9cdcfe; } .f { color: #dcdcaa; }
+/* Case-Of Refresh: mitlaufender Ausschnitt, erkannte Schrittvariable, Hinweis hinter dem Sprung */
+.m-code.cs { position: relative; transition: transform .45s var(--ease); }
+.m-code.cs.tight { font-size: 12px; line-height: 18px; }
+.cs-var { border-radius: 3px; transition: background .3s, box-shadow .3s; }
+.cs-var.on { background: rgba(138, 163, 194, .3); box-shadow: 0 0 0 2px rgba(138, 163, 194, .75); }
+.cs-note { display: inline-flex; align-items: center; gap: 5px; align-self: center; margin-left: 14px; padding: 0 9px; border-radius: 99px; font: 600 11px/16px var(--font, sans-serif); font-style: normal; animation: lnadd .4s var(--ease); }
+.cs-note.var { color: #dce6f2; background: #46597a; }
+.cs-note.jump { color: #d7f5d4; background: #2d4a2d; }
 .flash { animation: flash 1s var(--ease); border-radius: 3px; }
 @keyframes flash { 0% { background: rgba(255, 213, 74, .55); color: #fff; } 100% { background: transparent; } }
 /* Liste, Baum, Tabelle */
@@ -723,7 +784,7 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 @media (min-width: 2000px) { html { zoom: 1.2; } }
 @media (min-width: 2400px) { html { zoom: 1.3; } }
 @media (max-width: 1060px) {
-  .ai-grid, .ai-grid.wide-view, .tool-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .ai-grid, .ai-grid.wide-view, .tool-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .app-grid, .remote-grid { grid-template-columns: minmax(0, 1fr) 320px; column-gap: 36px; }
   .cards.bento { grid-template-columns: repeat(2, 1fr); }
   .bento .card, .bento .card.w4, .bento .card.w3 { grid-column: auto; }
@@ -826,11 +887,21 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .msg-duo { position: relative; container-type: inline-size; zoom: calc(1 / var(--mz, 1)); padding: 6px 0; }
 .msg-duo .mw.phone { width: min(300px, 100% - 12px); margin: 0 auto; }
 .msg-duo .msg-vars { top: 40px; left: 0; }
-.msg-lock.mw-body { height: auto; aspect-ratio: 300 / 615; display: flex; flex-direction: column; gap: 8px; padding: 34px 9px 9px; background: radial-gradient(120% 70% at 50% 0, #2a4570, #101522 75%); }
-.msg-clock { text-align: center; font-size: 44px; font-weight: 300; line-height: 1.1; margin-bottom: 12px; }
+/* Homescreen: Uhr, darunter die Benachrichtigungen, unten Apps und Leiste mit PLC# */
+.msg-home.mw-body { height: auto; aspect-ratio: 300 / 615; display: flex; flex-direction: column; padding: 8px 10px 10px; background: radial-gradient(90% 50% at 85% 8%, #6a5a8f, transparent), radial-gradient(110% 60% at 10% 40%, #2f5a86, transparent), linear-gradient(170deg, #26304c, #10141f 80%); }
+.msg-bar { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; font-size: 11px; color: #e2e8f4; }
+.msg-notes { display: flex; flex-direction: column; gap: 7px; }
+.msg-apps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: auto; padding: 0 4px 12px; text-align: center; font-size: 10px; color: #e2e8f4; }
+.msg-apps i, .msg-dock i { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto 4px; border-radius: 13px; font-size: 20px; color: #fff; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 82%, #fff), var(--c)); }
+.msg-dock { display: flex; justify-content: space-around; padding: 9px 6px 5px; border-radius: 22px; background: rgba(255, 255, 255, .13); }
+.msg-dock i.plc { background: #1d232d; }
+.msg-dock i.plc img { width: 34px; }
+.phone-stage .msg-duo { padding: 0; zoom: 1; }
+.phone-stage .msg-duo .mw.phone { width: 100%; }
+.msg-clock { text-align: center; font-size: 44px; font-weight: 300; line-height: 1.1; margin: 14px 0; }
 .msg-clock small { display: block; font-size: 12px; color: #a9b1c3; }
-.msg-lock .msg-note { transform: translateY(-16px) scale(.96); }
-.msg-lock .msg-note.show { transform: none; }
+.msg-home .msg-note { border-radius: 14px; background: rgba(38, 43, 56, .94); }
+.msg-home .msg-note:not(.show) { transform: translateY(-16px) scale(.96); }
 @container (max-width: 700px) { .msg-duo .msg-vars { display: none; } }
 @container (max-width: 500px) {
   .msg-sel { padding: 16px 14px; }
@@ -845,3 +916,21 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 .plan .focus { margin: 0 0 16px; font-weight: 700; font-size: 16px; }
 .plan-tools { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin: -10px 0 18px; font-size: 14px; font-weight: 600; }
 @media (max-width: 860px) { .plans { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
+/* Installation und Tool-Hinweis schmal: Voraussetzungen zweizeilig, Kacheln untereinander mit Pfeil nach unten */
+@media (max-width: 1060px) {
+  .steps.flow { gap: 10px; }
+  .steps.flow .card { padding: 20px; }
+}
+@media (max-width: 760px) {
+  .steps.flow { grid-template-columns: 1fr; }
+  .flow-arrow { justify-self: center; }
+  .flow-arrow .icon { transform: rotate(90deg); }
+  .req tr { display: grid; grid-template-columns: 1fr auto; padding: 12px 16px; }
+  .req th, .req td { padding: 0; width: auto; border: 0; }
+  .req tbody tr + tr > * { border-top: 0; }
+  .req tbody tr + tr { border-top: 1px solid var(--border); }
+  .req td:nth-child(2) { grid-row: 2; grid-column: 1 / -1; padding: 2px 0 0 44px; }
+  .req .for { width: auto; align-self: center; }
+  .pills.sig .pill { display: block; border-radius: 14px; }
+  .pills.sig .icon { margin-right: 6px; vertical-align: -2px; }
+}

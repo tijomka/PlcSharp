@@ -109,7 +109,7 @@ Missing a tool? Ideas and plans live in [Discussions → Ideas](https://github.c
 2. Select the controllers you use and where PLC# is installed.
 3. Done. Updates show up in Visual Studio and the Companion – **Update now** installs them in all environments at once.
 
-The setup is not yet code-signed. If Windows SmartScreen appears, choose *More info* → *Run anyway*.
+The SHA-256 checksum is shown next to the file on the release page, and the release data is digitally signed. PLC# is not yet listed as a publisher by Windows: if SmartScreen appears, choose *More info* → *Run anyway*.
 
 The setup contains everything (Visual Studio, XAE Shell and Companion) and installs offline.
 

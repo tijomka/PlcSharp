@@ -158,13 +158,14 @@
   // Tabelle aus den Karten (Nutzer 2026-12-17: „Tool-Übersicht auch tabellarisch anzeigen (umschaltbar, sortierbar und filterbar)“)
   var DE = (root.lang || 'en').slice(0, 2) === 'de';
   var COLS = [['name', 'Tool'], ['group', DE ? 'Bereich' : 'Area'], ['desc', DE ? 'Beschreibung' : 'Description'],
-    ['plc', DE ? 'Steuerung' : 'PLC'], ['env', DE ? 'Läuft in' : 'Runs in'], ['ed', 'Edition']];
+    ['plc', DE ? 'Steuerung' : 'PLC'], ['env', DE ? 'Läuft in' : 'Runs in'], ['ed', 'Edition'], ['go', '<span class="sr-only">' + (DE ? 'Zur Tool-Seite' : 'Tool page') + '</span>']];
   function tag(cls, text) { return '<span class="tag ' + cls + '">' + text + '</span>'; }
   function buildTable() {
     var wrap = doc.createElement('div');
     wrap.className = 'tool-table-wrap';
     wrap.innerHTML = '<table class="tool-table"><thead><tr>' + COLS.map(function (c) {
-      return '<th class="c-' + c[0] + '"' + (c[0] === 'desc' ? '' : ' aria-sort="none"') + '>' + (c[0] === 'desc' ? c[1] : '<button type="button" data-k="' + c[0] + '">' + c[1] + '</button>') + '</th>';
+      var plain = c[0] === 'desc' || c[0] === 'go';
+      return '<th class="c-' + c[0] + '"' + (plain ? '' : ' aria-sort="none"') + '>' + (plain ? c[1] : '<button type="button" data-k="' + c[0] + '">' + c[1] + '</button>') + '</th>';
     }).join('') + '</tr></thead><tbody></tbody></table>';
     var body = $('tbody', wrap);
     cards.forEach(function (card, i) {
@@ -174,7 +175,14 @@
       var ed = $('.head .ed', card);
       tr.innerHTML = '<td class="c-name"><a href="' + card.getAttribute('href') + '">' + $('.head .ti', card).innerHTML + '<b>' + $('.head b', card).innerHTML + '</b></a></td>' +
         '<td class="c-group">' + (card.getAttribute('data-group') || '') + '</td><td class="c-desc">' + ($('p', card) ? $('p', card).innerHTML : '') + '</td>' +
-        '<td class="c-plc">' + plc + '</td><td class="c-env">' + env + '</td><td class="c-ed">' + (ed ? ed.outerHTML : '') + '</td>';
+        '<td class="c-plc">' + plc + '</td><td class="c-env">' + env + '</td><td class="c-ed">' + (ed ? ed.outerHTML : '') + '</td>' +
+        '<td class="c-go" aria-hidden="true"><svg class="icon"><use href="' + (root.getAttribute('data-base') || '') + 'assets/icons.svg#Icon.ArrowRight"/></svg></td>';
+      // Die ganze Zeile fuehrt zur Tool-Seite; Strg oder Umschalt öffnen wie bei einem Link einen neuen Tab, markierter Text bleibt markiert
+      tr.addEventListener('click', function (e) {
+        if (e.target.closest('a') || String(window.getSelection())) return;
+        if (e.ctrlKey || e.metaKey || e.shiftKey) window.open(card.href, '_blank', 'noopener'); else window.location.href = card.href;
+      });
+      tr.addEventListener('auxclick', function (e) { if (e.button === 1 && !e.target.closest('a')) window.open(card.href, '_blank', 'noopener'); });
       tr._sort = {
         i: i, name: $('.head b', card).textContent.toLowerCase(), group: +(card.getAttribute('data-gi') || 0),
         plc: (card.getAttribute('data-tc') === '1' ? 1 : 0) * 2 + (card.getAttribute('data-tia') === '1' ? 1 : 0),
@@ -215,10 +223,11 @@
     var section = $('#tools');
     if (section) section.classList.toggle('as-table', v === 'table');
     $$('.chip[data-view]').forEach(function (c) { var on = c.getAttribute('data-view') === v; c.classList.toggle('active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    try { localStorage.setItem('plcsharp.toolview', v); } catch (e) { /* ohne Speicher nur fuer diesen Besuch */ }
+    try { sessionStorage.setItem('plcsharp.toolview', v); } catch (e) { /* ohne Speicher bis zum Verlassen der Seite */ }
   }
   $$('.chip[data-view]').forEach(function (chip) { chip.addEventListener('click', function () { setView(chip.getAttribute('data-view')); }); });
-  try { if (localStorage.getItem('plcsharp.toolview') === 'table' && cards.length) setView('table'); } catch (e) { /* ohne Speicher Karten */ }
+  // Jeder Besuch beginnt mit den Karten (Nutzer 2026-12-31); die Tabelle bleibt nur beim Zurueckkommen von einer Tool-Seite
+  try { localStorage.removeItem('plcsharp.toolview'); if (sessionStorage.getItem('plcsharp.toolview') === 'table' && cards.length) setView('table'); } catch (e) { /* ohne Speicher Karten */ }
 
   // --- Editions-Baum ---
   var tree = $('.etree');

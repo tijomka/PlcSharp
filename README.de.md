@@ -109,7 +109,7 @@ Dir fehlt ein Tool? Ideen und Pläne sammeln wir in [Discussions → Ideas](http
 2. Steuerungen und Installationsziele auswählen.
 3. Fertig. Updates erscheinen in Visual Studio und der Companion – **Jetzt aktualisieren** installiert sie in allen Umgebungen auf einmal.
 
-Das Setup ist noch nicht signiert. Erscheint Windows SmartScreen, *Weitere Informationen* → *Trotzdem ausführen* wählen.
+Die SHA-256-Prüfsumme steht am Release neben der Datei, die Release-Angaben sind digital signiert. Als Herausgeber ist PLC# bei Windows noch nicht gelistet: Erscheint Windows SmartScreen, *Weitere Informationen* → *Trotzdem ausführen* wählen.
 
 Das Setup enthält alles (Visual Studio, XAE Shell und Companion) und installiert offline.
 
