@@ -113,7 +113,7 @@ The SHA-256 checksum is shown next to the file on the release page, and the rele
 
 The setup contains everything (Visual Studio, XAE Shell and Companion) and installs offline.
 
-**Requirements:** Windows 10/11 (64-bit) with .NET Framework 4.7.2 or later. TIA tools: TIA Portal V20 with Openness. Extension: Visual Studio 2022/2026 (Community, Professional or Enterprise) or TwinCAT 3 XAE Shell (64-bit).
+**Requirements:** Windows 10/11 (64-bit) with .NET Framework 4.7.2 or later. TIA tools: TIA Portal V17 to V20 with Openness. Extension: Visual Studio 2022/2026 (Community, Professional or Enterprise) or TwinCAT 3 XAE Shell (64-bit).
 
 ## Editions and prices
 

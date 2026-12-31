@@ -9,7 +9,7 @@ Verbindet sich mit geöffneten Instanzen des TIA Portals und zeigt Bausteine, PL
 
 ## Voraussetzungen
 
-- TIA Portal ist installiert.
+- TIA Portal V17, V18, V19 oder V20 ist installiert. PLC# wählt die passende Version selbst.
 - Der Windows-Benutzer ist Mitglied der Gruppe **Siemens TIA Openness** (falls neu eingerichtet, danach einmal ab- und wieder anmelden).
 - TIA Portal läuft und hat ein Projekt geöffnet – oder du öffnest die Projektdatei direkt (siehe unten).
 
@@ -41,6 +41,7 @@ Der Ordner-Knopf neben *Aktualisieren* wählt eine Projektdatei (z. B. `*.ap20` 
 
 ## Gut zu wissen
 
+- Ältere Versionen können über die TIA-Schnittstelle weniger: Querverweise gibt es ab V18, Ordner für Technologieobjekte ab V19, Umbenennen von PLC-Variablen ab V20. PLC# meldet das dann.
 - FUP und KOP werden künftig ebenfalls im schnellen Editor unterstützt.
 - TIA drängt sich beim Import in den Vordergrund. PLC# holt danach den Editor wieder nach vorn (in VS abschaltbar: Option *Return focus after import*).
 

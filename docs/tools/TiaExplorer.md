@@ -9,7 +9,7 @@ Connects to open TIA Portal instances and shows blocks, PLC data types and tags.
 
 ## Requirements
 
-- TIA Portal is installed.
+- TIA Portal V17, V18, V19 or V20 is installed. PLC# picks the matching version itself.
 - The Windows user is a member of the group **Siemens TIA Openness** (if newly set up, log off and on again afterwards).
 - TIA Portal is running with a project open – or you open the project file directly (see below).
 
@@ -41,6 +41,7 @@ The folder button next to *Refresh* picks a project file (e.g. `*.ap20` …). PL
 
 ## Good to know
 
+- Older versions can do less through the TIA interface: cross references need V18, folders for technology objects V19, renaming PLC tags V20. PLC# tells you when this applies.
 - LAD and FBD will also be supported in the fast editor in future.
 - TIA comes to the front during an import. PLC# brings the editor back afterwards (can be turned off in VS: option *Return focus after import*).
 

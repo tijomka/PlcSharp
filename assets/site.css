@@ -663,6 +663,11 @@ html[data-platform="tc"] .tool-card .tag.tia, html[data-platform="tia"] .tool-ca
 /* Case-Of Refresh: mitlaufender Ausschnitt, erkannte Schrittvariable, Hinweis hinter dem Sprung */
 .m-code.cs { position: relative; transition: transform .45s var(--ease); }
 .m-code.cs.tight { font-size: 12px; line-height: 18px; }
+.cs-dlg { position: absolute; z-index: 6; left: 50%; top: 50%; width: min(88%, 540px); transform: translate(-50%, -46%) scale(.86); opacity: 0; transition: opacity .18s, transform .3s cubic-bezier(.2, 1.25, .4, 1); pointer-events: none; border-radius: 6px; overflow: hidden; background: #1f1f1f; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 26px 70px rgba(0, 0, 0, .75); }
+.cs-dlg.show { opacity: 1; transform: translate(-50%, -50%); }
+.cs-dlg img { display: block; width: 100%; height: auto; opacity: 0; transition: opacity .2s; }
+.cs-dlg img + img { position: absolute; inset: 0; }
+.cs-dlg img.on { opacity: 1; }
 .cs-var { border-radius: 3px; transition: background .3s, box-shadow .3s; }
 .cs-var.on { background: rgba(138, 163, 194, .3); box-shadow: 0 0 0 2px rgba(138, 163, 194, .75); }
 .cs-note { display: inline-flex; align-items: center; gap: 5px; align-self: center; margin-left: 14px; padding: 0 9px; border-radius: 99px; font: 600 11px/16px var(--font, sans-serif); font-style: normal; animation: lnadd .4s var(--ease); }

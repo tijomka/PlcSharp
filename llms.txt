@@ -5,7 +5,7 @@
 PLC# (also written PlcSharp) is a commercial Windows toolset for PLC programmers, commissioning engineers and maintenance staff working with Siemens TIA Portal and Beckhoff TwinCAT 3. It is an independent product and not affiliated with Siemens or Beckhoff.
 
 Key facts:
-- Where it runs: with Siemens TIA Portal V20 (Openness, some tools directly in the TIA editor), as an extension in Visual Studio 2022/2026 and the Beckhoff TwinCAT 3 XAE Shell (64-bit), and as the standalone Companion app. Windows 10/11 (64-bit), .NET Framework 4.7.2.
+- Where it runs: with Siemens TIA Portal V17 to V20 (Openness, some tools directly in the TIA editor), as an extension in Visual Studio 2022/2026 and the Beckhoff TwinCAT 3 XAE Shell (64-bit), and as the standalone Companion app. Windows 10/11 (64-bit), .NET Framework 4.7.2.
 - Offline: every tool works offline after the license is activated; code stays on the PC. The AI Chat uses the AI provider the user chooses (Claude, ChatGPT, Gemini or a local model via Ollama or LM Studio).
 - Editions and prices: Basic 59 EUR, Pro 99 EUR, Ultimate 129 EUR per user and year (net, excl. VAT), up to 2 devices; some tools are free. Each edition includes the editions below it.
 - Trial: 7 days free with a daily limit per tool, no account or credit card needed. Payment via Dodo Payments (merchant of record).

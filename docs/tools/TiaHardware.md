@@ -12,7 +12,7 @@ All devices and modules of the connected TIA project as a compact table and topo
 
 ## Requirements
 
-- A TIA instance or project file is connected in the **TIA Portal Explorer** (TIA Portal V20 with Openness).
+- A TIA instance or project file is connected in the **TIA Portal Explorer** (TIA Portal V17 to V20 with Openness).
 - For the PROFINET scan, the selected network interface is connected to the machine network.
 
 ## How to

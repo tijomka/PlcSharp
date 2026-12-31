@@ -6,6 +6,8 @@ The section of a version becomes the text of its GitHub release.
 ## [Unreleased]
 
 ### Added
+- **TIA Portal V17, V18 and V19** are supported in addition to V20; PLC# picks the matching version. Limits of the older TIA interface: cross references need V18, folders for technology objects V19, renaming PLC tags V20.
+- **Case-Of Refresh: list of changes**: every renumbered step and every updated jump with old and new number, line and the detected step variable. The preview popup in Visual Studio/XAE shows just this list; the Companion tool shows it between the step chain and the result.
 - **Declarations: changed values light up** briefly in the *Actual value* column while online, like in the WatchTable (Companion and Visual Studio/XAE).
 
 ## [1.5.0] - 2026-12-31

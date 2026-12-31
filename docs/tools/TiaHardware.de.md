@@ -12,7 +12,7 @@ Alle Geräte und Baugruppen des verbundenen TIA-Projekts als kompakte Tabelle un
 
 ## Voraussetzungen
 
-- Im **TIA Portal Explorer** ist eine TIA-Instanz oder Projektdatei verbunden (TIA Portal V20 mit Openness).
+- Im **TIA Portal Explorer** ist eine TIA-Instanz oder Projektdatei verbunden (TIA Portal V17 bis V20 mit Openness).
 - Für den PROFINET-Scan ist die gewählte Netzwerkschnittstelle mit dem Anlagennetz verbunden.
 
 ## So geht's

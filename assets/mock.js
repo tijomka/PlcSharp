@@ -1298,8 +1298,43 @@
       }
     }
   };
+  // Popup vor dem Ersetzen (Nutzer 2026-12-31: nur die Liste der Aenderungen): Das Kuerzel oeffnet es ueber dem Editor, es listet jeden Schritt
+  // und Sprung alt → neu (CaseOfRefreshShots Bild 1: Schrittweite 1, Bild 2: 10); Uebernehmen schreibt in den Code.
+  S.CasePreview = {
+    d: { title: 'FB_Station.TcPOU', icon: 'Icon.Sort', host: 'Visual Studio / XAE', tall: true, status: '<span id="cs"></span><span>' + (DE ? 'Vorschau abschaltbar' : 'Preview can be turned off') + '</span>' }, dur: 16000,
+    body: function () {
+      return codeHtml(CASE_JUMP_LINES, CASE_OLD) + '<div class="cs-dlg">' + [1, 2].map(function (k) { return '<img src="' + shot('CaseOfRefresh', k) + '" alt="">'; }).join('') + '</div>';
+    },
+    run: async function (r) {
+      // Lage in Prozent des Bildes, wie die Marken aus ShotKit.Mark
+      function point(img, x, y) { var b = relRect(r.q('.mw-body'), img); return r.moveTo(img, b.width * x / 100, b.height * y / 100); }
+      while (r.alive) {
+        r.q('.mw-body').innerHTML = this.body();
+        r.q('.m-code').classList.add('cs', 'tight');
+        var state = r.q('#cs');
+        state.textContent = DE ? '4 Schritte: 10, 15, 22, 25' : '4 steps: 10, 15, 22, 25';
+        await r.wait(800);
+        var ln = await caseSelect(r, 30), dlg = r.q('.cs-dlg'), img = r.qa('.cs-dlg img');
+        img[0].classList.add('on');
+        dlg.classList.add('show');
+        await r.wait(2400);
+        r.cursor().style.opacity = '';
+        await point(img[0], DE ? 21.3 : 19.7, 16.1); await r.click();
+        await r.wait(400);
+        img[1].classList.add('on');
+        await r.wait(3400);
+        await point(img[1], 71.9, 93.6); await r.click();
+        dlg.classList.remove('show');
+        ln.forEach(function (l) { l.classList.remove('sel'); });
+        for (var k = 1; k <= 8; k++) { var n = r.q('[data-k="' + k + '"]'); if (CASE_OLD[k] !== CASE_NEW[k]) { n.textContent = CASE_NEW[k]; flash(n); } }
+        state.innerHTML = '<span class="ok">' + (DE ? '4 Schritte: 10, 20, 30, 40' : '4 steps: 10, 20, 30, 40') + '</span>';
+        await toast(r, DE ? '3 Schritte neu nummeriert, 3 Sprünge angepasst' : '3 steps renumbered, 3 jumps updated', 2400);
+        await r.wait(1500);
+      }
+    }
+  };
   V.CaseOfRefresh = [{ scene: 'CaseChain', en: 'Renumber by shortcut', de: 'Neu nummerieren per Kürzel' }, { scene: 'CaseJumps', en: 'Own increment, jumps follow', de: 'Eigene Schrittweite, Sprünge ziehen mit' },
-    { shots: true, ms: [3400, 5200], fade: 0.35, cur: { en: [[12.3, 5, 'click', 0.5], [82.4, 96.2, 'click', 0.6]], de: [[13.3, 5, 'click', 0.5], [82.4, 96.2, 'click', 0.6]] }, en: 'Preview (optional)', de: 'Vorschau (optional)', d: { title: 'Case-Of Refresh', icon: 'Icon.Sort', host: 'Visual Studio / XAE' } }];
+    { scene: 'CasePreview', en: 'Preview as a popup (optional)', de: 'Vorschau als Popup (optional)' }];
   // Aktionshistorie (Nutzer 2026-12-31): Knopf oben rechts in der Companion mit dem Popup, dann als angedocktes Fenster (ActionHistoryShots)
   V.ActionHistory = [{ shots: true, from: 1, to: 5, ms: [2800, 2400, 2200, 3000, 3600], fade: 0.25, cur: [[83.8, 3, 'click', 0.4], [82.3, 16, 'hover', 0.4], [82.3, 16, 'click', 0.3], [93.7, 7.1, 'click', 0.4]], en: 'Popup in the Companion', de: 'Popup in der Companion', d: { bare: true } },
     { shots: true, from: 6, to: 8, ms: [2800, 2200, 4200], fade: 0.25, cur: [[85.4, 25.6, 'hover', 0.4], [85.4, 25.6, 'click', 0.3]], en: 'Docked window', de: 'Angedocktes Fenster' }];
