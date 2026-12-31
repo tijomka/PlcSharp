@@ -11,7 +11,7 @@ Einen Datenschutzbeauftragten haben wir nicht bestellt; dazu besteht keine Pflic
 
 ## 2. Kurz gesagt
 
-PLC# arbeitet lokal. Deine Projekte, Programme, Variablen und Steuerungsdaten bleiben auf deinen eigenen Geräten und werden von uns weder hochgeladen noch gespeichert noch ausgewertet. Es gibt keine Telemetrie, keine Nutzungsstatistik und keine Werbe-Tracker. Ins Internet geht PLC# nur für die Lizenz und die Update-Prüfung – und im optionalen AI-Chat nur dann, wenn du selbst einen Cloud-Anbieter wählst (Abschnitt 6), sowie in Dashboards, in die du selbst eine Webseite einbettest (Abschnitt 9).
+PLC# arbeitet lokal. Deine Projekte, Programme, Variablen und Steuerungsdaten bleiben auf deinen eigenen Geräten und werden von uns weder hochgeladen noch gespeichert noch ausgewertet. Es gibt keine Telemetrie, keine Nutzungsstatistik und keine Werbe-Tracker. Ins Internet geht PLC# nur für die Lizenz und die Update-Prüfung – und darüber hinaus nur, wenn du es selbst einrichtest: im optionalen AI-Chat mit einem Cloud-Anbieter (Abschnitt 6), in Dashboards mit einer eingebetteten Webseite und beim Senden von Meldungen des Messengers an einen Webservice (beides Abschnitt 9).
 
 ## 3. Lizenz (Aktivierung, Prüfung)
 
@@ -37,7 +37,7 @@ Höchstens einmal täglich fragt PLC# bei GitHub (GitHub Inc., USA) ab, ob eine 
 
 Der AI-Chat ist optional. Mit einem **lokalen Modell** (z. B. Ollama oder LM Studio auf deinem Rechner) bleiben alle Daten auf deinem Gerät; der Chat arbeitet dann ohne Internet.
 
-Wählst du selbst einen **Cloud-Anbieter** (Anthropic, OpenAI, Google) und trägst deinen eigenen API-Schlüssel ein, sendet PLC# deine Nachrichten, angehängte Dateien und die Ergebnisse der Werkzeuge, die die KI aufruft (z. B. Variablennamen, Werte, Diagnosedaten), direkt an diesen Anbieter. Wir erhalten davon nichts. Der Anbieter verarbeitet die Daten in eigener Verantwortung nach seinen Bedingungen und seiner Datenschutzerklärung; im kostenlosen Kontingent von Google AI Studio darf Google Eingaben zur Verbesserung nutzen. Schlüssel und Chats speichert PLC# nur lokal, beide verschlüsselt für deinen Windows-Benutzer.
+Wählst du selbst einen **Cloud-Anbieter** (Anthropic, OpenAI, Google) und trägst deinen eigenen API-Schlüssel ein, sendet PLC# deine Nachrichten, angehängte Dateien und die Ergebnisse der Werkzeuge, die die KI aufruft (z. B. Variablennamen, Werte, Diagnosedaten), direkt an diesen Anbieter. Wir erhalten davon nichts. Der Anbieter verarbeitet die Daten in eigener Verantwortung nach seinen Bedingungen und seiner Datenschutzerklärung; im kostenlosen Kontingent von Google AI Studio darf Google Eingaben zur Verbesserung nutzen. Dasselbe gilt für die KI-Hilfen im Baustein-Editor: *Kommentare übersetzen* sendet nur die Kommentartexte, *Baustein erklären* den Code des Bausteins. Schlüssel und Chats speichert PLC# nur lokal, beide verschlüsselt für deinen Windows-Benutzer.
 
 ## 7. App PLC# Remote (optional)
 
@@ -45,6 +45,7 @@ Die Android-App *PLC# Remote* verbindet sich ausschließlich mit PLC# Companion 
 
 - **Kamera:** nur zum Lesen des QR-Codes beim Koppeln. Das Bild wird auf dem Smartphone ausgewertet und nicht gespeichert.
 - **Bluetooth und Netzwerk:** nur für die Verbindung zu deinem PC. Die App sucht nicht nach Geräten in der Umgebung und fragt keinen Standort ab.
+- **Meldungen des Messengers** (wenn eingeschaltet): kommen direkt von deinem PC und erscheinen als Benachrichtigung, je nach Einstellung von Android auch auf dem Sperrbildschirm. Die App merkt sich nur, welche Meldungen sie zuletzt erhalten hat, nicht deren Inhalt.
 - **Fingerabdruck, Gesicht oder PIN** (wenn eingeschaltet): prüft Android. Die App erfährt nur, ob die Prüfung erfolgreich war.
 - **Gespeichert** werden auf dem Smartphone der Name und die Adresse deines PCs, der Schlüssel der Kopplung (geschützt durch Android), deine Einstellungen und noch nicht übertragene Einträge des IBN-Protokolls. Die Companion speichert je gekoppeltem Smartphone Name, Plattform, Zeitpunkt der Kopplung und der letzten Verbindung sowie den Schlüssel (geschützt für deinen Windows-Benutzer). Entfernst du das Smartphone in der Companion oder deinstallierst du die App, werden diese Angaben dort gelöscht.
 
@@ -52,9 +53,19 @@ Die Android-App *PLC# Remote* verbindet sich ausschließlich mit PLC# Companion 
 
 Bei einem Programmfehler legt PLC# einen Bericht auf deinem PC ab (höchstens 20, die ältesten werden gelöscht). Benutzername, Computername, Pfade und Schlüssel werden dabei unkenntlich gemacht. Der Bericht wird **nicht automatisch gesendet**: Du siehst ihn vorher vollständig und entscheidest selbst, ob du ihn uns über GitHub oder per E-Mail schickst.
 
-## 9. Eingebettete Webseiten und Links
+## 9. Eingebettete Webseiten, Webservice des Messengers und Links
 
-Bettest du in ein Dashboard eine Webseite oder Kamera ein, ruft PLC# diese Adresse direkt auf. Der Betreiber erhält dabei wie in jedem Browser deine IP-Adresse und kann Cookies setzen; sie liegen in einem eigenen Browser-Profil auf deinem PC. Links zu Herstellerseiten, zur Dokumentation oder zu einer Google-Suche öffnet PLC# nur auf deinen Klick in deinem Browser.
+Bettest du in ein Dashboard eine Webseite oder Kamera ein, ruft PLC# diese Adresse direkt auf. Der Betreiber erhält dabei wie in jedem Browser deine IP-Adresse und kann Cookies setzen; sie liegen in einem eigenen Browser-Profil auf deinem PC.
+
+Der Messenger kann Meldungen zusätzlich an einen Webservice senden. Das ist ausgeschaltet, bis du es für eine Meldung einrichtest. PLC# überträgt dann bei jedem Auslösen und bei *Senden testen* direkt an die von dir eingetragene Adresse:
+
+- die Nachricht, deren Inhalt du festlegst (z. B. Titel, Text, Name der Verbindung, Zeitpunkt und Werte von Variablen),
+- die Anmeldedaten, die du dafür hinterlegst,
+- technisch bedingt deine IP-Adresse.
+
+Wir erhalten davon nichts. Für den Inhalt und die Wahl des Empfängers bist du bzw. dein Unternehmen verantwortlich. Bei einer Adresse mit `http://` ist die Übertragung unverschlüsselt, nimm deshalb möglichst `https://`. Kennwort bzw. Token und den Verlauf der letzten 200 Meldungen speichert PLC# nur lokal, beides verschlüsselt für deinen Windows-Benutzer.
+
+Links zu Herstellerseiten, zur Dokumentation oder zu einer Google-Suche öffnet PLC# nur auf deinen Klick in deinem Browser.
 
 ## 10. Was auf deinem PC gespeichert wird
 
@@ -79,7 +90,7 @@ Dodo Payments, GitHub, Microsoft, Cloudflare und Google sowie die von dir gewäh
 
 ## 14. Speicherdauer
 
-Lizenzdaten bleiben gespeichert, solange die Lizenz besteht, und danach so lange, wie gesetzliche Aufbewahrungspflichten es verlangen. Was PLC# auf deinem Gerät speichert (Einstellungen, Lizenzzustand, Zwischenspeicher), kannst du jederzeit selbst löschen: beim Entfernen von PLC# im Setup den Haken bei „Einstellungen, Snippets und Vorlagen behalten“ entfernen, dann werden alle Daten der Tools gelöscht; der Lizenzzustand bleibt für eine spätere Installation in der Registry (`HKEY_CURRENT_USER\SOFTWARE\PlcSharp`). Die Aktivierung beim Lizenzdienst geben wir auf Anfrage per E-Mail frei.
+Lizenzdaten bleiben gespeichert, solange die Lizenz besteht, und danach so lange, wie gesetzliche Aufbewahrungspflichten es verlangen. Was PLC# auf deinem Gerät speichert (Einstellungen, Lizenzzustand, Zwischenspeicher), kannst du jederzeit selbst löschen: beim Entfernen von PLC# im Setup den Haken bei „Einstellungen, Snippets und Vorlagen behalten“ entfernen, dann werden alle Daten der Tools gelöscht; der Lizenzzustand bleibt für eine spätere Installation in der Registry (unter `HKEY_CURRENT_USER\SOFTWARE`, verschlüsselt und unter einem berechneten Namen); wie du ihn entfernst, sagen wir dir auf Anfrage per E-Mail. Die Aktivierung beim Lizenzdienst geben wir auf Anfrage per E-Mail frei.
 
 ## 15. Deine Rechte
 

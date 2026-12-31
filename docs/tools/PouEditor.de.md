@@ -4,7 +4,7 @@
 
 [← Zurück zu PLC#](../../README.de.md) · [English](PouEditor.md)
 <!-- summary: Schneller Editor zum Programmieren und Beobachten – in der Companion auch ohne Entwicklungsumgebung (TIA Portal, TwinCAT XAE, Visual Studio). -->
-<!-- remote: Bausteine mit Online-Werten direkt hinter den Variablen lesen. Bearbeitet wird am PC. -->
+<!-- remote: Bausteine mit Online-Werten direkt hinter den Variablen lesen und Werte vorbereiten. Der Code wird am PC bearbeitet. -->
 
 Öffnet einen Baustein direkt in der Companion – zum schnellen Lesen und Ändern auf dem Inbetriebnahme-Laptop, ohne TwinCAT XAE oder Visual Studio. In Visual Studio und TwinCAT XAE lässt sich der Editor auch als Standard-Editor für Bausteine verwenden.
 
@@ -25,8 +25,9 @@
 
 ## Online-Werte
 
-- **Online** im Kopf verbindet mit der Steuerung (ADS, nur lesend) und zeigt die aktuellen Werte der sichtbaren Variablen als kleine Badges oben rechts am Namen – `TRUE` grün, `FALSE` grau, Zahlen kompakt (`123k`, `12.5`). Der Code bleibt genau an seiner Stelle: kein eingefügter Text, keine höheren Zeilen.
-- Maus auf einem Badge oder Namen ruhen lassen zeigt vollen Wert, Typ und Symbolpfad.
+- **Online** im Kopf verbindet mit der Steuerung (ADS) und zeigt die aktuellen Werte der sichtbaren Variablen direkt hinter ihrem Namen: BOOL als Punkt (`TRUE` grün, `FALSE` grau), andere Werte in einer runden Marke. Der Quelltext selbst bleibt unverändert, auch beim Kopieren und Speichern.
+- **Wert vorbereiten:** Doppelklick auf einen Wert öffnet ein kleines Eingabefeld, `Enter` bereitet den Wert vor, `Esc` bricht ab. Bei BOOL bereitet der Doppelklick gleich den negierten Wert vor, jeder weitere Klick dreht ihn um. Das geht auch über das Kontextmenü. Vorbereitete Werte sind gelb (`10 → 20`). Geschrieben wird erst mit dem gelben **Blitz** im Kopf nach einer Rückfrage.
+- Maus auf einem Wert oder Namen ruhen lassen zeigt vollen Wert, Typ und Symbolpfad.
 - *Seitlich* neben *Online* zeigt die Werte in einer Spalte rechts vom Code statt am Namen.
 - In CASE-Anweisungen ist der Zweig, der zum aktuellen Wert der Variable passt, leicht grün hinterlegt.
 - **Ziel:** aus dem TwinCAT-Projekt (`.tsproj`: AMS Net ID und Port des PLC-Projekts); im Online-Band änderbar, z. B. `5.1.2.3.1.1:851` oder `local:851`.

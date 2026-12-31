@@ -3,31 +3,46 @@
 # Solution Explorer
 
 [← Back to PLC#](../../README.md) · [Deutsch](ProjectExplorer.de.md)
-<!-- summary: Projects, axes, TCP/IP connections and watch tables in one tree – a double-click opens what you need. -->
-<!-- edition: Free | One TIA or TwinCAT project for all tools, plus the branches of the tools depending on the edition -->
-<!-- edition: Pro | Solutions with several projects, open POUs directly -->
+<!-- summary: One solution with PLC connections, watch tables, axes, messages, projects and devices – all in one tree. -->
+<!-- edition: Free | PLC connections with their tools depending on the edition, plus one TIA or TwinCAT project for all tools -->
+<!-- edition: Pro | Save and share PLC# solutions, several projects, open POUs directly -->
 <!-- remote: Open recently used solutions and connect to running TIA instances. -->
 
-The tree of the Companion for Siemens and Beckhoff. The projects are at the top: choose one once and all tools work with it. Below them are the branches **MotionPilot** (axes of the PLCs), **Messenger** (messages per PLC), **TCP/IP Chat** (devices on the network) and **Watch tables**. A double-click opens each entry in its own tab.
+The tree of the Companion for Siemens and Beckhoff. Everything belongs to one **PLC# solution**. Your **PLC connections** come first, each with *Watch tables*, *MotionPilot* and *Messenger* and their folders and entries below. The projects follow: choose one once and all tools work with it. The **TCP/IP Chat** with the devices on the network comes last.
 
 ## How to (Companion)
 
-1. **Choose a project:** *Open project…* (`.sln`, `.tsproj`, `.plcproj`, TIA `.ap20` …) or *Folder…*. Alternatively click *Use* under *Running TIA instances*.
-2. **Project tree:** After *Connect*, TIA projects show hardware, blocks, data types, tag tables and technology objects. TwinCAT projects appear like in XAE: solution → TwinCAT project → PLC project → folders, POUs, DUTs, GVLs, tasks; below a POU its methods, actions and properties. A double-click opens a block in the editor (Pro).
-3. **MotionPilot:** The technology objects found over OPC UA, per connection and with their kind. A double-click opens the axis and goes online. Right-click → *Find TOs* fills the branch, even without TIA Portal.
-4. **Messenger:** Messages and folders per PLC connection. A double-click opens the message; right-click to create, duplicate or switch monitoring on.
-5. **TCP/IP Chat:** Your devices such as scanners or printers. A green dot means connected, a yellow one waits for the device. A double-click opens the chat; right-click to connect, disconnect, *Ping*, edit or add a connection.
-6. **Watch tables:** Each table has its own window and its own PLC connection. Right-click to add, import, rename, duplicate or export one.
-7. **Filter:** *Filter…* searches all branches. *X* or `Esc` clears the filter, the arrow shows the most recent ones.
-7. **Project menu:** open, folder, *Recent* (right-click: pin or remove from the list – nothing is deleted in the project), add project, save solution, reload and close. Solutions with several projects need Pro. The menu also shows and hides the three branches. A right-click on the free area below the tree offers the same commands as the menu bar.
-8. **Tools:** Open tools follow a project change immediately. The status bar shows the current project.
+1. **PLC connection:** A click on a tool below the connection opens its window with all folders and entries of this PLC. A double-click on an entry opens it directly. Create new connections in the tool *PLC connections*; a double-click on a connection opens it.
+2. **Create and arrange:** Right-click to create tables, messages and folders, rename (`F2`) or delete (`Del`) them. Select several with `Ctrl` and `Shift` and drag to move them, also to another connection. `Ctrl+Z` undoes it.
+3. **Choose a project:** *Open project…* (`.sln`, `.tsproj`, `.plcproj`, TIA `.ap20` …) or *Folder…*. Alternatively click *Use* under *Running TIA instances*.
+4. **Project tree:** After *Connect*, TIA projects show hardware, blocks, data types, tag tables and technology objects. TwinCAT projects appear like in XAE: solution → TwinCAT project → PLC project → folders, POUs, DUTs, GVLs, tasks; below a POU its methods, actions and properties. A double-click opens a block in the editor (Pro).
+5. **MotionPilot:** The axes found in the PLC with their kind. A double-click opens the axis and goes online. Right-click → *Find axes again* fills the branch, even without TIA Portal.
+6. **TCP/IP Chat:** Your devices such as scanners or printers. A green dot means connected, a yellow one waits for the device. A double-click opens the chat; right-click to connect, disconnect, *Ping*, edit or add a connection.
+7. **Filter:** *Filter…* searches the whole tree. *X* or `Esc` clears the filter, the arrow shows the most recent ones.
+8. **Project menu:** open projects, folders and solutions, *Recent* (right-click: pin or remove from the list – nothing is deleted in the project), add project, reload and close. Solutions with several projects need Pro. The menu also shows and hides the tools below the connections and the TCP/IP Chat. A right-click on the free area below the tree offers the same commands as the menu bar.
+9. **Tools:** Open tools follow a project change immediately. The status bar shows the current project.
+
+## PLC# solution
+
+- **Contents:** PLC connections, watch tables, dashboards, performance analyses, scopes with all recordings, messages, text lists and axes. PLC projects are stored only as a path, without source code. Tools such as Code Snippets or the formatter work independently of it.
+- **Save:** Until you save a solution, everything belongs to the solution of this PC. *Project › Save PLC# solution as…* moves it (from Pro). From then on PLC# saves every change by itself.
+- **One file or a folder:** You choose this in the save dialog with the file type. The single file is easy to pass on. The folder contains one file per table, dashboard or scope and suits Git. PLC# replaces characters that are not allowed in file names only in the file name.
+- **Export:** *Project › Export PLC# project…* writes a copy in one of the two forms, your project stays open. This is also how you switch between folder and single file.
+- **Git:** Large recordings are in `Data\Recordings`. To leave them out, add `Data/Recordings/` to the `.gitignore`.
+- **Share:** Copy the file `Name.plcsharp` or the whole folder, it contains everything. A double-click opens it in the Companion. Addresses and user names are readable in it. Passwords stay on your PC; on the other PC you enter them once.
+- **Rename:** `F2` on the solution. The file name stays the same.
+- **Share single tools:** The button with the arrows next to the help of a tool exports only its data or imports it from such a file or a whole PLC# project. Matching entries are replaced, new ones are added, nothing is deleted.
+- **Switch:** *Open PLC# solution…* or *Recent*. The windows of the previous solution are closed and axis releases are withdrawn. Nothing is written to the PLC.
+- **Warning sign on the solution:** The file is currently not reachable or damaged. Your changes stay on the PC and are added later; the tooltip shows the reason.
+- **Visual Studio and XAE:** Right-click the Visual Studio solution → *Add › Add PLC# solution…* or *Existing project*. It then stands next to your C#, TwinCAT, HMI or drive projects; a double-click opens the tool. If another solution is open, PLC# asks before switching. While the Companion is running, you confirm it there. Visual Studio accepts each project name only once: if a TwinCAT project already has the name, *Add PLC# solution…* renames the file to `Name.PLC#.plcsharp` after asking. Your project name is still displayed.
 
 ## Notes
 
-- The tree itself only reads. Changes happen only when you trigger them in an opened tool or with a command.
+- The tree changes nothing in projects or in the PLC. That happens only when you trigger it in an opened tool or with a command.
+- If a PLC connection is deleted, its tables and messages stay under *Connection not found*. Drag them to another connection and they run again.
 - TIA projects: the matching TIA instance and version are chosen automatically. Folders list OBs first, then FBs, FCs, DBs and finally subfolders, each alphabetically.
 - Without a TIA connection a double-click opens the last loaded state of the block (saving then only changes the file); if there is none, a hint asks you to connect first.
 - TIA Portal opens write-protected projects only with its user interface: open the project in TIA first, then *Connect*.
 - Up to 15 projects are remembered, pinned ones in addition.
 
-> Edition: all (free, one project); solutions with several projects and opening POUs from Pro · Environment: Beckhoff TwinCAT and Siemens TIA Portal
+> Edition: all (free, one project); saving a solution, several projects and opening POUs from Pro · Environment: Beckhoff TwinCAT and Siemens TIA Portal

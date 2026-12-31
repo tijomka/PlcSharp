@@ -26,10 +26,11 @@ A booster for every workflow and for standardization. The tools work with **TIA 
 | 🧩 **One license, all platforms** | The same tools for TIA Portal and TwinCAT 3 – in the engineering environment or fully offline on an IPC of your machine. One license per user for up to two devices, offline activation available. |
 | ⏱️ **Routine done in seconds** | Precise code operations, commissioning and diagnostics of the machine, documentation – in a few clicks. |
 | 🩺 **Diagnostics at the machine** | Instant PROFINET scan, plus EtherCAT lines, ADS routes, target systems, step chains and live signals checked directly on the controller – without opening the engineering project. |
-| 🛠️ **Built for maintenance, too** | Build dashboards for any kind of machine and keep them on the desktop as widgets – the key values at a glance. |
+| 🛠️ **Built for maintenance, too** | Build dashboards for any kind of machine and keep them as widgets on the desktop or the Android home screen. PLC# Messenger reports faults on the smartphone, critical ones as an alarm to acknowledge. |
+| 📁 **Everything about the machine in one place** | A PLC# solution contains PLC connections, watch tables, axes, messages, dashboards and scopes – as a single file to pass on or as a folder for Git. |
 | 📴 **Works offline** | Activate once, then work without internet – no account needed, offline activation available. |
 | 🧠 **AI Chat** | Drives all tools and analyses automatically, with access to PLC code and live values. Works with your own AI account or a local model (Ollama, LM Studio); writes only after your confirmation. |
-| 🔒 **Your project stays yours** | Everything runs locally and stays fast in large projects. Only license and update checks go online (plus the AI Chat with a cloud provider). PLC# never writes to a PLC without confirmation. |
+| 🔒 **Your project stays yours** | Everything runs locally and stays fast in large projects. Only license and update checks go online (plus the AI Chat with a cloud provider). PLC# writes to a PLC only when you tell it to. |
 
 ## Tools
 
@@ -55,7 +56,7 @@ Every name links to a short guide.
 | [**QuickCommand**](docs/tools/TextTransform.md) | Hotkeys in the TIA Portal SCL editor, VS and XAE: renumber step chains, store snippets, open MiniScope, format code. |  | ✔ | ✔ | ✔ | Basic |
 | [**QuickSearch**](docs/tools/QuickSearch.md) | Find any text in a TwinCAT or TIA project while you type and jump straight to the line. | ✔ |  | ✔ | ✔ | Pro |
 | [**RegionExplorer**](docs/tools/RegionExplorer.md) | Outline of the open POU with custom regions and step chains – one click jumps to the line. For any POU and language: ST, C#, XML … | ✔ | ✔ | ✔ | ✔ | Basic* |
-| [**Solution Explorer**](docs/tools/ProjectExplorer.md) | Projects, axes, TCP/IP connections and watch tables in one tree – a double-click opens what you need. | ✔ | ✔ |  | ✔ | Free* |
+| [**Solution Explorer**](docs/tools/ProjectExplorer.md) | One solution with PLC connections, watch tables, axes, messages, projects and devices – all in one tree. | ✔ | ✔ |  | ✔ | Free* |
 | [**ST/SCL Formatter**](docs/tools/StFormatter.md) | Formats ST and SCL consistently with one hotkey – indentation, spacing, keyword case, aligned declarations. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**TIA Portal Explorer**](docs/tools/TiaExplorer.md) | Browse blocks, data types and tags of a running TIA Portal and edit SCL in a fast editor. |  | ✔ | ✔ |  | Ultimate |
 
@@ -69,7 +70,7 @@ Every name links to a short guide.
 | [**Machine Backup**](docs/tools/MachineBackup.md) | Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed. | ✔ |  | ✔ | ✔ | Ultimate |
 | [**MotionPilot**](docs/tools/MotionPilot.md) | Commission and analyse axes, Siemens technology objects over OPC UA and TwinCAT NC axes over ADS: status, online configuration, three scopes with computed values and a control panel via the axis FB. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**PLC# Remote-Control**](docs/tools/RemoteControl.md) | Operates PLC# Companion from an Android smartphone: values, dashboards, scope, code and axes right at the machine. | ✔ | ✔ | ✔ | ✔ | Basic |
-| [**QuickDashboard**](docs/tools/QuickDashboard.md) | Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online. | ✔ | ✔ | ✔ | ✔ | Ultimate* |
+| [**QuickDashboard**](docs/tools/QuickDashboard.md) | Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online, also as a widget on the desktop and the Android home screen. | ✔ | ✔ | ✔ | ✔ | Ultimate* |
 | [**QuickSnapshot**](docs/tools/QuickSnapshot.md) | Save persistent values or selected data blocks of a PLC as CSV – and restore them, compared against the actual values. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**TCP/IP Chat**](docs/tools/TcpChat.md) | Test scanners, printers and other devices over TCP or UDP – send messages and see the answers like in a chat. Free with one connection. | ✔ | ✔ | ✔ | ✔ | Free* |
 | [**Text Lists**](docs/tools/TextLists.md) | Maintain texts for numbers once and use them in several tools, for example for error numbers in the Messenger. | ✔ | ✔ | ✔ | ✔ | Pro |

@@ -5,6 +5,75 @@ The section of a version becomes the text of its GitHub release.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-31
+
+### Changed
+- **License and trial data** are stored in the registry encrypted under an unrecognizable name. Existing licenses and running trials are taken over automatically. Update Visual Studio/XAE and the Companion together: older versions no longer find the license afterwards. If the device ID changes (other network adapter, copied VM), PLC# now explains it and keeps the license stored.
+- **QuickDashboard widgets:** pin, online and close sit in a slim header above the dashboard and no longer cover elements; without any button there is no header. A right-click menu offers go online/offline, pin and close.
+- **Solution Explorer organized by PLC connection (Companion):** the PLC# solution is the root of the tree. Below it, each saved PLC connection is an entry with *Watch tables*, *MotionPilot* and *Messenger* below it, including folders and subfolders. A click on a tool opens its window for this connection. Branches you had hidden appear again once.
+- **WatchTable and MotionPilot** show the PLC connection instead of a drop-down list. To use another connection, move the table there. Tables of a deleted connection stay available and no longer continue silently on another PLC.
+- **One accent color everywhere:** tabs, buttons, switches, check marks, selected rows and the status bar use the same calm blue-gray in the Companion, Visual Studio/XAE and the setup. White text and icons on it are easier to read. Visual Studio no longer mixes in its own link color.
+- **Messenger connects by itself:** as soon as a message is active, PLC# connects to the PLC and monitors it, also right after the start with Windows. The *Online* switch is gone, a pause button per connection replaces it. Connections that were switched off before are monitored now if they have active messages.
+- **MotionPilot:** the mode *Relative* is gone; *Step* moves any distance relative and is now called *Step (relative)*.
+- **Code Snippets: modern preview of LAD and FBD:** boxes with a tinted header, rounded wires with dots at branches, clearer contacts and coils, operands colored like in the code.
+- **POU Editor: online values right after the variables** as in the app, in the Companion and Visual Studio/XAE: BOOL as a dot, other values in a round badge. The source code itself stays unchanged.
+- **MotionPilot: *Step* moves only while the button is held** (Companion and Visual Studio/XAE). Each press starts a new relative move, releasing stops the axis.
+- **App: MotionPilot dynamics as sliders or input fields:** velocity, acceleration, deceleration and jerk replace the percent buttons. The choice is remembered, a slider applies its value when released. Deceleration and jerk are never lower than on the PC, because the axis also stops with them.
+- **App: *Back* goes one page back** inside a project instead of to the top level. A small home button next to it leads directly to the top level, also in Messenger and Performance Analysis. Open projects are highlighted as tiles.
+- **App: scope recordings** are listed below their scope, like in the Companion.
+- **App: background reception of messages** shows a quiet notification that can be swiped away and returns at most once a day.
+- **Messenger and Settings** use the whole width, aligned to the left.
+- **App: a short hint** in the scope points out zooming with two fingers until you have used it once.
+- **Contact:** the address for license, purchase and support is now support@plcsharp.dev.
+- **License agreement 1.1:** clearer terms on defects, liability, data connections (AI chat, Messenger, app) and functions that act directly on the machine; the offline periods of the license are now stated. All programs ask for your consent once more.
+- **Privacy policy:** now also covers the web service of the Messenger, messages on the smartphone and the AI assistance in the POU Editor.
+- **Third-party notices:** complete list of the included libraries with versions and license texts.
+
+### Added
+- **PLC# solutions:** a solution with a name of your own contains the PLC connections and everything configured for them: watch tables, dashboards, performance analyses, scopes with all recordings, messages, text lists and axes. PLC projects are stored only as a path, passwords stay on your PC. Save it as one `.plcsharp` file (Pro, XML), copy it to another PC and continue there. A double-click opens it in the Companion. PLC# saves changes by itself. Existing `.plcsharp` files still open and receive a copy of your current configuration.
+- **PLC# project as a folder for Git:** *Save as* offers, next to the single file, a folder with one file per watch table, dashboard, scope and so on. Only changed files are written, and changes from Git appear by themselves. *Export PLC# project* writes a copy in either form.
+- **PLC# solution in Visual Studio/XAE:** add the `.plcsharp` file as a project next to C#, TwinCAT, HMI or drive projects. The Solution Explorer shows the same tree with the same icons as the Companion; a double-click opens the tool. If another project already has the same name, PLC# offers to rename its file.
+- **Export and import per tool:** the button next to the help exports only the data of this tool or imports it from such a file or from a whole PLC# project. Matching entries are replaced, new ones added, nothing is deleted; passwords are never included. Builds with `msbuild` skip it.
+- **POU Editor: prepare values in the code.** Double-click a value to enter a new one, BOOL values are inverted right away; also in the context menu. They are written only with the lightning button.
+- **Messenger: sound per message.** Choose a built-in sound, *No sound*, your own sound file on the PC or any sound of the smartphone in the app.
+- **Messenger: alarms that must be acknowledged.** An alarm stays and keeps ringing until you acknowledge it: with a button or by sliding on the PC, by sliding in the app. The smartphone rings like an alarm clock, also on the lock screen, and vibrates if you like.
+- **Messenger: sound despite "Do not disturb"** for critical faults, per message, on the PC and on the smartphone.
+- **WatchTable: folders and subfolders for tables**, in the Companion and Visual Studio/XAE; move tables to another connection by drag and drop.
+- **App: reference position** for MotionPilot homing (set actual position to a value).
+- **Messenger in the project tree (Companion):** add, rename and delete messages and folders, move them by drag and drop.
+- **Messenger: select several messages and folders** with Ctrl or Shift and move or delete them together.
+- **PLC# Remote-Control: help with the Windows firewall.** If Windows blocks the smartphone, the page shows it, allows PLC# Companion with one click (administrator rights, once) or copies the details for the IT department.
+- **App: pairing without a firewall release.** If the PC does not answer over Wi-Fi, the scanned QR code also pairs over Bluetooth. With Bluetooth selected, scanning only fills in the code and the PC.
+- **App: dashboards on the Android home screen:** a widget shows the sheet of a dashboard with its values while the phone is unlocked, or that there is no connection to PLC#. Tapping it opens the dashboard in the app. *Display only* is on for every dashboard at first; switched off after a warning you confirm by sliding, buttons, switches and momentary buttons (as a short pulse) write directly when tapped, input fields ask for the value. After 2 minutes without operating anything the warning returns before the next write, also for dashboards in the app. With an app lock on, writing also asks for fingerprint, face or screen lock. With the app lock on, a separate switch allows the widgets.
+
+### Fixed
+- **App: momentary buttons of a dashboard** are released reliably when the page is rebuilt while you hold one, for example by a language change.
+- **TCP/IP Chat:** if Visual Studio or the Companion changes or deletes a connection that is open in the other program, that program disconnects instead of sending to the old device.
+- **Messenger:** a corrected user name or password of an OPC UA connection applies immediately. Many messages at the same time no longer block the user interface.
+- **Performance Analysis:** an analysis created in the other program is no longer lost when two saves overlap.
+- **QuickDashboard: VNC view** reports a lost connection after about 20 seconds instead of showing the last picture.
+- **Scopes reconnect faster** after a lost connection with many fast sampled variables, and symbol tables are released when no tool uses them.
+- **App with a lock:** the overview of recent apps no longer shows the last screen (Android 13 and later).
+- **App: scope timeline** shows the curves of the whole window at the right time and height again. On high-resolution screens only an enlarged corner was visible. In a running scope the timeline now moves along with the chart.
+- **TwinCAT values after an online change:** PLC# no longer reads or writes at the old addresses of moved variables. It reloads them automatically, and a write that overlaps an online change is stopped.
+- **App: full height again after the back gesture.** Closing the keyboard with the animated back gesture no longer leaves the app squeezed into the upper part of the screen.
+- **App on Android 8 and 9:** confirming with the screen lock no longer hangs.
+- **App: no more content shining through without a connection:** after switching pages while disconnected, entries such as recent projects or searches no longer appear on top of the loading placeholders.
+- **PCs without TwinCAT:** the diagnostics reader (also from the app) and all other ADS connections now say clearly that TwinCAT is missing on this PC, instead of showing a DLL error or *Ads Error(0xC)*.
+- **MotionPilot control panel on the PC:** a failed stop or release is repeated once, then the panel switches off so that the function block halts the axis. Jogging no longer queues up values in front of the stop. A panel that is already active in another program can no longer be taken over.
+- **MotionPilot:** a step size or target position you have just typed now applies already when you press the movement button.
+- **QuickScope:** changes made in the other program appear again, deleted recordings no longer come back, and an unreadable autosave is kept instead of being overwritten.
+- **Messenger:** text you are typing is no longer lost when a connection changes its state.
+- **AI chat:** Visual Studio/XAE and the Companion no longer overwrite each other's API keys.
+- **MiniScope:** switching between two OPC UA connections now reads from the new one.
+- **Setup:** an error at the end no longer leaves a window that cannot be closed.
+- **Settings shared by Visual Studio/XAE and the Companion:** changes saved in quick succession are no longer missed by the other program, and settings no longer appear empty while the other program is saving.
+- **Companion: empty tabs after closing a POU** and the error when clicking them, after a tool had been docked below the documents.
+- **Bluetooth in virtual machines:** the smartphone could not reach PLC# Companion because Windows had put the Bluetooth adapter to sleep. It stays awake while PLC# Remote-Control waits for a connection.
+- **Bluetooth:** PLC# Companion registers again after a restart of the Bluetooth adapter; the app tries twice and shows the reason if it fails.
+- **Visual Studio/XAE:** error when opening a view with the code editor (*Dieses Freezable-Objekt kann nicht fixiert werden*). The same error is fixed in the network preview of TIA snippets, in the XY diagram of the MotionPilot and in the measuring cursors of QuickScope.
+- **Visual Studio/XAE:** message windows, for example before writing values from MiniScope, were see-through and hard to read. They are opaque now.
+
 ## [1.4.0] - 2026-12-26
 
 ### Added

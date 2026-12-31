@@ -3,10 +3,10 @@
 # QuickDashboard
 
 [← Back to PLC#](../../README.md) · [Deutsch](QuickDashboard.de.md)
-<!-- summary: Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online. -->
+<!-- summary: Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online, also as a widget on the desktop and the Android home screen. -->
 <!-- edition: Free | Design dashboards and use the widget mode; online 20 × 10 s a day -->
 <!-- edition: Ultimate | Online without limit -->
-<!-- remote: Operate the dashboards from the PC with charts, switches and buttons – also as a floating widget above the other pages. -->
+<!-- remote: Operate the dashboards from the PC with charts, switches and buttons – also as a widget on the home screen that you can operate directly, or floating above the other pages. -->
 
 A small operator interface for commissioning and testing, without an HMI project: drag buttons, displays, sliders and charts onto a canvas, link them to PLC variables and operate them online – also as a scalable widget window. Selected widgets can open at Windows startup and connect automatically.
 
@@ -57,7 +57,7 @@ Canvas, flow panel, label, rectangle, circle, pictogram, button, text box, check
 
 ## Widget
 
-The widget button opens the dashboard in its own window without title bar: pin for *Always on top*, online switch and X at the top right. Drag the background to move, the border to resize – the content scales.
+The widget button opens the dashboard in its own window without title bar: a slim header with the pin for *Always on top*, the online switch and X. Drag the background or header to move, the border to resize – the content scales. The right mouse button offers online, pin and close, even when all buttons are hidden (then there is no header).
 
 - Per dashboard (*Widget* group): hide online switch or X, pin mode, *Autostart* with Windows (Companion).
 - `Ctrl+Alt+Shift+D` lists all dashboards at the mouse pointer and opens the chosen one as a widget.

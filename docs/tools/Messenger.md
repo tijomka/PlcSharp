@@ -4,16 +4,16 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](Messenger.de.md)
 <!-- summary: Tells you as soon as something happens in the PLC – as a Windows notification, a pop-up or on your smartphone, even with a locked screen. -->
-<!-- edition: Pro | Messages with trigger, lock time and text lists on the PC and on the smartphone -->
+<!-- edition: Pro | Messages with trigger, lock time, own sound and text lists on the PC and on the smartphone, also as alarms to acknowledge -->
 <!-- edition: Ultimate | Also send messages as XML or JSON over HTTP or HTTPS to a server -->
-<!-- remote: Receive messages even with a locked smartphone; create, edit and duplicate them. -->
+<!-- remote: Receive messages even with a locked smartphone, as an alarm like an alarm clock; create, edit and duplicate them. -->
 
 Monitors conditions in the PLC and reports as soon as one is met: oil temperature too high, magazine empty, step sequence stuck. The Messenger only reads, it never writes to the PLC.
 
 ## How to
 
-1. **Switch on a connection:** All saved PLC connections are listed on the left. *Online* next to one starts monitoring. It continues while the window is closed and starts again after a restart.
-2. **Create a message:** *New message*, in folders and subfolders if you like. In the Companion this also works in the project tree under *Messenger*.
+1. **Connection:** All saved PLC connections are listed on the left. As soon as a message with a valid trigger is active, PLC# connects by itself and monitors, also while the window is closed and after a restart. If PLC# Companion starts with Windows, messages arrive without any further action. The pause button next to the connection pauses monitoring.
+2. **Create a message:** *New message*, in folders and subfolders if you like. In the Companion the messages are also listed in the Solution Explorer below their PLC connection: a click on *Messenger* opens the window of this connection, right-click for *New message*, *New folder*, *Rename* and *Delete*, move by dragging. With `Ctrl` and `Shift` you can select several messages and folders and move or delete them together, in the project tree as well as in the window.
 3. **Trigger:** An expression with variables in braces, for example `{GVL.fTemp} > 80 AND {GVL.bAutomatic}`. The button next to it opens the expression editor. The message is sent when the expression **becomes** true, not while it is true.
 4. **Show:** *On the PC* as a Windows notification or pop-up window, *In the app PLC# Remote* or both. *Test* shows the message right away.
 5. **Title and content:** Text with variables, `:1` means one decimal place: `Temperature {GVL.fTemp:1} °C`. Or *Text from a text list*: a numeric variable selects the row, for example an error number (see *Text lists*).
@@ -24,6 +24,16 @@ Monitors conditions in the PLC and reports as soon as one is met: oil temperatur
 - **Expression:** The message is active only while the expression is true, for example only in automatic mode.
 - **Lock time:** The same message is not sent again for this long, at least 10 s, at most 24 h. A badly chosen trigger therefore floods neither the PC nor the smartphone. Suppressed triggers are counted and shown with the next message.
 - **Switch off** directly in the pop-up or in the notification on the smartphone.
+
+## Notice, alarm and sound
+
+- **Notice:** The message arrives once, with a sound.
+- **Alarm to acknowledge:** The message stays and keeps ringing until you acknowledge it. On the PC it appears in its own window: with the button *Acknowledge* for *Windows notification*, with a slider that you push all the way to the right for *Pop-up window*. In the app you slide as well.
+- **Sound:** Default sound, no sound, chime, bell, ping, alarm clock, siren, horn or your own file (WAV, MP3, M4A, WMA, up to 20 MB). The play button next to it plays it. Your own files are only played on the PC.
+- **Sound despite "Do not disturb":** For critical faults. The sound is then played even while "Do not disturb" is on in Windows or on the smartphone.
+- **Phone vibrates:** In addition to the sound or on its own.
+
+Only the display on this device is acknowledged, nothing in the PLC. PC and smartphone are acknowledged separately.
 
 ## Copying
 
@@ -46,14 +56,20 @@ With *Web service* a message also sends data to a server. Trigger and lock time 
 
 ## On the smartphone
 
-The *Messenger* page of the app shows connections, folders and messages; you can create, edit, duplicate and delete them there too. The switch *Receive in the background* keeps a second, receive-only connection open: messages then arrive even with a locked screen. Android permanently shows a notification for this. Messages from an interruption are delivered afterwards (up to 20, not older than 24 h). PLC# Companion must be running and reachable.
+The *Messenger* page of the app shows connections, folders and messages; you can create, edit, duplicate and delete them there too. The switch *Receive in the background* keeps a second, receive-only connection open: messages then arrive even with a locked screen. Android requires a notification of the service for this; it is quiet, can be swiped away and returns at most once a day. Messages from an interruption are delivered afterwards (up to 20, not older than 24 h). PLC# Companion must be running and reachable.
+
+**Alarms** fill the whole screen like an alarm clock, even when the smartphone is locked, and ring at the volume of the alarm clock. *Receive in the background* must be on for this. From Android 14 on, Android may require a permission; if it is missing, the message editor shows a button *Allow*. An alarm that arrives more than one hour late is only a notification. Title and text can be read on the lock screen.
+
+**Own sound on this phone:** When editing a message you can choose a sound of the smartphone. It applies only to this device and takes priority over the sound of the message.
 
 **For maintenance:** In the company Wi-Fi, messages arrive wherever the work smartphone has reception, not only at the machine. Several paired smartphones can receive at the same time. Nothing arrives outside the company network; messages from that time are delivered afterwards. The connection is encrypted and runs directly to the PC, without a server in between. Information for the IT department: see *PLC# Remote-Control*.
 
 ## Notes
 
 - **Companion and Visual Studio at the same time:** Only one program monitors, nothing arrives twice. Settings apply to both.
-- **"Do not disturb" in Windows** holds back notifications; the pop-up window appears anyway.
+- **"Do not disturb" in Windows** holds back notifications; the pop-up window and alarms appear anyway, but silently. With *Sound despite "Do not disturb"* they also ring.
+- **"Do not disturb" on the smartphone:** Alarms appear silently; with *Sound despite "Do not disturb"* they ring. If you have muted alarm clocks in Android as well, it stays silent.
+- **Moving axes and alarms:** If an alarm arrives while you move an axis with the app, the axis stops. *Stop* remains available.
 - **Last messages** shows the last 200 with time and text.
 
 > The Messenger is not an alarm system: if the PC is off or the network is down, no message arrives. Use the machine's own equipment for personal safety and fault messages.

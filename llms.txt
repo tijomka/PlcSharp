@@ -10,7 +10,7 @@ Key facts:
 - Editions and prices: Basic 59 EUR, Pro 99 EUR, Ultimate 129 EUR per user and year (net, excl. VAT), up to 2 devices; some tools are free. Each edition includes the editions below it.
 - Trial: 7 days free with a daily limit per tool, no account or credit card needed. Payment via Dodo Payments (merchant of record).
 - Download: a single offline setup (PlcSharp-Setup-X.Y.Z.exe) from GitHub releases.
-- Current version: 1.4.0
+- Current version: 1.5.0
 - Languages: English and German (website, apps and guides).
 
 ## Tools
@@ -30,7 +30,7 @@ Key facts:
 - [QuickCommand](https://plcsharp.dev/tools/TextTransform.html): Hotkeys in the TIA Portal SCL editor, VS and XAE: renumber step chains, store snippets, open MiniScope, format code. (TIA Portal; runs in Visual Studio / TwinCAT XAE and Companion; edition Basic)
 - [QuickSearch](https://plcsharp.dev/tools/QuickSearch.html): Find any text in a TwinCAT or TIA project while you type and jump straight to the line. (TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Pro)
 - [RegionExplorer](https://plcsharp.dev/tools/RegionExplorer.html): Outline of the open POU with custom regions and step chains – one click jumps to the line. For any POU and language: ST, C#, XML … (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Basic)
-- [Solution Explorer](https://plcsharp.dev/tools/ProjectExplorer.html): Projects, axes, TCP/IP connections and watch tables in one tree – a double-click opens what you need. (TIA Portal and TwinCAT 3; runs in Companion; edition Free)
+- [Solution Explorer](https://plcsharp.dev/tools/ProjectExplorer.html): One solution with PLC connections, watch tables, axes, messages, projects and devices – all in one tree. (TIA Portal and TwinCAT 3; runs in Companion; edition Free)
 - [ST/SCL Formatter](https://plcsharp.dev/tools/StFormatter.html): Formats ST and SCL consistently with one hotkey – indentation, spacing, keyword case, aligned declarations. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Pro)
 - [TIA Portal Explorer](https://plcsharp.dev/tools/TiaExplorer.html): Browse blocks, data types and tags of a running TIA Portal and edit SCL in a fast editor. (TIA Portal; runs in Visual Studio / TwinCAT XAE; edition Ultimate)
 
@@ -42,7 +42,7 @@ Key facts:
 - [Machine Backup](https://plcsharp.dev/tools/MachineBackup.html): Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed. (TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Ultimate)
 - [MotionPilot](https://plcsharp.dev/tools/MotionPilot.html): Commission and analyse axes, Siemens technology objects over OPC UA and TwinCAT NC axes over ADS: status, online configuration, three scopes with computed values and a control panel via the axis FB. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Ultimate)
 - [PLC# Remote-Control](https://plcsharp.dev/tools/RemoteControl.html): Operates PLC# Companion from an Android smartphone: values, dashboards, scope, code and axes right at the machine. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Basic)
-- [QuickDashboard](https://plcsharp.dev/tools/QuickDashboard.html): Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Ultimate)
+- [QuickDashboard](https://plcsharp.dev/tools/QuickDashboard.html): Mini HMI: drag controls onto a canvas, link them to PLC variables and operate them online, also as a widget on the desktop and the Android home screen. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Ultimate)
 - [QuickSnapshot](https://plcsharp.dev/tools/QuickSnapshot.html): Save persistent values or selected data blocks of a PLC as CSV – and restore them, compared against the actual values. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Ultimate)
 - [TCP/IP Chat](https://plcsharp.dev/tools/TcpChat.html): Test scanners, printers and other devices over TCP or UDP – send messages and see the answers like in a chat. Free with one connection. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Free)
 - [Text Lists](https://plcsharp.dev/tools/TextLists.html): Maintain texts for numbers once and use them in several tools, for example for error numbers in the Messenger. (TIA Portal and TwinCAT 3; runs in Visual Studio / TwinCAT XAE and Companion; edition Pro)
@@ -70,7 +70,8 @@ Key facts:
 - How does the trial work? Install PLC# and use every tool for 7 days, with a daily limit per tool. A license key removes the limits for your edition.
 - How is the connection between smartphone and PC protected? It is always encrypted with TLS, over Wi-Fi and over Bluetooth. The app recognises the PC by its certificate; after pairing, every phone has its own key and can be removed on the PC. There is no cloud in between. In a company network, the IT department only has to allow one incoming port to the PC; it does not have to be, and should not be, reachable from the internet.
 - Can I use PLC# from my smartphone? Yes, with the Android app PLC# Remote (preview). It connects to the Companion on your PC over Wi-Fi or Bluetooth and never talks to the PLC directly. In the company Wi-Fi this works across the whole site, Bluetooth only right at the machine. Writing values and moving axes must be allowed on the PC first, and every write is logged in the Write Journal.
-- Can PLC# change values on my PLC? Only with your confirmation (the yellow lightning button). The Write Journal logs every write with time, tool, old and new value – the old value can be restored with one click.
+- Can PLC# change values on my PLC? Only when you tell it to. Prepared values are written by the yellow lightning button after a check, dashboards write when you operate them. The Write Journal logs every write with time, tool, old and new value – the old value can be restored with one click.
+- Can I share tables, dashboards and scopes with colleagues? Yes. A PLC# solution contains everything that belongs to your PLC connections, as a single file or as a folder for Git. PLC projects are stored only as a path, passwords stay on your PC. Saving a solution requires Pro.
 - Is PLC# made by Beckhoff or Siemens? No. PLC# is an independent product that complements the engineering tools of both manufacturers.
 
 ## Links

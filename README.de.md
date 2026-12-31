@@ -26,10 +26,11 @@ Der Booster für jeden Workflow und für Standardisierung. Die Tools arbeiten mi
 | 🧩 **Eine Lizenz, alle Plattformen** | Dieselben Tools für TIA Portal und TwinCAT 3 – in der Engineering-Umgebung oder komplett offline auf einem IPC deiner Anlage. Eine Lizenz pro Nutzer für bis zu zwei Geräte, Offline-Aktivierung möglich. |
 | ⏱️ **Routine in Sekunden erledigt** | Präzise Code-Operationen, Inbetriebnahme und Diagnose der Anlage, Dokumentation – mit wenigen Klicks. |
 | 🩺 **Diagnose direkt an der Anlage** | Instant-PROFINET-Scan, EtherCAT-Stränge, ADS-Routen, Zielsysteme, Schrittketten und Live-Signale direkt an der Steuerung prüfen – ohne das Engineering-Projekt zu öffnen. |
-| 🛠️ **Auch für die Instandhaltung** | Dashboards für jede Art von Anlage bauen und als Widget auf dem Desktop behalten – die wichtigsten Werte auf einen Blick. |
+| 🛠️ **Auch für die Instandhaltung** | Dashboards für jede Art von Anlage bauen und als Widget auf dem Desktop oder dem Android-Homescreen behalten. Der PLC# Messenger meldet Störungen auf dem Smartphone, kritische als Alarm zum Quittieren. |
+| 📁 **Alles zur Anlage an einem Ort** | Eine PLC#-Projektmappe enthält SPS-Verbindungen, Beobachtungstabellen, Achsen, Meldungen, Dashboards und Scopes – als eine Datei zum Weitergeben oder als Ordner für Git. |
 | 📴 **Läuft offline** | Einmal aktivieren, danach ohne Internet arbeiten – kein Account nötig, Offline-Aktivierung möglich. |
 | 🧠 **AI-Chat** | Steuert selbstständig alle Tools und Analysen, mit Zugriff auf SPS-Code und Aktualwerte. Mit deinem eigenen KI-Konto oder einem lokalen Modell (Ollama, LM Studio); geschrieben wird nur nach deiner Bestätigung. |
-| 🔒 **Dein Projekt bleibt deins** | Alles läuft lokal und bleibt auch in großen Projekten schnell. Nur Lizenz- und Update-Prüfung gehen ins Netz (und der AI-Chat mit einem Cloud-Anbieter). PLC# schreibt nie ohne Bestätigung auf eine SPS. |
+| 🔒 **Dein Projekt bleibt deins** | Alles läuft lokal und bleibt auch in großen Projekten schnell. Nur Lizenz- und Update-Prüfung gehen ins Netz (und der AI-Chat mit einem Cloud-Anbieter). PLC# schreibt nur auf deine Eingabe in eine SPS. |
 
 ## Tools
 
@@ -51,7 +52,7 @@ Jeder Name führt zu einer kurzen Anleitung.
 | [**Deklarationen**](docs/tools/DeclarationEditor.de.md) | Variablen von Baustein, GVL oder DUT als übersichtliche Tabelle bearbeiten statt im Text zu scrollen. | ✔ |  | ✔ | ✔ | Pro |
 | [**Doku erstellen**](docs/tools/BlockDoc.de.md) | Lesbare Doku von Bausteinen aus dem Code erzeugen: Schnittstellentabellen, Regionen, Schrittketten und Aufrufe, als Markdown oder HTML. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**LineId Cleaner**](docs/tools/LineIdCleaner.de.md) | Entfernt die LineIds-Blöcke, die TwinCAT bei jedem Übersetzen schreibt – Git-Diffs zeigen nur echte Änderungen. | ✔ |  | ✔ | ✔ | Pro |
-| [**Projektmappen-Explorer**](docs/tools/ProjectExplorer.de.md) | Projekte, Achsen, TCP/IP-Verbindungen und Beobachtungstabellen in einem Baum – ein Doppelklick öffnet, was du brauchst. | ✔ | ✔ |  | ✔ | Frei* |
+| [**Projektmappen-Explorer**](docs/tools/ProjectExplorer.de.md) | Eine Projektmappe mit SPS-Verbindungen, Beobachtungstabellen, Achsen, Meldungen, Projekten und Geräten – alles in einem Baum. | ✔ | ✔ |  | ✔ | Frei* |
 | [**Querverweise**](docs/tools/CrossReference.de.md) | Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – in der Companion auch ohne XAE. | ✔ |  |  | ✔ | Pro* |
 | [**QuickCommand**](docs/tools/TextTransform.de.md) | Tastenkürzel im SCL-Editor des TIA Portals, in VS und XAE: Schrittketten nummerieren, Snippets ablegen, MiniScope öffnen, Code formatieren. |  | ✔ | ✔ | ✔ | Basic |
 | [**QuickSearch**](docs/tools/QuickSearch.de.md) | Jeden Text in einem TwinCAT- oder TIA-Projekt schon beim Tippen finden und direkt zur Zeile springen. | ✔ |  | ✔ | ✔ | Pro |
@@ -69,7 +70,7 @@ Jeder Name führt zu einer kurzen Anleitung.
 | [**Machine Backup**](docs/tools/MachineBackup.de.md) | Bootordner einer TwinCAT-Steuerung mit einem Klick samt Prüfsummen sichern und bei Bedarf zurückspielen. | ✔ |  | ✔ | ✔ | Ultimate |
 | [**MotionPilot**](docs/tools/MotionPilot.de.md) | Achsen in Betrieb nehmen und analysieren, Siemens-Technologieobjekte über OPC UA und TwinCAT-NC-Achsen über ADS: Status, Online-Konfiguration, drei Scopes mit berechneten Werten und Steuertafel über den Achs-FB. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**PLC# Remote-Control**](docs/tools/RemoteControl.de.md) | Bedient die PLC# Companion vom Android-Smartphone: Werte, Dashboards, Scope, Code und Achsen direkt an der Maschine. | ✔ | ✔ | ✔ | ✔ | Basic |
-| [**QuickDashboard**](docs/tools/QuickDashboard.de.md) | Mini-HMI: Steuerelemente per Drag & Drop auf eine Fläche legen, mit SPS-Variablen verknüpfen und online bedienen. | ✔ | ✔ | ✔ | ✔ | Ultimate* |
+| [**QuickDashboard**](docs/tools/QuickDashboard.de.md) | Mini-HMI: Steuerelemente per Drag & Drop auf eine Fläche legen, mit SPS-Variablen verknüpfen und online bedienen, auch als Widget auf dem Desktop und dem Android-Homescreen. | ✔ | ✔ | ✔ | ✔ | Ultimate* |
 | [**QuickSnapshot**](docs/tools/QuickSnapshot.de.md) | Persistente Werte oder gewählte Datenbausteine einer SPS als CSV sichern – und wiederherstellen, mit Vergleich gegen die Aktualwerte. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**Schreibprotokoll**](docs/tools/WriteJournal.de.md) | Jeder Wert, den PLC# in eine Steuerung schreibt – mit Zeit, Tool, altem und neuem Wert; der alte Wert lässt sich per Klick wiederherstellen. | ✔ | ✔ | ✔ | ✔ | Basic* |
 | [**TCP/IP-Chat**](docs/tools/TcpChat.de.md) | Scanner, Drucker und andere Geräte über TCP oder UDP testen – Nachrichten senden und Antworten sehen wie in einem Chat. Kostenlos mit einer Verbindung. | ✔ | ✔ | ✔ | ✔ | Frei* |

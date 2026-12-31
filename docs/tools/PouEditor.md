@@ -4,7 +4,7 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](PouEditor.de.md)
 <!-- summary: Fast editor for programming and monitoring – in the Companion even without an engineering environment (TIA Portal, TwinCAT XAE, Visual Studio). -->
-<!-- remote: Read blocks with online values right behind the variables. Editing stays on the PC. -->
+<!-- remote: Read blocks with online values right behind the variables and prepare values. The code itself is edited on the PC. -->
 
 Opens a POU directly in the Companion – for quick reading and changes on the commissioning laptop without TwinCAT XAE or Visual Studio. In Visual Studio and TwinCAT XAE, the editor can also be used as the default editor for POUs.
 
@@ -25,8 +25,9 @@ Opens a POU directly in the Companion – for quick reading and changes on the c
 
 ## Online values
 
-- **Online** in the header connects to the PLC (ADS, read only) and shows the current values of the visible variables as small badges at the top right of each name – green `TRUE`, grey `FALSE`, numbers compact (`123k`, `12.5`). The code stays exactly where it is: no values inserted into the text, no taller lines.
-- Rest the mouse on a badge or name for the full value, type and symbol path.
+- **Online** in the header connects to the PLC (ADS) and shows the current values of the visible variables right after their names: BOOL as a dot (green `TRUE`, grey `FALSE`), other values in a round badge. The source code itself stays unchanged, also when copying and saving.
+- **Prepare a value:** Double-click a value to open a small input field; `Enter` prepares the value, `Esc` cancels. For BOOL the double-click prepares the inverted value right away and each further click inverts it again. The context menu does the same. Prepared values are yellow (`10 → 20`). They are written only with the yellow **lightning button** in the header, after a confirmation.
+- Rest the mouse on a value or name for the full value, type and symbol path.
 - *Side view* next to *Online* shows the values in a column to the right of the code instead of at the names.
 - In CASE statements the branch that matches the current value of the variable has a light green background.
 - **Target:** taken from the TwinCAT project (`.tsproj`: AMS Net ID and port of the PLC project); change it in the online bar, e.g. `5.1.2.3.1.1:851` or `local:851`.

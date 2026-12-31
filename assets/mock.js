@@ -673,7 +673,7 @@
         await r.wait(1200);
         var cell = r.qa('tbody tr')[1].children[3];
         await r.moveTo(cell); await r.click(); await r.click();
-        cell.style.outline = '1px solid #3c8ce6';
+        cell.style.outline = '1px solid #5b728f';
         await r.type(cell, 'T#1S500MS', 90);
         cell.style.outline = '';
         flash(cell);
@@ -995,7 +995,7 @@
     d: { title: 'QuickDashboard – Station 3', icon: 'Icon.Dashboard', host: 'Companion', tools: [{ i: 'Icon.Online', l: 'Online', on: true }, { i: 'Icon.Edit', l: 'Design' }, '|', { i: 'Icon.Gauge' }, { i: 'Icon.ToggleOn' }, { i: 'Icon.Sliders' }], status: '<span>PLC_Station · ADS 851</span><span class="ok">Online</span>' },
     body: function () {
       return '<div class="m-dash">' +
-        '<div class="m-w" style="left:4%;top:7%"><small>Speed</small><svg class="m-gauge" viewBox="0 0 100 56"><path d="M8,52 A42,42 0 0 1 92,52" fill="none" stroke="#3a3a3f" stroke-width="8" stroke-linecap="round"/><path id="g" d="M8,52 A42,42 0 0 1 92,52" fill="none" stroke="#3c8ce6" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="60" style="transition:stroke-dashoffset .5s"/></svg><b id="gv">0.84</b> <small style="display:inline">m/s</small></div>' +
+        '<div class="m-w" style="left:4%;top:7%"><small>Speed</small><svg class="m-gauge" viewBox="0 0 100 56"><path d="M8,52 A42,42 0 0 1 92,52" fill="none" stroke="#3a3a3f" stroke-width="8" stroke-linecap="round"/><path id="g" d="M8,52 A42,42 0 0 1 92,52" fill="none" stroke="#5b728f" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="60" style="transition:stroke-dashoffset .5s"/></svg><b id="gv">0.84</b> <small style="display:inline">m/s</small></div>' +
         '<div class="m-w" style="left:38%;top:7%"><small>State</small><div style="margin-top:6px"><span class="m-lamp on" id="l1"></span>Motor on</div><div style="margin-top:6px"><span class="m-lamp" id="l2"></span>Fault</div></div>' +
         '<div class="m-w" style="left:68%;top:7%"><small>Jog forward</small><div style="margin-top:8px"><span class="m-btn" id="jb">Jog</span></div></div>' +
         '<div class="m-w" id="sl" style="left:4%;top:56%"><small>Setpoint</small><div class="m-slider"><i id="sk" style="left:40%"></i></div><b id="sv">0.80</b></div>' +
@@ -1193,13 +1193,13 @@
   // Arbeitsweisen direkt unter dem Hero: Visual Studio, XAE, TIA Portal, Companion (echte Bilder, Fensterrahmen im Bild)
   V.Ways = [{ scene: 'WaysVs', en: 'Visual Studio', de: 'Visual Studio' }, { scene: 'WaysXae', en: 'Beckhoff TwinCAT XAE', de: 'Beckhoff TwinCAT XAE' },
     { scene: 'WaysTia', en: 'TIA Portal: FBD, LAD, SCL', de: 'TIA Portal: FUP, KOP, SCL' },
-    { shots: true, src: 'Companion', ms: [3400, 2600, 6000], fade: 0.5, cur: [[12.1, 13.9, 'click'], [12.1, 27.7, 'click', 0.3]], en: 'Companion standalone', de: 'Companion eigenständig', d: { bare: true } }];
+    { shots: true, src: 'Companion', ms: [3400, 2600, 6000], fade: 0.5, cur: [[12.1, 13.4, 'click'], [12.1, 26.7, 'click', 0.3]], en: 'Companion standalone', de: 'Companion eigenständig', d: { bare: true } }];
   V.CodeSnippets = [{ shots: true, ms: 2800, en: 'SCL, C#, XML, LAD, FBD, networks', de: 'SCL, C#, XML, KOP, FUP, Netzwerke', d: { title: 'CodeSnippets', icon: 'Icon.Code', host: 'Companion' } },
     { scene: 'SnipKey', en: 'Ctrl+Alt+Shift+# at the cursor', de: 'Strg+Alt+Umschalt+# am Cursor' }, { scene: 'CodeSnippets', en: 'Drag & drop into the editor', de: 'Drag & Drop in den Editor' }];
   // Echter Editor (PouEditorShots): offline, online mit Werten im Code (Schritt 10, 20, 30), geteilt, Seitenleiste
   var POU = { title: 'FB_Station.TcPOU – ' + (DE ? 'Baustein-Editor' : 'POU Editor'), icon: 'Icon.Edit', host: 'Companion' };
   V.PouEditor = [{ shots: true, from: 1, to: 4, ms: [3000, 2800, 2000, 3000], fade: 0.35, cur: [[32.5, 2.7, 'click', 0.45], null, null, [28.1, 2.7, 'click', 0.55]], en: 'Online: values in the code', de: 'Online: Werte im Code', d: POU },
-    { shots: true, from: 5, to: 7, ms: [3600, 2800, 4600], fade: 0.4, cur: [[21.9, 2.7, 'click', 0.55], [98.5, 47.8, 'click', 0.5]], en: 'Split view & side panel', de: 'Geteilte Ansicht & Seitenleiste' },
+    { shots: true, from: 5, to: 7, ms: [3600, 2800, 4600], fade: 0.4, cur: [[21.9, 2.7, 'click', 0.55], [38.6, 2.7, 'click', 0.5]], en: 'Split view & side panel', de: 'Geteilte Ansicht & Seitenleiste' },
     { scene: 'PouIntelli', en: 'IntelliSense', de: 'IntelliSense' }];
   V.StFormatter = [{ scene: 'StFormatter', en: 'TIA Portal', de: 'TIA Portal' }, { scene: 'StFormatterXae', en: 'TwinCAT XAE', de: 'TwinCAT XAE' }];
   V.CodeCompare = [{ shots: true, ms: 5200, d: { title: 'Code Compare – Maschine_01 ↔ Maschine_02', icon: CMP.icon, host: CMP.host } }];
@@ -1214,10 +1214,10 @@
     { shots: true, from: 8, to: 9, ms: 500, fade: 0.12, total: 4500, en: 'Blink device LED', de: 'Geräte-LED blinken' }];
   V.StepChainViewer = [{ shots: true, ms: [3600, 1500, 1400, 1600, 1400, 1800, 1400, 5200], fade: [0.6, 0.4, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], cur: [[81.3, 5.6, 'click']],
     d: { title: 'StepChain Diagnostics – FB_Station', icon: 'Icon.ListCheck', host: 'Companion' } }];
-  V.WatchTable = [{ shots: true, from: 1, to: 7, ms: [1500, 420, 1100, 420, 1500, 420, 1600], fade: [0.35, 0.08, 0.5, 0.08, 0.5, 0.08, 0.5], cur: [null, null, null, null, [93.7, 3.5, 'click', 0.2]],
+  V.WatchTable = [{ shots: true, from: 1, to: 7, ms: [1500, 420, 1100, 420, 1500, 420, 1600], fade: [0.35, 0.08, 0.5, 0.08, 0.5, 0.08, 0.5], cur: [null, null, null, null, [89.2, 3.5, 'click', 0.2]],
     en: 'Online: values flash on change', de: 'Online: Werte leuchten bei Änderung' }, { shots: true, from: 8, to: 8, ms: 3200, en: 'Several tables', de: 'Mehrere Tabellen' }];
   var QD = { title: 'QuickDashboard', icon: 'Icon.Dashboard', host: 'Companion' };
-  V.QuickDashboard = [{ shots: true, from: 1, to: 3, ms: [3200, 3400, 3400], fade: 0.6, cur: [null, null, [89.2, 3.5, 'click', 0.5]], en: 'Small dashboards', de: 'Kleine Dashboards', d: QD },
+  V.QuickDashboard = [{ shots: true, from: 1, to: 3, ms: [3200, 3400, 3400], fade: 0.6, cur: [null, null, [84.7, 3.5, 'click', 0.5]], en: 'Small dashboards', de: 'Kleine Dashboards', d: QD },
     { shots: true, from: 4, to: 4, ms: 4200, en: 'Designer', de: 'Designer' },
     { shots: true, from: 5, to: 5, ms: 5400, en: 'Widgets on the desktop', de: 'Widgets auf dem Desktop', d: { title: DE ? 'Desktop – Widgets' : 'Desktop – widgets', icon: 'Icon.Dashboard', host: 'QuickDashboard' } },
     { shots: true, from: 6, to: 6, ms: 5400, en: 'Widgets while programming', de: 'Widgets beim Programmieren', d: { title: DE ? 'Desktop – Editor mit Widgets' : 'Desktop – editor with widgets', icon: 'Icon.Dashboard', host: 'QuickDashboard' } }];
@@ -1239,9 +1239,9 @@
     { shots: true, from: 6, to: 8, ms: [2800, 2600, 4800], fade: 0.25, cur: [[2.6, 89.3, 'click', 0.4], [28.1, 89.3, 'click', 0.4]], en: 'Control characters and HEX', de: 'Sonderzeichen und HEX' },
     { shots: true, from: 9, to: 11, ms: [3000, 3000, 4800], fade: 0.3, cur: { en: [null, [95.3, 96.1, 'click', 0.5]], de: [null, [94.4, 96.1, 'click', 0.5]] }, en: 'TCP server', de: 'TCP-Server' },
     { shots: true, from: 12, to: 13, ms: [3000, 4000], fade: 0.25, cur: [[71.7, 59.7, 'click', 0.5]], en: 'New connection with ping', de: 'Neue Verbindung mit Ping' }];
-  V.ProjectExplorer = [{ shots: true, from: 1, to: 4, ms: [3000, 3600, 3600, 4000], fade: 0.35, cur: [[11.8, 64.9, 'click', 0.5], [10.1, 71.1, 'click', 0.6], [9.8, 80.5, 'click', 0.6]], en: 'MotionPilot, TCP/IP Chat, watch tables', de: 'MotionPilot, TCP/IP-Chat, Beobachtungstabellen', d: { bare: true } },
+  V.ProjectExplorer = [{ shots: true, from: 1, to: 4, ms: [3000, 3600, 3600, 4000], fade: 0.35, cur: [[13.7, 64.9, 'click', 0.5], [12, 86.7, 'click', 0.6], [13.6, 27.5, 'click', 0.6]], en: 'Tools below the PLC connection', de: 'Tools unter der SPS-Verbindung', d: { bare: true } },
     { shots: true, from: 4, to: 5, ms: [2200, 4600], fade: 0.3, cur: [[15.4, 13.3, 'click', 0.3]], en: 'One filter for all branches', de: 'Ein Filter für alle Zweige' },
-    { shots: true, from: 6, to: 6, ms: 5000, cur: [[10.1, 71.1, 'hover', 0.1]], en: 'Commands by right-click', de: 'Befehle per Rechtsklick' }];
+    { shots: true, from: 6, to: 6, ms: 5000, cur: [[14.9, 43.1, 'hover', 0.1]], en: 'Commands by right-click', de: 'Befehle per Rechtsklick' }];
   // PLC# Messenger (Nutzer 2026-12-26: keine Konfigurationsansicht): drei Meldungen aktivieren, dann kommen sie über
   // SPS-Variablen am PC (unten rechts) und auf dem gesperrten Smartphone an
   var MSG = [
@@ -1319,18 +1319,25 @@
   var PH = { phone: true };
   var JOG = [0.35, 0.7, 1, 1, 1, 1, 1, 1, 0.4, -0.3, -0.6, -0.6, -0.6, -0.6].map(function (x) { return [50 + 35.5 * x, 74.6, 'drag']; });
   function times(n, v) { var out = []; while (n--) out.push(v); return out; }
-  V.RemoteAxes = [{ shots: true, ms: [1900, 1500].concat(times(14, 300), [2600]), fade: [0.3, 0.3].concat(times(15, 0.12)), cur: [null, [50, 74.6, 'click', 0.3]].concat(JOG), key: [2, 16], d: PH, en: 'MotionPilot', de: 'MotionPilot' }];
+  // Ab Bild 18: Beschleunigung am Slider ziehen
+  var DYN = [55, 60, 65, 70, 73.8].map(function (x) { return [x, 41.1, 'drag']; });
+  V.RemoteAxes = [{ shots: true, ms: [1900, 1500].concat(times(14, 300), [1800, 1500], times(5, 200), [2600]), fade: [0.3, 0.3].concat(times(15, 0.12), [0.35], times(5, 0.1), [0.15]), cur: [null, [50, 74.6, 'click', 0.3]].concat(JOG, [null, [50, 41.1, 'click', 0.5]], DYN), key: [2, 16], d: PH, en: 'MotionPilot', de: 'MotionPilot' }];
   V.RemoteTables = [{ shots: true, ms: [900, 900, 900, 2000, 2600, 2400, 2800, 900, 900, 900, 2600], fade: 0.2, d: PH, en: 'WatchTable', de: 'WatchTable',
     cur: { en: [null, null, null, [85.5, 30.3, 'click', 0.2], [71.5, 58.7, 'click', 0.6], [78.2, 95.3, 'click', 0.5], [71.5, 58.5, 'click', 0.6]], de: [null, null, null, [85.5, 30.3, 'click', 0.2], [71.5, 58.7, 'click', 0.6], [78.2, 95.3, 'click', 0.5], [71.5, 59.3, 'click', 0.6]] } }];
   // 16 bzw. 8 Bilder je Periode (2 s): endlos ohne Sprung
   V.RemoteScope = [{ shots: true, from: 1, to: 16, ms: 125, fade: 0.05, total: 6000, d: PH, en: 'Scope', de: 'Scope' }, { shots: true, join: true, from: 1, to: 2, ms: [500, 650], fade: 0.1, cur: [[21.8, 95.3, 'hover'], [21.8, 95.3, 'click']] },
     { shots: true, join: true, from: 17, to: 24, ms: 250, fade: 0.05, total: 6000 }];
-  V.RemoteDashboard = [{ shots: true, ms: [2600].concat(times(9, 420), [2800]), fade: 0.25, cur: [[57, 27.4, 'click', 0.6]], d: PH, en: 'QuickDashboard', de: 'QuickDashboard' }];
+  V.RemoteDashboard = [{ shots: true, ms: [2600].concat(times(9, 420), [2800]), fade: 0.25, cur: [[57, 27.4, 'click', 0.6]], d: PH, en: 'QuickDashboard', de: 'QuickDashboard' },
+    // Dashboards als Widgets auf dem Homescreen (MobileProductShots.HomeWidget): Schalter antippen, die Werte laufen
+    { shots: true, src: 'RemoteWidget', ms: [2400].concat(times(5, 800), [2600]), fade: 0.3, cur: [[56.7, 41.1, 'click', 0.5]], d: PH, en: 'Widget on the home screen', de: 'Widget auf dem Homescreen' }];
+  // Alarm des Messengers durch Schieben quittieren
+  V.RemoteAlarm = [{ shots: true, from: 1, to: 9, ms: [1500, 3400].concat(times(6, 110), [2200]), fade: [0.3, 0.3].concat(times(6, 0.08), [0.35]), d: PH, en: 'Messenger alarm', de: 'Alarm des Messengers',
+    cur: [null, [14.5, 92.4, 'hover', 0.7]].concat([0.15, 0.35, 0.55, 0.75, 0.9, 1].map(function (x) { return [14.5 + 71 * x, 92.4, 'drag']; })) }];
   V.RemoteCode = [{ shots: true, from: 1, to: 6, ms: [2200, 1700, 1700, 1700, 1700, 2600], fade: 0.25, cur: [[9.8, 95.3, 'click', 0.6], null, null, null, null, [33.8, 95.3, 'click', 0.6]], d: PH, en: 'Code', de: 'Code' },
     { shots: true, from: 7, to: 10, ms: 1500, fade: 0.25, total: 7200, d: PH, en: 'Step chain', de: 'Schrittkette' }];
   V.RemoteSteps = [Object.assign({}, V.RemoteCode[1], { src: 'RemoteCode' })];
-  V.RemoteControl = ['RemoteAxes', 'RemoteTables', 'RemoteScope', 'RemoteDashboard', 'RemoteCode'].reduce(function (list, id) {
-    return list.concat(V[id].map(function (v) { return Object.assign({}, v, { src: id }); }));
+  V.RemoteControl = ['RemoteAxes', 'RemoteTables', 'RemoteScope', 'RemoteDashboard', 'RemoteAlarm', 'RemoteCode'].reduce(function (list, id) {
+    return list.concat(V[id].map(function (v) { return Object.assign({}, v, { src: v.src || id }); }));
   }, []);
   // ---------- Einhaengen ----------
   var live = new WeakMap();

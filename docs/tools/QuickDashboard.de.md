@@ -3,10 +3,10 @@
 # QuickDashboard
 
 [← Zurück zu PLC#](../../README.de.md) · [English](QuickDashboard.md)
-<!-- summary: Mini-HMI: Steuerelemente per Drag & Drop auf eine Fläche legen, mit SPS-Variablen verknüpfen und online bedienen. -->
+<!-- summary: Mini-HMI: Steuerelemente per Drag & Drop auf eine Fläche legen, mit SPS-Variablen verknüpfen und online bedienen, auch als Widget auf dem Desktop und dem Android-Homescreen. -->
 <!-- edition: Free | Dashboards gestalten und Widget-Mode nutzen; online 20 × 10 s am Tag -->
 <!-- edition: Ultimate | Online ohne Begrenzung -->
-<!-- remote: Dashboards vom PC bedienen, mit Kurven, Schaltern und Tasten – auch als schwebendes Widget über den anderen Seiten. -->
+<!-- remote: Dashboards vom PC bedienen, mit Kurven, Schaltern und Tasten – auch als Widget auf dem Homescreen, direkt bedienbar, oder schwebend über den anderen Seiten. -->
 
 Eine kleine Bedienoberfläche für Inbetriebnahme und Test, ohne HMI-Projekt: Taster, Anzeigen, Slider und Diagramme auf eine Fläche ziehen, mit SPS-Variablen verknüpfen und online bedienen – auch als skalierbares Widget-Fenster. Ausgewählte Widgets öffnen sich auf Wunsch beim Windows-Start und verbinden sich automatisch.
 
@@ -57,7 +57,7 @@ Canvas, Flow-Panel, Label, Rechteck, Kreis, Piktogramm, Button, Textfeld, Checkb
 
 ## Widget
 
-Der Widget-Knopf öffnet das Dashboard in einem eigenen Fenster ohne Titelleiste: Pin für *Immer im Vordergrund*, Online-Schalter und X oben rechts. Am Hintergrund verschieben, am Rand die Größe ändern – der Inhalt skaliert mit.
+Der Widget-Knopf öffnet das Dashboard in einem eigenen Fenster ohne Titelleiste: ein schmaler Kopf mit Pin für *Immer im Vordergrund*, Online-Schalter und X. Am Hintergrund oder Kopf verschieben, am Rand die Größe ändern – der Inhalt skaliert mit. Die rechte Maustaste bietet Online, Pin und Schließen an, auch wenn alle Knöpfe ausgeblendet sind (dann gibt es keinen Kopf).
 
 - Je Dashboard (Gruppe *Widget*): Online-Schalter oder X ausblenden, Pin-Modus, *Autostart* mit Windows (Companion).
 - `Strg+Alt+Umschalt+D` zeigt alle Dashboards am Mauszeiger und öffnet das gewählte als Widget.
