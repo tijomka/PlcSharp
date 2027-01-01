@@ -50,7 +50,7 @@
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Link"/></svg></span><h1>Querverweise</h1></div>
       <p class="lead">Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – in der Companion auch ohne XAE.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="CrossReference" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Querverweise"></div></div>
@@ -66,11 +66,13 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#projekt-pruefen">Projekt pr&#252;fen</a><a href="#zugriffsarten">Zugriffsarten</a><a href="#regeln">Regeln</a></nav>
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s-companion">So geht&#39;s (Companion)</a><a href="#tia-bausteine">TIA-Bausteine</a><a href="#projekt-pruefen">Projekt pr&#252;fen</a><a href="#zugriffsarten">Zugriffsarten</a><a href="#regeln">Regeln</a></nav>
     <article class="guide reveal">
 <p>Zeigt, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – auch ohne TwinCAT XAE.</p>
 <h2 id="so-geht-s-companion">So geht&#39;s (Companion)</h2>
 <ol><li><strong>Variable w&#228;hlen:</strong> Im Baustein-Editor auf eine Variable klicken. Mit <code>Umschalt+F12</code> oder <em>Querverweise anzeigen</em> im Kontextmen&#252; &#246;ffnet sich das Fenster unten unter dem Editor.</li><li><strong>Lesen:</strong> Die Fundstellen stehen nach Abschnitt gruppiert (Baustein, Methoden, Aktionen). Jede Zeile zeigt die Zugriffsart, die Zeilennummer und die Codezeile mit dem hervorgehobenen Namen.</li><li><strong>Filtern:</strong> <em>Alle</em>, <em>Lesen</em>, <em>Schreiben</em> oder <em>Aufrufe</em>.</li><li><strong>Springen:</strong> Ein Klick (oder <code>Enter</code>) auf eine Fundstelle &#246;ffnet sie im Baustein-Editor.</li></ol>
+<h2 id="tia-bausteine">TIA-Bausteine</h2>
+<p>In SCL-Bausteinen zeigt ein Klick auf ein globales Objekt (<code>&quot;DB_Anlage&quot;.Motor.bStart</code>, <code>&quot;FC_Rezept&quot;</code>, <code>%I0.0</code>) die Fundstellen im ge&#246;ffneten Baustein sofort. Mit verbundenem TIA Portal ab V18 folgen die Fundstellen des ganzen Projekts. Ein Klick darauf &#246;ffnet SCL-Bausteine im Baustein-Editor, alles andere im TIA Portal.</p>
 <h2 id="projekt-pruefen">Projekt pr&#252;fen</h2>
 <p>Der Umschalter <em>Projekt pr&#252;fen</em> in der Kopfzeile listet die Variablen des ganzen Projekts, die <strong>nie verwendet</strong>, <strong>nur geschrieben</strong> oder <strong>nur gelesen</strong> werden – nach Baustein gruppiert, mit der Anzahl je Kategorie in den Chips. Ein Klick (oder <code>Enter</code>) springt zur Deklaration, <em>Aktualisieren</em> pr&#252;ft neu, erneutes Klicken auf den Umschalter zeigt wieder die Querverweise. Merker (<code>AT %M</code>), die auf demselben Speicher wie eine andere verwendete Variable liegen (z. B. Meldebits unter einem Wortfeld), werden nicht gemeldet; ihre Anzahl steht rechts in der Filterzeile.</p>
 <ul><li>Ein Aufruf einer Instanz z&#228;hlt als Lesen und Schreiben; Variablen eines Bausteins z&#228;hlen auch in abgeleiteten Bausteinen (<code>EXTENDS</code>).</li><li>Ein- und Ausg&#228;nge werden nur darauf gepr&#252;ft, ob der Baustein sie &#252;berhaupt verwendet. Konstanten, Parameter mit Initialwert und <code>AT %I</code>/<code>AT %Q</code> gelten nicht als</li></ul>
@@ -103,7 +105,7 @@
       <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:support@plcsharp.dev">support@plcsharp.dev</a></div>
       <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
     </div>
-    <div class="fine"><p>&copy; 2026 PLC#. Alle Rechte vorbehalten.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+    <div class="fine"><p>&copy; 2027 PLC#. Alle Rechte vorbehalten.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
   </div>
 </footer>
 </body>

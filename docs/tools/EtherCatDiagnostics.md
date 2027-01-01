@@ -13,15 +13,15 @@ Shows the EtherCAT line of the TwinCAT project as a graphic (master → couplers
 1. **Open:** In Visual Studio/XAE via *Extensions* → *PLC#* → *TwinCAT* → *EtherCAT Diagnostics*, in the Companion via *TwinCAT* → *EtherCAT Diagnostics*. The tool follows the open solution or the selected TwinCAT project; otherwise choose a `.tsproj` or `.sln` with *Browse*.
 2. **Topology:** The graphic is built from the project configuration (`.tsproj`/`.xti`). What continues on port B (E-bus) stays in the same row, branches (X2 OUT, junction) start one row below. The ports A to D are small circles at the top right of the card: filled = connected, outlined = free. Long rows wrap to the width of the view. Several EtherCAT masters: choose in the toolbar.
 3. **Navigate:** The mouse wheel scrolls, `Ctrl`+wheel zooms. Clicking a card selects the row in the table, selecting a row highlights the card. Clicking a connection line or a port highlights this connection, the tooltip names both ends. The layout button places the graphic left of or above the table.
-4. **Online (Companion):** The NetId of the EtherCAT device is taken from the project. *Online* reads state, link status and CRC counters via ADS (port 0xFFFF) every second. Colours: green OP, yellow SAFEOP, red PREOP/INIT/error, grey not present.
-5. **Find faults:** CRC counters count at the port where a corrupted frame arrives. When a counter rises, the connection to that port is highlighted in red; a missing link is drawn red and dashed, and so is every line to a device that cannot be reached.
-6. **Reset:** *Reset counters* asks first, then sets the display to zero (baseline) and resets the lost-frame counters of the master. The registers of the devices are not changed.
-7. **Share:** *CSV* saves the table with states and counters.
-8. **Flash LED (config mode):** select a device, switch on *Flash LED* and confirm. The device alternates between BOOT and INIT at 1 Hz, its LEDs flash and a dot flashes on its card. Switching off requests the previous state again. Outside config mode nothing is switched.
+4. **Online:** The NetId of the EtherCAT device is taken from the project. *Online* reads state, link status and CRC counters via ADS (port 0xFFFF) every second. Colours: green OP, yellow SAFEOP, red PREOP/INIT/error, grey not present.
+5. **Channels:** expand a terminal in the table to see its channels with the linked variable. Online they show the actual value from the PLC; it flashes on changes, an arrow shows up or down. *MicroScope* draws the last seconds, the button with the curve symbol hides the column. Channels without a link have no value.
+6. **Find faults:** CRC counters count at the port where a corrupted frame arrives. When a counter rises, the connection to that port is highlighted in red; a missing link is drawn red and dashed, and so is every line to a device that cannot be reached.
+7. **Reset:** *Reset counters* asks first, then sets the display to zero (baseline) and resets the lost-frame counters of the master. The registers of the devices are not changed.
+8. **Share:** *CSV* saves the table with states and counters.
+9. **Flash LED (config mode):** select a device, switch on *Flash LED* and confirm. The device alternates between BOOT and INIT at 1 Hz, its LEDs flash and a dot flashes on its card. Switching off requests the previous state again. Outside config mode nothing is switched.
 
 ## Good to know
 
-- In Visual Studio/XAE the tool shows the topology offline; online diagnostics run in the Companion (no second ADS library inside the TwinCAT process).
 - Offline the address is the TwinCAT default (1000 + box id); online it comes from the address list of the master.
 - Lost-link counters and forwarded RX errors (registers 0x0310 and 0x0308) are not documented via ADS and are not read yet.
 

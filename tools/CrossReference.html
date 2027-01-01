@@ -50,7 +50,7 @@
     <div class="reveal">
       <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Link"/></svg></span><h1>Cross references</h1></div>
       <p class="lead">See where a variable is declared, read, written or called – in the Companion even without XAE.</p>
-      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
+      <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">Companion</span><span class="ed ed-pro">Pro</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
     <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="CrossReference" role="img" aria-label="Animated illustration with sample data: Cross references"></div></div>
@@ -66,11 +66,13 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to-companion">How to (Companion)</a><a href="#check-project">Check project</a><a href="#access-kinds">Access kinds</a><a href="#rules">Rules</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to-companion">How to (Companion)</a><a href="#tia-blocks">TIA blocks</a><a href="#check-project">Check project</a><a href="#access-kinds">Access kinds</a><a href="#rules">Rules</a></nav>
     <article class="guide reveal">
 <p>Shows where a variable is declared, read, written or called – even without TwinCAT XAE.</p>
 <h2 id="how-to-companion">How to (Companion)</h2>
 <ol><li><strong>Choose a variable:</strong> Click a variable in the POU editor. <code>Shift+F12</code> or <em>Find all references</em> in the context menu opens the window at the bottom below the editor.</li><li><strong>Read:</strong> The references are grouped by section (POU, methods, actions). Each row shows the access, the line number and the code line with the name highlighted.</li><li><strong>Filter:</strong> <em>All</em>, <em>Read</em>, <em>Write</em> or <em>Calls</em>.</li><li><strong>Jump:</strong> A click (or <code>Enter</code>) on a reference opens it in the POU editor.</li></ol>
+<h2 id="tia-blocks">TIA blocks</h2>
+<p>In SCL blocks, a click on a global object (<code>&quot;DB_Plant&quot;.Motor.bStart</code>, <code>&quot;FC_Recipe&quot;</code>, <code>%I0.0</code>) shows the references in the open block right away. With TIA Portal V18 or newer connected, the references of the whole project follow. A click on one opens SCL blocks in the POU editor and everything else in TIA Portal.</p>
 <h2 id="check-project">Check project</h2>
 <p>The <em>Check project</em> toggle in the header lists the variables of the whole project that are <strong>never used</strong>, <strong>only written</strong> or <strong>only read</strong> – grouped by block, with the count per category in the chips. A click (or <code>Enter</code>) jumps to the declaration, <em>Refresh</em> checks again, clicking the toggle again shows the cross references. Flags (<code>AT %M</code>) that share their memory with another variable in use (for example message bits under a word array) are not reported; their number is shown on the right of the filter line.</p>
 <ul><li>Calling an instance counts as read and write; variables of a block also count in derived blocks (<code>EXTENDS</code>).</li><li>Inputs and outputs are only checked for whether the block uses them at all. Constants, parameters with an initial value and <code>AT %I</code>/<code>AT %Q</code> do not count as</li></ul>
@@ -103,7 +105,7 @@
       <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:support@plcsharp.dev">support@plcsharp.dev</a></div>
       <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
     </div>
-    <div class="fine"><p>&copy; 2026 PLC#. All rights reserved.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+    <div class="fine"><p>&copy; 2027 PLC#. All rights reserved.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
   </div>
 </footer>
 </body>

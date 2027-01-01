@@ -14,6 +14,10 @@ Zeigt, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird �
 3. **Filtern:** *Alle*, *Lesen*, *Schreiben* oder *Aufrufe*.
 4. **Springen:** Ein Klick (oder `Enter`) auf eine Fundstelle öffnet sie im Baustein-Editor.
 
+## TIA-Bausteine
+
+In SCL-Bausteinen zeigt ein Klick auf ein globales Objekt (`"DB_Anlage".Motor.bStart`, `"FC_Rezept"`, `%I0.0`) die Fundstellen im geöffneten Baustein sofort. Mit verbundenem TIA Portal ab V18 folgen die Fundstellen des ganzen Projekts. Ein Klick darauf öffnet SCL-Bausteine im Baustein-Editor, alles andere im TIA Portal.
+
 ## Projekt prüfen
 
 Der Umschalter *Projekt prüfen* in der Kopfzeile listet die Variablen des ganzen Projekts, die **nie verwendet**, **nur geschrieben** oder **nur gelesen** werden – nach Baustein gruppiert, mit der Anzahl je Kategorie in den Chips. Ein Klick (oder `Enter`) springt zur Deklaration, *Aktualisieren* prüft neu, erneutes Klicken auf den Umschalter zeigt wieder die Querverweise. Merker (`AT %M`), die auf demselben Speicher wie eine andere verwendete Variable liegen (z. B. Meldebits unter einem Wortfeld), werden nicht gemeldet; ihre Anzahl steht rechts in der Filterzeile.
@@ -36,4 +40,4 @@ Der Umschalter *Projekt prüfen* in der Kopfzeile listet die Variablen des ganze
 - Ein Klick auf `fbTimer.Q` zeigt die Verweise auf `fbTimer`.
 - Ungespeicherte Änderungen im geöffneten Baustein werden berücksichtigt; andere Dateien zählen mit ihrem gespeicherten Stand.
 
-> Edition: Pro (mit dem Baustein-Editor) · Umgebung: Beckhoff TwinCAT
+> Edition: Pro (mit dem Baustein-Editor) · Umgebung: Beckhoff TwinCAT, Siemens TIA Portal

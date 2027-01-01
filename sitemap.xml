@@ -206,18 +206,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/TiaExplorer.html"/>
   </url>
   <url>
-    <loc>https://plcsharp.dev/tools/AiChat.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/AiChat.html"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/AiChat.de.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/AiChat.html"/>
-  </url>
-  <url>
-    <loc>https://plcsharp.dev/tools/AiChat.de.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/AiChat.html"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/AiChat.de.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/AiChat.html"/>
-  </url>
-  <url>
     <loc>https://plcsharp.dev/tools/CommissioningReport.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CommissioningReport.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CommissioningReport.de.html"/>
@@ -228,6 +216,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CommissioningReport.html"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CommissioningReport.de.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CommissioningReport.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/AiChat.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/AiChat.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/AiChat.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/AiChat.html"/>
+  </url>
+  <url>
+    <loc>https://plcsharp.dev/tools/AiChat.de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/AiChat.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/AiChat.de.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/AiChat.html"/>
   </url>
   <url>
     <loc>https://plcsharp.dev/tools/IoResolver.html</loc>

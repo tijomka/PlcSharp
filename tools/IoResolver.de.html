@@ -43,7 +43,7 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Inbetriebnahme</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="CommissioningReport.de.html" title="Vorheriges Tool: IBN-Protokoll"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>IBN-Protokoll</span></a><a href="MachineBackup.de.html" title="N&auml;chstes Tool: Machine Backup"><span>Machine Backup</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="AiChat.de.html" title="Vorheriges Tool: AI-Chat"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>AI-Chat</span></a><a href="MachineBackup.de.html" title="N&auml;chstes Tool: Machine Backup"><span>Machine Backup</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
@@ -73,6 +73,7 @@
 <ol><li><strong>Projekt:</strong> In der Companion folgt das Tool dem gew&#228;hlten TwinCAT-Projekt, in Visual Studio der ge&#246;ffneten Projektmappe. Sonst <em>Durchsuchen</em> und eine <code>.tsproj</code>, <code>.sln</code> oder <code>.plcproj</code> w&#228;hlen.</li><li><strong>Einlesen:</strong> Liest die Verkn&#252;pfungen aus der <code>.tsproj</code> und die Deklarationen aller GVLs und POUs. Das Projekt wird nicht ver&#228;ndert.</li><li><strong>Tabelle:</strong> Variable &#183; Adresse &#183; Klemme &#183; Kanal &#183; Kommentar &#183; <em>Verkn&#252;pft mit</em> (z. B. <code>.aIn[135].4</code>). Der Tooltip der Klemme zeigt den ganzen Ger&#228;tepfad.</li><li><strong>Filtern:</strong> Suche nach Variable, Adresse, Klemme, Kanal oder Kommentar (mehrere Begriffe, z. B. <code>EL1008 s05</code>); Chips f&#252;r <em>Alle</em>, <em>Eing&#228;nge</em>, <em>Ausg&#228;nge</em>. Klick auf eine Kennzahl (verkn&#252;pft, nicht verkn&#252;pft, doppelt, frei) zeigt nur diese Kategorie.</li><li><strong>Gruppieren:</strong> <em>Byte</em> je Byte im Prozessabbild, <em>Klemme</em> je Klemme.</li><li><strong>Springen:</strong> Doppelklick oder Enter &#246;ffnet die Deklaration der Variable.</li><li><strong>Export:</strong> <em>CSV</em> speichert die gefilterte Tabelle (Semikolon, f&#252;r Excel).</li></ol>
 <h2 id="online">Online</h2>
 <p>Der Knopf <em>Online</em> zeigt Aktualwerte aus der laufenden Steuerung (nur lesend), in allen drei Ansichten. Der Tooltip nennt Zustand und Ziel.</p>
+<p>Ge&#228;nderte Werte leuchten kurz auf, ein Pfeil zeigt gestiegen oder gefallen. <em>MicroScope</em> daneben zeichnet den Verlauf der letzten Sekunden; der Knopf mit dem Kurvensymbol blendet die Spalte aus, die Zahl stellt die L&#228;nge ein.</p>
 <ul><li><strong>Tabelle:</strong> Aktualwert je Variable, mit Gruppierung nach Byte auch der Bytewert.</li><li><strong>Verkn&#252;pfen:</strong> Jede Klemme zeigt ihre Kan&#228;le als kleine Leuchten (Gold = TRUE, Grau = FALSE, nur umrandet = nicht verkn&#252;pft oder nicht lesbar), Analogklemmen ihre Zahlen, aufgeklappte Kan&#228;le ihren Wert. Gelesen wird die verkn&#252;pfte SPS-Variable, auch wenn es zum Kanal noch keine eigene Variable gibt.</li></ul>
 <h2 id="verknuepfen">Verkn&#252;pfen</h2>
 <p>Umschalter <em>Verkn&#252;pfen</em> zeigt den IO-Baum mit Spalten (Name, Typ, Kan&#228;le, Byte, Versatz, geplante Adresse, aktuelle Verkn&#252;pfung).</p>
@@ -87,7 +88,7 @@
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="CommissioningReport.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>IBN-Protokoll</b></a>
+      <a class="card prev" href="AiChat.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>AI-Chat</b></a>
       <a class="card next" href="MachineBackup.de.html"><small>N&auml;chstes Tool</small><b>Machine Backup<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
@@ -106,7 +107,7 @@
       <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:support@plcsharp.dev">support@plcsharp.dev</a></div>
       <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
     </div>
-    <div class="fine"><p>&copy; 2026 PLC#. Alle Rechte vorbehalten.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+    <div class="fine"><p>&copy; 2027 PLC#. Alle Rechte vorbehalten.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
   </div>
 </footer>
 </body>

@@ -53,7 +53,7 @@ Jeder Name führt zu einer kurzen Anleitung.
 | [**Doku erstellen**](docs/tools/BlockDoc.de.md) | Lesbare Doku von Bausteinen aus dem Code erzeugen: Schnittstellentabellen, Regionen, Schrittketten und Aufrufe, als Markdown oder HTML. | ✔ | ✔ | ✔ | ✔ | Pro |
 | [**LineId Cleaner**](docs/tools/LineIdCleaner.de.md) | Entfernt die LineIds-Blöcke, die TwinCAT bei jedem Übersetzen schreibt – Git-Diffs zeigen nur echte Änderungen. | ✔ |  | ✔ | ✔ | Pro |
 | [**Projektmappen-Explorer**](docs/tools/ProjectExplorer.de.md) | Eine Projektmappe mit SPS-Verbindungen, Beobachtungstabellen, Achsen, Meldungen, Projekten und Geräten – alles in einem Baum. | ✔ | ✔ |  | ✔ | Frei* |
-| [**Querverweise**](docs/tools/CrossReference.de.md) | Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – in der Companion auch ohne XAE. | ✔ |  |  | ✔ | Pro* |
+| [**Querverweise**](docs/tools/CrossReference.de.md) | Sehen, wo eine Variable deklariert, gelesen, geschrieben oder aufgerufen wird – in der Companion auch ohne XAE. | ✔ | ✔ |  | ✔ | Pro* |
 | [**QuickCommand**](docs/tools/TextTransform.de.md) | Tastenkürzel im SCL-Editor des TIA Portals, in VS und XAE: Schrittketten nummerieren, Snippets ablegen, MiniScope öffnen, Code formatieren. |  | ✔ | ✔ | ✔ | Basic |
 | [**QuickSearch**](docs/tools/QuickSearch.de.md) | Jeden Text in einem TwinCAT- oder TIA-Projekt schon beim Tippen finden und direkt zur Zeile springen. | ✔ |  | ✔ | ✔ | Pro |
 | [**RegionExplorer**](docs/tools/RegionExplorer.de.md) | Gliederung des offenen Bausteins mit benutzerdefinierten Regionen und Schrittketten – ein Klick springt zur Zeile. Für alle Bausteine und Sprachen: ST, C#, XML … | ✔ | ✔ | ✔ | ✔ | Basic* |
@@ -64,8 +64,8 @@ Jeder Name führt zu einer kurzen Anleitung.
 
 | Tool | Was es macht | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
+| [**Abnahmeprotokolle**](docs/tools/CommissioningReport.de.md) | Checklisten für FAT/SAT, deren Kriterien sich mit SPS-Variablen selbst prüfen – und der PDF-Bericht für den Kunden mit einem Klick. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**AI-Chat**](docs/tools/AiChat.de.md) | Chat mit dem eigenen KI-Konto, das PLC# steuert: Variablen suchen, Werte lesen, Signale aufzeichnen, Dashboards anlegen, Diagnosedaten auswerten; mit lokalem Modell komplett offline, Claude Code einfach über den MCP-Server. | ✔ | ✔ | ✔ | ✔ | Frei* |
-| [**IBN-Protokoll**](docs/tools/CommissioningReport.de.md) | Maschinendaten, Checklisten und Notizen für FAT/SAT in einer Datei – und der PDF-Bericht für den Kunden mit einem Klick. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**IO-Resolver**](docs/tools/IoResolver.de.md) | Zeigt, an welcher Klemme und welchem Kanal jede AT-Variable hängt – auch über Byte-Arrays – und findet doppelte und fehlende Verknüpfungen. Variablen einfach verknüpfen, auch per Byte-Adresse. | ✔ |  | ✔ | ✔ | Pro |
 | [**Machine Backup**](docs/tools/MachineBackup.de.md) | Bootordner einer TwinCAT-Steuerung mit einem Klick samt Prüfsummen sichern und bei Bedarf zurückspielen. | ✔ |  | ✔ | ✔ | Ultimate |
 | [**MotionPilot**](docs/tools/MotionPilot.de.md) | Achsen in Betrieb nehmen und analysieren, Siemens-Technologieobjekte über OPC UA und TwinCAT-NC-Achsen über ADS: Status, Online-Konfiguration, drei Scopes mit berechneten Werten und Steuertafel über den Achs-FB. | ✔ | ✔ | ✔ | ✔ | Ultimate |

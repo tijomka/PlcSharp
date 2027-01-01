@@ -47,7 +47,7 @@ Die Android-App *PLC# Remote* verbindet sich ausschließlich mit PLC# Companion 
 - **Bluetooth und Netzwerk:** nur für die Verbindung zu deinem PC. Die App sucht nicht nach Geräten in der Umgebung und fragt keinen Standort ab.
 - **Meldungen des Messengers** (wenn eingeschaltet): kommen direkt von deinem PC und erscheinen als Benachrichtigung, je nach Einstellung von Android auch auf dem Sperrbildschirm. Die App merkt sich nur, welche Meldungen sie zuletzt erhalten hat, nicht deren Inhalt.
 - **Fingerabdruck, Gesicht oder PIN** (wenn eingeschaltet): prüft Android. Die App erfährt nur, ob die Prüfung erfolgreich war.
-- **Gespeichert** werden auf dem Smartphone der Name und die Adresse deines PCs, der Schlüssel der Kopplung (geschützt durch Android), deine Einstellungen und noch nicht übertragene Einträge des IBN-Protokolls. Die Companion speichert je gekoppeltem Smartphone Name, Plattform, Zeitpunkt der Kopplung und der letzten Verbindung sowie den Schlüssel (geschützt für deinen Windows-Benutzer). Entfernst du das Smartphone in der Companion oder deinstallierst du die App, werden diese Angaben dort gelöscht.
+- **Gespeichert** werden auf dem Smartphone der Name und die Adresse deines PCs, der Schlüssel der Kopplung (geschützt durch Android), deine Einstellungen und noch nicht übertragene Einträge des Abnahmeprotokolls. Die Companion speichert je gekoppeltem Smartphone Name, Plattform, Zeitpunkt der Kopplung und der letzten Verbindung sowie den Schlüssel (geschützt für deinen Windows-Benutzer). Entfernst du das Smartphone in der Companion oder deinstallierst du die App, werden diese Angaben dort gelöscht.
 
 ## 8. Absturzberichte
 
@@ -71,7 +71,7 @@ Links zu Herstellerseiten, zur Dokumentation oder zu einer Google-Suche öffnet 
 
 PLC# speichert Einstellungen, Tabellen, Dashboards, Aufzeichnungen und Zwischenspeicher nur lokal in deinem Windows-Benutzerprofil. Einige dieser Dateien können Namen von Personen enthalten, wenn du sie einträgst oder den vorgeschlagenen Windows-Benutzernamen übernimmst:
 
-- **IBN-Protokoll und IO-Check:** wer einen Punkt wann geprüft hat,
+- **Abnahmeprotokoll und IO-Check:** wer einen Punkt wann geprüft hat,
 - **Schreibprotokoll:** welcher Wert wann von welchem Tool in die Steuerung geschrieben wurde, bei der App mit dem Namen des Smartphones. Es wird nicht automatisch gelöscht, weil es bei der Inbetriebnahme als Nachweis dient; du kannst die Dateien jederzeit selbst löschen.
 
 Für diese Angaben bist du bzw. dein Unternehmen verantwortlich. Wir haben keinen Zugriff darauf.

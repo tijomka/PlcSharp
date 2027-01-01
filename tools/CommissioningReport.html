@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commissioning Report &ndash; PLC# for TIA Portal and TwinCAT 3</title>
-<meta name="description" content="Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click.">
+<title>Acceptance Reports &ndash; PLC# for TIA Portal and TwinCAT 3</title>
+<meta name="description" content="Checklists for FAT/SAT whose criteria check themselves with PLC variables – and the PDF report for the customer in one click.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/CommissioningReport.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CommissioningReport.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CommissioningReport.de.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Commissioning Report &ndash; PLC# for TIA Portal and TwinCAT 3">
-<meta property="og:description" content="Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click.">
+<meta property="og:title" content="Acceptance Reports &ndash; PLC# for TIA Portal and TwinCAT 3">
+<meta property="og:description" content="Checklists for FAT/SAT whose criteria check themselves with PLC variables – and the PDF report for the customer in one click.">
 <meta property="og:url" content="https://plcsharp.dev/tools/CommissioningReport.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CommissioningReport.html">
@@ -21,10 +21,10 @@
 <meta property="og:image" content="https://plcsharp.dev/assets/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Commissioning Report &ndash; PLC# for TIA Portal and TwinCAT 3">
+<meta property="og:image:alt" content="Acceptance Reports &ndash; PLC# for TIA Portal and TwinCAT 3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../assets/icon-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/#tools"},{"@type":"ListItem","position":3,"name":"Commissioning Report","item":"https://plcsharp.dev/tools/CommissioningReport.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/CommissioningReport.html#article","url":"https://plcsharp.dev/tools/CommissioningReport.html","inLanguage":"en","headline":"Commissioning Report - PLC# guide","description":"Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click.","image":"https://plcsharp.dev/assets/og-en.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/#tools"},{"@type":"ListItem","position":3,"name":"Acceptance Reports","item":"https://plcsharp.dev/tools/CommissioningReport.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/CommissioningReport.html#article","url":"https://plcsharp.dev/tools/CommissioningReport.html","inLanguage":"en","headline":"Acceptance Reports - PLC# guide","description":"Checklists for FAT/SAT whose criteria check themselves with PLC variables – and the PDF report for the customer in one click.","image":"https://plcsharp.dev/assets/og-en.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/shots.js" defer></script>
@@ -43,20 +43,20 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../index.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Commissioning</span></nav>
-      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="AiChat.html" title="Previous tool: AI Chat"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>AI Chat</span></a><a href="IoResolver.html" title="Next tool: IO Resolver"><span>IO Resolver</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Previous tool / Next tool"><a href="TiaExplorer.html" title="Previous tool: TIA Portal Explorer"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>TIA Portal Explorer</span></a><a href="AiChat.html" title="Next tool: AI Chat"><span>AI Chat</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
-      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ListCheck"/></svg></span><h1>Commissioning Report</h1></div>
-      <p class="lead">Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click.</p>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ListCheck"/></svg></span><h1>Acceptance Reports</h1></div>
+      <p class="lead">Checklists for FAT/SAT whose criteria check themselves with PLC variables – and the PDF report for the customer in one click.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="tag remote" title="Also available in the PLC# Remote app on your smartphone"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-ultimate">Ultimate</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download for Windows</a><a class="btn" href="../index.html#pricing">Editions and prices</a></div>
     </div>
-    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="CommissioningReport" role="img" aria-label="Animated illustration with sample data: Commissioning Report"></div></div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="CommissioningReport" role="img" aria-label="Animated illustration with sample data: Acceptance Reports"></div></div>
   </div>
 </section>
-<section style="padding:64px 0"><div class="wrap remote-grid text"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>On your smartphone</h2><p>Confirm check items at the machine and write notes; out of range, entries are collected and handed in later.</p><a class="btn" href="RemoteControl.html">More about the app <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div></div></section>
+<section style="padding:64px 0"><div class="wrap remote-grid text"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>On your smartphone</h2><p>Check and confirm items online at the machine and write notes; out of range, entries are collected and handed in later.</p><a class="btn" href="RemoteControl.html">More about the app <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div></div></section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
     <div class="section-head"><h2>What&rsquo;s in which edition</h2><p>Each edition includes everything in the editions below it. <a href="../index.html#editions">Compare all editions &rarr;</a></p></div>
@@ -67,23 +67,44 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#own-templates">Own templates</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#how-to">How to</a><a href="#status-and-summary">Status and summary</a><a href="#excluding-checks-and-zones">Excluding checks and zones</a><a href="#criteria-with-plc-variables">Criteria with PLC variables</a><a href="#acceptance-run-over-a-duration">Acceptance run over a duration</a><a href="#sharing">Sharing</a><a href="#prepare-with-ai">Prepare with AI</a><a href="#on-the-smartphone">On the smartphone</a></nav>
     <article class="guide reveal">
-<p>Machine file for commissioning and acceptance (FAT/SAT): machine data, checklists from templates and notes in one place – and a PDF report for the customer in one click.</p>
+<p>Reports for commissioning and acceptance (FAT/SAT): checks in folders, criteria with PLC variables, notes – and a PDF for the customer in one click. The reports are part of the PLC# solution.</p>
 <h2 id="how-to">How to</h2>
-<ol><li><strong>Create:</strong> <em>New…</em> and choose a folder for the machine (e.g. in the project repository or on a network drive). A <code>machine.json</code> is created there. <em>Open…</em> loads an existing machine file.</li><li><strong>Machine data:</strong> Enter machine, customer, serial number, location and controllers on the left.</li><li><strong>Checklist:</strong> Choose a template and click <em>Add checklist</em>. A general commissioning checklist is included (safety, I/O, controller, drives, function, completion).</li><li><strong>Work through it:</strong> Set the status of each item with a chip – <em>Open</em>, <em>OK</em>, <em>Not OK</em>, <em>N/A</em> – and add a remark if needed. Time and editor are recorded automatically. The filters <em>Open</em> and <em>Not OK</em> show what is left.</li><li><strong>Notes:</strong> Free notes with timestamp on the right, e.g. replaced parts or agreements.</li><li><strong>Export:</strong> <em>PDF</em> creates the report with machine data, checklists, notes and signature fields. <em>Markdown</em> and <em>CSV</em> (for Excel) are available as well.</li></ol>
-<ol start="7"><li><strong>Tick items on the phone:</strong> Open the same machine file in the app <em>PLC# Remote</em> and confirm at the machine, even out of range (page <em>PLC# Remote-Control</em>).</li></ol>
-<p>Everything is saved automatically – &quot;Saved&quot; with a check mark briefly appears at the top.</p>
-<h2 id="own-templates">Own templates</h2>
-<ul><li>Save a finished checklist with the <em>Save as template</em> icon. It is stored in <code>%AppData%\PlcSharp\Checklists</code>.</li><li>Templates are JSON files <code>*.checklist.json</code> with sections and items. Files in the machine folder are offered for that machine – this way a team can share templates via the repository.</li></ul>
+<ol><li><strong>Create:</strong> <em>New report</em>, then enter name, machine, customer, serial number, location and controllers on the right. A plant can have several reports, e.g. safety, FAT and hardware check.</li><li><strong>Checklist:</strong> Click <em>Checklist</em> on the left and choose a template (<em>Commissioning</em>, <em>Safety</em>, <em>FAT</em>, <em>Hardware check</em>) or an empty checklist. Above the checks, choose the PLC connection for the criteria.</li><li><strong>Structure:</strong> Switch on <em>Edit</em> in the toolbar. Add checks and folders, e.g. <em>Safety areas → Emergency stop circuit</em>, and sort them by dragging. Numbers follow automatically.</li><li><strong>Criteria:</strong> Click a check and add criteria under <em>Properties</em> on the right (next section).</li><li><strong>Accept:</strong> Choose the status of each check and add a comment if needed. Time and editor are recorded automatically.</li><li><strong>Output:</strong> <em>PDF</em> with overall result, overview, list of defects and signature fields, <em>Markdown</em> or <em>CSV</em> for Excel.</li></ol>
+<p>Everything is saved automatically, Ctrl+Z undoes changes. Without <em>Edit</em>, the structure is locked so that nothing changes by accident during acceptance.</p>
+<p><strong>More space:</strong> The two buttons at the end of the toolbar hide the checklists on the left and the properties on the right.</p>
+<p><strong>Several reports:</strong> Opened in the solution explorer, each report gets its own window, which can be undocked. In the toolbar, use the window icon next to the report list.</p>
+<h2 id="status-and-summary">Status and summary</h2>
+<div class="table-wrap"><table><tr><th>Status</th><th>Meaning</th></tr><tr><td>Open</td><td>not checked yet</td></tr><tr><td>OK</td><td>accepted</td></tr><tr><td>With defects</td><td>accepted, defects are described in the comment</td></tr><tr><td>Failed</td><td>check failed</td></tr><tr><td>Recheck</td><td>to be checked again, counts as not completed</td></tr><tr><td>N/A</td><td>not applicable or cannot be checked</td></tr></table></div>
+<ul><li>The header shows the overall result and the number of checks per status; click one to filter the list.</li><li>Each group can be collapsed and shows how many checks below it are done, have defects or failed.</li></ul>
+<h2 id="excluding-checks-and-zones">Excluding checks and zones</h2>
+<p>If a plant has only one safety zone instead of three: select the folder and switch off <em>Part of the acceptance</em> on the right (or right-click → <em>Exclude from acceptance</em>). This also works for single checks and whole checklists. Excluded parts are not counted and do not appear in the report, and the numbers move up. Switch it on again and everything is back.</p>
+<h2 id="criteria-with-plc-variables">Criteria with PLC variables</h2>
+<p>First choose the <em>type</em>: <em>Text to tick off</em>, <em>Target state</em>, <em>Initial and target state</em>, <em>Value</em> or everything together. Only the matching fields are then shown. Variables are written in braces.</p>
+<p>Each check shows its criteria as a table. The circle per state is grey and turns green as soon as the expression is met; the tooltip shows the expression.</p>
+<div class="table-wrap"><table><tr><th>Field</th><th>Meaning</th><th>Emergency stop example</th></tr><tr><td>Name</td><td>Plain text for report and customer</td><td>Emergency stop relay</td></tr><tr><td>Initial state</td><td>applies before the action</td><td><code>{SAFETY.bRelay}</code></td></tr><tr><td>Target state</td><td>applies afterwards</td><td><code>NOT {SAFETY.bRelay}</code></td></tr><tr><td>Name of the state</td><td>what it means, also in the report</td><td><em>energized</em> and <em>released</em></td></tr><tr><td>Value, unit</td><td>number or text for display and report</td><td><code>{MAIN.fVelo}</code>, mm/s</td></tr><tr><td>Limits</td><td>lowest and highest permitted value, one side is enough</td><td>max. 5</td></tr></table></div>
+<ul><li><strong>Sequence:</strong> Switch on <em>Online</em> in the toolbar (for all open checks), establish and confirm the initial state, perform the action (press the emergency stop), confirm the target state. The check is then OK and the values of both moments are in the report.</li><li><strong>Calculate and compare:</strong> e.g. <code>{MAIN.fVelo} &gt; 95</code> as initial and <code>{MAIN.fVelo} = 0</code> as target state. <em>Value</em> also puts barcodes or label texts into the report.</li><li><strong>Text to tick off:</strong> for everything without a PLC variable, e.g. &quot;label attached&quot;.</li><li><strong>Comparison not mandatory:</strong> The circles still show the state, but the check can be accepted without them, e.g. after checking in the WatchTable. The report then states that it was checked without comparing.</li><li><strong>For information only:</strong> Switch off <em>Criteria must be met</em>; the check can then always be ticked off.</li></ul>
+<p>PLC# only reads; nothing is ever written to the controller.</p>
+<h2 id="acceptance-run-over-a-duration">Acceptance run over a duration</h2>
+<p>For checks over time, e.g. one hour of production of a format. Enter the <em>Duration of the acceptance run</em> in the properties of the check (<code>60</code> = minutes or <code>01:30:00</code>), then choose the <em>Evaluation</em> of each criterion:</p>
+<div class="table-wrap"><table><tr><th>Example</th><th>Value</th><th>Evaluation</th><th>Limits</th></tr><tr><td>Output rate</td><td><code>{MAIN.fRate}</code></td><td>Average</td><td>min. 60</td></tr><tr><td>Parts produced</td><td><code>{MAIN.nParts}</code></td><td>Increase (counter)</td><td>min. 1000</td></tr><tr><td>No fault</td><td><code>{MAIN.bError}</code></td><td>Must never occur</td><td></td></tr><tr><td>Provoked fault is detected</td><td><code>{MAIN.nErrorId} = 17</code></td><td>Must occur</td><td></td></tr><tr><td>Heating temperature</td><td><code>{MAIN.fTemp}</code></td><td>Average</td><td>175 to 185</td></tr><tr><td>Availability</td><td><code>{MAIN.nState} = 5</code></td><td>Share of time in %</td><td>min. 95</td></tr></table></div>
+<ol><li><em>Start run</em>. If a criterion has an initial state (e.g. automatic mode is active), measuring starts only then.</li><li>The check shows intermediate values and the time. The window may be closed; the Companion or Visual Studio must stay open.</li><li>After the run, <em>Confirm</em>. Result, period and interruptions are in the report.</li></ol>
+<p>Time without a connection does not count. PLC# reads every 100 ms; very short pulses are better counted in the PLC.</p>
+<h2 id="sharing">Sharing</h2>
+<ul><li>In the solution explorer the reports are listed under <em>Acceptance Reports</em>, in folders if you like. Right-click → <em>Export separately…</em> writes a <code>.plcsharp.xml</code> file, <em>Import report…</em> reads it in another PLC# installation, as well as a <code>machine.json</code> of earlier versions.</li><li><strong>Templates:</strong> <em>Save as template</em> stores the structure with its criteria as <code>*.checklist.json</code> in <code>%AppData%\PlcSharp\Checklists</code>.</li></ul>
+<h2 id="prepare-with-ai">Prepare with AI</h2>
+<p>In the AI chat or via MCP (e.g. from Claude Code with access to the PLC code): “Create an acceptance report for all doors and emergency stop buttons from the safety program and check the variables.” The AI creates folders, checks and criteria and reports variables that do not exist in the controller. Only a person can accept checks.</p>
+<h2 id="on-the-smartphone">On the smartphone</h2>
+<p>Choose the report in the app <em>PLC# Remote</em>, set checks online at the machine and confirm them. All statuses, comments and acceptance runs are available there, too. Visual inspections and status also work out of range and are handed in later (page <em>PLC# Remote-Control</em>).</p>
     </article>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="AiChat.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>AI Chat</b></a>
-      <a class="card next" href="IoResolver.html"><small>Next tool</small><b>IO Resolver<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="TiaExplorer.html"><small>Previous tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>TIA Portal Explorer</b></a>
+      <a class="card next" href="AiChat.html"><small>Next tool</small><b>AI Chat<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Try it on your own project</h2>
@@ -101,7 +122,7 @@
       <div><h4>Support</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Questions and ideas</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Report a bug</a><a href="mailto:support@plcsharp.dev">support@plcsharp.dev</a></div>
       <div><h4>Legal</h4><a href="../impressum.html">Legal notice</a><a href="../privacy.en.html">Privacy policy</a><a href="../eula.en.html">License agreement</a></div>
     </div>
-    <div class="fine"><p>&copy; 2026 PLC#. All rights reserved.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
+    <div class="fine"><p>&copy; 2027 PLC#. All rights reserved.</p><p>TwinCAT is a trademark of Beckhoff Automation GmbH &amp; Co. KG, TIA Portal is a trademark of Siemens AG. PLC# is an independent product and not affiliated with or endorsed by Beckhoff or Siemens.</p></div>
   </div>
 </footer>
 </body>

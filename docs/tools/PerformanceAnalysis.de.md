@@ -40,6 +40,7 @@ Misst beliebig viele Schrittketten („Abläufe“) gleichzeitig: Zeit je Schrit
 
 ## Ordnen
 
+- **Projektmappe:** Deine Analysen stehen im Projektmappen-Explorer unter *Performance-Analyse*. Ein Doppelklick öffnet sie; in der Companion legst du sie dort auch an, benennst sie um und ziehst sie in Ordner.
 - **Bereiche** gruppieren Abläufe, auch verschachtelt; die Bereichszeile zeigt ihren langsamsten Ablauf.
 - `F2` benennt um, `Strg+C`/`Strg+V` kopiert Abläufe und Bereiche (auch in eine andere Analyse), `Strg+D` dupliziert eine Analyse. Kopien behalten die Schrittarten, aber keine Messung.
 - *Exportieren* / *Importieren* als `.plcperf` (mit Messung); das CSV-Symbol exportiert die Tabelle für Excel.

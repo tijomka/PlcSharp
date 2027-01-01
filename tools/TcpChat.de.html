@@ -76,7 +76,7 @@
 <h2 id="tcp-server-pro">TCP-Server (Pro)</h2>
 <p>Manche Ger&#228;te bauen die Verbindung selbst auf. Daf&#252;r als Art <em>TCP-Server</em> w&#228;hlen und den Port eingeben, auf dem PLC# warten soll. <em>Online</em> startet das Warten (gelber Punkt); der Chat nennt die Adressen dieses PCs, eine davon kommt ins Ger&#228;t. Verbindet es sich, wird der Punkt gr&#252;n. Es ist immer ein Ger&#228;t verbunden; trennt es, wartet PLC# weiter. Fragt die Windows-Firewall beim ersten Mal, den Zugriff zulassen.</p>
 <h2 id="projektmappe-pro">Projektmappe (Pro)</h2>
-<p>Ist eine PLC#-Mappe ge&#246;ffnet, speichert <em>In der Mappe speichern</em> die Verbindung in der <code>.plcsharp</code>-Datei. Sie erscheint dann nur mit dieser Mappe, auch bei Kollegen. Eigene Verbindungen bleiben immer sichtbar. Der Verlauf gesendeter Nachrichten bleibt auf dem eigenen PC.</p>
+<p>Verbindungen geh&#246;ren zur ge&#246;ffneten PLC#-Projektmappe und erscheinen nur mit ihr, auch bei Kollegen. Verbindungen aus fr&#252;heren Versionen &#252;bernimmt einmalig die Mappe, die du als N&#228;chstes ge&#246;ffnet hast. Der Verlauf gesendeter Nachrichten bleibt auf dem eigenen PC.</p>
 <h2 id="hinweise">Hinweise</h2>
 <ul><li><strong>CodeSnippets:</strong> Wiederkehrende Nachrichten lassen sich in CodeSnippets ablegen und per Drag &amp; Drop ins Eingabefeld ziehen. Zeilenumbr&#252;che werden dabei zu CR LF.</li><li><strong>Schlie&#223;en:</strong> Das Schlie&#223;en des Chats trennt die Verbindung (mit R&#252;ckfrage), ebenso das Beenden der Companion bzw. von Visual Studio. Der Chat selbst wird nicht gespeichert.</li><li><strong>TCP</strong> kennt keine Nachrichtengrenzen: Was mit h&#246;chstens 15 ms Pause eintrifft, erscheint als eine Nachricht. <strong>UDP</strong> hat keinen Verbindungsaufbau; <em>Bereit</em> hei&#223;t nur, dass gesendet werden kann.</li><li><strong>Zeichensatz:</strong> Latin-1, ein Zeichen ist ein Byte. Andere Zeichen (z. B. <code>€</code>) als HEX senden.</li></ul>
     </article>
@@ -104,7 +104,7 @@
       <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:support@plcsharp.dev">support@plcsharp.dev</a></div>
       <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
     </div>
-    <div class="fine"><p>&copy; 2026 PLC#. Alle Rechte vorbehalten.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+    <div class="fine"><p>&copy; 2027 PLC#. Alle Rechte vorbehalten.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
   </div>
 </footer>
 </body>

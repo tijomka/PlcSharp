@@ -5,10 +5,58 @@ The section of a version becomes the text of its GitHub release.
 
 ## [Unreleased]
 
+## [1.5.1] - 2027-01-01
+
 ### Added
 - **TIA Portal V17, V18 and V19** are supported in addition to V20; PLC# picks the matching version. Limits of the older TIA interface: cross references need V18, folders for technology objects V19, renaming PLC tags V20.
 - **Case-Of Refresh: list of changes**: every renumbered step and every updated jump with old and new number, line and the detected step variable. The preview popup in Visual Studio/XAE shows just this list; the Companion tool shows it between the step chain and the result.
 - **Declarations: changed values light up** briefly in the *Actual value* column while online, like in the WatchTable (Companion and Visual Studio/XAE).
+- **MicroScope:** a small running curve next to the actual value shows the recent course of every row without creating a scope: in WatchTable, IO Resolver and EtherCAT Diagnostics. The column can be hidden and then uses no resources; the length is 10 s and adjustable up to 60 s for all tools.
+- **EtherCAT Diagnostics: channels with actual values:** terminals expand to their channels. Online, each linked channel shows its value, flashes on changes and has an arrow for up or down.
+- **IO Resolver: actual values like in the WatchTable:** they flash on changes and show an arrow for up or down. Channels linked through a byte array now show their value in the table, too.
+- **App: running measurements are visible everywhere:** a small line below the toolbar names running scopes and performance analyses, the menu marks their tools with a blinking badge, and one notification reminds you when leaving the app. Tapping it opens the measurement.
+- **Acceptance Reports: criteria with PLC variables.** Checks get criteria with an initial state, a target state and a value, written as expressions like `{SAFETY.bRelay}` or `{MAIN.fVelo} = 0`. Set a check online, confirm the initial state, perform the action (e.g. press the emergency stop) and confirm the target state; circles turn green when a state is met and the values are recorded in the report and PDF. Criteria without an expression are visual inspections, and criteria can be for information only.
+- **Acceptance Reports: one window per report.** Open several reports side by side or undocked, from the solution explorer or with the button in the toolbar.
+- **Acceptance Reports: criteria as a table** with the columns *Initial* and *Target*. Both states can be given a name, e.g. "relay energized" and "relay released", shown on the card, in the app and in the exported report. A criterion now has a type, and only the fields of that type are shown. The first type is a plain text to tick off.
+- **Acceptance Reports: one *Online* button** in the toolbar compares all open checks at once. The comparison can be made optional per criterion, e.g. if you check it in the WatchTable instead.
+- **Acceptance Reports: nested folders** for categories and safety areas, sorted by drag and drop, with automatic numbering, undo/redo and search.
+- **Acceptance Reports: more statuses and comments.** Besides *OK*, *Failed* and *N/A* there are *With defects* and *Recheck*. Header and collapsible groups summarize all checks below them, and each status is a filter.
+- **Acceptance Reports: exclude checks, folders or whole checklists** from the acceptance, e.g. for plants with one, two or three safety zones. Excluded parts are not counted and do not appear in the report.
+- **Acceptance Reports: acceptance runs over a duration**, e.g. one hour of production: averages, lowest and highest values, counters, faults that must never or must occur, and shares of time, each with optional limits. The run continues when the window is closed and can be started from the app.
+- **Acceptance Reports: new PDF layout** with overall result, overview per checklist and folder, and a list of defects and rechecks; new templates for safety, FAT and hardware checks.
+- **Acceptance Reports in the solution explorer** (Companion and Visual Studio/XAE): the reports are part of the PLC# solution and can be exported and imported individually. A `machine.json` of earlier versions is taken over.
+- **Acceptance Reports via AI chat and MCP:** an AI with access to the PLC code can create reports with folders, checks and criteria and test all variables against the controller. Only a person can accept checks.
+- **Performance analyses in the solution explorer** (Companion and Visual Studio/XAE): a branch of its own with folders and analyses. Create, rename, duplicate, delete and drag them right in the tree of the Companion.
+- **WatchTable: insert rows** above or below the selected row and add a comment line, with buttons in the toolbar and in the context menu.
+- **App: recordings below a scope** can be shown and hidden.
+- **POU Editor: syntax check** for TwinCAT and TIA blocks (Companion and Visual Studio/XAE) when opening and while typing. Errors and warnings get a wavy underline with the reason as a tooltip, marks on the scroll bar and a list below the code; variables in the declaration table are marked too. The check knows the differences between ST and SCL, e.g. the semicolon after `END_IF`.
+- **POU Editor: minimap** next to the code, like in Visual Studio: the whole code in miniature with errors and warnings. Click, drag or use the mouse wheel to scroll; a magnifier shows the code under the mouse. It can be switched off in the toolbar.
+- **Cross references for TIA blocks:** click a data block element, a block name, a tag or an address in an SCL block to see where the whole TIA project uses it (TIA Portal V18 or newer).
+- **More themes** for the Companion and the app: Slate (the previous dark theme, default), Dark in neutral anthracite, Ice Blue, Peach and Light.
+- **App: lists scroll to the very end;** the last entry no longer stays behind the bottom bar.
+- **App: XY scopes** of QuickScope are shown as XY instead of over time.
+- **Smooth curves** in MiniScope, QuickScope, MotionPilot and the app, also for dense signals.
+- **Sliders for dynamics move in steps of 5**, the input fields accept any value.
+- **Decimal point everywhere:** numbers are shown with a point, and a comma typed into a number field becomes a point.
+- **App: Acceptance Reports start with a tree** of folders, reports and checklists, each with its progress. Criteria are shown as a table as on the PC.
+- **App: Acceptance Reports with criteria:** choose a checklist, set checks online at the machine and confirm them on the smartphone; visual inspections also work out of range.
+- **App, MotionPilot: *Default* button** loads the default velocity, acceleration, deceleration and jerk of the axis, like on the PC.
+
+### Changed
+- **Drop-down lists stand out more** from cards and toolbars in all tools.
+- **Acceptance Reports:** *Edit* is now a highlighted button in the toolbar (gold while active), and the properties explain why they are locked. Clicking a check shows its properties. The checklists on the left and the properties on the right can be hidden.
+- **Commissioning Report is now called *Acceptance Reports*.**
+- **Uniform toolbars in all tools** in the style of Visual Studio 2026: one continuous bar, and related buttons move to the next line together when the window is narrow.
+- **Companion: the dark design uses the colors of Visual Studio 2026.**
+- **TCP/IP Chat belongs to the PLC# solution:** every connection is saved in the open solution and appears only with it. Connections from earlier versions move once into the next solution you open. The branch is always in the solution explorer, even without a connection.
+- **WatchTable and Performance Analysis:** the connection is now in the tooltip of the *Online* button, with name, protocol and address, instead of a separate label in the toolbar.
+- **MiniScope: Pause really stops the scope**, on the PC and from the app: no more data is read in the background. The app still lets you zoom and measure in the stopped curve.
+- **App: leaving a MiniScope stops it** on the PC as well; nothing is saved, and it continues when you open it again. QuickScope recordings keep running.
+- **Performance Analysis (German):** steps waiting for a part are now labelled *Warten* instead of *Hungern*.
+
+### Fixed
+- **POU Editor, online values in the code:** the input field for a prepared value stays open after the double-click instead of closing right away.
+- **QuickScope:** curves of global variables no longer disappear after stopping a recording in the app or opening it again. Existing recordings are complete again.
 
 ## [1.5.0] - 2026-12-31
 
@@ -502,7 +550,7 @@ The section of a version becomes the text of its GitHub release.
 - **ST/SCL Formatter**: a comparison without spaces such as `nStep=0` now becomes `nStep = 0` instead of `nStep= 0`.
 - **EtherCAT Diagnostics**: opening the tool in Visual Studio/XAE no longer freezes and crashes Visual Studio (theme colors of Visual Studio could not be used for the topology lines). The TIA Hardware topology had the same weakness and is fixed too.
 - **IO Resolver: wrong online values**: with a second PLC in the same runtime (e.g. port 852) the values were read from the wrong place of the process image (e.g. `%QX135.4` TRUE although FALSE in the PLC). The position of the process image is now taken from the PLC's symbol information.
-- **StepChain Diagnostics: global step variables**: a step variable such as `s_s01.step` is first searched globally – also in GVLs with `{attribute 'Tc2GvlVarNames'}` (`.s_s01.step`) and without the GVL name in the code. Only when it is not found globally, an instance is searched or has to be entered.
+- **StepChain Diagnostics: global step variables**: a step variable such as `station.nStep` is first searched globally – also in GVLs with `{attribute 'Tc2GvlVarNames'}` (`.station.nStep`) and without the GVL name in the code. Only when it is not found globally, an instance is searched or has to be entered.
 - **MiniScope: variable search**: suggestions now cover all ADS variables of the PLC (before only the first 50,000, so variables further back in large projects were missing), and global variables with `{attribute 'Tc2GvlVarNames'}` are found by their name.
 - **Block editor: Visual Studio crash in online mode**: the side column painted with a theme border that could not be frozen; fixed.
 - **Block editor and Declaration Editor: missing online values and "symbol not found"**: global variables of a GVL with `{attribute 'Tc2GvlVarNames'}` are addressed as `.name` (without the list name); the monitor, inline and side values and the one-time write now use that.

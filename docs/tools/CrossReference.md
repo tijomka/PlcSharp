@@ -14,6 +14,10 @@ Shows where a variable is declared, read, written or called – even without Twi
 3. **Filter:** *All*, *Read*, *Write* or *Calls*.
 4. **Jump:** A click (or `Enter`) on a reference opens it in the POU editor.
 
+## TIA blocks
+
+In SCL blocks, a click on a global object (`"DB_Plant".Motor.bStart`, `"FC_Recipe"`, `%I0.0`) shows the references in the open block right away. With TIA Portal V18 or newer connected, the references of the whole project follow. A click on one opens SCL blocks in the POU editor and everything else in TIA Portal.
+
 ## Check project
 
 The *Check project* toggle in the header lists the variables of the whole project that are **never used**, **only written** or **only read** – grouped by block, with the count per category in the chips. A click (or `Enter`) jumps to the declaration, *Refresh* checks again, clicking the toggle again shows the cross references. Flags (`AT %M`) that share their memory with another variable in use (for example message bits under a word array) are not reported; their number is shown on the right of the filter line.
@@ -36,4 +40,4 @@ The *Check project* toggle in the header lists the variables of the whole projec
 - Clicking `fbTimer.Q` shows the references of `fbTimer`.
 - Unsaved changes in the open POU are included; other files count with their saved state.
 
-> Edition: Pro (with the POU editor) · Environment: Beckhoff TwinCAT
+> Edition: Pro (with the POU editor) · Environment: Beckhoff TwinCAT, Siemens TIA Portal

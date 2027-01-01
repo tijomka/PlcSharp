@@ -21,6 +21,8 @@ Shows which terminal and channel every variable with an AT address is wired to â
 
 The *Online* button shows actual values of the running controller (read only) in all three views. The tooltip names state and target.
 
+Changed values flash briefly, an arrow shows whether they went up or down. *MicroScope* next to them draws the last seconds; the button with the curve symbol hides the column, the number sets the length.
+
 - **Table:** actual value per variable; grouped by byte also the value of the byte.
 - **Link:** every terminal shows its channels as small lamps (gold = TRUE, grey = FALSE, outline only = not linked or not readable), analog terminals show their numbers, expanded channels their value. The linked PLC variable is read, even if no variable has been declared for the channel yet.
 

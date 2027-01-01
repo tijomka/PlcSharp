@@ -40,6 +40,7 @@ Measures any number of step chains ("sequences") at the same time: time per step
 
 ## Organizing
 
+- **Solution:** your analyses are listed in the solution explorer under *Performance Analysis*. A double-click opens them; in the Companion you can also create, rename and drag them into folders there.
 - **Areas** group sequences, also nested; the area row shows its slowest sequence.
 - `F2` renames, `Ctrl+C`/`Ctrl+V` copies sequences and areas (also into another analysis), `Ctrl+D` duplicates an analysis. Copies keep step types but no measurement.
 - *Export* / *Import* as `.plcperf` (including measurement); the CSV icon exports the table for Excel.

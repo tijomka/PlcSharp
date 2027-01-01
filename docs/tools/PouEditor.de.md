@@ -23,6 +23,18 @@
 - **Vervollständigung:** `Strg+Leertaste` oder einfach lostippen; nach `.` erscheinen die Elemente (z. B. `fbTimer.` → `IN`, `PT`, `Q`, `ET`, `GVL_Main.` → globale Variablen). Im Deklarationsteil hinter `:` stehen die Datentypen. `Tab`/`Enter` übernimmt, `Esc` schließt.
 - **Querverweise:** Ein Klick auf eine Variable aktualisiert das Fenster *Querverweise*; `Umschalt+F12` oder *Querverweise anzeigen* im Kontextmenü öffnet es.
 
+## Syntaxprüfung
+
+- Der Editor prüft den Baustein beim Öffnen und beim Tippen. Fehler sind rot, Warnungen gelb **gewellt unterstrichen**; die Maus darauf zeigt den Grund.
+- Marken auf der Scrollleiste und in der MiniMap zeigen, wo im Code noch etwas steht. Die Liste unter dem Code nennt alle Stellen, auch in Methoden, Aktionen und der Deklaration; ein Klick springt hin.
+- Geprüft werden Blöcke, Klammern, Semikolons, fehlende Ausdrücke und Tippfehler wie `=` statt `:=` – passend zum Hersteller: TIA verlangt `;` nach `END_IF`, TwinCAT nicht. Datentypen prüft weiterhin der Compiler.
+
+## MiniMap
+
+- Rechts neben dem Code steht der ganze Code verkleinert, der sichtbare Ausschnitt ist hinterlegt. Klicken, Ziehen und das Mausrad rollen den Code.
+- Die Maus über der MiniMap öffnet eine **Lupe** mit dem Codeabschnitt.
+- Der Knopf rechts neben *Teilen* blendet die MiniMap ein und aus.
+
 ## Online-Werte
 
 - **Online** im Kopf verbindet mit der Steuerung (ADS) und zeigt die aktuellen Werte der sichtbaren Variablen direkt hinter ihrem Namen: BOOL als Punkt (`TRUE` grün, `FALSE` grau), andere Werte in einer runden Marke. Der Quelltext selbst bleibt unverändert, auch beim Kopieren und Speichern.

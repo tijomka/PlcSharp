@@ -19,12 +19,12 @@ The tree of the Companion for Siemens and Beckhoff. Everything belongs to one **
 5. **MotionPilot:** The axes found in the PLC with their kind. A double-click opens the axis and goes online. Right-click → *Find axes again* fills the branch, even without TIA Portal.
 6. **TCP/IP Chat:** Your devices such as scanners or printers. A green dot means connected, a yellow one waits for the device. A double-click opens the chat; right-click to connect, disconnect, *Ping*, edit or add a connection.
 7. **Filter:** *Filter…* searches the whole tree. *X* or `Esc` clears the filter, the arrow shows the most recent ones.
-8. **Project menu:** open projects, folders and solutions, *Recent* (right-click: pin or remove from the list – nothing is deleted in the project), add project, reload and close. Solutions with several projects need Pro. The menu also shows and hides the tools below the connections and the TCP/IP Chat. A right-click on the free area below the tree offers the same commands as the menu bar.
+8. **Project menu:** open projects, folders and solutions, *Recent* (right-click: pin or remove from the list – nothing is deleted in the project), add project, reload and close. Solutions with several projects need Pro. The menu also shows and hides the tools below the connections, performance analyses, acceptance reports and the TCP/IP Chat. A right-click on the free area below the tree offers the same commands as the menu bar.
 9. **Tools:** Open tools follow a project change immediately. The status bar shows the current project.
 
 ## PLC# solution
 
-- **Contents:** PLC connections, watch tables, dashboards, performance analyses, scopes with all recordings, messages, text lists and axes. PLC projects are stored only as a path, without source code. Tools such as Code Snippets or the formatter work independently of it.
+- **Contents:** PLC connections, watch tables, dashboards, performance analyses, scopes with all recordings, messages, text lists, axes, acceptance reports and TCP/IP Chat connections. PLC projects are stored only as a path, without source code. Tools such as Code Snippets or the formatter work independently of it.
 - **Save:** Until you save a solution, everything belongs to the solution of this PC. *Project › Save PLC# solution as…* moves it (from Pro). From then on PLC# saves every change by itself.
 - **One file or a folder:** You choose this in the save dialog with the file type. The single file is easy to pass on. The folder contains one file per table, dashboard or scope and suits Git. PLC# replaces characters that are not allowed in file names only in the file name.
 - **Export:** *Project › Export PLC# project…* writes a copy in one of the two forms, your project stays open. This is also how you switch between folder and single file.

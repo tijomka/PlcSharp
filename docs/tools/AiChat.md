@@ -71,6 +71,7 @@ The server listens on `127.0.0.1` only and requires a token; *New token* revokes
 | `plc_write` | Write one value; needs your confirmation |
 | `plc_record` | Record up to 60 s and analyse (min, max, mean, edges); needs Ultimate (QuickScope) |
 | `dashboard_list` / `dashboard_create` | List or create QuickDashboards |
+| `report_list` / `_read` / `_create` / `_update` / `_check` | Prepare acceptance reports with folders, checks and criteria and test their variables; only a person can accept checks; needs Ultimate |
 | `plcsharp_help_list` / `_read` / `_search` | Read and search the PLC# guides |
 | `plcsharp_status` | Edition, available and open tools, existing data |
 | `plcsharp_data_list` / `_read` / `_analyze` | Use existing tool results and analyse recordings |

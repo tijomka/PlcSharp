@@ -26,7 +26,7 @@ Some devices open the connection themselves. Choose *TCP server* as the type and
 
 ## Solution (Pro)
 
-While a PLC# solution is open, *Save in the solution* stores the connection in the `.plcsharp` file. It then appears only with this solution, also for your colleagues. Your own connections always stay visible. The history of sent messages stays on your PC.
+Connections belong to the open PLC# solution and appear only with it, also for your colleagues. Connections from earlier versions are moved once into the next solution you open. The history of sent messages stays on your PC.
 
 ## Notes
 

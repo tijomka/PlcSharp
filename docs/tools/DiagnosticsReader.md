@@ -4,7 +4,7 @@
 
 [← Back to PLC#](../../README.md) · [Deutsch](DiagnosticsReader.de.md)
 <!-- summary: Read the S7 diagnostic buffer and alarms and the TwinCAT event log and alarms – without TIA Portal or XAE. -->
-<!-- remote: Read the diagnostics buffer and messages with search and long text, and add entries to the commissioning report. -->
+<!-- remote: Read the diagnostics buffer and messages with search and long text, and add entries to the acceptance report. -->
 
 Reads the diagnostic buffer and pending alarms of an S7-1500 via the Web API, or the event log and active alarms of the TwinCAT EventLogger via ADS – without TIA Portal or XAE and without the engineering project. The texts come from the controller. Read only.
 
@@ -14,7 +14,7 @@ Reads the diagnostic buffer and pending alarms of an S7-1500 via the Web API, or
 2. **Read:** The list shows the newest entries first: time, kind (*Log* or *Pending*), severity (TwinCAT), state (incoming/outgoing, raised, acknowledged …), ID, source and text. Long text and help are in the tooltip.
 3. **New since the last read:** Entries added since the last read of the same controller carry a blue dot; the *New* chip shows only these. Nothing is marked on the first read.
 4. **Filter:** Search box (text, details, ID, source, state), chips *Log* and *Pending*. `Esc` clears the search box, `Ctrl+C` copies the selected rows.
-5. **Share:** *Export* saves the shown entries as CSV or Markdown; *Commissioning report* adds them as a note to the last opened machine file (Ultimate).
+5. **Share:** *Export* saves the shown entries as CSV or Markdown; *Acceptance report* adds them as a note to the open acceptance report (Ultimate).
 
 ## Notes
 

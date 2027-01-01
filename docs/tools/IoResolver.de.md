@@ -21,6 +21,8 @@ Zeigt, an welcher Klemme und welchem Kanal jede Variable mit AT-Adresse hängt �
 
 Der Knopf *Online* zeigt Aktualwerte aus der laufenden Steuerung (nur lesend), in allen drei Ansichten. Der Tooltip nennt Zustand und Ziel.
 
+Geänderte Werte leuchten kurz auf, ein Pfeil zeigt gestiegen oder gefallen. *MicroScope* daneben zeichnet den Verlauf der letzten Sekunden; der Knopf mit dem Kurvensymbol blendet die Spalte aus, die Zahl stellt die Länge ein.
+
 - **Tabelle:** Aktualwert je Variable, mit Gruppierung nach Byte auch der Bytewert.
 - **Verknüpfen:** Jede Klemme zeigt ihre Kanäle als kleine Leuchten (Gold = TRUE, Grau = FALSE, nur umrandet = nicht verknüpft oder nicht lesbar), Analogklemmen ihre Zahlen, aufgeklappte Kanäle ihren Wert. Gelesen wird die verknüpfte SPS-Variable, auch wenn es zum Kanal noch keine eigene Variable gibt.
 

@@ -38,7 +38,7 @@ Sichert die persistenten Werte einer Steuerung (Siemens, Beckhoff) als CSV-Datei
 
 ## Zwei Snapshots vergleichen
 
-*Vergleichen* in der Werkzeugzeile vergleicht zwei CSV-Dateien ohne Steuerung. Status: *Abweichend*, *Fehlend*, *Zusätzlich*, *Typ geändert*, *Gleich*; Chips filtern nach Status. `Strg+C` kopiert die gewählten Zeilen.
+*Vergleichen* in der Symbolleiste vergleicht zwei CSV-Dateien ohne Steuerung. Status: *Abweichend*, *Fehlend*, *Zusätzlich*, *Typ geändert*, *Gleich*; Chips filtern nach Status. `Strg+C` kopiert die gewählten Zeilen.
 
 ## Gut zu wissen
 

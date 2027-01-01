@@ -26,7 +26,7 @@ Manche Geräte bauen die Verbindung selbst auf. Dafür als Art *TCP-Server* wäh
 
 ## Projektmappe (Pro)
 
-Ist eine PLC#-Mappe geöffnet, speichert *In der Mappe speichern* die Verbindung in der `.plcsharp`-Datei. Sie erscheint dann nur mit dieser Mappe, auch bei Kollegen. Eigene Verbindungen bleiben immer sichtbar. Der Verlauf gesendeter Nachrichten bleibt auf dem eigenen PC.
+Verbindungen gehören zur geöffneten PLC#-Projektmappe und erscheinen nur mit ihr, auch bei Kollegen. Verbindungen aus früheren Versionen übernimmt einmalig die Mappe, die du als Nächstes geöffnet hast. Der Verlauf gesendeter Nachrichten bleibt auf dem eigenen PC.
 
 ## Hinweise
 

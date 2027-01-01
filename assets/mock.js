@@ -723,7 +723,7 @@
     }
   };
 
-  // Pruefschritte (Route Doctor, Machine Backup, IBN-Protokoll)
+  // Pruefschritte (Route Doctor, Machine Backup, Abnahmeprotokoll)
   function checksHtml(items) { return '<div style="padding:8px 0">' + items.map(function (t) { return '<div class="m-check"><span class="st"></span><span>' + t[0] + '</span><span class="r" style="color:#9a9aa0;font-size:11px"></span></div>'; }).join('') + '</div>'; }
   S.RouteDoctor = {
     d: { title: 'ADS Route Doctor', icon: 'Icon.World', host: 'Companion', tools: [{ input: 'CX-Line3 (192.168.10.20)', i: 'Icon.NetworkGlobe' }, { i: 'Icon.Play', l: 'Diagnose', id: 'go' }], status: '<span id="rd">Ready</span>' },
@@ -773,7 +773,7 @@
     }
   };
   S.CommissioningReport = {
-    d: { title: 'Commissioning Report – SAT Line 3', icon: 'Icon.ListCheck', host: 'Companion', tools: [{ l: 'Machine data' }, { l: 'Checklist', on: true }, { l: 'Notes' }, '|', { i: 'Icon.Pdf', l: 'PDF report', id: 'pdf' }], status: '<span id="cr">0 / 6 checked</span>' },
+    d: { title: 'Acceptance Reports – SAT Line 3', icon: 'Icon.ListCheck', host: 'Companion', tools: [{ l: 'Machine data' }, { l: 'Checklist', on: true }, { l: 'Notes' }, '|', { i: 'Icon.Pdf', l: 'PDF report', id: 'pdf' }], status: '<span id="cr">0 / 6 checked</span>' },
     items: ['Emergency stop circuit tested', 'Safety doors and interlocks', 'Axis homing and limits', 'IO check against IO list', 'Recipe parameters verified', 'Backup of the controller saved'],
     body: function () { return checksHtml(this.items.map(function (t) { return [t]; })) + '<div class="m-fix" style="background:rgba(255,255,255,.04);border-color:#3f3f46;color:#cfcfcf">' + ic('Icon.Note') + ' 14:20 – Proximity switch B12 replaced, customer informed.</div>'; },
     run: async function (r) {

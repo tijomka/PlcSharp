@@ -13,7 +13,7 @@ A small always-on-top window: drag a few variables into it and watch their curve
 1. **Open:** *Extensions → PLC# → Monitoring and Control → MiniScope* (Visual Studio/XAE), *Monitoring and Control → MiniScope* (Companion) or **Ctrl+Alt+Shift+M** (global in the Companion; changeable in the hotkey list). The target is the TwinCAT project of the active file or the first ADS connection, otherwise the local PLC on port 851.
 2. **Add variables:** drag them from the declaration table, the IO Resolver or selected text in an editor. Or right-click → **Show in MiniScope** in the editor, Declaration Editor, POU Editor, Cross References or TIA data block table. Up to 20 variables: BOOL, numbers, TIME/LTIME (in ms) and enumerations.
 3. **Read:** the right edge is *now*; the *Time window* (1–300 s, default 10) sets the span. Analog values share an auto-scaled axis, BOOL values appear as lanes at the bottom. Hover for values.
-4. **Pause:** freezes display and recording; *Play* resumes with an empty history.
+4. **Pause:** stops the scope: no more data is read, the last curves stay visible. *Play* restarts with an empty history.
 5. **Table:** the arrow at the bottom left shows name, value and type. Click the colour dot to hide a curve, *Delete* removes it.
 6. **Sample time:** default 50 ms, minimum 1; type it or pick it from the list. From 20 ms the PLC is read cyclically, below that via ADS notifications with PLC timestamps. Double-click the target to change it (`AMS Net ID:port`).
 

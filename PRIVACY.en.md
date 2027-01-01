@@ -47,7 +47,7 @@ The Android app *PLC# Remote* only connects to PLC# Companion on your own PC, di
 - **Bluetooth and network:** only for the connection to your PC. The app does not scan for devices nearby and does not request your location.
 - **Messages from the Messenger** (if switched on): come directly from your PC and appear as a notification, depending on your Android settings also on the lock screen. The app only remembers which messages it received last, not their content.
 - **Fingerprint, face or PIN** (if switched on): checked by Android. The app only learns whether the check was successful.
-- **Stored** on the smartphone are the name and address of your PC, the pairing key (protected by Android), your settings and entries of the Commissioning Report that have not been delivered yet. For each paired smartphone, the Companion stores its name, platform, the time of pairing and of the last connection, and the key (protected for your Windows user). Removing the smartphone in the Companion, or uninstalling the app, deletes this data there.
+- **Stored** on the smartphone are the name and address of your PC, the pairing key (protected by Android), your settings and entries of the Acceptance Report that have not been delivered yet. For each paired smartphone, the Companion stores its name, platform, the time of pairing and of the last connection, and the key (protected for your Windows user). Removing the smartphone in the Companion, or uninstalling the app, deletes this data there.
 
 ## 8. Crash reports
 
@@ -71,7 +71,7 @@ Links to vendor pages, documentation or a Google search are only opened in your 
 
 PLC# stores settings, tables, dashboards, recordings and caches only locally in your Windows user profile. Some of these files can contain names of persons if you enter them or accept the suggested Windows user name:
 
-- **Commissioning Report and IO Check:** who checked an item and when,
+- **Acceptance Report and IO Check:** who checked an item and when,
 - **Write journal:** which value was written to the controller when and by which tool, for the app including the name of the smartphone. It is not deleted automatically because it serves as a record during commissioning; you can delete the files yourself at any time.
 
 You or your company are responsible for this information. We have no access to it.

@@ -48,7 +48,7 @@ Every name links to a short guide.
 | [**Code Compare**](docs/tools/CodeCompare.md) | Detailed comparison of complete projects with a clear view of the differences. | ✔ |  | ✔ | ✔ | Pro |
 | [**CodeSnippets**](docs/tools/CodeSnippets.md) | Your own library of reusable code blocks for SCL (ST), FBD and LAD – insert by drag and drop, copy or hotkey. | ✔ | ✔ | ✔ | ✔ | Basic* |
 | [**Create documentation**](docs/tools/BlockDoc.md) | Generate a readable documentation of blocks from the code: interface tables, regions, step chains and calls, as Markdown or HTML. | ✔ | ✔ | ✔ | ✔ | Pro |
-| [**Cross references**](docs/tools/CrossReference.md) | See where a variable is declared, read, written or called – in the Companion even without XAE. | ✔ |  |  | ✔ | Pro* |
+| [**Cross references**](docs/tools/CrossReference.md) | See where a variable is declared, read, written or called – in the Companion even without XAE. | ✔ | ✔ |  | ✔ | Pro* |
 | [**Declarations**](docs/tools/DeclarationEditor.md) | Edit the variables of a POU, GVL or DUT as a clear table instead of scrolling through text. | ✔ |  | ✔ | ✔ | Pro |
 | [**Library Inventory**](docs/tools/LibraryInventory.md) | Which libraries the TwinCAT PLC projects use in which version – compared across projects and with the local repository. | ✔ |  | ✔ | ✔ | Pro |
 | [**LineId Cleaner**](docs/tools/LineIdCleaner.md) | Removes the LineIds blocks TwinCAT writes on every build, so Git diffs show only real changes. | ✔ |  | ✔ | ✔ | Pro |
@@ -64,8 +64,8 @@ Every name links to a short guide.
 
 | Tool | What it does | TwinCAT | TIA | VS / XAE | Companion | Edition |
 |---|---|:---:|:---:|:---:|:---:|:---:|
+| [**Acceptance Reports**](docs/tools/CommissioningReport.md) | Checklists for FAT/SAT whose criteria check themselves with PLC variables – and the PDF report for the customer in one click. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**AI Chat**](docs/tools/AiChat.md) | Chat with your own AI account that controls PLC#: find variables, read values, record signals, create dashboards, analyze diagnostic data; fully offline with a local model, Claude Code simply via the MCP server. | ✔ | ✔ | ✔ | ✔ | Free* |
-| [**Commissioning Report**](docs/tools/CommissioningReport.md) | Machine data, checklists and notes for FAT/SAT in one file – and a PDF report for the customer in one click. | ✔ | ✔ | ✔ | ✔ | Ultimate |
 | [**IO Resolver**](docs/tools/IoResolver.md) | Shows which terminal and channel every AT variable is wired to – even through byte arrays – and finds double and missing links. Link variables easily, also by byte address. | ✔ |  | ✔ | ✔ | Pro |
 | [**Machine Backup**](docs/tools/MachineBackup.md) | Back up the boot folder of a TwinCAT controller with checksums in one click and restore it when needed. | ✔ |  | ✔ | ✔ | Ultimate |
 | [**MotionPilot**](docs/tools/MotionPilot.md) | Commission and analyse axes, Siemens technology objects over OPC UA and TwinCAT NC axes over ADS: status, online configuration, three scopes with computed values and a control panel via the axis FB. | ✔ | ✔ | ✔ | ✔ | Ultimate |

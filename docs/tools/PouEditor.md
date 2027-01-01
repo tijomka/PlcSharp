@@ -23,6 +23,18 @@ Opens a POU directly in the Companion – for quick reading and changes on the c
 - **Completion:** `Ctrl+Space` or just start typing; after `.` the members appear (e.g. `fbTimer.` → `IN`, `PT`, `Q`, `ET`, `GVL_Main.` → global variables). In the declaration after `:` you get the data types. `Tab`/`Enter` accepts, `Esc` closes.
 - **Cross references:** Clicking a variable updates the *Cross references* window; `Shift+F12` or *Find all references* in the context menu opens it.
 
+## Syntax check
+
+- The editor checks the block when opening it and while you type. Errors have a red and warnings a yellow **wavy underline**; rest the mouse on it to see the reason.
+- Marks on the scroll bar and in the minimap show where something is left to fix. The list below the code names all places, also in methods, actions and the declaration; a click jumps there.
+- It checks blocks, parentheses, semicolons, missing expressions and typos like `=` instead of `:=` – by vendor: TIA requires `;` after `END_IF`, TwinCAT does not. Data types are still checked by the compiler.
+
+## Minimap
+
+- To the right of the code is the whole code in miniature, the visible part is highlighted. Click, drag or use the mouse wheel to scroll.
+- Rest the mouse on the minimap to open a **magnifier** with that part of the code.
+- The button next to the *Split* buttons shows and hides the minimap.
+
 ## Online values
 
 - **Online** in the header connects to the PLC (ADS) and shows the current values of the visible variables right after their names: BOOL as a dot (green `TRUE`, grey `FALSE`), other values in a round badge. The source code itself stays unchanged, also when copying and saving.

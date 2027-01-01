@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IBN-Protokoll &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
-<meta name="description" content="Maschinendaten, Checklisten und Notizen f&#252;r FAT/SAT in einer Datei – und der PDF-Bericht f&#252;r den Kunden mit einem Klick.">
+<title>Abnahmeprotokolle &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3</title>
+<meta name="description" content="Checklisten f&#252;r FAT/SAT, deren Kriterien sich mit SPS-Variablen selbst pr&#252;fen – und der PDF-Bericht f&#252;r den Kunden mit einem Klick.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="canonical" href="https://plcsharp.dev/tools/CommissioningReport.de.html">
 <link rel="alternate" hreflang="en" href="https://plcsharp.dev/tools/CommissioningReport.html">
 <link rel="alternate" hreflang="de" href="https://plcsharp.dev/tools/CommissioningReport.de.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="IBN-Protokoll &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
-<meta property="og:description" content="Maschinendaten, Checklisten und Notizen f&#252;r FAT/SAT in einer Datei – und der PDF-Bericht f&#252;r den Kunden mit einem Klick.">
+<meta property="og:title" content="Abnahmeprotokolle &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta property="og:description" content="Checklisten f&#252;r FAT/SAT, deren Kriterien sich mit SPS-Variablen selbst pr&#252;fen – und der PDF-Bericht f&#252;r den Kunden mit einem Klick.">
 <meta property="og:url" content="https://plcsharp.dev/tools/CommissioningReport.de.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="alternate" hreflang="x-default" href="https://plcsharp.dev/tools/CommissioningReport.html">
@@ -21,10 +21,10 @@
 <meta property="og:image" content="https://plcsharp.dev/assets/og-de.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="IBN-Protokoll &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
+<meta property="og:image:alt" content="Abnahmeprotokolle &ndash; PLC# f&uuml;r TIA Portal und TwinCAT 3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../assets/icon-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/de.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/de.html#tools"},{"@type":"ListItem","position":3,"name":"IBN-Protokoll","item":"https://plcsharp.dev/tools/CommissioningReport.de.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/CommissioningReport.de.html#article","url":"https://plcsharp.dev/tools/CommissioningReport.de.html","inLanguage":"de","headline":"IBN-Protokoll - PLC# Anleitung","description":"Maschinendaten, Checklisten und Notizen für FAT/SAT in einer Datei – und der PDF-Bericht für den Kunden mit einem Klick.","image":"https://plcsharp.dev/assets/og-de.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PLC#","item":"https://plcsharp.dev/de.html"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://plcsharp.dev/de.html#tools"},{"@type":"ListItem","position":3,"name":"Abnahmeprotokolle","item":"https://plcsharp.dev/tools/CommissioningReport.de.html"}]},{"@type":"TechArticle","@id":"https://plcsharp.dev/tools/CommissioningReport.de.html#article","url":"https://plcsharp.dev/tools/CommissioningReport.de.html","inLanguage":"de","headline":"Abnahmeprotokolle - PLC# Anleitung","description":"Checklisten für FAT/SAT, deren Kriterien sich mit SPS-Variablen selbst prüfen – und der PDF-Bericht für den Kunden mit einem Klick.","image":"https://plcsharp.dev/assets/og-de.png","about":{"@id":"https://plcsharp.dev/#software"},"isPartOf":{"@id":"https://plcsharp.dev/#website"},"publisher":{"@id":"https://plcsharp.dev/#organization"}}]}</script>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/shots.js" defer></script>
@@ -43,20 +43,20 @@
   <div class="wrap">
     <div class="tool-top reveal">
       <nav class="crumbs"><a href="../de.html#tools">Tools</a><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.AngleRight"/></svg><span>Inbetriebnahme</span></nav>
-      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="AiChat.de.html" title="Vorheriges Tool: AI-Chat"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>AI-Chat</span></a><a href="IoResolver.de.html" title="N&auml;chstes Tool: IO-Resolver"><span>IO-Resolver</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
+      <nav class="tool-step" aria-label="Vorheriges Tool / N&auml;chstes Tool"><a href="TiaExplorer.de.html" title="Vorheriges Tool: TIA Portal Explorer"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg><span>TIA Portal Explorer</span></a><a href="AiChat.de.html" title="N&auml;chstes Tool: AI-Chat"><span>AI-Chat</span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></nav>
     </div>
   </div>
   <div class="wrap tool-hero-grid">
     <div class="reveal">
-      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ListCheck"/></svg></span><h1>IBN-Protokoll</h1></div>
-      <p class="lead">Maschinendaten, Checklisten und Notizen f&#252;r FAT/SAT in einer Datei – und der PDF-Bericht f&#252;r den Kunden mit einem Klick.</p>
+      <div class="tool-title"><span class="ti"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ListCheck"/></svg></span><h1>Abnahmeprotokolle</h1></div>
+      <p class="lead">Checklisten f&#252;r FAT/SAT, deren Kriterien sich mit SPS-Variablen selbst pr&#252;fen – und der PDF-Bericht f&#252;r den Kunden mit einem Klick.</p>
       <div class="tags"><span class="tag tc">TwinCAT</span><span class="tag tia">TIA Portal</span><span class="tag">VS / XAE</span><span class="tag">Companion</span><span class="tag remote" title="Auch in der App PLC# Remote auf dem Smartphone verf&uuml;gbar"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><span class="ed ed-ultimate">Ultimate</span></div>
       <div class="actions"><a class="btn primary" href="https://github.com/tijomka/PlcSharp/releases/latest"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Download"/></svg>Download f&uuml;r Windows</a><a class="btn" href="../de.html#pricing">Editionen und Preise</a></div>
     </div>
-    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="CommissioningReport" role="img" aria-label="Animierte Darstellung mit Beispieldaten: IBN-Protokoll"></div></div>
+    <div class="reveal zoom" style="--d:.12s"><div class="mock-stage" data-mock="CommissioningReport" role="img" aria-label="Animierte Darstellung mit Beispieldaten: Abnahmeprotokolle"></div></div>
   </div>
 </section>
-<section style="padding:64px 0"><div class="wrap remote-grid text"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>Auf dem Smartphone</h2><p>Pr&#252;fpunkte an der Anlage best&#228;tigen und Notizen schreiben; au&#223;er Reichweite werden die Eingaben gesammelt und nachgereicht.</p><a class="btn" href="RemoteControl.de.html">Mehr zur App <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div></div></section>
+<section style="padding:64px 0"><div class="wrap remote-grid text"><div class="reveal"><span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.Devices"/></svg>PLC# Remote</span><h2>Auf dem Smartphone</h2><p>Pr&#252;fpunkte an der Anlage online pr&#252;fen und best&#228;tigen, Notizen schreiben; au&#223;er Reichweite werden die Eingaben gesammelt und nachgereicht.</p><a class="btn" href="RemoteControl.de.html">Mehr zur App <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></a></div></div></section>
 <section class="alt" style="padding:64px 0">
   <div class="wrap">
     <div class="section-head"><h2>Was in welcher Edition steckt</h2><p>Jede Edition enth&auml;lt alles aus den Editionen davor. <a href="../de.html#editions">Alle Editionen vergleichen &rarr;</a></p></div>
@@ -67,23 +67,44 @@
 </section>
 <section>
   <div class="wrap guide-layout">
-    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#eigene-vorlagen">Eigene Vorlagen</a></nav>
+    <nav class="toc" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><a href="#so-geht-s">So geht&#39;s</a><a href="#status-und-zusammenfassung">Status und Zusammenfassung</a><a href="#punkte-und-bereiche-ausnehmen">Punkte und Bereiche ausnehmen</a><a href="#kriterien-mit-sps-variablen">Kriterien mit SPS-Variablen</a><a href="#abnahmelauf-ueber-eine-dauer">Abnahmelauf &#252;ber eine Dauer</a><a href="#weitergeben">Weitergeben</a><a href="#mit-der-ki-vorbereiten">Mit der KI vorbereiten</a><a href="#am-smartphone">Am Smartphone</a></nav>
     <article class="guide reveal">
-<p>Maschinenakte f&#252;r Inbetriebnahme und Abnahme (FAT/SAT): Maschinendaten, Checklisten aus Vorlagen und Notizen an einer Stelle – und daraus mit einem Klick ein PDF-Protokoll f&#252;r den Kunden.</p>
+<p>Protokolle f&#252;r Inbetriebnahme und Abnahme (FAT/SAT): Pr&#252;fpunkte in Ordnern, Kriterien mit SPS-Variablen, Notizen – und daraus mit einem Klick ein PDF f&#252;r den Kunden. Die Protokolle geh&#246;ren zur PLC#-Projektmappe.</p>
 <h2 id="so-geht-s">So geht&#39;s</h2>
-<ol><li><strong>Anlegen:</strong> <em>Neu…</em> und einen Ordner f&#252;r die Maschine w&#228;hlen (z. B. im Projekt-Repository oder auf dem Netzlaufwerk). Dort entsteht <code>machine.json</code>. <em>&#214;ffnen…</em> l&#228;dt eine vorhandene Akte.</li><li><strong>Kopfdaten:</strong> Maschine, Kunde, Seriennummer, Standort und Steuerungen links eintragen.</li><li><strong>Checkliste:</strong> Vorlage w&#228;hlen und <em>Checkliste hinzuf&#252;gen</em>. Mitgeliefert ist eine allgemeine IBN-Checkliste (Sicherheit, E/A, Steuerung, Antriebe, Funktion, Abschluss).</li><li><strong>Abarbeiten:</strong> Je Pr&#252;fpunkt den Status per Chip setzen – <em>Offen</em>, <em>OK</em>, <em>Nicht OK</em>, <em>Entf&#228;llt</em> – und bei Bedarf eine Bemerkung schreiben. Zeitpunkt und Bearbeiter werden automatisch vermerkt. Die Filter <em>Offen</em> und <em>Nicht OK</em> zeigen, was noch zu tun ist.</li><li><strong>Notizen:</strong> Rechts freie Notizen mit Zeitstempel, z. B. getauschte Teile oder Absprachen.</li><li><strong>Exportieren:</strong> <em>PDF</em> erzeugt das Protokoll mit Kopfdaten, Checklisten, Notizen und Unterschriftenfeld. <em>Markdown</em> und <em>CSV</em> (f&#252;r Excel) gibt es zus&#228;tzlich.</li></ol>
-<ol start="7"><li><strong>Am Smartphone abhaken:</strong> In der App <em>PLC# Remote</em> dieselbe Akte &#246;ffnen und an der Anlage best&#228;tigen, auch au&#223;er Reichweite (Seite <em>PLC# Remote-Control</em>).</li></ol>
-<p>Alles wird automatisch gespeichert – oben erscheint kurz „Gespeichert“ mit H&#228;kchen.</p>
-<h2 id="eigene-vorlagen">Eigene Vorlagen</h2>
-<ul><li>Eine fertige Checkliste &#252;ber das Symbol <em>Als Vorlage speichern</em> sichern. Sie landet in <code>%AppData%\PlcSharp\Checklists</code>.</li><li>Vorlagen sind JSON-Dateien <code>*.checklist.json</code> mit Abschnitten und Punkten. Liegen sie im Maschinenordner, werden sie f&#252;r diese Maschine angeboten – so kann ein Team Vorlagen &#252;ber das Repository teilen.</li></ul>
+<ol><li><strong>Anlegen:</strong> <em>Neues Protokoll</em>, dann rechts Bezeichnung, Maschine, Kunde, Seriennummer, Standort und Steuerungen eintragen. Je Anlage gehen mehrere Protokolle, z. B. Safety, FAT und Hardware-Check.</li><li><strong>Checkliste:</strong> Links <em>Checkliste</em> und eine Vorlage (<em>Inbetriebnahme</em>, <em>Safety</em>, <em>FAT</em>, <em>Hardware-Check</em>) oder <em>Leere Checkliste</em> w&#228;hlen. Dar&#252;ber in der Mitte die SPS-Verbindung f&#252;r die Kriterien.</li><li><strong>Aufbau:</strong> Oben <em>Bearbeiten</em> einschalten. <em>Pr&#252;fpunkt</em> und Ordner anlegen, z. B. <em>Sicherheitsbereiche → Not-Halt-Kreis</em>, und per Ziehen sortieren. Die Nummern ergeben sich von selbst.</li><li><strong>Kriterien:</strong> Pr&#252;fpunkt anklicken und rechts unter <em>Eigenschaften</em> Kriterien hinzuf&#252;gen (n&#228;chster Abschnitt).</li><li><strong>Abnehmen:</strong> Je Pr&#252;fpunkt den Status w&#228;hlen und bei Bedarf einen Kommentar schreiben. Zeit und Bearbeiter stehen automatisch dabei.</li><li><strong>Ausgeben:</strong> <em>PDF</em> mit Gesamtergebnis, &#220;bersicht, M&#228;ngelliste und Unterschriftenfeld, <em>Markdown</em> oder <em>CSV</em> f&#252;r Excel.</li></ol>
+<p>Alles wird automatisch gespeichert, Strg+Z nimmt &#196;nderungen zur&#252;ck. Ohne <em>Bearbeiten</em> ist der Aufbau gesperrt, damit sich beim Abnehmen nichts versehentlich &#228;ndert.</p>
+<p><strong>Mehr Platz:</strong> Die beiden Kn&#246;pfe am Ende der Symbolleiste blenden die Checklisten links und die Eigenschaften rechts aus.</p>
+<p><strong>Mehrere Protokolle:</strong> Im Projektmappen-Explorer ge&#246;ffnet, bekommt jedes Protokoll sein eigenes Fenster, das sich abdocken l&#228;sst. In der Symbolleiste geht das mit dem Fenster-Symbol neben der Auswahl.</p>
+<h2 id="status-und-zusammenfassung">Status und Zusammenfassung</h2>
+<div class="table-wrap"><table><tr><th>Status</th><th>Bedeutung</th></tr><tr><td>Offen</td><td>noch nicht gepr&#252;ft</td></tr><tr><td>OK</td><td>abgenommen</td></tr><tr><td>Mit M&#228;ngeln</td><td>abgenommen, M&#228;ngel stehen im Kommentar</td></tr><tr><td>Nicht bestanden</td><td>Pr&#252;fung nicht bestanden</td></tr><tr><td>Nachpr&#252;fen</td><td>noch einmal zu pr&#252;fen, gilt als nicht abgeschlossen</td></tr><tr><td>N/A</td><td>nicht anwendbar oder nicht pr&#252;fbar</td></tr></table></div>
+<ul><li>Der Kopf zeigt das Gesamtergebnis und die Anzahl je Status; ein Klick darauf filtert die Liste.</li><li>Jede Gruppe l&#228;sst sich zuklappen und zeigt, wie viele Punkte darunter erledigt, mit M&#228;ngeln oder nicht bestanden sind.</li></ul>
+<h2 id="punkte-und-bereiche-ausnehmen">Punkte und Bereiche ausnehmen</h2>
+<p>Hat eine Anlage nur einen statt drei Sicherheitsbereichen: den Ordner w&#228;hlen und rechts <em>Teil der Abnahme</em> ausschalten (oder Rechtsklick → <em>Von der Abnahme ausnehmen</em>). Das geht auch f&#252;r einzelne Punkte und ganze Checklisten. Ausgenommenes z&#228;hlt nicht und steht nicht im Bericht, die Nummern r&#252;cken auf. Eingeschaltet ist alles wieder da.</p>
+<h2 id="kriterien-mit-sps-variablen">Kriterien mit SPS-Variablen</h2>
+<p>Zuerst den <em>Typ</em> w&#228;hlen: <em>Text zum Abhaken</em>, <em>Soll-Zustand</em>, <em>Ist- und Soll-Zustand</em>, <em>Wert</em> oder alles zusammen. Danach sind nur die passenden Felder zu sehen. Variablen stehen in geschweiften Klammern.</p>
+<p>Jeder Pr&#252;fpunkt zeigt seine Kriterien als Tabelle. Der Kreis je Zustand ist grau und wird gr&#252;n, sobald der Ausdruck erf&#252;llt ist; der Tooltip zeigt den Ausdruck.</p>
+<div class="table-wrap"><table><tr><th>Feld</th><th>Bedeutung</th><th>Beispiel Not-Halt</th></tr><tr><td>Name</td><td>Klartext f&#252;r Protokoll und Kunde</td><td>Not-Halt-Relais</td></tr><tr><td>Ist-Zustand</td><td>gilt vor der Aktion</td><td><code>{SAFETY.bRelay}</code></td></tr><tr><td>Soll-Zustand</td><td>gilt danach</td><td><code>NOT {SAFETY.bRelay}</code></td></tr><tr><td>Name des Zustands</td><td>was er bedeutet, auch im Protokoll</td><td><em>angezogen</em> und <em>abgefallen</em></td></tr><tr><td>Wert, Einheit</td><td>Zahl oder Text f&#252;r Anzeige und Protokoll</td><td><code>{MAIN.fVelo}</code>, mm/s</td></tr><tr><td>Grenzen</td><td>kleinster und gr&#246;&#223;ter erlaubter Wert, auch nur eine Seite</td><td>max. 5</td></tr></table></div>
+<ul><li><strong>Ablauf:</strong> Oben <em>Online</em> einschalten (gilt f&#252;r alle offenen Pr&#252;fpunkte), Ist-Zustand herstellen und best&#228;tigen, Aktion ausf&#252;hren (Not-Halt dr&#252;cken), Soll-Zustand best&#228;tigen. Der Punkt ist damit OK, die Werte beider Momente stehen im Protokoll.</li><li><strong>Rechnen und vergleichen:</strong> z. B. <code>{MAIN.fVelo} &gt; 95</code> als Ist- und <code>{MAIN.fVelo} = 0</code> als Soll-Zustand. Mit <em>Wert</em> kommen auch Barcodes oder Etikettentexte ins Protokoll.</li><li><strong>Text zum Abhaken:</strong> f&#252;r alles ohne SPS-Variable, z. B. „Beschriftung vorhanden“.</li><li><strong>Abgleich nicht zwingend erforderlich:</strong> Die Kreise zeigen den Zustand weiter an, der Punkt l&#228;sst sich aber auch ohne sie abnehmen, z. B. nach einer Pr&#252;fung in der WatchTable. Im Bericht steht dann, dass ohne Abgleich gepr&#252;ft wurde.</li><li><strong>Nur zur Anzeige:</strong> <em>Kriterien m&#252;ssen erf&#252;llt sein</em> ausschalten, dann l&#228;sst sich der Punkt immer abhaken.</li></ul>
+<p>PLC# liest dabei nur; in die Steuerung wird nie geschrieben.</p>
+<h2 id="abnahmelauf-ueber-eine-dauer">Abnahmelauf &#252;ber eine Dauer</h2>
+<p>F&#252;r Pr&#252;fungen &#252;ber Zeit, z. B. eine Stunde Produktion eines Formats. In den Eigenschaften des Pr&#252;fpunkts die <em>Dauer des Abnahmelaufs</em> eintragen (<code>60</code> = Minuten oder <code>01:30:00</code>), dann je Kriterium die <em>Auswertung</em> w&#228;hlen:</p>
+<div class="table-wrap"><table><tr><th>Beispiel</th><th>Wert</th><th>Auswertung</th><th>Grenzen</th></tr><tr><td>Taktleistung</td><td><code>{MAIN.fRate}</code></td><td>Mittelwert</td><td>min. 60</td></tr><tr><td>Produzierte Teile</td><td><code>{MAIN.nParts}</code></td><td>Zuwachs (Z&#228;hler)</td><td>min. 1000</td></tr><tr><td>Keine St&#246;rung</td><td><code>{MAIN.bError}</code></td><td>Darf nie auftreten</td><td></td></tr><tr><td>Provozierte St&#246;rung wird erkannt</td><td><code>{MAIN.nErrorId} = 17</code></td><td>Muss auftreten</td><td></td></tr><tr><td>Heiztemperatur</td><td><code>{MAIN.fTemp}</code></td><td>Mittelwert</td><td>175 bis 185</td></tr><tr><td>Verf&#252;gbarkeit</td><td><code>{MAIN.nState} = 5</code></td><td>Zeitanteil in %</td><td>min. 95</td></tr></table></div>
+<ol><li><em>Lauf starten</em>. Hat ein Kriterium einen Ist-Zustand (z. B. Automatik l&#228;uft), beginnt die Messung erst damit.</li><li>Zwischenwerte und Restzeit stehen am Pr&#252;fpunkt. Das Fenster darf zu sein, die Companion bzw. Visual Studio muss offen bleiben.</li><li>Nach dem Lauf <em>Best&#228;tigen</em>. Ergebnis, Zeitraum und Unterbrechungen stehen im Protokoll.</li></ol>
+<p>Zeiten ohne Verbindung z&#228;hlen nicht mit. PLC# liest alle 100 ms; sehr kurze Impulse besser in der SPS z&#228;hlen.</p>
+<h2 id="weitergeben">Weitergeben</h2>
+<ul><li>Im Projektmappen-Explorer stehen die Protokolle unter <em>Abnahmeprotokolle</em>, auf Wunsch in Ordnern. Rechtsklick → <em>Einzeln exportieren…</em> schreibt eine Datei <code>.plcsharp.xml</code>, <em>Protokoll importieren…</em> liest sie in einer anderen PLC#-Installation ein, ebenso eine <code>machine.json</code> fr&#252;herer Versionen.</li><li><strong>Vorlagen:</strong> <em>Als Vorlage speichern</em> legt den Aufbau mit Kriterien als <code>*.checklist.json</code> in <code>%AppData%\PlcSharp\Checklists</code> ab.</li></ul>
+<h2 id="mit-der-ki-vorbereiten">Mit der KI vorbereiten</h2>
+<p>Im AI-Chat oder &#252;ber MCP (z. B. aus Claude Code mit Zugriff auf den SPS-Code): „Lege aus dem Safety-Programm ein Abnahmeprotokoll f&#252;r alle T&#252;ren und Not-Halt-Taster an und pr&#252;fe die Variablen.“ Die KI legt Ordner, Pr&#252;fpunkte und Kriterien an und meldet Variablen, die es in der Steuerung nicht gibt. Abnehmen kann nur ein Mensch.</p>
+<h2 id="am-smartphone">Am Smartphone</h2>
+<p>In der App <em>PLC# Remote</em> das Protokoll w&#228;hlen, an der Anlage Pr&#252;fpunkte online stellen und best&#228;tigen. Alle Status, Kommentare und Abnahmel&#228;ufe gibt es auch dort. Sichtpr&#252;fungen und Status gehen auch au&#223;er Reichweite und werden nachgereicht (Seite <em>PLC# Remote-Control</em>).</p>
     </article>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap">
     <div class="pager">
-      <a class="card prev" href="AiChat.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>AI-Chat</b></a>
-      <a class="card next" href="IoResolver.de.html"><small>N&auml;chstes Tool</small><b>IO-Resolver<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
+      <a class="card prev" href="TiaExplorer.de.html"><small>Vorheriges Tool</small><b><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowLeft"/></svg>TIA Portal Explorer</b></a>
+      <a class="card next" href="AiChat.de.html"><small>N&auml;chstes Tool</small><b>AI-Chat<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#Icon.ArrowRight"/></svg></b></a>
     </div>
     <div class="cta reveal" style="margin-top:56px">
       <h2>Probier es an deinem Projekt aus</h2>
@@ -101,7 +122,7 @@
       <div><h4>Hilfe</h4><a href="https://github.com/tijomka/PlcSharp/discussions">Fragen und Ideen</a><a href="https://github.com/tijomka/PlcSharp/issues/new/choose">Fehler melden</a><a href="mailto:support@plcsharp.dev">support@plcsharp.dev</a></div>
       <div><h4>Rechtliches</h4><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutzerkl&auml;rung</a><a href="../eula.html">Lizenzvertrag</a></div>
     </div>
-    <div class="fine"><p>&copy; 2026 PLC#. Alle Rechte vorbehalten.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
+    <div class="fine"><p>&copy; 2027 PLC#. Alle Rechte vorbehalten.</p><p>TwinCAT ist eine Marke der Beckhoff Automation GmbH &amp; Co. KG, TIA Portal eine Marke der Siemens AG. PLC# ist ein unabh&auml;ngiges Produkt ohne Verbindung zu Beckhoff oder Siemens.</p></div>
   </div>
 </footer>
 </body>

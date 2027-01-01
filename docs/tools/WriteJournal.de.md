@@ -19,7 +19,7 @@ Listet jeden Wert, den PLC# in eine Steuerung schreibt: aus WatchTable, MiniScop
 2. **Lesen:** Der neueste Eintrag steht oben. Das Suchfeld filtert nach Variable, Ziel, Tool und Werten; `Esc` leert es. *Nur Fehler* zeigt fehlgeschlagene Schreibvorgänge.
 3. **Zurücksetzen:** Eintrag wählen und den Blitz-Knopf klicken. Nach einer Rückfrage wird der alte Wert auf dasselbe Ziel zurückgeschrieben. Das Zurücksetzen erscheint als eigener Eintrag.
 4. **Verlauf (Pro):** *Verlauf* zeigt die Schreibvorgänge der letzten 30 Tage aus Visual Studio/XAE und der Companion. Mit Pro wird jeder Schreibvorgang automatisch gespeichert.
-5. **CSV (Pro):** *Export* speichert die angezeigten Einträge als CSV-Datei, z. B. für das IBN-Protokoll.
+5. **CSV (Pro):** *Export* speichert die angezeigten Einträge als CSV-Datei, z. B. für das Abnahmeprotokoll.
 6. **Leeren:** *Leeren* leert die Liste dieser Sitzung. Gespeicherte Einträge bleiben.
 
 ## Hinweise
